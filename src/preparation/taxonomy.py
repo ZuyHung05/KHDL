@@ -4,58 +4,76 @@ from __future__ import annotations
 import json
 import re
 
-from .role_report import PATTERNS
+from pathlib import Path
+import hashlib
+from functools import lru_cache
 
-TITLE_MATCHERS = [(family, role, re.compile(pattern, re.I))
-                  for family, roles in PATTERNS.items() for role, pattern in roles.items()
-                  if role != 'Software khác']
-GENERIC_SOFTWARE = re.compile(PATTERNS['Software Engineering']['Software khác'], re.I)
+DEFAULT_CATALOG = Path(__file__).resolve().parents[2] / 'configs/taxonomy/role_catalog.v1.json'
 
-# Body matches require an occupational phrase. Generic activities and technology
-# names ("testing", "security", "React") are not evidence of the job's role.
-BODY_PATTERNS = {
-    'Fullstack': r'full[ -]?stack (?:engineer|developer|development|applications?)',
-    'Backend': r'back[ -]?end (?:engineer|developer|development|services?|systems?|apis?)',
-    'Frontend': r'front[ -]?end (?:engineer|developer|development|applications?|interfaces?|ui)',
-    'Mobile': r'mobile (?:app(?:lication)?s?|engineer|developer|development)',
-    'Embedded': r'embedded (?:software|systems?|engineer|developer|development)',
-    'UI/UX': r'ui[ /-]?ux (?:designer|design)|(?:product|ux|ui) designer',
-    'Data Engineer': r'data engineer(?:ing)?|kỹ sư dữ liệu',
-    'Data Scientist': r'data scientist|khoa học dữ liệu',
-    'AI/ML Engineer': r'(?:ai|ml|machine learning) engineer|ai[ /-]?ml (?:engineer|developer)',
-    'Data Analyst/BI': r'data analyst|bi analyst|business intelligence analyst|phân tích dữ liệu',
-    'DevOps/SRE': r'devops engineer|site reliability engineer|\bsre\b',
-    'Cloud': r'cloud (?:engineer|architect|specialist)',
-    'Cybersecurity': r'(?:cybersecurity|security|appsec) (?:engineer|analyst|specialist)|chuyên viên an toàn thông tin',
-    'System/Network/IT Support': r'it support|helpdesk|network engineer|system (?:engineer|administrator)',
-    'QA/Testing': r'(?:qa|qc|test automation|software test) engineer|software tester|kiểm thử phần mềm',
-    'Business Analyst': r'business analyst|phân tích nghiệp vụ|bridge system engineer',
-    'ERP/SAP': r'(?:sap|erp) (?:consultant|developer|engineer)',
-}
-BODY_MATCHERS = {role: re.compile(pattern, re.I) for role, pattern in BODY_PATTERNS.items()}
+@lru_cache(maxsize=16)
+def _load(raw: bytes):
+    data = json.loads(raw)
+    if data.get('schema_version') != '1.0' or not data.get('taxonomy_version') or not data.get('decision_policy'):
+        raise ValueError('Invalid taxonomy version')
+    families = {f['id']: f for f in data['families']}
+    if len(families) != len(data['families']): raise ValueError('Duplicate family ID')
+    rules = {r.get('id'): r for r in data.get('rules', [])}
+    if None in rules or len(rules) != len(data.get('rules', [])): raise ValueError('Missing or duplicate rule ID')
+    allowed = {'title', 'duties', 'requirements'}
+    for rule in rules.values():
+        if rule.get('kind') != 'regex' or not set(rule.get('fields', [])) <= allowed:
+            raise ValueError(f"Invalid rule {rule['id']}")
+        re.compile(rule['pattern'], re.I if 'ignore_case' in rule.get('flags', []) else 0)
+        if rule.get('status') not in {'active', 'candidate', 'disabled'}: raise ValueError('Invalid rule status')
+    ids = set()
+    title, body = [], {}
+    for role in data['roles']:
+        if role['id'] in ids or role['family_id'] not in families: raise ValueError('Invalid role ID or family')
+        ids.add(role['id'])
+        family = families[role['family_id']]['name']
+        for rid in role.get('rule_ids', []):
+            if rid not in rules or rules[rid]['target_id'] != role['id']: raise ValueError('Invalid role rule reference')
+        def pattern(field):
+            rule = next((rules[x] for x in role['rule_ids'] if field in rules[x]['fields'] and rules[x]['status'] == 'active'), None)
+            return re.compile(rule['pattern'], re.I) if rule else re.compile(r'(?!)')
+        title.append((family, role['name'], pattern('title')))
+        body[role['name']] = pattern('duties')
+    family_generic = []
+    for family in data['families']:
+        refs = [r for r in rules.values() if r['target_type']=='family' and r['target_id']==family['id'] and 'title' in r['fields'] and r['status']=='active']
+        if refs: family_generic.append(re.compile(refs[0]['pattern'], re.I))
+    for spec in data.get('specializations', []):
+        if spec['role_id'] not in ids: raise ValueError('Invalid specialization parent')
+    generic = family_generic[0] if family_generic else re.compile(r'(?!)')
+    return data, title, body, generic
+
+def load_catalog(path=DEFAULT_CATALOG):
+    return _load(Path(path).read_bytes())
+
 SKILLS = re.compile(r'(?<![\w])(?:C\+\+|C#|\.NET|Node\.js|JavaScript|TypeScript|Python|Java|SQL|PostgreSQL|MySQL|MongoDB|Kubernetes|Docker|Terraform|AWS|Azure|GCP|React|Angular|Linux|Git|CI/CD|Spark|Hadoop|Kafka|HTML|CSS)(?![\w])', re.I)
 
 
-def enrich(row: dict) -> dict:
+def enrich(row: dict, catalog_path=DEFAULT_CATALOG) -> dict:
     """Title anchors the role; explicit body phrases can resolve generic titles."""
+    catalog, title_matchers, body_matchers, generic_matcher = load_catalog(catalog_path)
     fields = {'title': row.get('title') or '', 'duties': row.get('duties') or '',
               'requirements': row.get('requirements') or ''}
     evidence = {}
-    for family, role, regex in TITLE_MATCHERS:
+    for family, role, regex in title_matchers:
         hits = []
         match = regex.search(fields['title'][:1000])
         if match:
-            hits.append({'field': 'title', 'quote': match.group()})
-        body_regex = BODY_MATCHERS[role]
+            hits.append({'field': 'title', 'quote': match.group(), 'start': match.start(), 'end': match.end(), 'rule_id': role + ':title', 'taxonomy_version': catalog['taxonomy_version']})
+        body_regex = body_matchers[role]
         for field in ('duties', 'requirements'):
             match = body_regex.search(fields[field][:12000])
             if match:
-                hits.append({'field': field, 'quote': match.group()})
+                hits.append({'field': field, 'quote': match.group(), 'start': match.start(), 'end': match.end(), 'rule_id': role + ':body', 'taxonomy_version': catalog['taxonomy_version']})
         if hits:
             evidence[(family, role)] = hits
 
     title_roles = [key for key, hits in evidence.items() if any(h['field'] == 'title' for h in hits)]
-    generic_software = bool(GENERIC_SOFTWARE.search(fields['title']))
+    generic_software = bool(generic_matcher.search(fields['title']))
     family = role = 'unknown'
     confidence, numeric, chosen = 'insufficient_evidence', 0.0, None
     if len(title_roles) == 1:
@@ -93,7 +111,9 @@ def enrich(row: dict) -> dict:
                 seen.add(key)
                 skills.append({'skill': match.group(), 'field': field})
     candidates = [{'family': f, 'role': r, 'evidence': hits} for (f, r), hits in evidence.items()]
-    return {**row, 'role_family': family, 'primary_role': role,
+    role_def = next((r for r in catalog['roles'] if r['name'] == role), None)
+    family_def = next((f for f in catalog['families'] if f['name'] == family), None)
+    return {**row, 'role_family_id': family_def['id'] if family_def else None, 'primary_role_id': role_def['id'] if role_def else None, 'role_assignment_status': 'assigned' if chosen else confidence, 'specialization': None, 'role_tags': [], 'role_family': family, 'primary_role': role,
             'role_confidence': confidence, 'role_confidence_score': numeric,
             'role_evidence': json.dumps(evidence.get(chosen, []), ensure_ascii=False),
             'role_candidates': json.dumps(candidates, ensure_ascii=False),

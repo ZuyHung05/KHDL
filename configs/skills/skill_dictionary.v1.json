@@ -1,0 +1,3705 @@
+{
+  "schema_version": "1.0",
+  "dictionary_version": "0.1.0",
+  "normalization_version": "skill-normalization-v1",
+  "status": "candidate_seed",
+  "attribution": [],
+  "skills": [
+    {
+      "skill_id": "lang_python",
+      "canonical_name": "Python",
+      "category": "programming_language",
+      "aliases": [
+        {
+          "text": "python",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        }
+      ],
+      "match_context": "bounded_exact",
+      "source": [
+        {
+          "type": "curated_seed",
+          "reference": "official documentation/name plus corpus candidate; verify before downstream use"
+        }
+      ],
+      "review_status": "approved"
+    },
+    {
+      "skill_id": "lang_java",
+      "canonical_name": "Java",
+      "category": "programming_language",
+      "aliases": [
+        {
+          "text": "java",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "candidate"
+        }
+      ],
+      "match_context": "context_required",
+      "source": [
+        {
+          "type": "curated_seed",
+          "reference": "official documentation/name plus corpus candidate; verify before downstream use"
+        }
+      ],
+      "review_status": "candidate"
+    },
+    {
+      "skill_id": "lang_javascript",
+      "canonical_name": "JavaScript",
+      "category": "programming_language",
+      "aliases": [
+        {
+          "text": "javascript",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        },
+        {
+          "text": "js",
+          "language": "en",
+          "match_context": "context_required",
+          "review_status": "candidate"
+        }
+      ],
+      "match_context": "bounded_exact",
+      "source": [
+        {
+          "type": "curated_seed",
+          "reference": "official documentation/name plus corpus candidate; verify before downstream use"
+        }
+      ],
+      "review_status": "approved"
+    },
+    {
+      "skill_id": "lang_typescript",
+      "canonical_name": "TypeScript",
+      "category": "programming_language",
+      "aliases": [
+        {
+          "text": "typescript",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        },
+        {
+          "text": "ts",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        }
+      ],
+      "match_context": "bounded_exact",
+      "source": [
+        {
+          "type": "curated_seed",
+          "reference": "official documentation/name plus corpus candidate; verify before downstream use"
+        }
+      ],
+      "review_status": "approved"
+    },
+    {
+      "skill_id": "lang_c",
+      "canonical_name": "C",
+      "category": "programming_language",
+      "aliases": [
+        {
+          "text": "c",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "candidate"
+        }
+      ],
+      "match_context": "context_required",
+      "source": [
+        {
+          "type": "curated_seed",
+          "reference": "official documentation/name plus corpus candidate; verify before downstream use"
+        }
+      ],
+      "review_status": "candidate"
+    },
+    {
+      "skill_id": "lang_cpp",
+      "canonical_name": "C++",
+      "category": "programming_language",
+      "aliases": [
+        {
+          "text": "c++",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        },
+        {
+          "text": "cpp",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        }
+      ],
+      "match_context": "bounded_exact",
+      "source": [
+        {
+          "type": "curated_seed",
+          "reference": "official documentation/name plus corpus candidate; verify before downstream use"
+        }
+      ],
+      "review_status": "approved"
+    },
+    {
+      "skill_id": "lang_csharp",
+      "canonical_name": "C#",
+      "category": "programming_language",
+      "aliases": [
+        {
+          "text": "c#",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        },
+        {
+          "text": "c sharp",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        }
+      ],
+      "match_context": "bounded_exact",
+      "source": [
+        {
+          "type": "curated_seed",
+          "reference": "official documentation/name plus corpus candidate; verify before downstream use"
+        }
+      ],
+      "review_status": "approved"
+    },
+    {
+      "skill_id": "lang_go",
+      "canonical_name": "Go",
+      "category": "programming_language",
+      "aliases": [
+        {
+          "text": "golang",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "candidate"
+        },
+        {
+          "text": "go language",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        }
+      ],
+      "match_context": "context_required",
+      "source": [
+        {
+          "type": "curated_seed",
+          "reference": "official documentation/name plus corpus candidate; verify before downstream use"
+        }
+      ],
+      "review_status": "candidate"
+    },
+    {
+      "skill_id": "lang_rust",
+      "canonical_name": "Rust",
+      "category": "programming_language",
+      "aliases": [
+        {
+          "text": "rust",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        }
+      ],
+      "match_context": "bounded_exact",
+      "source": [
+        {
+          "type": "curated_seed",
+          "reference": "official documentation/name plus corpus candidate; verify before downstream use"
+        }
+      ],
+      "review_status": "approved"
+    },
+    {
+      "skill_id": "lang_php",
+      "canonical_name": "PHP",
+      "category": "programming_language",
+      "aliases": [
+        {
+          "text": "php",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        }
+      ],
+      "match_context": "bounded_exact",
+      "source": [
+        {
+          "type": "curated_seed",
+          "reference": "official documentation/name plus corpus candidate; verify before downstream use"
+        }
+      ],
+      "review_status": "approved"
+    },
+    {
+      "skill_id": "lang_ruby",
+      "canonical_name": "Ruby",
+      "category": "programming_language",
+      "aliases": [
+        {
+          "text": "ruby",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        }
+      ],
+      "match_context": "bounded_exact",
+      "source": [
+        {
+          "type": "curated_seed",
+          "reference": "official documentation/name plus corpus candidate; verify before downstream use"
+        }
+      ],
+      "review_status": "approved"
+    },
+    {
+      "skill_id": "lang_kotlin",
+      "canonical_name": "Kotlin",
+      "category": "programming_language",
+      "aliases": [
+        {
+          "text": "kotlin",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        }
+      ],
+      "match_context": "bounded_exact",
+      "source": [
+        {
+          "type": "curated_seed",
+          "reference": "official documentation/name plus corpus candidate; verify before downstream use"
+        }
+      ],
+      "review_status": "approved"
+    },
+    {
+      "skill_id": "lang_swift",
+      "canonical_name": "Swift",
+      "category": "programming_language",
+      "aliases": [
+        {
+          "text": "swift",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        }
+      ],
+      "match_context": "bounded_exact",
+      "source": [
+        {
+          "type": "curated_seed",
+          "reference": "official documentation/name plus corpus candidate; verify before downstream use"
+        }
+      ],
+      "review_status": "approved"
+    },
+    {
+      "skill_id": "lang_scala",
+      "canonical_name": "Scala",
+      "category": "programming_language",
+      "aliases": [
+        {
+          "text": "scala",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        }
+      ],
+      "match_context": "bounded_exact",
+      "source": [
+        {
+          "type": "curated_seed",
+          "reference": "official documentation/name plus corpus candidate; verify before downstream use"
+        }
+      ],
+      "review_status": "approved"
+    },
+    {
+      "skill_id": "lang_r_lang",
+      "canonical_name": "R",
+      "category": "programming_language",
+      "aliases": [
+        {
+          "text": "r language",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "candidate"
+        }
+      ],
+      "match_context": "context_required",
+      "source": [
+        {
+          "type": "curated_seed",
+          "reference": "official documentation/name plus corpus candidate; verify before downstream use"
+        }
+      ],
+      "review_status": "candidate"
+    },
+    {
+      "skill_id": "lang_dart",
+      "canonical_name": "Dart",
+      "category": "programming_language",
+      "aliases": [
+        {
+          "text": "dart",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        }
+      ],
+      "match_context": "bounded_exact",
+      "source": [
+        {
+          "type": "curated_seed",
+          "reference": "official documentation/name plus corpus candidate; verify before downstream use"
+        }
+      ],
+      "review_status": "approved"
+    },
+    {
+      "skill_id": "lang_objective_c",
+      "canonical_name": "Objective-C",
+      "category": "programming_language",
+      "aliases": [
+        {
+          "text": "objective-c",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        },
+        {
+          "text": "objective c",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        }
+      ],
+      "match_context": "bounded_exact",
+      "source": [
+        {
+          "type": "curated_seed",
+          "reference": "official documentation/name plus corpus candidate; verify before downstream use"
+        }
+      ],
+      "review_status": "approved"
+    },
+    {
+      "skill_id": "lang_bash",
+      "canonical_name": "Bash",
+      "category": "programming_language",
+      "aliases": [
+        {
+          "text": "bash",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        },
+        {
+          "text": "shell scripting",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        }
+      ],
+      "match_context": "bounded_exact",
+      "source": [
+        {
+          "type": "curated_seed",
+          "reference": "official documentation/name plus corpus candidate; verify before downstream use"
+        }
+      ],
+      "review_status": "approved"
+    },
+    {
+      "skill_id": "lang_powershell",
+      "canonical_name": "PowerShell",
+      "category": "programming_language",
+      "aliases": [
+        {
+          "text": "powershell",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        }
+      ],
+      "match_context": "bounded_exact",
+      "source": [
+        {
+          "type": "curated_seed",
+          "reference": "official documentation/name plus corpus candidate; verify before downstream use"
+        }
+      ],
+      "review_status": "approved"
+    },
+    {
+      "skill_id": "lang_perl",
+      "canonical_name": "Perl",
+      "category": "programming_language",
+      "aliases": [
+        {
+          "text": "perl",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        }
+      ],
+      "match_context": "bounded_exact",
+      "source": [
+        {
+          "type": "curated_seed",
+          "reference": "official documentation/name plus corpus candidate; verify before downstream use"
+        }
+      ],
+      "review_status": "approved"
+    },
+    {
+      "skill_id": "lang_lua",
+      "canonical_name": "Lua",
+      "category": "programming_language",
+      "aliases": [
+        {
+          "text": "lua",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        }
+      ],
+      "match_context": "bounded_exact",
+      "source": [
+        {
+          "type": "curated_seed",
+          "reference": "official documentation/name plus corpus candidate; verify before downstream use"
+        }
+      ],
+      "review_status": "approved"
+    },
+    {
+      "skill_id": "lang_groovy",
+      "canonical_name": "Groovy",
+      "category": "programming_language",
+      "aliases": [
+        {
+          "text": "groovy",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        }
+      ],
+      "match_context": "bounded_exact",
+      "source": [
+        {
+          "type": "curated_seed",
+          "reference": "official documentation/name plus corpus candidate; verify before downstream use"
+        }
+      ],
+      "review_status": "approved"
+    },
+    {
+      "skill_id": "lang_elixir",
+      "canonical_name": "Elixir",
+      "category": "programming_language",
+      "aliases": [
+        {
+          "text": "elixir",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        }
+      ],
+      "match_context": "bounded_exact",
+      "source": [
+        {
+          "type": "curated_seed",
+          "reference": "official documentation/name plus corpus candidate; verify before downstream use"
+        }
+      ],
+      "review_status": "approved"
+    },
+    {
+      "skill_id": "lang_haskell",
+      "canonical_name": "Haskell",
+      "category": "programming_language",
+      "aliases": [
+        {
+          "text": "haskell",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        }
+      ],
+      "match_context": "bounded_exact",
+      "source": [
+        {
+          "type": "curated_seed",
+          "reference": "official documentation/name plus corpus candidate; verify before downstream use"
+        }
+      ],
+      "review_status": "approved"
+    },
+    {
+      "skill_id": "lang_fsharp",
+      "canonical_name": "F#",
+      "category": "programming_language",
+      "aliases": [
+        {
+          "text": "f#",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        },
+        {
+          "text": "f sharp",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        }
+      ],
+      "match_context": "bounded_exact",
+      "source": [
+        {
+          "type": "curated_seed",
+          "reference": "official documentation/name plus corpus candidate; verify before downstream use"
+        }
+      ],
+      "review_status": "approved"
+    },
+    {
+      "skill_id": "lang_vbnet",
+      "canonical_name": "Visual Basic .NET",
+      "category": "programming_language",
+      "aliases": [
+        {
+          "text": "vb.net",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        },
+        {
+          "text": "visual basic .net",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        }
+      ],
+      "match_context": "bounded_exact",
+      "source": [
+        {
+          "type": "curated_seed",
+          "reference": "official documentation/name plus corpus candidate; verify before downstream use"
+        }
+      ],
+      "review_status": "approved"
+    },
+    {
+      "skill_id": "lang_assembly",
+      "canonical_name": "Assembly",
+      "category": "programming_language",
+      "aliases": [
+        {
+          "text": "assembly language",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        }
+      ],
+      "match_context": "bounded_exact",
+      "source": [
+        {
+          "type": "curated_seed",
+          "reference": "official documentation/name plus corpus candidate; verify before downstream use"
+        }
+      ],
+      "review_status": "approved"
+    },
+    {
+      "skill_id": "fw_001",
+      "canonical_name": "React",
+      "category": "framework_library",
+      "aliases": [
+        {
+          "text": "react",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        }
+      ],
+      "match_context": "bounded_exact",
+      "source": [
+        {
+          "type": "curated_seed",
+          "reference": "official documentation/name plus corpus candidate; verify before downstream use"
+        }
+      ],
+      "review_status": "approved"
+    },
+    {
+      "skill_id": "fw_002",
+      "canonical_name": "Angular",
+      "category": "framework_library",
+      "aliases": [
+        {
+          "text": "angular",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        }
+      ],
+      "match_context": "bounded_exact",
+      "source": [
+        {
+          "type": "curated_seed",
+          "reference": "official documentation/name plus corpus candidate; verify before downstream use"
+        }
+      ],
+      "review_status": "approved"
+    },
+    {
+      "skill_id": "fw_003",
+      "canonical_name": "Vue.js",
+      "category": "framework_library",
+      "aliases": [
+        {
+          "text": "vue.js",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        }
+      ],
+      "match_context": "bounded_exact",
+      "source": [
+        {
+          "type": "curated_seed",
+          "reference": "official documentation/name plus corpus candidate; verify before downstream use"
+        }
+      ],
+      "review_status": "approved"
+    },
+    {
+      "skill_id": "fw_004",
+      "canonical_name": "Next.js",
+      "category": "framework_library",
+      "aliases": [
+        {
+          "text": "next.js",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        }
+      ],
+      "match_context": "bounded_exact",
+      "source": [
+        {
+          "type": "curated_seed",
+          "reference": "official documentation/name plus corpus candidate; verify before downstream use"
+        }
+      ],
+      "review_status": "approved"
+    },
+    {
+      "skill_id": "fw_005",
+      "canonical_name": "Nuxt.js",
+      "category": "framework_library",
+      "aliases": [
+        {
+          "text": "nuxt.js",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        }
+      ],
+      "match_context": "bounded_exact",
+      "source": [
+        {
+          "type": "curated_seed",
+          "reference": "official documentation/name plus corpus candidate; verify before downstream use"
+        }
+      ],
+      "review_status": "approved"
+    },
+    {
+      "skill_id": "fw_006",
+      "canonical_name": "Svelte",
+      "category": "framework_library",
+      "aliases": [
+        {
+          "text": "svelte",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        }
+      ],
+      "match_context": "bounded_exact",
+      "source": [
+        {
+          "type": "curated_seed",
+          "reference": "official documentation/name plus corpus candidate; verify before downstream use"
+        }
+      ],
+      "review_status": "approved"
+    },
+    {
+      "skill_id": "fw_007",
+      "canonical_name": "jQuery",
+      "category": "framework_library",
+      "aliases": [
+        {
+          "text": "jquery",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        }
+      ],
+      "match_context": "bounded_exact",
+      "source": [
+        {
+          "type": "curated_seed",
+          "reference": "official documentation/name plus corpus candidate; verify before downstream use"
+        }
+      ],
+      "review_status": "approved"
+    },
+    {
+      "skill_id": "fw_008",
+      "canonical_name": "Redux",
+      "category": "framework_library",
+      "aliases": [
+        {
+          "text": "redux",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        }
+      ],
+      "match_context": "bounded_exact",
+      "source": [
+        {
+          "type": "curated_seed",
+          "reference": "official documentation/name plus corpus candidate; verify before downstream use"
+        }
+      ],
+      "review_status": "approved"
+    },
+    {
+      "skill_id": "fw_009",
+      "canonical_name": "React Native",
+      "category": "framework_library",
+      "aliases": [
+        {
+          "text": "react native",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        }
+      ],
+      "match_context": "bounded_exact",
+      "source": [
+        {
+          "type": "curated_seed",
+          "reference": "official documentation/name plus corpus candidate; verify before downstream use"
+        }
+      ],
+      "review_status": "approved"
+    },
+    {
+      "skill_id": "fw_010",
+      "canonical_name": "Flutter",
+      "category": "framework_library",
+      "aliases": [
+        {
+          "text": "flutter",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        }
+      ],
+      "match_context": "bounded_exact",
+      "source": [
+        {
+          "type": "curated_seed",
+          "reference": "official documentation/name plus corpus candidate; verify before downstream use"
+        }
+      ],
+      "review_status": "approved"
+    },
+    {
+      "skill_id": "fw_011",
+      "canonical_name": "Android SDK",
+      "category": "framework_library",
+      "aliases": [
+        {
+          "text": "android sdk",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        }
+      ],
+      "match_context": "bounded_exact",
+      "source": [
+        {
+          "type": "curated_seed",
+          "reference": "official documentation/name plus corpus candidate; verify before downstream use"
+        }
+      ],
+      "review_status": "approved"
+    },
+    {
+      "skill_id": "fw_012",
+      "canonical_name": "iOS SDK",
+      "category": "framework_library",
+      "aliases": [
+        {
+          "text": "ios sdk",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        }
+      ],
+      "match_context": "bounded_exact",
+      "source": [
+        {
+          "type": "curated_seed",
+          "reference": "official documentation/name plus corpus candidate; verify before downstream use"
+        }
+      ],
+      "review_status": "approved"
+    },
+    {
+      "skill_id": "fw_013",
+      "canonical_name": "Spring Framework",
+      "category": "framework_library",
+      "aliases": [
+        {
+          "text": "spring framework",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        }
+      ],
+      "match_context": "bounded_exact",
+      "source": [
+        {
+          "type": "curated_seed",
+          "reference": "official documentation/name plus corpus candidate; verify before downstream use"
+        }
+      ],
+      "review_status": "approved"
+    },
+    {
+      "skill_id": "fw_014",
+      "canonical_name": "Spring Boot",
+      "category": "framework_library",
+      "aliases": [
+        {
+          "text": "spring boot",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        }
+      ],
+      "match_context": "bounded_exact",
+      "source": [
+        {
+          "type": "curated_seed",
+          "reference": "official documentation/name plus corpus candidate; verify before downstream use"
+        }
+      ],
+      "review_status": "approved"
+    },
+    {
+      "skill_id": "fw_015",
+      "canonical_name": "Spring Security",
+      "category": "framework_library",
+      "aliases": [
+        {
+          "text": "spring security",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        }
+      ],
+      "match_context": "bounded_exact",
+      "source": [
+        {
+          "type": "curated_seed",
+          "reference": "official documentation/name plus corpus candidate; verify before downstream use"
+        }
+      ],
+      "review_status": "approved"
+    },
+    {
+      "skill_id": "fw_016",
+      "canonical_name": "Spring Data",
+      "category": "framework_library",
+      "aliases": [
+        {
+          "text": "spring data",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        }
+      ],
+      "match_context": "bounded_exact",
+      "source": [
+        {
+          "type": "curated_seed",
+          "reference": "official documentation/name plus corpus candidate; verify before downstream use"
+        }
+      ],
+      "review_status": "approved"
+    },
+    {
+      "skill_id": "fw_017",
+      "canonical_name": "Quarkus",
+      "category": "framework_library",
+      "aliases": [
+        {
+          "text": "quarkus",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        }
+      ],
+      "match_context": "bounded_exact",
+      "source": [
+        {
+          "type": "curated_seed",
+          "reference": "official documentation/name plus corpus candidate; verify before downstream use"
+        }
+      ],
+      "review_status": "approved"
+    },
+    {
+      "skill_id": "fw_018",
+      "canonical_name": "Micronaut",
+      "category": "framework_library",
+      "aliases": [
+        {
+          "text": "micronaut",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        }
+      ],
+      "match_context": "bounded_exact",
+      "source": [
+        {
+          "type": "curated_seed",
+          "reference": "official documentation/name plus corpus candidate; verify before downstream use"
+        }
+      ],
+      "review_status": "approved"
+    },
+    {
+      "skill_id": "fw_019",
+      "canonical_name": "Jakarta EE",
+      "category": "framework_library",
+      "aliases": [
+        {
+          "text": "jakarta ee",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        }
+      ],
+      "match_context": "bounded_exact",
+      "source": [
+        {
+          "type": "curated_seed",
+          "reference": "official documentation/name plus corpus candidate; verify before downstream use"
+        }
+      ],
+      "review_status": "approved"
+    },
+    {
+      "skill_id": "fw_020",
+      "canonical_name": "ASP.NET Core",
+      "category": "framework_library",
+      "aliases": [
+        {
+          "text": "asp.net core",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        }
+      ],
+      "match_context": "bounded_exact",
+      "source": [
+        {
+          "type": "curated_seed",
+          "reference": "official documentation/name plus corpus candidate; verify before downstream use"
+        }
+      ],
+      "review_status": "approved"
+    },
+    {
+      "skill_id": "fw_021",
+      "canonical_name": ".NET Framework",
+      "category": "framework_library",
+      "aliases": [
+        {
+          "text": ".net framework",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        }
+      ],
+      "match_context": "bounded_exact",
+      "source": [
+        {
+          "type": "curated_seed",
+          "reference": "official documentation/name plus corpus candidate; verify before downstream use"
+        }
+      ],
+      "review_status": "approved"
+    },
+    {
+      "skill_id": "fw_022",
+      "canonical_name": "Entity Framework",
+      "category": "framework_library",
+      "aliases": [
+        {
+          "text": "entity framework",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        }
+      ],
+      "match_context": "bounded_exact",
+      "source": [
+        {
+          "type": "curated_seed",
+          "reference": "official documentation/name plus corpus candidate; verify before downstream use"
+        }
+      ],
+      "review_status": "approved"
+    },
+    {
+      "skill_id": "fw_023",
+      "canonical_name": "WPF",
+      "category": "framework_library",
+      "aliases": [
+        {
+          "text": "wpf",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        }
+      ],
+      "match_context": "bounded_exact",
+      "source": [
+        {
+          "type": "curated_seed",
+          "reference": "official documentation/name plus corpus candidate; verify before downstream use"
+        }
+      ],
+      "review_status": "approved"
+    },
+    {
+      "skill_id": "fw_024",
+      "canonical_name": "Django",
+      "category": "framework_library",
+      "aliases": [
+        {
+          "text": "django",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        }
+      ],
+      "match_context": "bounded_exact",
+      "source": [
+        {
+          "type": "curated_seed",
+          "reference": "official documentation/name plus corpus candidate; verify before downstream use"
+        }
+      ],
+      "review_status": "approved"
+    },
+    {
+      "skill_id": "fw_025",
+      "canonical_name": "Flask",
+      "category": "framework_library",
+      "aliases": [
+        {
+          "text": "flask",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        }
+      ],
+      "match_context": "bounded_exact",
+      "source": [
+        {
+          "type": "curated_seed",
+          "reference": "official documentation/name plus corpus candidate; verify before downstream use"
+        }
+      ],
+      "review_status": "approved"
+    },
+    {
+      "skill_id": "fw_026",
+      "canonical_name": "FastAPI",
+      "category": "framework_library",
+      "aliases": [
+        {
+          "text": "fastapi",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        }
+      ],
+      "match_context": "bounded_exact",
+      "source": [
+        {
+          "type": "curated_seed",
+          "reference": "official documentation/name plus corpus candidate; verify before downstream use"
+        }
+      ],
+      "review_status": "approved"
+    },
+    {
+      "skill_id": "fw_027",
+      "canonical_name": "Pandas",
+      "category": "framework_library",
+      "aliases": [
+        {
+          "text": "pandas",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        }
+      ],
+      "match_context": "bounded_exact",
+      "source": [
+        {
+          "type": "curated_seed",
+          "reference": "official documentation/name plus corpus candidate; verify before downstream use"
+        }
+      ],
+      "review_status": "approved"
+    },
+    {
+      "skill_id": "fw_028",
+      "canonical_name": "NumPy",
+      "category": "framework_library",
+      "aliases": [
+        {
+          "text": "numpy",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        }
+      ],
+      "match_context": "bounded_exact",
+      "source": [
+        {
+          "type": "curated_seed",
+          "reference": "official documentation/name plus corpus candidate; verify before downstream use"
+        }
+      ],
+      "review_status": "approved"
+    },
+    {
+      "skill_id": "fw_029",
+      "canonical_name": "TensorFlow",
+      "category": "framework_library",
+      "aliases": [
+        {
+          "text": "tensorflow",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        }
+      ],
+      "match_context": "bounded_exact",
+      "source": [
+        {
+          "type": "curated_seed",
+          "reference": "official documentation/name plus corpus candidate; verify before downstream use"
+        }
+      ],
+      "review_status": "approved"
+    },
+    {
+      "skill_id": "fw_030",
+      "canonical_name": "PyTorch",
+      "category": "framework_library",
+      "aliases": [
+        {
+          "text": "pytorch",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        }
+      ],
+      "match_context": "bounded_exact",
+      "source": [
+        {
+          "type": "curated_seed",
+          "reference": "official documentation/name plus corpus candidate; verify before downstream use"
+        }
+      ],
+      "review_status": "approved"
+    },
+    {
+      "skill_id": "fw_031",
+      "canonical_name": "Keras",
+      "category": "framework_library",
+      "aliases": [
+        {
+          "text": "keras",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        }
+      ],
+      "match_context": "bounded_exact",
+      "source": [
+        {
+          "type": "curated_seed",
+          "reference": "official documentation/name plus corpus candidate; verify before downstream use"
+        }
+      ],
+      "review_status": "approved"
+    },
+    {
+      "skill_id": "fw_032",
+      "canonical_name": "Scikit-learn",
+      "category": "framework_library",
+      "aliases": [
+        {
+          "text": "scikit-learn",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        }
+      ],
+      "match_context": "bounded_exact",
+      "source": [
+        {
+          "type": "curated_seed",
+          "reference": "official documentation/name plus corpus candidate; verify before downstream use"
+        }
+      ],
+      "review_status": "approved"
+    },
+    {
+      "skill_id": "fw_033",
+      "canonical_name": "Hadoop",
+      "category": "framework_library",
+      "aliases": [
+        {
+          "text": "hadoop",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        }
+      ],
+      "match_context": "bounded_exact",
+      "source": [
+        {
+          "type": "curated_seed",
+          "reference": "official documentation/name plus corpus candidate; verify before downstream use"
+        }
+      ],
+      "review_status": "approved"
+    },
+    {
+      "skill_id": "fw_034",
+      "canonical_name": "Apache Spark",
+      "category": "framework_library",
+      "aliases": [
+        {
+          "text": "apache spark",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        }
+      ],
+      "match_context": "bounded_exact",
+      "source": [
+        {
+          "type": "curated_seed",
+          "reference": "official documentation/name plus corpus candidate; verify before downstream use"
+        }
+      ],
+      "review_status": "approved"
+    },
+    {
+      "skill_id": "fw_035",
+      "canonical_name": "Apache Kafka",
+      "category": "framework_library",
+      "aliases": [
+        {
+          "text": "apache kafka",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        }
+      ],
+      "match_context": "bounded_exact",
+      "source": [
+        {
+          "type": "curated_seed",
+          "reference": "official documentation/name plus corpus candidate; verify before downstream use"
+        }
+      ],
+      "review_status": "approved"
+    },
+    {
+      "skill_id": "fw_036",
+      "canonical_name": "Apache Airflow",
+      "category": "framework_library",
+      "aliases": [
+        {
+          "text": "apache airflow",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        }
+      ],
+      "match_context": "bounded_exact",
+      "source": [
+        {
+          "type": "curated_seed",
+          "reference": "official documentation/name plus corpus candidate; verify before downstream use"
+        }
+      ],
+      "review_status": "approved"
+    },
+    {
+      "skill_id": "fw_037",
+      "canonical_name": "dbt",
+      "category": "framework_library",
+      "aliases": [
+        {
+          "text": "dbt",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        }
+      ],
+      "match_context": "bounded_exact",
+      "source": [
+        {
+          "type": "curated_seed",
+          "reference": "official documentation/name plus corpus candidate; verify before downstream use"
+        }
+      ],
+      "review_status": "approved"
+    },
+    {
+      "skill_id": "fw_038",
+      "canonical_name": "LangChain",
+      "category": "framework_library",
+      "aliases": [
+        {
+          "text": "langchain",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        }
+      ],
+      "match_context": "bounded_exact",
+      "source": [
+        {
+          "type": "curated_seed",
+          "reference": "official documentation/name plus corpus candidate; verify before downstream use"
+        }
+      ],
+      "review_status": "approved"
+    },
+    {
+      "skill_id": "fw_039",
+      "canonical_name": "LlamaIndex",
+      "category": "framework_library",
+      "aliases": [
+        {
+          "text": "llamaindex",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        }
+      ],
+      "match_context": "bounded_exact",
+      "source": [
+        {
+          "type": "curated_seed",
+          "reference": "official documentation/name plus corpus candidate; verify before downstream use"
+        }
+      ],
+      "review_status": "approved"
+    },
+    {
+      "skill_id": "fw_040",
+      "canonical_name": "Express.js",
+      "category": "framework_library",
+      "aliases": [
+        {
+          "text": "express.js",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        }
+      ],
+      "match_context": "bounded_exact",
+      "source": [
+        {
+          "type": "curated_seed",
+          "reference": "official documentation/name plus corpus candidate; verify before downstream use"
+        }
+      ],
+      "review_status": "approved"
+    },
+    {
+      "skill_id": "fw_041",
+      "canonical_name": "NestJS",
+      "category": "framework_library",
+      "aliases": [
+        {
+          "text": "nestjs",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        }
+      ],
+      "match_context": "bounded_exact",
+      "source": [
+        {
+          "type": "curated_seed",
+          "reference": "official documentation/name plus corpus candidate; verify before downstream use"
+        }
+      ],
+      "review_status": "approved"
+    },
+    {
+      "skill_id": "fw_042",
+      "canonical_name": "Node.js",
+      "category": "framework_library",
+      "aliases": [
+        {
+          "text": "node.js",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        }
+      ],
+      "match_context": "bounded_exact",
+      "source": [
+        {
+          "type": "curated_seed",
+          "reference": "official documentation/name plus corpus candidate; verify before downstream use"
+        }
+      ],
+      "review_status": "approved"
+    },
+    {
+      "skill_id": "fw_043",
+      "canonical_name": "Tailwind CSS",
+      "category": "framework_library",
+      "aliases": [
+        {
+          "text": "tailwind css",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        }
+      ],
+      "match_context": "bounded_exact",
+      "source": [
+        {
+          "type": "curated_seed",
+          "reference": "official documentation/name plus corpus candidate; verify before downstream use"
+        }
+      ],
+      "review_status": "approved"
+    },
+    {
+      "skill_id": "fw_044",
+      "canonical_name": "Bootstrap",
+      "category": "framework_library",
+      "aliases": [
+        {
+          "text": "bootstrap",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        }
+      ],
+      "match_context": "bounded_exact",
+      "source": [
+        {
+          "type": "curated_seed",
+          "reference": "official documentation/name plus corpus candidate; verify before downstream use"
+        }
+      ],
+      "review_status": "approved"
+    },
+    {
+      "skill_id": "fw_045",
+      "canonical_name": "Webpack",
+      "category": "framework_library",
+      "aliases": [
+        {
+          "text": "webpack",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        }
+      ],
+      "match_context": "bounded_exact",
+      "source": [
+        {
+          "type": "curated_seed",
+          "reference": "official documentation/name plus corpus candidate; verify before downstream use"
+        }
+      ],
+      "review_status": "approved"
+    },
+    {
+      "skill_id": "fw_046",
+      "canonical_name": "Vite",
+      "category": "framework_library",
+      "aliases": [
+        {
+          "text": "vite",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        }
+      ],
+      "match_context": "bounded_exact",
+      "source": [
+        {
+          "type": "curated_seed",
+          "reference": "official documentation/name plus corpus candidate; verify before downstream use"
+        }
+      ],
+      "review_status": "approved"
+    },
+    {
+      "skill_id": "fw_047",
+      "canonical_name": "Jest",
+      "category": "framework_library",
+      "aliases": [
+        {
+          "text": "jest",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        }
+      ],
+      "match_context": "bounded_exact",
+      "source": [
+        {
+          "type": "curated_seed",
+          "reference": "official documentation/name plus corpus candidate; verify before downstream use"
+        }
+      ],
+      "review_status": "approved"
+    },
+    {
+      "skill_id": "fw_048",
+      "canonical_name": "Pytest",
+      "category": "framework_library",
+      "aliases": [
+        {
+          "text": "pytest",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        }
+      ],
+      "match_context": "bounded_exact",
+      "source": [
+        {
+          "type": "curated_seed",
+          "reference": "official documentation/name plus corpus candidate; verify before downstream use"
+        }
+      ],
+      "review_status": "approved"
+    },
+    {
+      "skill_id": "fw_049",
+      "canonical_name": "JUnit",
+      "category": "framework_library",
+      "aliases": [
+        {
+          "text": "junit",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        }
+      ],
+      "match_context": "bounded_exact",
+      "source": [
+        {
+          "type": "curated_seed",
+          "reference": "official documentation/name plus corpus candidate; verify before downstream use"
+        }
+      ],
+      "review_status": "approved"
+    },
+    {
+      "skill_id": "fw_050",
+      "canonical_name": "Selenium",
+      "category": "framework_library",
+      "aliases": [
+        {
+          "text": "selenium",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        }
+      ],
+      "match_context": "bounded_exact",
+      "source": [
+        {
+          "type": "curated_seed",
+          "reference": "official documentation/name plus corpus candidate; verify before downstream use"
+        }
+      ],
+      "review_status": "approved"
+    },
+    {
+      "skill_id": "fw_051",
+      "canonical_name": "Cypress",
+      "category": "framework_library",
+      "aliases": [
+        {
+          "text": "cypress",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        }
+      ],
+      "match_context": "bounded_exact",
+      "source": [
+        {
+          "type": "curated_seed",
+          "reference": "official documentation/name plus corpus candidate; verify before downstream use"
+        }
+      ],
+      "review_status": "approved"
+    },
+    {
+      "skill_id": "fw_052",
+      "canonical_name": "Playwright",
+      "category": "framework_library",
+      "aliases": [
+        {
+          "text": "playwright",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        }
+      ],
+      "match_context": "bounded_exact",
+      "source": [
+        {
+          "type": "curated_seed",
+          "reference": "official documentation/name plus corpus candidate; verify before downstream use"
+        }
+      ],
+      "review_status": "approved"
+    },
+    {
+      "skill_id": "fw_053",
+      "canonical_name": "Storybook",
+      "category": "framework_library",
+      "aliases": [
+        {
+          "text": "storybook",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        }
+      ],
+      "match_context": "bounded_exact",
+      "source": [
+        {
+          "type": "curated_seed",
+          "reference": "official documentation/name plus corpus candidate; verify before downstream use"
+        }
+      ],
+      "review_status": "approved"
+    },
+    {
+      "skill_id": "fw_054",
+      "canonical_name": "Laravel",
+      "category": "framework_library",
+      "aliases": [
+        {
+          "text": "laravel",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        }
+      ],
+      "match_context": "bounded_exact",
+      "source": [
+        {
+          "type": "curated_seed",
+          "reference": "official documentation/name plus corpus candidate; verify before downstream use"
+        }
+      ],
+      "review_status": "approved"
+    },
+    {
+      "skill_id": "fw_055",
+      "canonical_name": "Symfony",
+      "category": "framework_library",
+      "aliases": [
+        {
+          "text": "symfony",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        }
+      ],
+      "match_context": "bounded_exact",
+      "source": [
+        {
+          "type": "curated_seed",
+          "reference": "official documentation/name plus corpus candidate; verify before downstream use"
+        }
+      ],
+      "review_status": "approved"
+    },
+    {
+      "skill_id": "fw_056",
+      "canonical_name": "Rails",
+      "category": "framework_library",
+      "aliases": [
+        {
+          "text": "rails",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        }
+      ],
+      "match_context": "bounded_exact",
+      "source": [
+        {
+          "type": "curated_seed",
+          "reference": "official documentation/name plus corpus candidate; verify before downstream use"
+        }
+      ],
+      "review_status": "approved"
+    },
+    {
+      "skill_id": "fw_057",
+      "canonical_name": "Gin",
+      "category": "framework_library",
+      "aliases": [
+        {
+          "text": "gin",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        }
+      ],
+      "match_context": "bounded_exact",
+      "source": [
+        {
+          "type": "curated_seed",
+          "reference": "official documentation/name plus corpus candidate; verify before downstream use"
+        }
+      ],
+      "review_status": "approved"
+    },
+    {
+      "skill_id": "fw_058",
+      "canonical_name": "Echo",
+      "category": "framework_library",
+      "aliases": [
+        {
+          "text": "echo",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        }
+      ],
+      "match_context": "bounded_exact",
+      "source": [
+        {
+          "type": "curated_seed",
+          "reference": "official documentation/name plus corpus candidate; verify before downstream use"
+        }
+      ],
+      "review_status": "approved"
+    },
+    {
+      "skill_id": "fw_059",
+      "canonical_name": "Tokio",
+      "category": "framework_library",
+      "aliases": [
+        {
+          "text": "tokio",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        }
+      ],
+      "match_context": "bounded_exact",
+      "source": [
+        {
+          "type": "curated_seed",
+          "reference": "official documentation/name plus corpus candidate; verify before downstream use"
+        }
+      ],
+      "review_status": "approved"
+    },
+    {
+      "skill_id": "fw_060",
+      "canonical_name": "Axum",
+      "category": "framework_library",
+      "aliases": [
+        {
+          "text": "axum",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        }
+      ],
+      "match_context": "bounded_exact",
+      "source": [
+        {
+          "type": "curated_seed",
+          "reference": "official documentation/name plus corpus candidate; verify before downstream use"
+        }
+      ],
+      "review_status": "approved"
+    },
+    {
+      "skill_id": "fw_061",
+      "canonical_name": "Xamarin",
+      "category": "framework_library",
+      "aliases": [
+        {
+          "text": "xamarin",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        }
+      ],
+      "match_context": "bounded_exact",
+      "source": [
+        {
+          "type": "curated_seed",
+          "reference": "official documentation/name plus corpus candidate; verify before downstream use"
+        }
+      ],
+      "review_status": "approved"
+    },
+    {
+      "skill_id": "fw_062",
+      "canonical_name": "Ionic",
+      "category": "framework_library",
+      "aliases": [
+        {
+          "text": "ionic",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        }
+      ],
+      "match_context": "bounded_exact",
+      "source": [
+        {
+          "type": "curated_seed",
+          "reference": "official documentation/name plus corpus candidate; verify before downstream use"
+        }
+      ],
+      "review_status": "approved"
+    },
+    {
+      "skill_id": "fw_063",
+      "canonical_name": "Unity",
+      "category": "framework_library",
+      "aliases": [
+        {
+          "text": "unity",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        }
+      ],
+      "match_context": "bounded_exact",
+      "source": [
+        {
+          "type": "curated_seed",
+          "reference": "official documentation/name plus corpus candidate; verify before downstream use"
+        }
+      ],
+      "review_status": "approved"
+    },
+    {
+      "skill_id": "fw_064",
+      "canonical_name": "Unreal Engine",
+      "category": "framework_library",
+      "aliases": [
+        {
+          "text": "unreal engine",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        }
+      ],
+      "match_context": "bounded_exact",
+      "source": [
+        {
+          "type": "curated_seed",
+          "reference": "official documentation/name plus corpus candidate; verify before downstream use"
+        }
+      ],
+      "review_status": "approved"
+    },
+    {
+      "skill_id": "fw_065",
+      "canonical_name": "OpenCV",
+      "category": "framework_library",
+      "aliases": [
+        {
+          "text": "opencv",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        }
+      ],
+      "match_context": "bounded_exact",
+      "source": [
+        {
+          "type": "curated_seed",
+          "reference": "official documentation/name plus corpus candidate; verify before downstream use"
+        }
+      ],
+      "review_status": "approved"
+    },
+    {
+      "skill_id": "fw_066",
+      "canonical_name": "Hugging Face Transformers",
+      "category": "framework_library",
+      "aliases": [
+        {
+          "text": "hugging face transformers",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        }
+      ],
+      "match_context": "bounded_exact",
+      "source": [
+        {
+          "type": "curated_seed",
+          "reference": "official documentation/name plus corpus candidate; verify before downstream use"
+        }
+      ],
+      "review_status": "approved"
+    },
+    {
+      "skill_id": "fw_067",
+      "canonical_name": "Hadoop MapReduce",
+      "category": "framework_library",
+      "aliases": [
+        {
+          "text": "hadoop mapreduce",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        }
+      ],
+      "match_context": "bounded_exact",
+      "source": [
+        {
+          "type": "curated_seed",
+          "reference": "official documentation/name plus corpus candidate; verify before downstream use"
+        }
+      ],
+      "review_status": "approved"
+    },
+    {
+      "skill_id": "fw_068",
+      "canonical_name": "Apache Flink",
+      "category": "framework_library",
+      "aliases": [
+        {
+          "text": "apache flink",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        }
+      ],
+      "match_context": "bounded_exact",
+      "source": [
+        {
+          "type": "curated_seed",
+          "reference": "official documentation/name plus corpus candidate; verify before downstream use"
+        }
+      ],
+      "review_status": "approved"
+    },
+    {
+      "skill_id": "fw_069",
+      "canonical_name": "Apache Beam",
+      "category": "framework_library",
+      "aliases": [
+        {
+          "text": "apache beam",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        }
+      ],
+      "match_context": "bounded_exact",
+      "source": [
+        {
+          "type": "curated_seed",
+          "reference": "official documentation/name plus corpus candidate; verify before downstream use"
+        }
+      ],
+      "review_status": "approved"
+    },
+    {
+      "skill_id": "fw_070",
+      "canonical_name": "gRPC",
+      "category": "framework_library",
+      "aliases": [
+        {
+          "text": "grpc",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        }
+      ],
+      "match_context": "bounded_exact",
+      "source": [
+        {
+          "type": "curated_seed",
+          "reference": "official documentation/name plus corpus candidate; verify before downstream use"
+        }
+      ],
+      "review_status": "approved"
+    },
+    {
+      "skill_id": "fw_071",
+      "canonical_name": "GraphQL",
+      "category": "framework_library",
+      "aliases": [
+        {
+          "text": "graphql",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        }
+      ],
+      "match_context": "bounded_exact",
+      "source": [
+        {
+          "type": "curated_seed",
+          "reference": "official documentation/name plus corpus candidate; verify before downstream use"
+        }
+      ],
+      "review_status": "approved"
+    },
+    {
+      "skill_id": "fw_072",
+      "canonical_name": "OpenAPI",
+      "category": "framework_library",
+      "aliases": [
+        {
+          "text": "openapi",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        }
+      ],
+      "match_context": "bounded_exact",
+      "source": [
+        {
+          "type": "curated_seed",
+          "reference": "official documentation/name plus corpus candidate; verify before downstream use"
+        }
+      ],
+      "review_status": "approved"
+    },
+    {
+      "skill_id": "fw_073",
+      "canonical_name": "Swagger",
+      "category": "framework_library",
+      "aliases": [
+        {
+          "text": "swagger",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        }
+      ],
+      "match_context": "bounded_exact",
+      "source": [
+        {
+          "type": "curated_seed",
+          "reference": "official documentation/name plus corpus candidate; verify before downstream use"
+        }
+      ],
+      "review_status": "approved"
+    },
+    {
+      "skill_id": "fw_074",
+      "canonical_name": "REST API",
+      "category": "framework_library",
+      "aliases": [
+        {
+          "text": "rest api",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        }
+      ],
+      "match_context": "bounded_exact",
+      "source": [
+        {
+          "type": "curated_seed",
+          "reference": "official documentation/name plus corpus candidate; verify before downstream use"
+        }
+      ],
+      "review_status": "candidate"
+    },
+    {
+      "skill_id": "fw_075",
+      "canonical_name": "WebSocket",
+      "category": "framework_library",
+      "aliases": [
+        {
+          "text": "websocket",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        }
+      ],
+      "match_context": "bounded_exact",
+      "source": [
+        {
+          "type": "curated_seed",
+          "reference": "official documentation/name plus corpus candidate; verify before downstream use"
+        }
+      ],
+      "review_status": "approved"
+    },
+    {
+      "skill_id": "fw_076",
+      "canonical_name": "Protocol Buffers",
+      "category": "framework_library",
+      "aliases": [
+        {
+          "text": "protocol buffers",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        }
+      ],
+      "match_context": "bounded_exact",
+      "source": [
+        {
+          "type": "curated_seed",
+          "reference": "official documentation/name plus corpus candidate; verify before downstream use"
+        }
+      ],
+      "review_status": "approved"
+    },
+    {
+      "skill_id": "fw_077",
+      "canonical_name": "Pydantic",
+      "category": "framework_library",
+      "aliases": [
+        {
+          "text": "pydantic",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        }
+      ],
+      "match_context": "bounded_exact",
+      "source": [
+        {
+          "type": "curated_seed",
+          "reference": "official documentation/name plus corpus candidate; verify before downstream use"
+        }
+      ],
+      "review_status": "approved"
+    },
+    {
+      "skill_id": "fw_078",
+      "canonical_name": "Spring Cloud",
+      "category": "framework_library",
+      "aliases": [
+        {
+          "text": "spring cloud",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        }
+      ],
+      "match_context": "bounded_exact",
+      "source": [
+        {
+          "type": "curated_seed",
+          "reference": "official documentation/name plus corpus candidate; verify before downstream use"
+        }
+      ],
+      "review_status": "approved"
+    },
+    {
+      "skill_id": "fw_079",
+      "canonical_name": "MyBatis",
+      "category": "framework_library",
+      "aliases": [
+        {
+          "text": "mybatis",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        }
+      ],
+      "match_context": "bounded_exact",
+      "source": [
+        {
+          "type": "curated_seed",
+          "reference": "official documentation/name plus corpus candidate; verify before downstream use"
+        }
+      ],
+      "review_status": "approved"
+    },
+    {
+      "skill_id": "fw_080",
+      "canonical_name": "Hibernate",
+      "category": "framework_library",
+      "aliases": [
+        {
+          "text": "hibernate",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        }
+      ],
+      "match_context": "bounded_exact",
+      "source": [
+        {
+          "type": "curated_seed",
+          "reference": "official documentation/name plus corpus candidate; verify before downstream use"
+        }
+      ],
+      "review_status": "approved"
+    },
+    {
+      "skill_id": "fw_081",
+      "canonical_name": "Maven",
+      "category": "framework_library",
+      "aliases": [
+        {
+          "text": "maven",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        }
+      ],
+      "match_context": "bounded_exact",
+      "source": [
+        {
+          "type": "curated_seed",
+          "reference": "official documentation/name plus corpus candidate; verify before downstream use"
+        }
+      ],
+      "review_status": "approved"
+    },
+    {
+      "skill_id": "fw_082",
+      "canonical_name": "Gradle",
+      "category": "framework_library",
+      "aliases": [
+        {
+          "text": "gradle",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        }
+      ],
+      "match_context": "bounded_exact",
+      "source": [
+        {
+          "type": "curated_seed",
+          "reference": "official documentation/name plus corpus candidate; verify before downstream use"
+        }
+      ],
+      "review_status": "approved"
+    },
+    {
+      "skill_id": "fw_083",
+      "canonical_name": "npm",
+      "category": "framework_library",
+      "aliases": [
+        {
+          "text": "npm",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        }
+      ],
+      "match_context": "bounded_exact",
+      "source": [
+        {
+          "type": "curated_seed",
+          "reference": "official documentation/name plus corpus candidate; verify before downstream use"
+        }
+      ],
+      "review_status": "approved"
+    },
+    {
+      "skill_id": "fw_084",
+      "canonical_name": "pnpm",
+      "category": "framework_library",
+      "aliases": [
+        {
+          "text": "pnpm",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        }
+      ],
+      "match_context": "bounded_exact",
+      "source": [
+        {
+          "type": "curated_seed",
+          "reference": "official documentation/name plus corpus candidate; verify before downstream use"
+        }
+      ],
+      "review_status": "approved"
+    },
+    {
+      "skill_id": "fw_085",
+      "canonical_name": "Yarn",
+      "category": "framework_library",
+      "aliases": [
+        {
+          "text": "yarn",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        }
+      ],
+      "match_context": "bounded_exact",
+      "source": [
+        {
+          "type": "curated_seed",
+          "reference": "official documentation/name plus corpus candidate; verify before downstream use"
+        }
+      ],
+      "review_status": "approved"
+    },
+    {
+      "skill_id": "fw_086",
+      "canonical_name": "Composer",
+      "category": "framework_library",
+      "aliases": [
+        {
+          "text": "composer",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        }
+      ],
+      "match_context": "bounded_exact",
+      "source": [
+        {
+          "type": "curated_seed",
+          "reference": "official documentation/name plus corpus candidate; verify before downstream use"
+        }
+      ],
+      "review_status": "approved"
+    },
+    {
+      "skill_id": "fw_087",
+      "canonical_name": "Cargo",
+      "category": "framework_library",
+      "aliases": [
+        {
+          "text": "cargo",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        }
+      ],
+      "match_context": "bounded_exact",
+      "source": [
+        {
+          "type": "curated_seed",
+          "reference": "official documentation/name plus corpus candidate; verify before downstream use"
+        }
+      ],
+      "review_status": "approved"
+    },
+    {
+      "skill_id": "fw_088",
+      "canonical_name": "CMake",
+      "category": "framework_library",
+      "aliases": [
+        {
+          "text": "cmake",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        }
+      ],
+      "match_context": "bounded_exact",
+      "source": [
+        {
+          "type": "curated_seed",
+          "reference": "official documentation/name plus corpus candidate; verify before downstream use"
+        }
+      ],
+      "review_status": "approved"
+    },
+    {
+      "skill_id": "fw_089",
+      "canonical_name": "Make",
+      "category": "framework_library",
+      "aliases": [
+        {
+          "text": "make",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        }
+      ],
+      "match_context": "bounded_exact",
+      "source": [
+        {
+          "type": "curated_seed",
+          "reference": "official documentation/name plus corpus candidate; verify before downstream use"
+        }
+      ],
+      "review_status": "approved"
+    },
+    {
+      "skill_id": "fw_090",
+      "canonical_name": "MSBuild",
+      "category": "framework_library",
+      "aliases": [
+        {
+          "text": "msbuild",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        }
+      ],
+      "match_context": "bounded_exact",
+      "source": [
+        {
+          "type": "curated_seed",
+          "reference": "official documentation/name plus corpus candidate; verify before downstream use"
+        }
+      ],
+      "review_status": "approved"
+    },
+    {
+      "skill_id": "db_sql",
+      "canonical_name": "SQL",
+      "category": "database",
+      "aliases": [
+        {
+          "text": "sql",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        }
+      ],
+      "match_context": "bounded_exact",
+      "source": [
+        {
+          "type": "curated_seed",
+          "reference": "official documentation/name plus corpus candidate; verify before downstream use"
+        }
+      ],
+      "review_status": "approved"
+    },
+    {
+      "skill_id": "db_nosql",
+      "canonical_name": "NoSQL",
+      "category": "database",
+      "aliases": [
+        {
+          "text": "nosql",
+          "language": "en",
+          "match_context": "context_required",
+          "review_status": "approved"
+        }
+      ],
+      "match_context": "context_required",
+      "source": [
+        {
+          "type": "curated_seed",
+          "reference": "official documentation/name plus corpus candidate; verify before downstream use"
+        }
+      ],
+      "review_status": "approved"
+    },
+    {
+      "skill_id": "skill_postgresql",
+      "canonical_name": "PostgreSQL",
+      "category": "database",
+      "aliases": [
+        {
+          "text": "postgresql",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        },
+        {
+          "text": "postgres",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        }
+      ],
+      "match_context": "bounded_exact",
+      "source": [
+        {
+          "type": "curated_seed",
+          "reference": "official documentation/name plus corpus candidate; verify before downstream use"
+        }
+      ],
+      "review_status": "approved"
+    },
+    {
+      "skill_id": "skill_mysql",
+      "canonical_name": "MySQL",
+      "category": "database",
+      "aliases": [
+        {
+          "text": "mysql",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        }
+      ],
+      "match_context": "bounded_exact",
+      "source": [
+        {
+          "type": "curated_seed",
+          "reference": "official documentation/name plus corpus candidate; verify before downstream use"
+        }
+      ],
+      "review_status": "approved"
+    },
+    {
+      "skill_id": "skill_microsoft_sql_server",
+      "canonical_name": "Microsoft SQL Server",
+      "category": "database",
+      "aliases": [
+        {
+          "text": "sql server",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        },
+        {
+          "text": "mssql",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        }
+      ],
+      "match_context": "bounded_exact",
+      "source": [
+        {
+          "type": "curated_seed",
+          "reference": "official documentation/name plus corpus candidate; verify before downstream use"
+        }
+      ],
+      "review_status": "approved"
+    },
+    {
+      "skill_id": "skill_oracle_database",
+      "canonical_name": "Oracle Database",
+      "category": "database",
+      "aliases": [
+        {
+          "text": "oracle database",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        }
+      ],
+      "match_context": "bounded_exact",
+      "source": [
+        {
+          "type": "curated_seed",
+          "reference": "official documentation/name plus corpus candidate; verify before downstream use"
+        }
+      ],
+      "review_status": "approved"
+    },
+    {
+      "skill_id": "skill_mongodb",
+      "canonical_name": "MongoDB",
+      "category": "database",
+      "aliases": [
+        {
+          "text": "mongodb",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        }
+      ],
+      "match_context": "bounded_exact",
+      "source": [
+        {
+          "type": "curated_seed",
+          "reference": "official documentation/name plus corpus candidate; verify before downstream use"
+        }
+      ],
+      "review_status": "approved"
+    },
+    {
+      "skill_id": "skill_redis",
+      "canonical_name": "Redis",
+      "category": "database",
+      "aliases": [
+        {
+          "text": "redis",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        }
+      ],
+      "match_context": "bounded_exact",
+      "source": [
+        {
+          "type": "curated_seed",
+          "reference": "official documentation/name plus corpus candidate; verify before downstream use"
+        }
+      ],
+      "review_status": "approved"
+    },
+    {
+      "skill_id": "skill_elasticsearch",
+      "canonical_name": "Elasticsearch",
+      "category": "database",
+      "aliases": [
+        {
+          "text": "elasticsearch",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        },
+        {
+          "text": "elastic search",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        }
+      ],
+      "match_context": "bounded_exact",
+      "source": [
+        {
+          "type": "curated_seed",
+          "reference": "official documentation/name plus corpus candidate; verify before downstream use"
+        }
+      ],
+      "review_status": "approved"
+    },
+    {
+      "skill_id": "skill_cassandra",
+      "canonical_name": "Cassandra",
+      "category": "database",
+      "aliases": [
+        {
+          "text": "cassandra",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        }
+      ],
+      "match_context": "bounded_exact",
+      "source": [
+        {
+          "type": "curated_seed",
+          "reference": "official documentation/name plus corpus candidate; verify before downstream use"
+        }
+      ],
+      "review_status": "approved"
+    },
+    {
+      "skill_id": "skill_dynamodb",
+      "canonical_name": "DynamoDB",
+      "category": "database",
+      "aliases": [
+        {
+          "text": "dynamodb",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        }
+      ],
+      "match_context": "bounded_exact",
+      "source": [
+        {
+          "type": "curated_seed",
+          "reference": "official documentation/name plus corpus candidate; verify before downstream use"
+        }
+      ],
+      "review_status": "approved"
+    },
+    {
+      "skill_id": "skill_sqlite",
+      "canonical_name": "SQLite",
+      "category": "database",
+      "aliases": [
+        {
+          "text": "sqlite",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        }
+      ],
+      "match_context": "bounded_exact",
+      "source": [
+        {
+          "type": "curated_seed",
+          "reference": "official documentation/name plus corpus candidate; verify before downstream use"
+        }
+      ],
+      "review_status": "approved"
+    },
+    {
+      "skill_id": "skill_mariadb",
+      "canonical_name": "MariaDB",
+      "category": "database",
+      "aliases": [
+        {
+          "text": "mariadb",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        }
+      ],
+      "match_context": "bounded_exact",
+      "source": [
+        {
+          "type": "curated_seed",
+          "reference": "official documentation/name plus corpus candidate; verify before downstream use"
+        }
+      ],
+      "review_status": "approved"
+    },
+    {
+      "skill_id": "skill_snowflake",
+      "canonical_name": "Snowflake",
+      "category": "data_platform",
+      "aliases": [
+        {
+          "text": "snowflake",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        }
+      ],
+      "match_context": "bounded_exact",
+      "source": [
+        {
+          "type": "curated_seed",
+          "reference": "official documentation/name plus corpus candidate; verify before downstream use"
+        }
+      ],
+      "review_status": "approved"
+    },
+    {
+      "skill_id": "skill_bigquery",
+      "canonical_name": "BigQuery",
+      "category": "data_platform",
+      "aliases": [
+        {
+          "text": "bigquery",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        }
+      ],
+      "match_context": "bounded_exact",
+      "source": [
+        {
+          "type": "curated_seed",
+          "reference": "official documentation/name plus corpus candidate; verify before downstream use"
+        }
+      ],
+      "review_status": "approved"
+    },
+    {
+      "skill_id": "skill_databricks",
+      "canonical_name": "Databricks",
+      "category": "data_platform",
+      "aliases": [
+        {
+          "text": "databricks",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        }
+      ],
+      "match_context": "bounded_exact",
+      "source": [
+        {
+          "type": "curated_seed",
+          "reference": "official documentation/name plus corpus candidate; verify before downstream use"
+        }
+      ],
+      "review_status": "approved"
+    },
+    {
+      "skill_id": "skill_amazon_redshift",
+      "canonical_name": "Amazon Redshift",
+      "category": "data_platform",
+      "aliases": [
+        {
+          "text": "redshift",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        }
+      ],
+      "match_context": "bounded_exact",
+      "source": [
+        {
+          "type": "curated_seed",
+          "reference": "official documentation/name plus corpus candidate; verify before downstream use"
+        }
+      ],
+      "review_status": "approved"
+    },
+    {
+      "skill_id": "skill_neo4j",
+      "canonical_name": "Neo4j",
+      "category": "database",
+      "aliases": [
+        {
+          "text": "neo4j",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        }
+      ],
+      "match_context": "bounded_exact",
+      "source": [
+        {
+          "type": "curated_seed",
+          "reference": "official documentation/name plus corpus candidate; verify before downstream use"
+        }
+      ],
+      "review_status": "approved"
+    },
+    {
+      "skill_id": "skill_influxdb",
+      "canonical_name": "InfluxDB",
+      "category": "database",
+      "aliases": [
+        {
+          "text": "influxdb",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        }
+      ],
+      "match_context": "bounded_exact",
+      "source": [
+        {
+          "type": "curated_seed",
+          "reference": "official documentation/name plus corpus candidate; verify before downstream use"
+        }
+      ],
+      "review_status": "approved"
+    },
+    {
+      "skill_id": "skill_microsoft_azure",
+      "canonical_name": "Microsoft Azure",
+      "category": "cloud",
+      "aliases": [
+        {
+          "text": "azure",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        },
+        {
+          "text": "microsoft azure",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        }
+      ],
+      "match_context": "bounded_exact",
+      "source": [
+        {
+          "type": "curated_seed",
+          "reference": "official documentation/name plus corpus candidate; verify before downstream use"
+        }
+      ],
+      "review_status": "approved"
+    },
+    {
+      "skill_id": "skill_amazon_web_services",
+      "canonical_name": "Amazon Web Services",
+      "category": "cloud",
+      "aliases": [
+        {
+          "text": "aws",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        },
+        {
+          "text": "amazon web services",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        }
+      ],
+      "match_context": "bounded_exact",
+      "source": [
+        {
+          "type": "curated_seed",
+          "reference": "official documentation/name plus corpus candidate; verify before downstream use"
+        }
+      ],
+      "review_status": "approved"
+    },
+    {
+      "skill_id": "skill_google_cloud_platform",
+      "canonical_name": "Google Cloud Platform",
+      "category": "cloud",
+      "aliases": [
+        {
+          "text": "gcp",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        },
+        {
+          "text": "google cloud",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        }
+      ],
+      "match_context": "bounded_exact",
+      "source": [
+        {
+          "type": "curated_seed",
+          "reference": "official documentation/name plus corpus candidate; verify before downstream use"
+        }
+      ],
+      "review_status": "approved"
+    },
+    {
+      "skill_id": "skill_docker",
+      "canonical_name": "Docker",
+      "category": "containerization",
+      "aliases": [
+        {
+          "text": "docker",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        }
+      ],
+      "match_context": "bounded_exact",
+      "source": [
+        {
+          "type": "curated_seed",
+          "reference": "official documentation/name plus corpus candidate; verify before downstream use"
+        }
+      ],
+      "review_status": "approved"
+    },
+    {
+      "skill_id": "skill_kubernetes",
+      "canonical_name": "Kubernetes",
+      "category": "containerization",
+      "aliases": [
+        {
+          "text": "kubernetes",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        },
+        {
+          "text": "k8s",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        }
+      ],
+      "match_context": "bounded_exact",
+      "source": [
+        {
+          "type": "curated_seed",
+          "reference": "official documentation/name plus corpus candidate; verify before downstream use"
+        }
+      ],
+      "review_status": "approved"
+    },
+    {
+      "skill_id": "skill_terraform",
+      "canonical_name": "Terraform",
+      "category": "infrastructure_as_code",
+      "aliases": [
+        {
+          "text": "terraform",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        }
+      ],
+      "match_context": "bounded_exact",
+      "source": [
+        {
+          "type": "curated_seed",
+          "reference": "official documentation/name plus corpus candidate; verify before downstream use"
+        }
+      ],
+      "review_status": "approved"
+    },
+    {
+      "skill_id": "skill_ansible",
+      "canonical_name": "Ansible",
+      "category": "configuration_management",
+      "aliases": [
+        {
+          "text": "ansible",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        }
+      ],
+      "match_context": "bounded_exact",
+      "source": [
+        {
+          "type": "curated_seed",
+          "reference": "official documentation/name plus corpus candidate; verify before downstream use"
+        }
+      ],
+      "review_status": "approved"
+    },
+    {
+      "skill_id": "skill_linux",
+      "canonical_name": "Linux",
+      "category": "operating_system",
+      "aliases": [
+        {
+          "text": "linux",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        }
+      ],
+      "match_context": "bounded_exact",
+      "source": [
+        {
+          "type": "curated_seed",
+          "reference": "official documentation/name plus corpus candidate; verify before downstream use"
+        }
+      ],
+      "review_status": "approved"
+    },
+    {
+      "skill_id": "skill_git",
+      "canonical_name": "Git",
+      "category": "version_control",
+      "aliases": [
+        {
+          "text": "git",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        }
+      ],
+      "match_context": "bounded_exact",
+      "source": [
+        {
+          "type": "curated_seed",
+          "reference": "official documentation/name plus corpus candidate; verify before downstream use"
+        }
+      ],
+      "review_status": "approved"
+    },
+    {
+      "skill_id": "skill_github_actions",
+      "canonical_name": "GitHub Actions",
+      "category": "ci_cd",
+      "aliases": [
+        {
+          "text": "github actions",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        }
+      ],
+      "match_context": "bounded_exact",
+      "source": [
+        {
+          "type": "curated_seed",
+          "reference": "official documentation/name plus corpus candidate; verify before downstream use"
+        }
+      ],
+      "review_status": "approved"
+    },
+    {
+      "skill_id": "skill_jenkins",
+      "canonical_name": "Jenkins",
+      "category": "ci_cd",
+      "aliases": [
+        {
+          "text": "jenkins",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        }
+      ],
+      "match_context": "bounded_exact",
+      "source": [
+        {
+          "type": "curated_seed",
+          "reference": "official documentation/name plus corpus candidate; verify before downstream use"
+        }
+      ],
+      "review_status": "approved"
+    },
+    {
+      "skill_id": "skill_gitlab_ci_cd",
+      "canonical_name": "GitLab CI/CD",
+      "category": "ci_cd",
+      "aliases": [
+        {
+          "text": "gitlab ci",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        }
+      ],
+      "match_context": "bounded_exact",
+      "source": [
+        {
+          "type": "curated_seed",
+          "reference": "official documentation/name plus corpus candidate; verify before downstream use"
+        }
+      ],
+      "review_status": "approved"
+    },
+    {
+      "skill_id": "skill_argo_cd",
+      "canonical_name": "Argo CD",
+      "category": "ci_cd",
+      "aliases": [
+        {
+          "text": "argo cd",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        }
+      ],
+      "match_context": "bounded_exact",
+      "source": [
+        {
+          "type": "curated_seed",
+          "reference": "official documentation/name plus corpus candidate; verify before downstream use"
+        }
+      ],
+      "review_status": "approved"
+    },
+    {
+      "skill_id": "skill_helm",
+      "canonical_name": "Helm",
+      "category": "containerization",
+      "aliases": [
+        {
+          "text": "helm",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        }
+      ],
+      "match_context": "bounded_exact",
+      "source": [
+        {
+          "type": "curated_seed",
+          "reference": "official documentation/name plus corpus candidate; verify before downstream use"
+        }
+      ],
+      "review_status": "approved"
+    },
+    {
+      "skill_id": "skill_prometheus",
+      "canonical_name": "Prometheus",
+      "category": "observability",
+      "aliases": [
+        {
+          "text": "prometheus",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        }
+      ],
+      "match_context": "bounded_exact",
+      "source": [
+        {
+          "type": "curated_seed",
+          "reference": "official documentation/name plus corpus candidate; verify before downstream use"
+        }
+      ],
+      "review_status": "approved"
+    },
+    {
+      "skill_id": "skill_grafana",
+      "canonical_name": "Grafana",
+      "category": "observability",
+      "aliases": [
+        {
+          "text": "grafana",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        }
+      ],
+      "match_context": "bounded_exact",
+      "source": [
+        {
+          "type": "curated_seed",
+          "reference": "official documentation/name plus corpus candidate; verify before downstream use"
+        }
+      ],
+      "review_status": "approved"
+    },
+    {
+      "skill_id": "skill_opentelemetry",
+      "canonical_name": "OpenTelemetry",
+      "category": "observability",
+      "aliases": [
+        {
+          "text": "opentelemetry",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        }
+      ],
+      "match_context": "bounded_exact",
+      "source": [
+        {
+          "type": "curated_seed",
+          "reference": "official documentation/name plus corpus candidate; verify before downstream use"
+        }
+      ],
+      "review_status": "approved"
+    },
+    {
+      "skill_id": "skill_nginx",
+      "canonical_name": "Nginx",
+      "category": "web_server",
+      "aliases": [
+        {
+          "text": "nginx",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        }
+      ],
+      "match_context": "bounded_exact",
+      "source": [
+        {
+          "type": "curated_seed",
+          "reference": "official documentation/name plus corpus candidate; verify before downstream use"
+        }
+      ],
+      "review_status": "approved"
+    },
+    {
+      "skill_id": "skill_apache_http_server",
+      "canonical_name": "Apache HTTP Server",
+      "category": "web_server",
+      "aliases": [
+        {
+          "text": "apache http server",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        }
+      ],
+      "match_context": "bounded_exact",
+      "source": [
+        {
+          "type": "curated_seed",
+          "reference": "official documentation/name plus corpus candidate; verify before downstream use"
+        }
+      ],
+      "review_status": "approved"
+    },
+    {
+      "skill_id": "skill_jira",
+      "canonical_name": "Jira",
+      "category": "project_tool",
+      "aliases": [
+        {
+          "text": "jira",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        }
+      ],
+      "match_context": "bounded_exact",
+      "source": [
+        {
+          "type": "curated_seed",
+          "reference": "official documentation/name plus corpus candidate; verify before downstream use"
+        }
+      ],
+      "review_status": "approved"
+    },
+    {
+      "skill_id": "skill_confluence",
+      "canonical_name": "Confluence",
+      "category": "project_tool",
+      "aliases": [
+        {
+          "text": "confluence",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        }
+      ],
+      "match_context": "bounded_exact",
+      "source": [
+        {
+          "type": "curated_seed",
+          "reference": "official documentation/name plus corpus candidate; verify before downstream use"
+        }
+      ],
+      "review_status": "approved"
+    },
+    {
+      "skill_id": "skill_postman",
+      "canonical_name": "Postman",
+      "category": "api_testing",
+      "aliases": [
+        {
+          "text": "postman",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        }
+      ],
+      "match_context": "bounded_exact",
+      "source": [
+        {
+          "type": "curated_seed",
+          "reference": "official documentation/name plus corpus candidate; verify before downstream use"
+        }
+      ],
+      "review_status": "approved"
+    },
+    {
+      "skill_id": "skill_sentry",
+      "canonical_name": "Sentry",
+      "category": "observability",
+      "aliases": [
+        {
+          "text": "sentry",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        }
+      ],
+      "match_context": "bounded_exact",
+      "source": [
+        {
+          "type": "curated_seed",
+          "reference": "official documentation/name plus corpus candidate; verify before downstream use"
+        }
+      ],
+      "review_status": "approved"
+    },
+    {
+      "skill_id": "skill_datadog",
+      "canonical_name": "Datadog",
+      "category": "observability",
+      "aliases": [
+        {
+          "text": "datadog",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        }
+      ],
+      "match_context": "bounded_exact",
+      "source": [
+        {
+          "type": "curated_seed",
+          "reference": "official documentation/name plus corpus candidate; verify before downstream use"
+        }
+      ],
+      "review_status": "approved"
+    },
+    {
+      "skill_id": "skill_splunk",
+      "canonical_name": "Splunk",
+      "category": "observability",
+      "aliases": [
+        {
+          "text": "splunk",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        }
+      ],
+      "match_context": "bounded_exact",
+      "source": [
+        {
+          "type": "curated_seed",
+          "reference": "official documentation/name plus corpus candidate; verify before downstream use"
+        }
+      ],
+      "review_status": "approved"
+    },
+    {
+      "skill_id": "skill_wireshark",
+      "canonical_name": "Wireshark",
+      "category": "network_tool",
+      "aliases": [
+        {
+          "text": "wireshark",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        }
+      ],
+      "match_context": "bounded_exact",
+      "source": [
+        {
+          "type": "curated_seed",
+          "reference": "official documentation/name plus corpus candidate; verify before downstream use"
+        }
+      ],
+      "review_status": "approved"
+    },
+    {
+      "skill_id": "skill_figma",
+      "canonical_name": "Figma",
+      "category": "design_tool",
+      "aliases": [
+        {
+          "text": "figma",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        }
+      ],
+      "match_context": "bounded_exact",
+      "source": [
+        {
+          "type": "curated_seed",
+          "reference": "official documentation/name plus corpus candidate; verify before downstream use"
+        }
+      ],
+      "review_status": "approved"
+    },
+    {
+      "skill_id": "skill_agile",
+      "canonical_name": "Agile",
+      "category": "methodology",
+      "aliases": [
+        {
+          "text": "agile",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        }
+      ],
+      "match_context": "bounded_exact",
+      "source": [
+        {
+          "type": "curated_seed",
+          "reference": "official documentation/name plus corpus candidate; verify before downstream use"
+        }
+      ],
+      "review_status": "approved"
+    },
+    {
+      "skill_id": "skill_scrum",
+      "canonical_name": "Scrum",
+      "category": "methodology",
+      "aliases": [
+        {
+          "text": "scrum",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        }
+      ],
+      "match_context": "bounded_exact",
+      "source": [
+        {
+          "type": "curated_seed",
+          "reference": "official documentation/name plus corpus candidate; verify before downstream use"
+        }
+      ],
+      "review_status": "approved"
+    },
+    {
+      "skill_id": "skill_kanban",
+      "canonical_name": "Kanban",
+      "category": "methodology",
+      "aliases": [
+        {
+          "text": "kanban",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        }
+      ],
+      "match_context": "bounded_exact",
+      "source": [
+        {
+          "type": "curated_seed",
+          "reference": "official documentation/name plus corpus candidate; verify before downstream use"
+        }
+      ],
+      "review_status": "approved"
+    },
+    {
+      "skill_id": "skill_ci_cd",
+      "canonical_name": "CI/CD",
+      "category": "ci_cd",
+      "aliases": [
+        {
+          "text": "ci/cd",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        },
+        {
+          "text": "continuous integration",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        },
+        {
+          "text": "continuous delivery",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        }
+      ],
+      "match_context": "bounded_exact",
+      "source": [
+        {
+          "type": "curated_seed",
+          "reference": "official documentation/name plus corpus candidate; verify before downstream use"
+        }
+      ],
+      "review_status": "approved"
+    },
+    {
+      "skill_id": "skill_microservices",
+      "canonical_name": "Microservices",
+      "category": "architecture",
+      "aliases": [
+        {
+          "text": "microservices",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        },
+        {
+          "text": "microservice architecture",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        }
+      ],
+      "match_context": "bounded_exact",
+      "source": [
+        {
+          "type": "curated_seed",
+          "reference": "official documentation/name plus corpus candidate; verify before downstream use"
+        }
+      ],
+      "review_status": "approved"
+    },
+    {
+      "skill_id": "skill_rest_api",
+      "canonical_name": "REST API",
+      "category": "api_architecture",
+      "aliases": [
+        {
+          "text": "rest api",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        },
+        {
+          "text": "restful api",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        },
+        {
+          "text": "restful apis",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        }
+      ],
+      "match_context": "bounded_exact",
+      "source": [
+        {
+          "type": "curated_seed",
+          "reference": "official documentation/name plus corpus candidate; verify before downstream use"
+        }
+      ],
+      "review_status": "candidate"
+    },
+    {
+      "skill_id": "skill_sql_optimization",
+      "canonical_name": "SQL optimization",
+      "category": "database",
+      "aliases": [
+        {
+          "text": "sql performance tuning",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        }
+      ],
+      "match_context": "bounded_exact",
+      "source": [
+        {
+          "type": "curated_seed",
+          "reference": "official documentation/name plus corpus candidate; verify before downstream use"
+        }
+      ],
+      "review_status": "approved"
+    }
+  ]
+}

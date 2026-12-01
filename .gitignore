@@ -18,3 +18,4 @@ htmlcov/
 *.db
 # External archives kept locally under docs/reference/
 *.zip
+/docs/

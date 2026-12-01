@@ -11,48 +11,22 @@ from pathlib import Path
 import pyarrow.parquet as pq
 
 
-PATTERNS = {
-    'Software Engineering': {
-        'Fullstack': r'full.?stack|full stack',
-        'Backend': r'back.?end|server.side|\bbackend\b',
-        'Frontend': r'front.?end|reactjs|vuejs|angular',
-        'Mobile': r'\bmobile\b|android|\bios\b|flutter|react native',
-        'Embedded': r'embedded|nhúng|firmware',
-        'UI/UX': r'ui.?ux|ux.?ui|product designer|ux designer|ui designer',
-        'Software khác': r'software|developer|lập trình|\bdev\b|web|ứng dụng|application engineer|programmer',
-    },
-    'Data & AI': {
-        'Data Engineer': r'data engineer|data engineering|kỹ sư dữ liệu|dwh developer|data warehouse engineer',
-        'Data Scientist': r'data scientist|data science|khoa học dữ liệu',
-        'AI/ML Engineer': r'ai engineer|ml engineer|machine learning|deep learning|artificial intelligence|ai/ml|ai developer|agentic ai',
-        'Data Analyst/BI': r'data analyst|phân tích dữ liệu|business intelligence|\bbi analyst\b|\bbi developer\b',
-    },
-    'Infrastructure & Security': {
-        'DevOps/SRE': r'devops|devsecops|site reliability|\bsre\b',
-        'Cloud': r'cloud engineer|cloud architect|cloud solution architect|cloud operations? engineer|cloud platform engineer(?:ing lead)?|cloudops|cloud specialist',
-        'Cybersecurity': r'cyber|security|bảo mật|an toàn thông tin|pentest|soc analyst',
-        'System/Network/IT Support': r'it support|helpdesk|network engineer|system engineer|system admin|server operation|quản trị hệ thống|kỹ thuật it|infrastructure',
-    },
-    'QA & Business': {
-        'QA/Testing': r'\bqa\b|\bqc\b|quality assurance|tester|testing|kiểm thử|kiem thu',
-        'Business Analyst': r'business analyst|phân tích nghiệp vụ|\bbrse\b|bridge system engineer',
-        'ERP/SAP': r'\bsap\b|\berp\b|oracle ebs|dynamics 365',
-    },
-}
+from .taxonomy import load_catalog, enrich
 
-PRIORITY = ['Fullstack','Data Engineer','Data Scientist','AI/ML Engineer','Data Analyst/BI',
-            'DevOps/SRE','Cloud','Cybersecurity','QA/Testing','Business Analyst','ERP/SAP',
-            'UI/UX','Embedded','Mobile','Backend','Frontend','System/Network/IT Support','Software khác']
-COMPILED = [(family, role, re.compile(expr, re.I)) for family, roles in PATTERNS.items() for role, expr in roles.items()]
+def catalog_patterns():
+    catalog, _, _, _ = load_catalog()
+    result = {f['name']: {} for f in catalog['families']}
+    families = {f['id']: f['name'] for f in catalog['families']}
+    for role in catalog['roles']:
+        result[families[role['family_id']]][role['name']] = role['id']
+    return result
 
+PATTERNS = catalog_patterns()
 
 def role_for(title: str) -> tuple[str, str]:
-    matches = [(family, role) for family, role, expr in COMPILED if expr.search(title or '')]
-    if not matches:
-        return 'Khác/chưa rõ nghề', 'Khác/chưa rõ'
-    # Broad software words must not override a more specific role.
-    family, role = min(matches, key=lambda pair: PRIORITY.index(pair[1]))
-    return family, role
+    row = enrich({'title': title})
+    if row['role_family'] == 'unknown': return 'Khác/chưa rõ nghề', 'Khác/chưa rõ'
+    return row['role_family'], row['primary_role'] if row['primary_role'] != 'unknown' else 'Khác/chưa rõ'
 
 
 def run(input_path: Path, output_dir: Path) -> dict:

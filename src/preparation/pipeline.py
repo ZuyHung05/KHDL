@@ -5,6 +5,9 @@ import csv
 import hashlib
 import json
 import re
+import os
+import shutil
+import tempfile
 from collections import Counter, defaultdict
 from datetime import datetime, timezone
 from pathlib import Path
@@ -14,6 +17,7 @@ import pyarrow as pa
 import pyarrow.parquet as pq
 
 from src.preparation.identity import norm_url, topcv_posting_id
+from src.preparation.schema_v2 import enrich_schema, SCHEMA_VERSION, NORMALIZATION_VERSION, CONTENT_HASH_VERSION, CLUSTER_VERSION
 
 START = {'Mô tả công việc', 'Job Description'}
 REQUIRE = {'Yêu cầu ứng viên', 'Candidate Requirements'}
@@ -142,12 +146,13 @@ def load_inputs(paths: tuple[Path, ...]) -> list[dict]:
     for path in paths:
         if not path.is_file():
             raise FileNotFoundError(path)
+        input_hash = sha(path)
         if path.suffix == '.parquet':
             imported = pq.read_table(path).to_pylist()
             required = {'record_id', 'source_id', 'title', 'duties', 'requirements', 'parse_status'}
             if imported and not required.issubset(imported[0]):
                 raise ValueError(f'Unsupported imported Parquet schema: {path}')
-            for record in imported:
+            for number, record in enumerate(imported, 1):
                 rows.append({
                     'record_id': record['record_id'], 'source_id': record['source_id'],
                     'source_url': record.get('source_url') or '', 'title': record.get('title') or '',
@@ -159,6 +164,10 @@ def load_inputs(paths: tuple[Path, ...]) -> list[dict]:
                     'old_content': record.get('old_content') or record.get('content_status'),
                     'old_eligibility': record.get('eligibility_status'),
                     'member_count': record.get('member_count') or 1,
+                    'source_record_id': record.get('source_record_id'), 'snapshot_id': record.get('snapshot_id'), 'previous_record_id': record.get('previous_record_id'),
+                    'posted_at': record.get('posted_at'), 'collection_timestamp': record.get('collection_timestamp'),
+                    'lineage_status': record.get('lineage_status') or 'unresolved',
+                    'input_sha256': input_hash, 'input_record_locator': str(number),
                 })
         elif path.suffix == '.jsonl':
             with path.open(encoding='utf-8') as stream:
@@ -183,13 +192,18 @@ def load_inputs(paths: tuple[Path, ...]) -> list[dict]:
                         duties, req, benefits, parse_status = '', '', '', 'missing_description'
                     rows.append({
                         'record_id': 'crawl:' + site + ':' + hashlib.sha256(
-                            f'{path.resolve()}:{number}:{record["job_url"]}'.encode()).hexdigest(),
+                            f'{input_hash}:{number}:{record["job_url"]}'.encode()).hexdigest(),
                         'source_id': site, 'source_url': record['job_url'],
                         'title': record.get('title') or '', 'company': record.get('company') or '',
                         'location': record.get('location') or '', 'duties': duties,
                         'requirements': req, 'benefits': benefits, 'parse_status': parse_status,
                         'old_geography': None, 'old_domain': None, 'old_content': None,
                         'old_eligibility': None, 'member_count': 1,
+                        'source_record_id': topcv_posting_id(record['job_url']) if site == 'topcv' else None,
+                        'previous_record_id': 'crawl:' + site + ':' + hashlib.sha256(f'{path.resolve()}:{number}:{record["job_url"]}'.encode()).hexdigest(),
+                        'snapshot_id': input_hash, 'posted_at': None,
+                        'collection_timestamp': record.get('fetched_at'), 'lineage_status': 'verified',
+                        'input_sha256': input_hash, 'input_record_locator': str(number),
                     })
         else:
             raise ValueError(f'Unsupported input type: {path}')
@@ -197,8 +211,10 @@ def load_inputs(paths: tuple[Path, ...]) -> list[dict]:
 
 
 def run(root: Path, run_id: str, *, execute: bool = False,
-        inputs: tuple[Path, ...] = (), output_dir: Path | None = None):
-    from .taxonomy import enrich
+        inputs: tuple[Path, ...] = (), output_dir: Path | None = None, taxonomy_path: Path | None = None):
+    from .taxonomy import enrich, load_catalog, DEFAULT_CATALOG
+    taxonomy_path = Path(taxonomy_path or DEFAULT_CATALOG)
+    catalog = load_catalog(taxonomy_path)[0]
     root = Path(root)
     if not re.fullmatch(r'[A-Za-z0-9_-]+', run_id): raise ValueError('Invalid run ID')
     paths = tuple(Path(path).resolve() for path in inputs)
@@ -213,7 +229,8 @@ def run(root: Path, run_id: str, *, execute: bool = False,
                     'hierarchy_rules': sha(Path(__file__).with_name('taxonomy.py')),
                     'role_patterns': sha(Path(__file__).with_name('role_report.py')),
                     'export_rules': sha(Path(__file__).with_name('export_csv.py')),
-                    'report_rules': sha(Path(__file__).with_name('report.py'))}
+                    'report_rules': sha(Path(__file__).with_name('report.py')),
+                    'schema_rules': sha(Path(__file__).with_name('schema_v2.py')), 'taxonomy_catalog': sha(taxonomy_path)}
     dest = Path(output_dir) if output_dir else root / 'data/curated/preparation' / run_id
     if not execute:
         print(json.dumps({'run_id': run_id, 'input_records': len(rows),
@@ -247,57 +264,79 @@ def run(root: Path, run_id: str, *, execute: bool = False,
     reps, mappings = [], []
     for indices in groups.values():
         representative = max(indices, key=lambda i:(rows[i]['parse_status'] in ('restored', 'original_source'),bool(rows[i]['requirements']),len(rows[i]['duties'])))
-        rep = enrich(dict(rows[representative])); rep['group_members'] = [rows[i]['record_id'] for i in indices]
+        rep = enrich(dict(rows[representative]), taxonomy_path); rep['group_members'] = [rows[i]['record_id'] for i in indices]
         rep['member_count'] = sum(rows[i]['member_count'] for i in indices)
+        if any(rows[i].get('lineage_status') != 'verified' for i in indices): rep['lineage_status'] = 'unresolved'
+        rep = enrich_schema(rep)
         reps.append(rep)
-        for i in indices: mappings.append({'record_id': rows[i]['record_id'], 'representative_record_id': rep['record_id'], 'source_id': rows[i]['source_id']})
-    dest.mkdir(parents=True)
-    pq.write_table(pa.Table.from_pylist(reps), dest / 'master_jds.parquet', compression='snappy')
-    pq.write_table(pa.Table.from_pylist(mappings), dest / 'duplicate_mapping.parquet', compression='snappy')
-    from .export_csv import export
-    export(dest/'master_jds.parquet', dest, run_id)
-    from .role_report import run as role_report
-    role_report(dest/'master_jds.parquet', dest)
-    for status in ('eligible', 'needs_review', 'not_eligible'):
-        with (dest / (status + '.csv')).open('w', encoding='utf-8-sig', newline='') as stream:
-            writer = csv.DictWriter(stream, fieldnames=['record_id','source_id','source_url','title','location','domain_status','geography_status','content_status','content_quality_caveat','parse_status','role_family','primary_role','role_confidence','skill_count','review_reasons'])
+        for i in indices:
+            mappings.append({'record_id': rows[i]['record_id'], 'representative_record_id': rep['record_id'], 'source_id': rows[i]['source_id'], 'duplicate_cluster_id': rep['duplicate_cluster_id']})
+    final_dest = dest
+    final_dest.parent.mkdir(parents=True, exist_ok=True)
+    dest = Path(tempfile.mkdtemp(prefix='.prepare-', dir=final_dest.parent))
+    try:
+        table = pa.Table.from_pylist(reps)
+        strings = ('source_record_id', 'snapshot_id', 'previous_record_id', 'posted_at', 'collection_timestamp', 'lineage_status', 'input_sha256', 'input_record_locator', 'location_status', 'location_evidence', 'seniority_raw', 'seniority_norm', 'seniority_evidence', 'specialization', 'content_hash', 'content_hash_version', 'duplicate_cluster_id')
+        for name in strings:
+            index = table.schema.get_field_index(name)
+            table = table.set_column(index, name, pa.array([r.get(name) for r in reps], type=pa.string()))
+        for name in ('location_norm', 'role_tags', 'quality_flags'):
+            index = table.schema.get_field_index(name)
+            table = table.set_column(index, name, pa.array([r.get(name) or [] for r in reps], type=pa.list_(pa.string())))
+        pq.write_table(table, dest / 'master_jds.parquet', compression='snappy')
+        pq.write_table(pa.Table.from_pylist(mappings), dest / 'duplicate_mapping.parquet', compression='snappy')
+        lineage = [{key: row.get(key) for key in ('record_id', 'source_id', 'source_record_id', 'snapshot_id', 'previous_record_id', 'input_sha256', 'input_record_locator', 'lineage_status', 'member_count')} for row in rows]
+        pq.write_table(pa.Table.from_pylist(lineage), dest / 'lineage.parquet', compression='snappy')
+        from .export_csv import export
+        export(dest/'master_jds.parquet', dest, run_id)
+        from .role_report import run as role_report
+        role_report(dest/'master_jds.parquet', dest)
+        for status in ('eligible', 'needs_review', 'not_eligible'):
+            with (dest / (status + '.csv')).open('w', encoding='utf-8-sig', newline='') as stream:
+                writer = csv.DictWriter(stream, fieldnames=['record_id','source_id','source_url','title','location','domain_status','geography_status','content_status','content_quality_caveat','parse_status','role_family','primary_role','role_confidence','skill_count','review_reasons'])
+                writer.writeheader()
+                for row in reps:
+                    if row['eligibility_status'] == status:
+                        writer.writerow({k: '; '.join(row[k]) if k == 'review_reasons' else row.get(k) for k in writer.fieldnames})
+        # Fixed, stratified sample for independent inspection; no automatic gold label.
+        strata = defaultdict(list)
+        for row in reps:
+            strata[(row['source_id'], row['eligibility_status'])].append(row)
+        for values in strata.values():
+            values.sort(key=lambda r: hashlib.sha256(('audit-current:' + r['record_id']).encode()).hexdigest())
+        sample = []
+        while len(sample) < min(150, len(reps)) and any(strata.values()):
+            for key in sorted(strata):
+                if strata[key] and len(sample) < 150: sample.append(strata[key].pop(0))
+        with (dest/'audit_150.csv').open('w',encoding='utf-8-sig',newline='') as stream:
+            writer=csv.DictWriter(stream,fieldnames=['split','record_id','source_id','title','source_url','eligibility_status','review_reasons','role_family','primary_role','role_confidence','role_evidence','skill_count','human_label','human_notes'])
             writer.writeheader()
-            for row in reps:
-                if row['eligibility_status'] == status:
-                    writer.writerow({k: '; '.join(row[k]) if k == 'review_reasons' else row.get(k) for k in writer.fieldnames})
-    # Fixed, stratified sample for independent inspection; no automatic gold label.
-    strata = defaultdict(list)
-    for row in reps:
-        strata[(row['source_id'], row['eligibility_status'])].append(row)
-    for values in strata.values():
-        values.sort(key=lambda r: hashlib.sha256(('audit-current:' + r['record_id']).encode()).hexdigest())
-    sample = []
-    while len(sample) < min(150, len(reps)) and any(strata.values()):
-        for key in sorted(strata):
-            if strata[key] and len(sample) < 150: sample.append(strata[key].pop(0))
-    with (dest/'audit_150.csv').open('w',encoding='utf-8-sig',newline='') as stream:
-        writer=csv.DictWriter(stream,fieldnames=['split','record_id','source_id','title','source_url','eligibility_status','review_reasons','role_family','primary_role','role_confidence','role_evidence','skill_count','human_label','human_notes'])
-        writer.writeheader()
-        for i,row in enumerate(sample):
-            writer.writerow({'split':'dev' if i%2==0 else 'holdout','record_id':row['record_id'],
-                             'source_id':row['source_id'],'title':row['title'],'source_url':row['source_url'],
-                             'eligibility_status':row['eligibility_status'],'review_reasons':'; '.join(row['review_reasons']),
-                             'role_family':row['role_family'],'primary_role':row['primary_role'],
-                             'role_confidence':row['role_confidence'],'role_evidence':row['role_evidence'],
-                             'skill_count':row['skill_count'],
-                             'human_label':'','human_notes':''})
-    counts = dict(Counter(r['eligibility_status'] for r in reps))
-    by_source = {s:dict(Counter(r['eligibility_status'] for r in reps if r['source_id']==s)) for s in sorted({r['source_id'] for r in reps})}
-    review = dict(Counter(reason for r in reps if r['eligibility_status']=='needs_review' for reason in r['review_reasons']))
-    transitions = dict(Counter((r['old_eligibility'] or 'new') + ' -> ' + r['eligibility_status'] for r in reps))
-    summary = {'input_groups': len(rows), 'input_raw_records_represented': sum(r['member_count'] for r in rows),
-               'output_groups': len(reps), 'counts': counts, 'by_source': by_source, 'review_reasons': review,
-               'transitions': transitions, 'topcv_parse': dict(Counter(r['parse_status'] for r in rows if r['source_id']=='topcv')),
-               'eligible_role_confidence': dict(Counter(r['role_confidence'] for r in reps if r['eligibility_status']=='eligible'))}
-    (dest / 'summary.json').write_text(json.dumps(summary, ensure_ascii=False, indent=2))
-    from .report import render
-    render(dest, summary)
-    files = {p.name:sha(p) for p in dest.iterdir() if p.is_file()}
-    manifest = {'run_id': run_id, 'created_at': datetime.now(timezone.utc).isoformat(), 'inputs': fingerprints, 'files': files, 'counts': counts}
-    (dest / 'manifest.json').write_text(json.dumps(manifest, ensure_ascii=False, indent=2))
-    print(json.dumps({'status':'COMPLETED','run':str(dest),'summary':summary},ensure_ascii=False,indent=2))
+            for i,row in enumerate(sample):
+                writer.writerow({'split':'dev' if i%2==0 else 'holdout','record_id':row['record_id'],
+                                 'source_id':row['source_id'],'title':row['title'],'source_url':row['source_url'],
+                                 'eligibility_status':row['eligibility_status'],'review_reasons':'; '.join(row['review_reasons']),
+                                 'role_family':row['role_family'],'primary_role':row['primary_role'],
+                                 'role_confidence':row['role_confidence'],'role_evidence':row['role_evidence'],
+                                 'skill_count':row['skill_count'],
+                                 'human_label':'','human_notes':''})
+        counts = dict(Counter(r['eligibility_status'] for r in reps))
+        by_source = {s:dict(Counter(r['eligibility_status'] for r in reps if r['source_id']==s)) for s in sorted({r['source_id'] for r in reps})}
+        review = dict(Counter(reason for r in reps if r['eligibility_status']=='needs_review' for reason in r['review_reasons']))
+        transitions = dict(Counter((r['old_eligibility'] or 'new') + ' -> ' + r['eligibility_status'] for r in reps))
+        summary = {'input_groups': len(rows), 'input_raw_records_represented': sum(r['member_count'] for r in rows),
+                   'output_groups': len(reps), 'counts': counts, 'by_source': by_source, 'review_reasons': review,
+                   'transitions': transitions, 'topcv_parse': dict(Counter(r['parse_status'] for r in rows if r['source_id']=='topcv')),
+                   'eligible_role_confidence': dict(Counter(r['role_confidence'] for r in reps if r['eligibility_status']=='eligible'))}
+        (dest / 'summary.json').write_text(json.dumps(summary, ensure_ascii=False, indent=2))
+        from .role_coverage import write as write_role_coverage
+        write_role_coverage(dest/'master_jds.parquet', dest/'role_coverage.json', taxonomy_path)
+        from .report import render
+        render(dest, summary)
+        files = {p.name:sha(p) for p in dest.iterdir() if p.is_file()}
+        manifest = {'taxonomy_version': catalog['taxonomy_version'], 'schema_version': SCHEMA_VERSION, 'pipeline_version': hashlib.sha256(json.dumps({k:v for k,v in fingerprints.items() if k != 'sources'},sort_keys=True).encode()).hexdigest(), 'normalization_version': NORMALIZATION_VERSION, 'content_hash_version': CONTENT_HASH_VERSION, 'cluster_version': CLUSTER_VERSION, 'lineage_unresolved': sum(r.get('lineage_status') != 'verified' for r in rows), 'run_id': run_id, 'created_at': datetime.now(timezone.utc).isoformat(), 'inputs': fingerprints, 'files': files, 'counts': counts}
+        (dest / 'manifest.json').write_text(json.dumps(manifest, ensure_ascii=False, indent=2))
+        if final_dest.exists(): raise FileExistsError(final_dest)
+        os.rename(dest, final_dest)
+        print(json.dumps({'status':'COMPLETED','run':str(final_dest),'summary':summary},ensure_ascii=False,indent=2))
+    finally:
+        if dest.exists(): shutil.rmtree(dest)

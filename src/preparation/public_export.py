@@ -11,6 +11,7 @@ from src.preparation.export_csv import _text
 EMAIL = re.compile(r'(?<![\w.+-])[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}')
 PHONE = re.compile(r'(?<!\d)(?:\+84|0)(?:[ .-]?\d){9}(?!\d)')
 TEXT_FIELDS = ('duties', 'requirements', 'benefits')
+SENSITIVE_EVIDENCE_FIELDS = ('location_evidence', 'seniority_evidence')
 
 
 def export_public(source: Path, destination: Path) -> dict[str, int]:
@@ -31,7 +32,7 @@ def export_public(source: Path, destination: Path) -> dict[str, int]:
             if not row['jd_id'] or row['jd_id'] in seen:
                 raise ValueError('Missing or duplicate JD ID')
             seen.add(row['jd_id'])
-            for field in TEXT_FIELDS:
+            for field in (*TEXT_FIELDS, *(x for x in SENSITIVE_EVIDENCE_FIELDS if x in row)):
                 value = row[field]
                 value, n_email = EMAIL.subn('[email]', value)
                 value, n_phone = PHONE.subn('[số điện thoại]', value)

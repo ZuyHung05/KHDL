@@ -25,7 +25,7 @@ from crawlers.topcv import extract_rows as extract_topcv_rows
 from src.collection.topcv_detail import get_description, is_cloudflare as topcv_cloudflare
 from src.preparation.pipeline import OUTSIDE, restore_topcv, run as prepare
 from src.preparation.taxonomy import enrich
-from src.preparation.role_report import PATTERNS
+from src.preparation.taxonomy import load_catalog
 
 ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_BASELINE = ROOT / 'data/inputs/legacy_import_20261127.parquet'
@@ -39,7 +39,8 @@ SEARCHES = {
     'ERP/SAP': {'topcv': ['sap', 'erp'], 'itviec': ['sap', 'erp', 'odoo']},
     'DevOps/SRE': {'topcv': ['devops', 'site-reliability-engineer'], 'itviec': ['devops']},
 }
-FAMILY = {role: family for family, roles in PATTERNS.items() for role in roles}
+_CATALOG = load_catalog()[0]
+FAMILY = {role['name']: next(f['name'] for f in _CATALOG['families'] if f['id'] == role['family_id']) for role in _CATALOG['roles']}
 CITY = re.compile(r'\b(?:Ho Chi Minh|Ha Noi|Da Nang|Can Tho|Hai Phong|Hanoi|HCM|HCMC)\b', re.I)
 TITLE_HINTS = {
     'Cloud': r'cloud|đám mây', 'UI/UX': r'ui[ /-]?ux|ux|ui design|product design',

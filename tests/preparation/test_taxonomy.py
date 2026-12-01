@@ -42,3 +42,42 @@ def test_observed_cloud_title_variants():
                   'IT - Cloud Platform Engineering Lead'):
         result = enrich({'title':title, 'duties':'Operate cloud systems.', 'requirements':'AWS.'})
         assert result['primary_role'] == 'Cloud'
+
+
+def test_technology_only_is_not_role():
+    for title in ('Angular', 'Flutter', 'AWS', 'SAP'):
+        assert enrich({'title': title})['primary_role'] == 'unknown'
+
+
+def test_evidence_has_offsets_and_catalog_version():
+    text = 'Senior Data Engineer'
+    row = enrich({'title': text})
+    hit = json.loads(row['role_evidence'])[0]
+    assert text[hit['start']:hit['end']] == hit['quote']
+    assert hit['taxonomy_version'] == '1.0.0'
+
+
+def test_catalog_validates_duplicate_ids_bad_rules_and_parent(tmp_path):
+    import copy, json, pytest
+    from src.preparation.taxonomy import load_catalog
+    source=load_catalog()[0]
+    bad=copy.deepcopy(source);bad['rules'].append(copy.deepcopy(bad['rules'][0]))
+    p=tmp_path/'bad.json';p.write_text(json.dumps(bad))
+    with pytest.raises(ValueError,match='rule ID') : load_catalog(p)
+    bad=copy.deepcopy(source);bad['rules'][0]['pattern']='('
+    p.write_text(json.dumps(bad))
+    with pytest.raises(Exception): load_catalog(p)
+    bad=copy.deepcopy(source);bad['specializations']=[{'id':'x','role_id':'missing'}]
+    p.write_text(json.dumps(bad))
+    with pytest.raises(ValueError,match='parent'): load_catalog(p)
+
+
+def test_config_added_role_is_supported_without_engine_change(tmp_path):
+    import copy,json
+    from src.preparation.taxonomy import load_catalog,enrich
+    catalog=copy.deepcopy(load_catalog()[0]);catalog['roles'].append({'id':'custom_role','family_id':'software_engineering','name':'Custom Role','rule_ids':['custom:title','custom:duties']})
+    catalog['rules'] += [
+      {'id':'custom:title','target_type':'role','target_id':'custom_role','fields':['title'],'kind':'regex','pattern':'custom analyst','flags':['ignore_case'],'evidence_type':'anchor','status':'active'},
+      {'id':'custom:duties','target_type':'role','target_id':'custom_role','fields':['duties'],'kind':'regex','pattern':'custom analyst','flags':['ignore_case'],'evidence_type':'anchor','status':'active'}]
+    p=tmp_path/'custom.json';p.write_text(json.dumps(catalog))
+    assert enrich({'title':'Custom Analyst'},p)['primary_role']=='Custom Role'

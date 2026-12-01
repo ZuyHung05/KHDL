@@ -1,0 +1,772 @@
+{
+  "schema_version": "1.0",
+  "taxonomy_version": "1.0.0",
+  "families": [
+    {
+      "id": "software_engineering",
+      "name": "Software Engineering",
+      "generic_pattern": "software|developer|lập trình|\\bdev\\b|web|ứng dụng|application engineer|programmer",
+      "aliases": []
+    },
+    {
+      "id": "data_ai",
+      "name": "Data & AI",
+      "generic_pattern": null,
+      "aliases": []
+    },
+    {
+      "id": "infrastructure_security",
+      "name": "Infrastructure & Security",
+      "generic_pattern": null,
+      "aliases": []
+    },
+    {
+      "id": "qa_business",
+      "name": "QA & Business",
+      "generic_pattern": null,
+      "aliases": []
+    }
+  ],
+  "roles": [
+    {
+      "id": "fullstack",
+      "family_id": "software_engineering",
+      "name": "Fullstack",
+      "definition": "Fullstack",
+      "inclusions": [],
+      "exclusions": [],
+      "rule_ids": [
+        "fullstack:title",
+        "fullstack:duties"
+      ]
+    },
+    {
+      "id": "backend",
+      "family_id": "software_engineering",
+      "name": "Backend",
+      "definition": "Backend",
+      "inclusions": [],
+      "exclusions": [],
+      "rule_ids": [
+        "backend:title",
+        "backend:duties"
+      ]
+    },
+    {
+      "id": "frontend",
+      "family_id": "software_engineering",
+      "name": "Frontend",
+      "definition": "Frontend",
+      "inclusions": [],
+      "exclusions": [],
+      "rule_ids": [
+        "frontend:title",
+        "frontend:duties"
+      ]
+    },
+    {
+      "id": "mobile",
+      "family_id": "software_engineering",
+      "name": "Mobile",
+      "definition": "Mobile",
+      "inclusions": [],
+      "exclusions": [],
+      "rule_ids": [
+        "mobile:title",
+        "mobile:duties"
+      ]
+    },
+    {
+      "id": "embedded",
+      "family_id": "software_engineering",
+      "name": "Embedded",
+      "definition": "Embedded",
+      "inclusions": [],
+      "exclusions": [],
+      "rule_ids": [
+        "embedded:title",
+        "embedded:duties"
+      ]
+    },
+    {
+      "id": "ui_ux",
+      "family_id": "software_engineering",
+      "name": "UI/UX",
+      "definition": "UI/UX",
+      "inclusions": [],
+      "exclusions": [],
+      "rule_ids": [
+        "ui_ux:title",
+        "ui_ux:duties"
+      ]
+    },
+    {
+      "id": "data_engineer",
+      "family_id": "data_ai",
+      "name": "Data Engineer",
+      "definition": "Data Engineer",
+      "inclusions": [],
+      "exclusions": [],
+      "rule_ids": [
+        "data_engineer:title",
+        "data_engineer:duties"
+      ]
+    },
+    {
+      "id": "data_scientist",
+      "family_id": "data_ai",
+      "name": "Data Scientist",
+      "definition": "Data Scientist",
+      "inclusions": [],
+      "exclusions": [],
+      "rule_ids": [
+        "data_scientist:title",
+        "data_scientist:duties"
+      ]
+    },
+    {
+      "id": "ai_ml_engineer",
+      "family_id": "data_ai",
+      "name": "AI/ML Engineer",
+      "definition": "AI/ML Engineer",
+      "inclusions": [],
+      "exclusions": [],
+      "rule_ids": [
+        "ai_ml_engineer:title",
+        "ai_ml_engineer:duties"
+      ]
+    },
+    {
+      "id": "data_analyst_bi",
+      "family_id": "data_ai",
+      "name": "Data Analyst/BI",
+      "definition": "Data Analyst/BI",
+      "inclusions": [],
+      "exclusions": [],
+      "rule_ids": [
+        "data_analyst_bi:title",
+        "data_analyst_bi:duties"
+      ]
+    },
+    {
+      "id": "devops_sre",
+      "family_id": "infrastructure_security",
+      "name": "DevOps/SRE",
+      "definition": "DevOps/SRE",
+      "inclusions": [],
+      "exclusions": [],
+      "rule_ids": [
+        "devops_sre:title",
+        "devops_sre:duties"
+      ]
+    },
+    {
+      "id": "cloud",
+      "family_id": "infrastructure_security",
+      "name": "Cloud",
+      "definition": "Cloud",
+      "inclusions": [],
+      "exclusions": [],
+      "rule_ids": [
+        "cloud:title",
+        "cloud:duties"
+      ]
+    },
+    {
+      "id": "cybersecurity",
+      "family_id": "infrastructure_security",
+      "name": "Cybersecurity",
+      "definition": "Cybersecurity",
+      "inclusions": [],
+      "exclusions": [],
+      "rule_ids": [
+        "cybersecurity:title",
+        "cybersecurity:duties"
+      ]
+    },
+    {
+      "id": "system_network_it_support",
+      "family_id": "infrastructure_security",
+      "name": "System/Network/IT Support",
+      "definition": "System/Network/IT Support",
+      "inclusions": [],
+      "exclusions": [],
+      "rule_ids": [
+        "system_network_it_support:title",
+        "system_network_it_support:duties"
+      ]
+    },
+    {
+      "id": "qa_testing",
+      "family_id": "qa_business",
+      "name": "QA/Testing",
+      "definition": "QA/Testing",
+      "inclusions": [],
+      "exclusions": [],
+      "rule_ids": [
+        "qa_testing:title",
+        "qa_testing:duties"
+      ]
+    },
+    {
+      "id": "business_analyst",
+      "family_id": "qa_business",
+      "name": "Business Analyst",
+      "definition": "Business Analyst",
+      "inclusions": [],
+      "exclusions": [],
+      "rule_ids": [
+        "business_analyst:title",
+        "business_analyst:duties"
+      ]
+    },
+    {
+      "id": "erp_sap",
+      "family_id": "qa_business",
+      "name": "ERP/SAP",
+      "definition": "ERP/SAP",
+      "inclusions": [],
+      "exclusions": [],
+      "rule_ids": [
+        "erp_sap:title",
+        "erp_sap:duties"
+      ]
+    }
+  ],
+  "specializations": [],
+  "aliases": [],
+  "rules": [
+    {
+      "id": "software_engineering:generic-title",
+      "target_type": "family",
+      "target_id": "software_engineering",
+      "fields": [
+        "title"
+      ],
+      "kind": "regex",
+      "pattern": "software|developer|lập trình|\\bdev\\b|web|ứng dụng|application engineer|programmer",
+      "flags": [
+        "ignore_case"
+      ],
+      "evidence_type": "support",
+      "status": "active"
+    },
+    {
+      "id": "fullstack:title",
+      "target_type": "role",
+      "target_id": "fullstack",
+      "fields": [
+        "title"
+      ],
+      "kind": "regex",
+      "pattern": "full.?stack|full stack",
+      "flags": [
+        "ignore_case"
+      ],
+      "evidence_type": "anchor",
+      "status": "active"
+    },
+    {
+      "id": "fullstack:duties",
+      "target_type": "role",
+      "target_id": "fullstack",
+      "fields": [
+        "duties"
+      ],
+      "kind": "regex",
+      "pattern": "full[ -]?stack (?:engineer|developer|development|applications?)",
+      "flags": [
+        "ignore_case"
+      ],
+      "evidence_type": "anchor",
+      "status": "active"
+    },
+    {
+      "id": "backend:title",
+      "target_type": "role",
+      "target_id": "backend",
+      "fields": [
+        "title"
+      ],
+      "kind": "regex",
+      "pattern": "back.?end|server.side|\\bbackend\\b",
+      "flags": [
+        "ignore_case"
+      ],
+      "evidence_type": "anchor",
+      "status": "active"
+    },
+    {
+      "id": "backend:duties",
+      "target_type": "role",
+      "target_id": "backend",
+      "fields": [
+        "duties"
+      ],
+      "kind": "regex",
+      "pattern": "back[ -]?end (?:engineer|developer|development|services?|systems?|apis?)",
+      "flags": [
+        "ignore_case"
+      ],
+      "evidence_type": "anchor",
+      "status": "active"
+    },
+    {
+      "id": "frontend:title",
+      "target_type": "role",
+      "target_id": "frontend",
+      "fields": [
+        "title"
+      ],
+      "kind": "regex",
+      "pattern": "front.?end",
+      "flags": [
+        "ignore_case"
+      ],
+      "evidence_type": "anchor",
+      "status": "active"
+    },
+    {
+      "id": "frontend:duties",
+      "target_type": "role",
+      "target_id": "frontend",
+      "fields": [
+        "duties"
+      ],
+      "kind": "regex",
+      "pattern": "front[ -]?end (?:engineer|developer|development|applications?|interfaces?|ui)",
+      "flags": [
+        "ignore_case"
+      ],
+      "evidence_type": "anchor",
+      "status": "active"
+    },
+    {
+      "id": "mobile:title",
+      "target_type": "role",
+      "target_id": "mobile",
+      "fields": [
+        "title"
+      ],
+      "kind": "regex",
+      "pattern": "\\bmobile\\b|(?:android|ios|flutter|react native)\\s+(?:developer|engineer)",
+      "flags": [
+        "ignore_case"
+      ],
+      "evidence_type": "anchor",
+      "status": "active"
+    },
+    {
+      "id": "mobile:duties",
+      "target_type": "role",
+      "target_id": "mobile",
+      "fields": [
+        "duties"
+      ],
+      "kind": "regex",
+      "pattern": "mobile (?:app(?:lication)?s?|engineer|developer|development)",
+      "flags": [
+        "ignore_case"
+      ],
+      "evidence_type": "anchor",
+      "status": "active"
+    },
+    {
+      "id": "embedded:title",
+      "target_type": "role",
+      "target_id": "embedded",
+      "fields": [
+        "title"
+      ],
+      "kind": "regex",
+      "pattern": "embedded|nhúng|firmware",
+      "flags": [
+        "ignore_case"
+      ],
+      "evidence_type": "anchor",
+      "status": "active"
+    },
+    {
+      "id": "embedded:duties",
+      "target_type": "role",
+      "target_id": "embedded",
+      "fields": [
+        "duties"
+      ],
+      "kind": "regex",
+      "pattern": "embedded (?:software|systems?|engineer|developer|development)",
+      "flags": [
+        "ignore_case"
+      ],
+      "evidence_type": "anchor",
+      "status": "active"
+    },
+    {
+      "id": "ui_ux:title",
+      "target_type": "role",
+      "target_id": "ui_ux",
+      "fields": [
+        "title"
+      ],
+      "kind": "regex",
+      "pattern": "ui.?ux|ux.?ui|product designer|ux designer|ui designer",
+      "flags": [
+        "ignore_case"
+      ],
+      "evidence_type": "anchor",
+      "status": "active"
+    },
+    {
+      "id": "ui_ux:duties",
+      "target_type": "role",
+      "target_id": "ui_ux",
+      "fields": [
+        "duties"
+      ],
+      "kind": "regex",
+      "pattern": "ui[ /-]?ux (?:designer|design)|(?:product|ux|ui) designer",
+      "flags": [
+        "ignore_case"
+      ],
+      "evidence_type": "anchor",
+      "status": "active"
+    },
+    {
+      "id": "data_engineer:title",
+      "target_type": "role",
+      "target_id": "data_engineer",
+      "fields": [
+        "title"
+      ],
+      "kind": "regex",
+      "pattern": "data engineer|data engineering|kỹ sư dữ liệu|dwh developer|data warehouse engineer",
+      "flags": [
+        "ignore_case"
+      ],
+      "evidence_type": "anchor",
+      "status": "active"
+    },
+    {
+      "id": "data_engineer:duties",
+      "target_type": "role",
+      "target_id": "data_engineer",
+      "fields": [
+        "duties"
+      ],
+      "kind": "regex",
+      "pattern": "data engineer(?:ing)?|kỹ sư dữ liệu",
+      "flags": [
+        "ignore_case"
+      ],
+      "evidence_type": "anchor",
+      "status": "active"
+    },
+    {
+      "id": "data_scientist:title",
+      "target_type": "role",
+      "target_id": "data_scientist",
+      "fields": [
+        "title"
+      ],
+      "kind": "regex",
+      "pattern": "data scientist|data science|khoa học dữ liệu",
+      "flags": [
+        "ignore_case"
+      ],
+      "evidence_type": "anchor",
+      "status": "active"
+    },
+    {
+      "id": "data_scientist:duties",
+      "target_type": "role",
+      "target_id": "data_scientist",
+      "fields": [
+        "duties"
+      ],
+      "kind": "regex",
+      "pattern": "data scientist|khoa học dữ liệu",
+      "flags": [
+        "ignore_case"
+      ],
+      "evidence_type": "anchor",
+      "status": "active"
+    },
+    {
+      "id": "ai_ml_engineer:title",
+      "target_type": "role",
+      "target_id": "ai_ml_engineer",
+      "fields": [
+        "title"
+      ],
+      "kind": "regex",
+      "pattern": "ai engineer|ml engineer|machine learning|deep learning|artificial intelligence|ai/ml|ai developer|agentic ai",
+      "flags": [
+        "ignore_case"
+      ],
+      "evidence_type": "anchor",
+      "status": "active"
+    },
+    {
+      "id": "ai_ml_engineer:duties",
+      "target_type": "role",
+      "target_id": "ai_ml_engineer",
+      "fields": [
+        "duties"
+      ],
+      "kind": "regex",
+      "pattern": "(?:ai|ml|machine learning) engineer|ai[ /-]?ml (?:engineer|developer)",
+      "flags": [
+        "ignore_case"
+      ],
+      "evidence_type": "anchor",
+      "status": "active"
+    },
+    {
+      "id": "data_analyst_bi:title",
+      "target_type": "role",
+      "target_id": "data_analyst_bi",
+      "fields": [
+        "title"
+      ],
+      "kind": "regex",
+      "pattern": "data analyst|phân tích dữ liệu|business intelligence|\\bbi analyst\\b|\\bbi developer\\b",
+      "flags": [
+        "ignore_case"
+      ],
+      "evidence_type": "anchor",
+      "status": "active"
+    },
+    {
+      "id": "data_analyst_bi:duties",
+      "target_type": "role",
+      "target_id": "data_analyst_bi",
+      "fields": [
+        "duties"
+      ],
+      "kind": "regex",
+      "pattern": "data analyst|bi analyst|business intelligence analyst|phân tích dữ liệu",
+      "flags": [
+        "ignore_case"
+      ],
+      "evidence_type": "anchor",
+      "status": "active"
+    },
+    {
+      "id": "devops_sre:title",
+      "target_type": "role",
+      "target_id": "devops_sre",
+      "fields": [
+        "title"
+      ],
+      "kind": "regex",
+      "pattern": "devops|devsecops|site reliability|\\bsre\\b",
+      "flags": [
+        "ignore_case"
+      ],
+      "evidence_type": "anchor",
+      "status": "active"
+    },
+    {
+      "id": "devops_sre:duties",
+      "target_type": "role",
+      "target_id": "devops_sre",
+      "fields": [
+        "duties"
+      ],
+      "kind": "regex",
+      "pattern": "devops engineer|site reliability engineer|\\bsre\\b",
+      "flags": [
+        "ignore_case"
+      ],
+      "evidence_type": "anchor",
+      "status": "active"
+    },
+    {
+      "id": "cloud:title",
+      "target_type": "role",
+      "target_id": "cloud",
+      "fields": [
+        "title"
+      ],
+      "kind": "regex",
+      "pattern": "cloud engineer|cloud architect|cloud solution architect|cloud operations? engineer|cloud platform engineer(?:ing lead)?|cloudops|cloud specialist",
+      "flags": [
+        "ignore_case"
+      ],
+      "evidence_type": "anchor",
+      "status": "active"
+    },
+    {
+      "id": "cloud:duties",
+      "target_type": "role",
+      "target_id": "cloud",
+      "fields": [
+        "duties"
+      ],
+      "kind": "regex",
+      "pattern": "cloud (?:engineer|architect|specialist)",
+      "flags": [
+        "ignore_case"
+      ],
+      "evidence_type": "anchor",
+      "status": "active"
+    },
+    {
+      "id": "cybersecurity:title",
+      "target_type": "role",
+      "target_id": "cybersecurity",
+      "fields": [
+        "title"
+      ],
+      "kind": "regex",
+      "pattern": "cyber|security|bảo mật|an toàn thông tin|pentest|soc analyst",
+      "flags": [
+        "ignore_case"
+      ],
+      "evidence_type": "anchor",
+      "status": "active"
+    },
+    {
+      "id": "cybersecurity:duties",
+      "target_type": "role",
+      "target_id": "cybersecurity",
+      "fields": [
+        "duties"
+      ],
+      "kind": "regex",
+      "pattern": "(?:cybersecurity|security|appsec) (?:engineer|analyst|specialist)|chuyên viên an toàn thông tin",
+      "flags": [
+        "ignore_case"
+      ],
+      "evidence_type": "anchor",
+      "status": "active"
+    },
+    {
+      "id": "system_network_it_support:title",
+      "target_type": "role",
+      "target_id": "system_network_it_support",
+      "fields": [
+        "title"
+      ],
+      "kind": "regex",
+      "pattern": "it support|helpdesk|network engineer|system engineer|system admin|server operation|quản trị hệ thống|kỹ thuật it|infrastructure",
+      "flags": [
+        "ignore_case"
+      ],
+      "evidence_type": "anchor",
+      "status": "active"
+    },
+    {
+      "id": "system_network_it_support:duties",
+      "target_type": "role",
+      "target_id": "system_network_it_support",
+      "fields": [
+        "duties"
+      ],
+      "kind": "regex",
+      "pattern": "it support|helpdesk|network engineer|system (?:engineer|administrator)",
+      "flags": [
+        "ignore_case"
+      ],
+      "evidence_type": "anchor",
+      "status": "active"
+    },
+    {
+      "id": "qa_testing:title",
+      "target_type": "role",
+      "target_id": "qa_testing",
+      "fields": [
+        "title"
+      ],
+      "kind": "regex",
+      "pattern": "\\bqa\\b|\\bqc\\b|quality assurance|tester|testing|kiểm thử|kiem thu",
+      "flags": [
+        "ignore_case"
+      ],
+      "evidence_type": "anchor",
+      "status": "active"
+    },
+    {
+      "id": "qa_testing:duties",
+      "target_type": "role",
+      "target_id": "qa_testing",
+      "fields": [
+        "duties"
+      ],
+      "kind": "regex",
+      "pattern": "(?:qa|qc|test automation|software test) engineer|software tester|kiểm thử phần mềm",
+      "flags": [
+        "ignore_case"
+      ],
+      "evidence_type": "anchor",
+      "status": "active"
+    },
+    {
+      "id": "business_analyst:title",
+      "target_type": "role",
+      "target_id": "business_analyst",
+      "fields": [
+        "title"
+      ],
+      "kind": "regex",
+      "pattern": "business analyst|phân tích nghiệp vụ|\\bbrse\\b|bridge system engineer",
+      "flags": [
+        "ignore_case"
+      ],
+      "evidence_type": "anchor",
+      "status": "active"
+    },
+    {
+      "id": "business_analyst:duties",
+      "target_type": "role",
+      "target_id": "business_analyst",
+      "fields": [
+        "duties"
+      ],
+      "kind": "regex",
+      "pattern": "business analyst|phân tích nghiệp vụ|bridge system engineer",
+      "flags": [
+        "ignore_case"
+      ],
+      "evidence_type": "anchor",
+      "status": "active"
+    },
+    {
+      "id": "erp_sap:title",
+      "target_type": "role",
+      "target_id": "erp_sap",
+      "fields": [
+        "title"
+      ],
+      "kind": "regex",
+      "pattern": "(?:sap|erp|oracle ebs|dynamics 365)\\s+(?:developer|engineer|consultant|specialist)",
+      "flags": [
+        "ignore_case"
+      ],
+      "evidence_type": "anchor",
+      "status": "active"
+    },
+    {
+      "id": "erp_sap:duties",
+      "target_type": "role",
+      "target_id": "erp_sap",
+      "fields": [
+        "duties"
+      ],
+      "kind": "regex",
+      "pattern": "(?:sap|erp) (?:consultant|developer|engineer)",
+      "flags": [
+        "ignore_case"
+      ],
+      "evidence_type": "anchor",
+      "status": "active"
+    }
+  ],
+  "decision_policy": {
+    "id": "conservative-v1",
+    "requirements": "support_only",
+    "technology_only": "never_anchor",
+    "multiple_title_roles": "ambiguous",
+    "duties_can_resolve_generic_title": true
+  }
+}

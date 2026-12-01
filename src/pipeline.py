@@ -18,6 +18,7 @@ def main(argv: list[str] | None = None) -> int:
     prepare.add_argument('--input', action='append', type=Path, default=[],
                          help='Imported Parquet or crawler jobs.jsonl; repeatable')
     prepare.add_argument('--run-id', required=True)
+    prepare.add_argument('--taxonomy', type=Path)
     prepare.add_argument('--execute', action='store_true', help='Write a new immutable result')
     command.add_parser('status', help='List completed preparation runs')
     args = parser.parse_args(argv)
@@ -31,7 +32,7 @@ def main(argv: list[str] | None = None) -> int:
         print(json.dumps(results, ensure_ascii=False, indent=2))
         return 0
     paths = tuple(args.input or [DEFAULT_INPUT])
-    run(ROOT, args.run_id, execute=args.execute, inputs=paths)
+    run(ROOT, args.run_id, execute=args.execute, inputs=paths, taxonomy_path=args.taxonomy)
     return 0
 
 
