@@ -1,4 +1,4 @@
-"""Load curated eligible JDs and extract normalized skills for mining."""
+"""Load curated eligible JDs, open role taxonomy, and normalized skill dictionary."""
 from __future__ import annotations
 
 import json
@@ -12,19 +12,13 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_DATASET = ROOT / "datasets/eligible_jds.csv"
 DEFAULT_DICTIONARY = ROOT / "configs/skills/skill_dictionary.v1.json"
+DEFAULT_TAXONOMY = ROOT / "configs/taxonomy/role_catalog.v1.json"
 
-TARGET_ROLES = ("Backend", "Frontend", "QA/Testing", "Data Analyst/BI")
-ROLE_DISPLAY = {
-    "Backend": "Backend",
-    "Frontend": "Frontend",
-    "QA/Testing": "QA/Tester",
-    "Data Analyst/BI": "Data Analyst",
-}
 ENTRY_SENIORITIES = {"intern", "fresher", "junior"}
 
 
 def _context_ok(text: str, start: int, end: int, skill_id: str) -> bool:
-    """Apply the same context guardrails as src.preparation.skill_dictionary."""
+    """Apply context guardrails so Java != JavaScript and C/Go are not false-matched."""
     window = text[max(0, start - 35):min(len(text), end + 35)].casefold()
     if skill_id == "lang_java":
         return not re.search(r"javascript|typescript|coffee ?script", window)
@@ -35,13 +29,41 @@ def _context_ok(text: str, start: int, end: int, skill_id: str) -> bool:
     return True
 
 
-def load_skill_dictionary(path: Path = DEFAULT_DICTIONARY) -> tuple[dict[str, Any], list[tuple[re.Pattern[str], dict[str, Any], dict[str, Any]]], dict[str, dict[str, str]]]:
+def load_role_taxonomy(path: Path = DEFAULT_TAXONOMY) -> dict[str, Any]:
+    """Load open role taxonomy catalog."""
+    data = json.loads(Path(path).read_text(encoding="utf-8"))
+    families = {f["id"]: f["name"] for f in data.get("families", [])}
+    roles_by_name = {}
+    roles_by_id = {}
+    for r in data.get("roles", []):
+        entry = {
+            "role_id": r["id"],
+            "role_name": r["name"],
+            "family_id": r["family_id"],
+            "role_family": families.get(r["family_id"], "unknown"),
+        }
+        roles_by_name[r["name"]] = entry
+        roles_by_id[r["id"]] = entry
+    return {
+        "taxonomy_version": data.get("taxonomy_version", "unknown"),
+        "families": families,
+        "roles_by_name": roles_by_name,
+        "roles_by_id": roles_by_id,
+    }
+
+
+def load_skill_dictionary(
+    path: Path = DEFAULT_DICTIONARY,
+) -> tuple[dict[str, Any], list[tuple[re.Pattern[str], dict[str, Any], dict[str, Any]]], dict[str, dict[str, str]], dict[str, str]]:
     """Load and pre-compile approved skills and aliases from skill_dictionary.v1.json."""
     data = json.loads(Path(path).read_text(encoding="utf-8"))
     if data.get("schema_version") != "1.0" or not data.get("dictionary_version"):
         raise ValueError(f"Invalid skill dictionary version in {path}")
     compiled: list[tuple[re.Pattern[str], dict[str, Any], dict[str, Any]]] = []
     skill_meta: dict[str, dict[str, str]] = {}
+    alias_lookup: dict[str, str] = {}
+    ambiguous_aliases: set[str] = set()
+
     for skill in data.get("skills", []):
         if skill.get("review_status") != "approved":
             continue
@@ -51,12 +73,47 @@ def load_skill_dictionary(path: Path = DEFAULT_DICTIONARY) -> tuple[dict[str, An
             "canonical_name": cname,
             "category": skill.get("category", "other"),
         }
+        ckey = unicodedata.normalize("NFC", cname).casefold()
+        alias_lookup[ckey] = cname
         for alias in skill.get("aliases", []):
             if alias.get("review_status") != "approved":
                 continue
-            pattern = re.compile(r"(?<![\w])" + re.escape(alias["text"]) + r"(?![\w])", re.I)
+            atext = alias["text"]
+            akey = unicodedata.normalize("NFC", atext).casefold()
+            if alias.get("match_context") != "context_required":
+                if akey in alias_lookup and alias_lookup[akey] != cname:
+                    ambiguous_aliases.add(akey)
+                else:
+                    alias_lookup[akey] = cname
+            pattern = re.compile(r"(?<![\w])" + re.escape(atext) + r"(?![\w])", re.I)
             compiled.append((pattern, skill, alias))
-    return data, compiled, skill_meta
+
+    for akey in ambiguous_aliases:
+        alias_lookup.pop(akey, None)
+
+    return data, compiled, skill_meta, alias_lookup
+
+
+def canonicalize_user_skills(
+    raw_skills: list[str],
+    alias_lookup: dict[str, str],
+) -> tuple[list[str], list[str]]:
+    """Map user-provided skill strings to canonical names; keep unrecognized skills separate."""
+    canonical: list[str] = []
+    unrecognized: list[str] = []
+    seen: set[str] = set()
+    for raw in raw_skills:
+        cleaned = unicodedata.normalize("NFC", (raw or "").strip())
+        if not cleaned:
+            continue
+        mapped = alias_lookup.get(cleaned.casefold())
+        if mapped:
+            if mapped not in seen:
+                seen.add(mapped)
+                canonical.append(mapped)
+        else:
+            unrecognized.append(cleaned)
+    return canonical, unrecognized
 
 
 def extract_skills(
@@ -118,22 +175,41 @@ def load_jds(
     *,
     skill_source: str = "dictionary",
     dictionary_path: Path = DEFAULT_DICTIONARY,
-    roles: tuple[str, ...] | None = TARGET_ROLES,
+    taxonomy_path: Path = DEFAULT_TAXONOMY,
+    roles: tuple[str, ...] | None = None,
 ) -> tuple[pd.DataFrame, dict[str, Any]]:
-    """Load eligible JDs, normalize metadata, and extract skill lists per JD."""
+    """Load eligible JDs across the open taxonomy, preserving unknown fields."""
     if skill_source not in {"dictionary", "csv"}:
         raise ValueError(f"Unsupported skill_source: {skill_source!r} (expected 'dictionary' or 'csv')")
 
     df = pd.read_csv(csv_path, encoding="utf-8-sig", dtype={"jd_id": str})
     total_eligible = len(df)
 
-    dict_data, compiled, skill_meta = load_skill_dictionary(dictionary_path)
+    taxonomy = load_role_taxonomy(taxonomy_path)
+    dict_data, compiled, skill_meta, alias_lookup = load_skill_dictionary(dictionary_path)
 
-    df["primary_role"] = df["primary_role"].fillna("unknown").astype(str)
-    df["seniority_norm"] = df["seniority_norm"].fillna("unknown").replace("", "unknown").astype(str)
-    df["location_list"] = df["location_norm"].apply(_parse_json_list) if "location_norm" in df.columns else [[] for _ in range(len(df))]
+    df["primary_role"] = df["primary_role"].fillna("unknown").replace("", "unknown").astype(str)
+    if "role_family" not in df.columns:
+        df["role_family"] = df["primary_role"].map(
+            lambda r: taxonomy["roles_by_name"].get(r, {}).get("role_family", "unknown")
+        )
+    else:
+        df["role_family"] = df["role_family"].fillna("unknown").replace("", "unknown").astype(str)
+
+    if "seniority_norm" in df.columns:
+        df["seniority_norm"] = df["seniority_norm"].fillna("unknown").replace("", "unknown").astype(str)
+    else:
+        df["seniority_norm"] = "unknown"
+
+    df["location_list"] = (
+        df["location_norm"].apply(_parse_json_list) if "location_norm" in df.columns else [[] for _ in range(len(df))]
+    )
     df["is_entry_level"] = df["seniority_norm"].isin(ENTRY_SENIORITIES)
-    df["role_display"] = df["primary_role"].map(lambda r: ROLE_DISPLAY.get(r, r))
+    if "member_count" in df.columns:
+        df["member_count"] = pd.to_numeric(df["member_count"], errors="coerce").fillna(1).astype(int)
+    else:
+        df["member_count"] = 1
+    df["csv_skill_list"] = df["skills"].apply(_split_csv_skills) if "skills" in df.columns else [[] for _ in range(len(df))]
 
     if roles is not None:
         df = df[df["primary_role"].isin(roles)].copy()
@@ -152,7 +228,7 @@ def load_jds(
         texts = df.apply(_row_text, axis=1)
         df["skill_list"] = texts.apply(lambda t: extract_skills(t, compiled))
     else:
-        df["skill_list"] = df["skills"].apply(_split_csv_skills)
+        df["skill_list"] = df["csv_skill_list"]
         for skills in df["skill_list"]:
             for s in skills:
                 if s not in skill_meta:
@@ -164,23 +240,26 @@ def load_jds(
         "dataset_path": str(csv_path),
         "dictionary_path": str(dictionary_path),
         "dictionary_version": dict_data.get("dictionary_version"),
+        "taxonomy_version": taxonomy["taxonomy_version"],
+        "taxonomy": taxonomy,
         "skill_source": skill_source,
         "total_eligible_jds": total_eligible,
         "filtered_jds": len(df),
         "roles_filter": list(roles) if roles is not None else None,
         "jds_with_skills": int((df["extracted_skill_count"] > 0).sum()),
         "skill_meta": skill_meta,
+        "alias_lookup": alias_lookup,
     }
     return df.reset_index(drop=True), meta
 
 
 def export_extracted_skills(df: pd.DataFrame, out_path: Path) -> Path:
-    """Export normalized per-JD skills so Person 3 & Person 4 share identical skill lists."""
+    """Export normalized per-JD skills for downstream P3/P4 consistency."""
     out_path.parent.mkdir(parents=True, exist_ok=True)
     out = pd.DataFrame({
         "jd_id": df["jd_id"],
+        "role_family": df["role_family"],
         "primary_role": df["primary_role"],
-        "role_display": df["role_display"],
         "seniority_norm": df["seniority_norm"],
         "is_entry_level": df["is_entry_level"],
         "location_norm": df["location_list"].apply(lambda xs: json.dumps(xs, ensure_ascii=False)),

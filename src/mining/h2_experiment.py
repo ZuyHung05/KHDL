@@ -1,327 +1,232 @@
-"""H2 hypothesis experiments: link significance against null model and graph stability."""
+"""H2 experiment: Baseline Overlap vs Weighted Structural Role Matching (NDCG@K, Recall@K)."""
 from __future__ import annotations
 
 import math
-from collections import Counter
-from itertools import combinations
 from pathlib import Path
 from typing import Any
 
-import networkx as nx
 import numpy as np
 import pandas as pd
-from scipy.stats import fisher_exact, spearmanr
 
-from .skill_graph import build_skill_graph
-
-
-def _adjusted_rand_index(labels_a: list[int], labels_b: list[int]) -> float:
-    """Compute Adjusted Rand Index without requiring scikit-learn."""
-    n = len(labels_a)
-    if n < 2:
-        return 1.0
-    contingency: dict[tuple[int, int], int] = Counter(zip(labels_a, labels_b))
-    sum_comb_c = sum(v * (v - 1) // 2 for v in contingency.values())
-    a_counts = Counter(labels_a)
-    b_counts = Counter(labels_b)
-    sum_comb_a = sum(v * (v - 1) // 2 for v in a_counts.values())
-    sum_comb_b = sum(v * (v - 1) // 2 for v in b_counts.values())
-    total_comb = n * (n - 1) // 2
-    if total_comb == 0:
-        return 1.0
-    expected = (sum_comb_a * sum_comb_b) / total_comb
-    max_index = 0.5 * (sum_comb_a + sum_comb_b)
-    denom = max_index - expected
-    if denom == 0:
-        return 1.0 if sum_comb_c == expected else 0.0
-    return (sum_comb_c - expected) / denom
+from .role_matching import build_role_profiles, match_roles_explore
 
 
-def _bh_fdr(p_values: list[float]) -> list[float]:
-    """Benjamini-Hochberg FDR adjustment."""
-    m = len(p_values)
-    if m == 0:
-        return []
-    indexed = sorted(enumerate(p_values), key=lambda x: x[1])
-    adjusted = [1.0] * m
-    prev = 1.0
-    for rank_idx in range(m - 1, -1, -1):
-        orig_idx, p = indexed[rank_idx]
-        rank = rank_idx + 1
-        val = min(prev, p * m / rank)
-        adjusted[orig_idx] = min(1.0, val)
-        prev = adjusted[orig_idx]
-    return adjusted
+def ndcg_at_k(ranked_role_ids: list[str], relevance_by_role: dict[str, float], k: int) -> float:
+    """Compute NDCG@K given a ranked list of role_ids and ground-truth relevance scores."""
+    if not relevance_by_role or k <= 0:
+        return 0.0
+    dcg = 0.0
+    for idx, rid in enumerate(ranked_role_ids[:k]):
+        rel = relevance_by_role.get(rid, 0.0)
+        if rel > 0:
+            dcg += rel / math.log2(idx + 2)
+    ideal_rels = sorted((r for r in relevance_by_role.values() if r > 0), reverse=True)[:k]
+    idcg = sum(rel / math.log2(idx + 2) for idx, rel in enumerate(ideal_rels))
+    return (dcg / idcg) if idcg > 0 else 0.0
 
 
-def test_top_pairs_fisher(
-    G: nx.Graph,
-    n_transactions: int,
+def recall_at_k(ranked_role_ids: list[str], relevance_by_role: dict[str, float], k: int) -> float:
+    """Compute Recall@K for relevant roles (relevance > 0)."""
+    relevant = {rid for rid, rel in relevance_by_role.items() if rel > 0}
+    if not relevant or k <= 0:
+        return 0.0
+    hits = len(set(ranked_role_ids[:k]) & relevant)
+    return hits / len(relevant)
+
+
+def _bootstrap_ci(values: list[float], n_boot: int = 100, seed: int = 4930) -> tuple[float, float]:
+    if not values:
+        return 0.0, 0.0
+    rng = np.random.default_rng(seed)
+    arr = np.array(values, dtype=float)
+    means = [float(np.mean(rng.choice(arr, size=len(arr), replace=True))) for _ in range(n_boot)]
+    return round(float(np.percentile(means, 2.5)), 4), round(float(np.percentile(means, 97.5)), 4)
+
+
+def evaluate_role_matching_queries(
+    queries: list[dict[str, Any]],
+    train_df: pd.DataFrame,
+    profiles: dict[str, dict[str, Any]],
+    alias_lookup: dict[str, str],
     *,
-    top_k: int = 30,
-) -> list[dict[str, Any]]:
-    """Run one-sided Fisher exact test on top co-occurring skill pairs with FDR."""
-    if G.number_of_edges() == 0 or n_transactions == 0:
-        return []
-    edges = sorted(G.edges(data=True), key=lambda x: (-x[2]["weight"], -x[2]["lift"], x[0], x[1]))[:top_k]
-    raw_rows = []
-    p_vals = []
-    for u, v, d in edges:
-        n_uv = int(d["weight"])
-        n_u = int(G.nodes[u]["jd_count"])
-        n_v = int(G.nodes[v]["jd_count"])
-        a = n_uv
-        b = max(0, n_u - n_uv)
-        c = max(0, n_v - n_uv)
-        d_cell = max(0, n_transactions - (a + b + c))
-        _, p_val = fisher_exact([[a, b], [c, d_cell]], alternative="greater")
-        p_vals.append(float(p_val))
-        raw_rows.append({
-            "skill_a": u,
-            "skill_b": v,
-            "co_count": n_uv,
-            "count_a": n_u,
-            "count_b": n_v,
-            "lift": d["lift"],
-            "pmi": d["pmi"],
-            "p_value": float(p_val),
-        })
-    fdr = _bh_fdr(p_vals)
-    for row, q in zip(raw_rows, fdr):
-        row["p_fdr"] = round(q, 8)
-        row["p_value"] = round(row["p_value"], 8)
-        row["significant_0_05"] = bool(q < 0.05 and row["lift"] > 1.0)
-    return raw_rows
-
-
-def permutation_null_test(
-    transactions: list[set[str]],
-    observed_G: nx.Graph,
-    observed_stats: dict[str, Any],
-    skill_meta: dict[str, dict[str, str]],
-    *,
-    min_skill_jds: int = 5,
-    min_edge_weight: int = 3,
-    n_permutations: int = 40,
+    min_jds: int = 30,
     seed: int = 4930,
 ) -> dict[str, Any]:
-    """Compare observed modularity & lift against column-shuffled null corpora."""
-    non_empty = [set(t) for t in transactions if t]
-    n = len(non_empty)
-    if n < 5 or observed_G.number_of_edges() == 0:
-        return {
-            "n_permutations": 0,
-            "observed_modularity": observed_stats.get("modularity", 0.0),
-            "null_modularity_mean": 0.0,
-            "null_modularity_std": 0.0,
-            "modularity_z_score": 0.0,
-            "modularity_p_value": 1.0,
-            "observed_mean_lift": 0.0,
-            "null_mean_lift": 0.0,
-            "null_modularities": [],
-        }
-
-    rng = np.random.default_rng(seed)
-    kept = sorted(observed_G.nodes())
-    skill_counts = {s: sum(1 for t in non_empty if s in t) for s in kept}
-
-    observed_lifts = [d["lift"] for _, _, d in observed_G.edges(data=True)]
-    obs_mean_lift = float(np.mean(observed_lifts)) if observed_lifts else 0.0
-    obs_pct_lift_gt_1 = float(np.mean([x > 1.0 for x in observed_lifts])) if observed_lifts else 0.0
-    obs_mod = float(observed_stats["modularity"])
-
-    null_mods: list[float] = []
-    null_mean_lifts: list[float] = []
-
-    for p_idx in range(n_permutations):
-        # Independent presence vectors per skill preserving exact marginal skill frequency.
-        rand_txs: list[set[str]] = [set() for _ in range(n)]
-        for s in kept:
-            chosen = rng.choice(n, size=skill_counts[s], replace=False)
-            for idx in chosen:
-                rand_txs[int(idx)].add(s)
-        g_null, s_null = build_skill_graph(
-            rand_txs,
-            skill_meta,
-            min_skill_jds=min_skill_jds,
-            min_edge_weight=min_edge_weight,
-            seed=seed + p_idx + 1,
-        )
-        null_mods.append(float(s_null["modularity"]))
-        lifts = [d["lift"] for _, _, d in g_null.edges(data=True)]
-        null_mean_lifts.append(float(np.mean(lifts)) if lifts else 0.0)
-
-    null_mod_mean = float(np.mean(null_mods))
-    null_mod_std = float(np.std(null_mods, ddof=1)) if len(null_mods) > 1 else 0.0
-    z_score = (obs_mod - null_mod_mean) / null_mod_std if null_mod_std > 0 else 0.0
-    p_value = (1 + sum(1 for m in null_mods if m >= obs_mod)) / (n_permutations + 1)
-
-    return {
-        "n_permutations": n_permutations,
-        "observed_modularity": round(obs_mod, 4),
-        "null_modularity_mean": round(null_mod_mean, 4),
-        "null_modularity_std": round(null_mod_std, 4),
-        "modularity_z_score": round(z_score, 3),
-        "modularity_p_value": round(p_value, 4),
-        "observed_mean_lift": round(obs_mean_lift, 4),
-        "observed_pct_edges_lift_gt_1": round(obs_pct_lift_gt_1 * 100.0, 2),
-        "null_mean_lift": round(float(np.mean(null_mean_lifts)), 4),
-        "null_modularities": [round(x, 4) for x in null_mods],
+    """Compare baseline_overlap vs weighted_structural across evaluation queries."""
+    metrics: dict[str, dict[str, list[float]]] = {
+        "baseline_overlap": {"ndcg_3": [], "ndcg_5": [], "recall_3": [], "recall_5": []},
+        "weighted_structural": {"ndcg_3": [], "ndcg_5": [], "recall_3": [], "recall_5": []},
     }
+    error_cases: list[dict[str, Any]] = []
 
-
-def stability_analysis(
-    transactions: list[set[str]],
-    observed_G: nx.Graph,
-    observed_stats: dict[str, Any],
-    skill_meta: dict[str, dict[str, str]],
-    *,
-    min_skill_jds: int = 5,
-    min_edge_weight: int = 3,
-    n_bootstraps: int = 20,
-    subsample_ratio: float = 0.8,
-    seed: int = 4930,
-) -> dict[str, Any]:
-    """Evaluate PageRank & Community stability across edge thresholds and subsamples."""
-    non_empty = [set(t) for t in transactions if t]
-    n = len(non_empty)
-    if n < 5 or observed_G.number_of_nodes() < 3:
-        return {"threshold_sensitivity": [], "bootstrap": {}}
-
-    base_pr = {n_: observed_G.nodes[n_]["pagerank"] for n_ in observed_G.nodes()}
-    base_comm = {n_: observed_G.nodes[n_]["community_id"] for n_ in observed_G.nodes()}
-
-    # 1. Threshold sensitivity
-    thresholds = sorted({max(1, min_edge_weight - 1), min_edge_weight, min_edge_weight + 2, min_edge_weight + 5})
-    thresh_rows = []
-    for w in thresholds:
-        g_t, s_t = build_skill_graph(
-            non_empty, skill_meta, min_skill_jds=min_skill_jds, min_edge_weight=w, seed=seed
+    for q in queries:
+        skills = q["skills"]
+        rel_map = q["relevance_by_role"]
+        res_base = match_roles_explore(
+            skills, train_df, profiles, alias_lookup,
+            min_jds=min_jds, top_k=10, method="baseline_overlap",
         )
-        common = sorted(set(base_pr) & set(g_t.nodes()))
-        if len(common) >= 3 and g_t.number_of_edges() > 0:
-            corr, _ = spearmanr([base_pr[x] for x in common], [g_t.nodes[x]["pagerank"] for x in common])
-            ari = _adjusted_rand_index([base_comm[x] for x in common], [g_t.nodes[x]["community_id"] for x in common])
-        else:
-            corr, ari = 0.0, 0.0
-        thresh_rows.append({
-            "min_edge_weight": w,
-            "nodes": s_t["nodes"],
-            "edges": s_t["edges"],
-            "n_communities": s_t["n_communities"],
-            "modularity": s_t["modularity"],
-            "pagerank_spearman": round(float(0.0 if math.isnan(corr) else corr), 4),
-            "community_ari": round(float(ari), 4),
-        })
-
-    # 2. Subsample / bootstrap stability
-    rng = np.random.default_rng(seed)
-    sample_size = max(3, int(round(n * subsample_ratio)))
-    pr_corrs: list[float] = []
-    aris: list[float] = []
-    mods: list[float] = []
-    for b_idx in range(n_bootstraps):
-        idxs = rng.choice(n, size=sample_size, replace=False)
-        sub_txs = [non_empty[int(i)] for i in idxs]
-        g_b, s_b = build_skill_graph(
-            sub_txs,
-            skill_meta,
-            min_skill_jds=max(2, int(round(min_skill_jds * subsample_ratio))),
-            min_edge_weight=max(2, int(round(min_edge_weight * subsample_ratio))),
-            seed=seed + b_idx + 100,
+        res_struct = match_roles_explore(
+            skills, train_df, profiles, alias_lookup,
+            min_jds=min_jds, top_k=10, method="weighted_structural",
         )
-        common = sorted(set(base_pr) & set(g_b.nodes()))
-        if len(common) >= 3 and g_b.number_of_edges() > 0:
-            corr, _ = spearmanr([base_pr[x] for x in common], [g_b.nodes[x]["pagerank"] for x in common])
-            if not math.isnan(corr):
-                pr_corrs.append(float(corr))
-            aris.append(float(_adjusted_rand_index([base_comm[x] for x in common], [g_b.nodes[x]["community_id"] for x in common])))
-            mods.append(float(s_b["modularity"]))
+        ranked_base = [c["role_id"] for c in res_base["role_candidates"]]
+        ranked_struct = [c["role_id"] for c in res_struct["role_candidates"]]
+
+        for name, ranked in (("baseline_overlap", ranked_base), ("weighted_structural", ranked_struct)):
+            metrics[name]["ndcg_3"].append(ndcg_at_k(ranked, rel_map, 3))
+            metrics[name]["ndcg_5"].append(ndcg_at_k(ranked, rel_map, 5))
+            metrics[name]["recall_3"].append(recall_at_k(ranked, rel_map, 3))
+            metrics[name]["recall_5"].append(recall_at_k(ranked, rel_map, 5))
+
+        if recall_at_k(ranked_struct, rel_map, 3) == 0.0 and len(error_cases) < 15:
+            error_cases.append({
+                "query_id": q.get("query_id"),
+                "skills": skills,
+                "expected_roles": list(rel_map),
+                "predicted_top3_baseline": ranked_base[:3],
+                "predicted_top3_structural": ranked_struct[:3],
+            })
+
+    summary = {}
+    for method, vals in metrics.items():
+        summary[method] = {}
+        for k, arr in vals.items():
+            ci_low, ci_high = _bootstrap_ci(arr, seed=seed)
+            summary[method][k] = {
+                "mean": round(float(np.mean(arr)), 4) if arr else 0.0,
+                "ci_95": [ci_low, ci_high],
+            }
 
     return {
-        "threshold_sensitivity": thresh_rows,
-        "bootstrap": {
-            "n_bootstraps": n_bootstraps,
-            "subsample_ratio": subsample_ratio,
-            "pagerank_spearman_mean": round(float(np.mean(pr_corrs)), 4) if pr_corrs else 0.0,
-            "pagerank_spearman_std": round(float(np.std(pr_corrs)), 4) if pr_corrs else 0.0,
-            "community_ari_mean": round(float(np.mean(aris)), 4) if aris else 0.0,
-            "community_ari_std": round(float(np.std(aris)), 4) if aris else 0.0,
-            "modularity_mean": round(float(np.mean(mods)), 4) if mods else 0.0,
-        },
+        "n_queries": len(queries),
+        "metrics": summary,
+        "error_cases_sample": error_cases,
     }
 
 
 def run_h2(
-    transactions: list[set[str]],
-    observed_G: nx.Graph,
-    observed_stats: dict[str, Any],
-    skill_meta: dict[str, dict[str, str]],
+    df: pd.DataFrame,
+    taxonomy: dict[str, Any],
+    alias_lookup: dict[str, str],
     *,
-    min_skill_jds: int = 5,
-    min_edge_weight: int = 3,
-    n_permutations: int = 40,
-    n_bootstraps: int = 20,
+    profile_intake_csv: Path | None = None,
+    profile_labels_csv: Path | None = None,
+    min_jds: int = 30,
+    max_proxy_queries: int = 200,
     seed: int = 4930,
 ) -> dict[str, Any]:
-    """Run complete H2 hypothesis evaluation."""
-    n_tx = sum(1 for t in transactions if t)
-    fisher_rows = test_top_pairs_fisher(observed_G, n_tx, top_k=30)
-    null_test = permutation_null_test(
-        transactions,
-        observed_G,
-        observed_stats,
-        skill_meta,
-        min_skill_jds=min_skill_jds,
-        min_edge_weight=min_edge_weight,
-        n_permutations=n_permutations,
-        seed=seed,
-    )
-    stability = stability_analysis(
-        transactions,
-        observed_G,
-        observed_stats,
-        skill_meta,
-        min_skill_jds=min_skill_jds,
-        min_edge_weight=min_edge_weight,
-        n_bootstraps=n_bootstraps,
-        seed=seed,
-    )
-    sig_pairs = sum(1 for r in fisher_rows if r["significant_0_05"])
-    supported = bool(
-        null_test["modularity_p_value"] < 0.05
-        and null_test["observed_modularity"] > null_test["null_modularity_mean"]
-        and sig_pairs > 0
+    """Run H2: independent human labels if available, else exploratory held-out JD proxy check."""
+    # 1. Check for independent human profile-role labels
+    if profile_intake_csv and profile_labels_csv and profile_intake_csv.is_file() and profile_labels_csv.is_file():
+        intake = pd.read_csv(profile_intake_csv, encoding="utf-8-sig")
+        labels = pd.read_csv(profile_labels_csv, encoding="utf-8-sig")
+        valid_labels = labels[labels["relevance_0_3"].notna()] if "relevance_0_3" in labels.columns else pd.DataFrame()
+        if not intake.empty and not valid_labels.empty:
+            import json
+            queries = []
+            for _, prow in intake.iterrows():
+                pid = prow["profile_id"]
+                sub_l = valid_labels[valid_labels["profile_id"] == pid]
+                if sub_l.empty:
+                    continue
+                skills = json.loads(prow["skills_json"]) if isinstance(prow.get("skills_json"), str) else []
+                rel_map = {str(r["role_id"]): float(r["relevance_0_3"]) for _, r in sub_l.iterrows()}
+                queries.append({"query_id": pid, "skills": skills, "relevance_by_role": rel_map})
+            if len(queries) >= 5:
+                profiles = build_role_profiles(df, taxonomy, min_jds=min_jds)
+                res = evaluate_role_matching_queries(queries, df, profiles, alias_lookup, min_jds=min_jds, seed=seed)
+                base_n3 = res["metrics"]["baseline_overlap"]["ndcg_3"]["mean"]
+                struct_n3 = res["metrics"]["weighted_structural"]["ndcg_3"]["mean"]
+                return {
+                    "hypothesis": "H2",
+                    "h2_status": "evaluated_on_independent_labels",
+                    "supported": bool(struct_n3 > base_n3),
+                    **res,
+                }
+
+    # 2. Exploratory held-out JD proxy sanity check (NOT independent H2 validation)
+    known = df[(df["primary_role"] != "unknown") & (df["extracted_skill_count"] >= 2)].copy()
+    role_counts = known["primary_role"].value_counts()
+    eligible_roles = set(role_counts[role_counts >= min_jds].index)
+    pool = known[known["primary_role"].isin(eligible_roles)].reset_index(drop=True)
+
+    if len(pool) < 10 or not eligible_roles:
+        return {
+            "hypothesis": "H2",
+            "h2_status": "insufficient_data",
+            "supported": None,
+            "n_queries": 0,
+            "metrics": {},
+            "note": "Không đủ dữ liệu hoặc thiếu nhãn profile–role độc lập để đánh giá H2.",
+        }
+
+    # Deterministic 80/20 split by cluster/row index
+    rng = np.random.default_rng(seed)
+    indices = np.arange(len(pool))
+    rng.shuffle(indices)
+    split_pt = int(len(pool) * 0.8)
+    train_df = pool.iloc[indices[:split_pt]].reset_index(drop=True)
+    test_df = pool.iloc[indices[split_pt:]].head(max_proxy_queries).reset_index(drop=True)
+
+    train_min_jds = max(3, int(min_jds * 0.6))
+    train_profiles = build_role_profiles(train_df, taxonomy, min_jds=train_min_jds)
+    roles_by_name = taxonomy.get("roles_by_name", {})
+
+    proxy_queries = []
+    for _, row in test_df.iterrows():
+        rname = row["primary_role"]
+        rid = roles_by_name.get(rname, {}).get("role_id", rname.lower().replace(" ", "_"))
+        proxy_queries.append({
+            "query_id": row["jd_id"],
+            "skills": list(row["skill_list"]),
+            "relevance_by_role": {rid: 1.0},
+        })
+
+    res = evaluate_role_matching_queries(
+        proxy_queries, train_df, train_profiles, alias_lookup, min_jds=train_min_jds, seed=seed
     )
     return {
         "hypothesis": "H2",
-        "supported": supported,
-        "null_model_comparison": null_test,
-        "top_pairs_fisher_fdr": fisher_rows,
-        "significant_top_pairs_count": sig_pairs,
-        "stability": stability,
+        "h2_status": "exploratory_pending_independent_labels",
+        "supported": None,
+        "note": (
+            "Chưa có bộ nhãn hồ sơ–role độc lập (profile_role_labels.csv). "
+            "Kết quả dưới đây chỉ là kiểm thử thăm dò (exploratory) dùng 20% JD held-out làm proxy, "
+            "không được dùng để khẳng định H2 đã được chứng minh."
+        ),
+        **res,
     }
 
 
-def plot_h2_null(h2_results: dict[str, Any], out_path: Path) -> Path | None:
-    """Plot observed modularity vs permutation null distribution."""
+def plot_h2_comparison(h2_res: dict[str, Any], out_path: Path) -> Path | None:
+    """Plot NDCG@K and Recall@K comparison between baseline and weighted structural matching."""
+    metrics = h2_res.get("metrics") or {}
+    if not metrics or "baseline_overlap" not in metrics:
+        return None
+
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
 
-    null_mods = h2_results.get("null_model_comparison", {}).get("null_modularities", [])
-    if not null_mods:
-        return None
-    obs = h2_results["null_model_comparison"]["observed_modularity"]
-    p_val = h2_results["null_model_comparison"]["modularity_p_value"]
+    keys = ["ndcg_3", "ndcg_5", "recall_3", "recall_5"]
+    labels = ["NDCG@3", "NDCG@5", "Recall@3", "Recall@5"]
+    base_vals = [metrics["baseline_overlap"][k]["mean"] for k in keys]
+    struct_vals = [metrics["weighted_structural"][k]["mean"] for k in keys]
 
+    x = np.arange(len(keys))
+    width = 0.35
     fig, ax = plt.subplots(figsize=(8.5, 4.5))
-    ax.hist(null_mods, bins=15, color="#8fa3b8", edgecolor="#ffffff", label="Mô hình ngẫu nhiên (Permutation Null)")
-    ax.axvline(obs, color="#d75e61", linewidth=2.2, linestyle="--", label=f"Quan sát thực tế (Modularity = {obs:.4f}, p = {p_val:.4f})")
-    ax.set_xlabel("Modularity")
-    ax.set_ylabel("Tần suất")
-    ax.set_title("Kiểm chứng H2: Modularity thực tế so với phân bố ngẫu nhiên")
-    ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.15), ncol=2)
+    b1 = ax.bar(x - width / 2, base_vals, width, label="Baseline (Simple Overlap)", color="#8fa3b8")
+    b2 = ax.bar(x + width / 2, struct_vals, width, label="Proposed (Weighted Structural)", color="#159f80")
+    ax.bar_label(b1, fmt="%.3f", padding=3, fontsize=8)
+    ax.bar_label(b2, fmt="%.3f", padding=3, fontsize=8)
+    ax.set_xticks(x, labels)
+    ax.set_ylim(0, 1.12)
+    ax.set_ylabel("Score")
+    status_tag = "Độc lập" if h2_res.get("h2_status") == "evaluated_on_independent_labels" else "Exploratory (JD held-out proxy)"
+    ax.set_title(f"M07 / H2: So sánh Role Matching ({status_tag}, n={h2_res.get('n_queries', 0)})")
+    ax.legend(loc="upper left")
     fig.tight_layout()
     out_path.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(out_path, dpi=160, bbox_inches="tight")
