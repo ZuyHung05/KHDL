@@ -1,0 +1,27 @@
+{
+  "taxonomy_version": "1.0.0",
+  "catalog_roles_count": 17,
+  "observed_roles_count": 17,
+  "unmapped_roles": [],
+  "total_jds": 4467,
+  "unknown_role_jds": 1157,
+  "unknown_role_pct": 25.9,
+  "confidence_distribution": {
+    "title_heuristic": 1891,
+    "high_heuristic": 1239,
+    "generic_title_only": 684,
+    "insufficient_evidence": 244,
+    "body_only_heuristic": 180,
+    "ambiguous_role": 156,
+    "ambiguous_family": 73
+  },
+  "review_queue_count": 1337,
+  "evaluation": {
+    "evaluation_status": "pending_human_labels",
+    "labeled_rows": 0,
+    "macro_f1": null,
+    "accuracy": null,
+    "per_role": [],
+    "confusion_matrix": {}
+  }
+}
