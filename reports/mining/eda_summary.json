@@ -1,0 +1,237 @@
+{
+  "total_jds": 4467,
+  "known_role_jds": 3310,
+  "unknown_role_jds": 1157,
+  "jds_with_skills": 2873,
+  "missing_skill_rate_pct": 35.68,
+  "avg_skills_per_jd": 3.87,
+  "min_jds_for_comparison": 30,
+  "sufficient_roles": [
+    "AI/ML Engineer",
+    "Backend",
+    "Business Analyst",
+    "Cybersecurity",
+    "Data Analyst/BI",
+    "Data Engineer",
+    "Data Scientist",
+    "DevOps/SRE",
+    "Embedded",
+    "Frontend",
+    "Fullstack",
+    "Mobile",
+    "QA/Testing",
+    "System/Network/IT Support",
+    "UI/UX"
+  ],
+  "insufficient_roles": [
+    "Cloud",
+    "ERP/SAP"
+  ],
+  "role_counts": {
+    "unknown": 1157,
+    "Data Engineer": 626,
+    "Data Analyst/BI": 561,
+    "Backend": 331,
+    "Fullstack": 298,
+    "AI/ML Engineer": 235,
+    "Frontend": 218,
+    "Data Scientist": 184,
+    "QA/Testing": 181,
+    "Mobile": 158,
+    "Business Analyst": 137,
+    "DevOps/SRE": 82,
+    "System/Network/IT Support": 78,
+    "Embedded": 77,
+    "Cybersecurity": 65,
+    "UI/UX": 56,
+    "Cloud": 18,
+    "ERP/SAP": 5
+  },
+  "seniority_counts": {
+    "unknown": 3293,
+    "senior": 650,
+    "intern": 141,
+    "junior": 139,
+    "mid": 76,
+    "lead": 66,
+    "fresher": 53,
+    "manager": 49
+  },
+  "location_counts": {
+    "ha_noi": 2041,
+    "ho_chi_minh": 2012,
+    "unknown": 356,
+    "da_nang": 138
+  },
+  "normalization_impact": {
+    "raw_csv_jds_with_skills": 2641,
+    "normalized_jds_with_skills": 2873,
+    "raw_unique_skills": 78,
+    "normalized_unique_skills": 159,
+    "raw_top15": [
+      {
+        "skill": "SQL",
+        "jd_count": 945
+      },
+      {
+        "skill": "Python",
+        "jd_count": 828
+      },
+      {
+        "skill": "Java",
+        "jd_count": 726
+      },
+      {
+        "skill": "CI/CD",
+        "jd_count": 619
+      },
+      {
+        "skill": "AWS",
+        "jd_count": 610
+      },
+      {
+        "skill": "Git",
+        "jd_count": 572
+      },
+      {
+        "skill": "Docker",
+        "jd_count": 513
+      },
+      {
+        "skill": "JavaScript",
+        "jd_count": 503
+      },
+      {
+        "skill": "React",
+        "jd_count": 458
+      },
+      {
+        "skill": "MySQL",
+        "jd_count": 428
+      },
+      {
+        "skill": "PostgreSQL",
+        "jd_count": 402
+      },
+      {
+        "skill": "CSS",
+        "jd_count": 370
+      },
+      {
+        "skill": "Azure",
+        "jd_count": 363
+      },
+      {
+        "skill": "Kubernetes",
+        "jd_count": 341
+      },
+      {
+        "skill": "Linux",
+        "jd_count": 334
+      }
+    ],
+    "normalized_top15": [
+      {
+        "skill": "Python",
+        "jd_count": 861
+      },
+      {
+        "skill": "SQL",
+        "jd_count": 836
+      },
+      {
+        "skill": "Agile",
+        "jd_count": 735
+      },
+      {
+        "skill": "CI/CD",
+        "jd_count": 663
+      },
+      {
+        "skill": "Git",
+        "jd_count": 661
+      },
+      {
+        "skill": "JavaScript",
+        "jd_count": 636
+      },
+      {
+        "skill": "Amazon Web Services",
+        "jd_count": 619
+      },
+      {
+        "skill": "Docker",
+        "jd_count": 536
+      },
+      {
+        "skill": "PostgreSQL",
+        "jd_count": 478
+      },
+      {
+        "skill": "MySQL",
+        "jd_count": 456
+      },
+      {
+        "skill": "Scrum",
+        "jd_count": 419
+      },
+      {
+        "skill": "React",
+        "jd_count": 405
+      },
+      {
+        "skill": "Kubernetes",
+        "jd_count": 397
+      },
+      {
+        "skill": "Microsoft Azure",
+        "jd_count": 364
+      },
+      {
+        "skill": "TypeScript",
+        "jd_count": 356
+      }
+    ],
+    "dedup_raw_records_represented": 4903,
+    "dedup_curated_groups": 4467
+  },
+  "insights": [
+    {
+      "id": "insight_overall_top_skills",
+      "statement": "Trên toàn bộ corpus có trích xuất được kỹ năng (|J+|=2,873/4,467), 3 kỹ năng dẫn đầu là: Python (29.97%, n=861/2873), SQL (29.1%, n=836/2873), Agile (25.58%, n=735/2873).",
+      "evidence_jd_ids": [
+        "002287b5d9101faa6cd4a3ca240a18e505d8c6008fcc4ce987ba6eff66fd2b74",
+        "004ef560083872a72311d43d66bf45795fc7c2a72eb79aa8326c6655380d0cf3",
+        "0056469f2b643691e4c7929eb6e01288fa00a6b67fbdfd171e9fd274de6dfb5e",
+        "006baeab497f6e7ba29507a04314b5e89d4de9e7609f930d43ff1fe37a4d2961",
+        "007b4766454e66089933ce6caeb4ca994a509a146ea2a5ba08af771b1ee429ce"
+      ],
+      "caveat": "Phản ánh các kỹ năng đã approved trong từ điển; một số kỹ năng trạng thái candidate chưa được tính."
+    },
+    {
+      "id": "insight_missingness_and_unknowns",
+      "statement": "Tỷ lệ thiếu dữ liệu đáng kể: 1157/4467 JD (25.9%) chưa xác định primary_role (`unknown`), 3293/4467 JD (73.7%) không ghi rõ cấp độ (`seniority_norm`), và 1594/4467 JD không trích xuất được kỹ năng nào.",
+      "evidence_jd_ids": [
+        "004ef560083872a72311d43d66bf45795fc7c2a72eb79aa8326c6655380d0cf3",
+        "007b4766454e66089933ce6caeb4ca994a509a146ea2a5ba08af771b1ee429ce",
+        "01f0c1422db4b749893f48b98e6f371ad9f2d38cede133ca5bbf1751f6da9982",
+        "02229643561d45439506059449dd02a73f093fafbbccc7ba1b2b3803544fc9d1",
+        "02282ab5f487dc2323346c8f00682290dfb640394ec4c661e2795e11968cca2f"
+      ],
+      "caveat": "Không tự suy đoán giá trị thiếu; các phép tính coverage loại JD rỗng kỹ năng khỏi mẫu số |J+|."
+    },
+    {
+      "id": "insight_role_differentiation",
+      "statement": "Nhu cầu kỹ năng phân hóa rõ theo từng nghề đủ mẫu: AI/ML Engineer (n+=98): Python (88.78%) & PyTorch (50.0%); Backend (n+=325): Docker (44.92%) & PostgreSQL (41.54%); Business Analyst (n+=83): Agile (45.78%) & Jira (31.33%); Cybersecurity (n+=42): Python (52.38%) & Amazon Web Services (40.48%).",
+      "evidence_jd_ids": [
+        "096315cf4510f0c0671b9239295ef403e402631de0353b3c0d5f9909c800a3be",
+        "0ab717269ac0883509eb59763cb063ac255dc30258444230736f5c2c654847c9",
+        "0056469f2b643691e4c7929eb6e01288fa00a6b67fbdfd171e9fd274de6dfb5e",
+        "0098d420d9ab81a54be6ceced5bc2a98bb4b60390c296e910fbd7aedbac5c2be",
+        "0084dbfb34f53cdce50fa252d5e54d878ccb2f057526462c3d35e855c24db493",
+        "0215b05af32fe92981557e2133a437f483f73c4e23197105cdc0ea8e37a35801"
+      ],
+      "caveat": "Chỉ so sánh các nhóm nghề có |J+| >= 30; các nhóm ít mẫu hơn được gắn nhãn insufficient_data."
+    }
+  ]
+}

@@ -1,0 +1,1612 @@
+﻿primary_role,scope,data_status,role_total_jds,role_jds_with_skills,rank,skill,skill_id,category,jd_count,coverage_pct,ci_95_low_pct,ci_95_high_pct
+ALL_ELIGIBLE,all,sufficient,4467,2873,1,Python,lang_python,programming_language,861,29.97,28.32,31.67
+ALL_ELIGIBLE,all,sufficient,4467,2873,2,SQL,db_sql,database,836,29.1,27.47,30.79
+ALL_ELIGIBLE,all,sufficient,4467,2873,3,Agile,skill_agile,methodology,735,25.58,24.02,27.21
+ALL_ELIGIBLE,all,sufficient,4467,2873,4,CI/CD,skill_ci_cd,ci_cd,663,23.08,21.57,24.65
+ALL_ELIGIBLE,all,sufficient,4467,2873,5,Git,skill_git,version_control,661,23.01,21.5,24.58
+ALL_ELIGIBLE,all,sufficient,4467,2873,6,JavaScript,lang_javascript,programming_language,636,22.14,20.66,23.69
+ALL_ELIGIBLE,all,sufficient,4467,2873,7,Amazon Web Services,skill_amazon_web_services,cloud,619,21.55,20.08,23.09
+ALL_ELIGIBLE,all,sufficient,4467,2873,8,Docker,skill_docker,containerization,536,18.66,17.27,20.12
+ALL_ELIGIBLE,all,sufficient,4467,2873,9,PostgreSQL,skill_postgresql,database,478,16.64,15.32,18.04
+ALL_ELIGIBLE,all,sufficient,4467,2873,10,MySQL,skill_mysql,database,456,15.87,14.58,17.25
+ALL_ELIGIBLE,all,sufficient,4467,2873,11,Scrum,skill_scrum,methodology,419,14.58,13.34,15.92
+ALL_ELIGIBLE,all,sufficient,4467,2873,12,React,fw_001,framework_library,405,14.1,12.87,15.42
+ALL_ELIGIBLE,all,sufficient,4467,2873,13,Kubernetes,skill_kubernetes,containerization,397,13.82,12.6,15.13
+ALL_ELIGIBLE,all,sufficient,4467,2873,14,Microsoft Azure,skill_microsoft_azure,cloud,364,12.67,11.5,13.94
+ALL_ELIGIBLE,all,sufficient,4467,2873,15,TypeScript,lang_typescript,programming_language,356,12.39,11.24,13.65
+ALL_ELIGIBLE,all,sufficient,4467,2873,16,Linux,skill_linux,operating_system,347,12.08,10.94,13.32
+ALL_ELIGIBLE,all,sufficient,4467,2873,17,Microservices,skill_microservices,architecture,344,11.97,10.84,13.21
+ALL_ELIGIBLE,all,sufficient,4467,2873,18,MongoDB,skill_mongodb,database,319,11.1,10.01,12.3
+ALL_ELIGIBLE,all,sufficient,4467,2873,19,Google Cloud Platform,skill_google_cloud_platform,cloud,305,10.62,9.54,11.8
+ALL_ELIGIBLE,all,sufficient,4467,2873,20,Make,fw_089,framework_library,303,10.55,9.48,11.72
+ALL_ELIGIBLE,all,sufficient,4467,2873,21,Redis,skill_redis,database,272,9.47,8.45,10.59
+ALL_ELIGIBLE,all,sufficient,4467,2873,22,C#,lang_csharp,programming_language,267,9.29,8.29,10.41
+ALL_ELIGIBLE,all,sufficient,4467,2873,23,NoSQL,db_nosql,database,265,9.22,8.22,10.34
+ALL_ELIGIBLE,all,sufficient,4467,2873,24,Jira,skill_jira,project_tool,233,8.11,7.17,9.17
+ALL_ELIGIBLE,all,sufficient,4467,2873,25,Microsoft SQL Server,skill_microsoft_sql_server,database,232,8.08,7.13,9.13
+ALL_ELIGIBLE,all,sufficient,4467,2873,26,Node.js,fw_042,framework_library,226,7.87,6.94,8.91
+ALL_ELIGIBLE,all,sufficient,4467,2873,27,C++,lang_cpp,programming_language,220,7.66,6.74,8.69
+ALL_ELIGIBLE,all,sufficient,4467,2873,28,Spring Boot,fw_014,framework_library,214,7.45,6.54,8.47
+ALL_ELIGIBLE,all,sufficient,4467,2873,29,PHP,lang_php,programming_language,204,7.1,6.22,8.1
+ALL_ELIGIBLE,all,sufficient,4467,2873,30,Angular,fw_002,framework_library,196,6.82,5.96,7.8
+ALL_ELIGIBLE,all,sufficient,4467,2873,31,Jenkins,skill_jenkins,ci_cd,159,5.53,4.76,6.43
+ALL_ELIGIBLE,all,sufficient,4467,2873,32,Figma,skill_figma,design_tool,131,4.56,3.86,5.39
+ALL_ELIGIBLE,all,sufficient,4467,2873,33,Redux,fw_008,framework_library,124,4.32,3.63,5.12
+ALL_ELIGIBLE,all,sufficient,4467,2873,34,GraphQL,fw_071,framework_library,119,4.14,3.47,4.93
+ALL_ELIGIBLE,all,sufficient,4467,2873,35,Elasticsearch,skill_elasticsearch,database,118,4.11,3.44,4.9
+ALL_ELIGIBLE,all,sufficient,4467,2873,36,jQuery,fw_007,framework_library,110,3.83,3.19,4.59
+ALL_ELIGIBLE,all,sufficient,4467,2873,37,Terraform,skill_terraform,infrastructure_as_code,110,3.83,3.19,4.59
+ALL_ELIGIBLE,all,sufficient,4467,2873,38,Kotlin,lang_kotlin,programming_language,99,3.45,2.84,4.18
+ALL_ELIGIBLE,all,sufficient,4467,2873,39,React Native,fw_009,framework_library,97,3.38,2.78,4.1
+ALL_ELIGIBLE,all,sufficient,4467,2873,40,Grafana,skill_grafana,observability,97,3.38,2.78,4.1
+ALL_ELIGIBLE,all,sufficient,4467,2873,41,Bash,lang_bash,programming_language,95,3.31,2.71,4.03
+ALL_ELIGIBLE,all,sufficient,4467,2873,42,Flutter,fw_010,framework_library,92,3.2,2.62,3.91
+ALL_ELIGIBLE,all,sufficient,4467,2873,43,Prometheus,skill_prometheus,observability,88,3.06,2.49,3.76
+ALL_ELIGIBLE,all,sufficient,4467,2873,44,Confluence,skill_confluence,project_tool,86,2.99,2.43,3.68
+ALL_ELIGIBLE,all,sufficient,4467,2873,45,Vue.js,fw_003,framework_library,83,2.89,2.34,3.57
+ALL_ELIGIBLE,all,sufficient,4467,2873,46,Hibernate,fw_080,framework_library,82,2.85,2.31,3.53
+ALL_ELIGIBLE,all,sufficient,4467,2873,47,GitHub Actions,skill_github_actions,ci_cd,82,2.85,2.31,3.53
+ALL_ELIGIBLE,all,sufficient,4467,2873,48,Laravel,fw_054,framework_library,81,2.82,2.27,3.49
+ALL_ELIGIBLE,all,sufficient,4467,2873,49,NestJS,fw_041,framework_library,80,2.78,2.24,3.45
+ALL_ELIGIBLE,all,sufficient,4467,2873,50,Postman,skill_postman,api_testing,80,2.78,2.24,3.45
+ALL_ELIGIBLE,all,sufficient,4467,2873,51,Next.js,fw_004,framework_library,79,2.75,2.21,3.41
+ALL_ELIGIBLE,all,sufficient,4467,2873,52,PyTorch,fw_030,framework_library,78,2.71,2.18,3.38
+ALL_ELIGIBLE,all,sufficient,4467,2873,53,Swift,lang_swift,programming_language,77,2.68,2.15,3.34
+ALL_ELIGIBLE,all,sufficient,4467,2873,54,TensorFlow,fw_029,framework_library,77,2.68,2.15,3.34
+ALL_ELIGIBLE,all,sufficient,4467,2873,55,FastAPI,fw_026,framework_library,74,2.58,2.06,3.22
+ALL_ELIGIBLE,all,sufficient,4467,2873,56,Bootstrap,fw_044,framework_library,74,2.58,2.06,3.22
+ALL_ELIGIBLE,all,sufficient,4467,2873,57,Jest,fw_047,framework_library,71,2.47,1.96,3.11
+ALL_ELIGIBLE,all,sufficient,4467,2873,58,Spring Framework,fw_013,framework_library,70,2.44,1.93,3.07
+ALL_ELIGIBLE,all,sufficient,4467,2873,59,Ansible,skill_ansible,configuration_management,68,2.37,1.87,2.99
+ALL_ELIGIBLE,all,sufficient,4467,2873,60,Selenium,fw_050,framework_library,68,2.37,1.87,2.99
+ALL_ELIGIBLE,all,sufficient,4467,2873,61,GitLab CI/CD,skill_gitlab_ci_cd,ci_cd,67,2.33,1.84,2.95
+ALL_ELIGIBLE,all,sufficient,4467,2873,62,Django,fw_024,framework_library,65,2.26,1.78,2.87
+ALL_ELIGIBLE,all,sufficient,4467,2873,63,gRPC,fw_070,framework_library,64,2.23,1.75,2.83
+ALL_ELIGIBLE,all,sufficient,4467,2873,64,WebSocket,fw_075,framework_library,63,2.19,1.72,2.8
+ALL_ELIGIBLE,all,sufficient,4467,2873,65,Webpack,fw_045,framework_library,62,2.16,1.69,2.76
+ALL_ELIGIBLE,all,sufficient,4467,2873,66,Ruby,lang_ruby,programming_language,59,2.05,1.6,2.64
+ALL_ELIGIBLE,all,sufficient,4467,2873,67,Flask,fw_025,framework_library,59,2.05,1.6,2.64
+ALL_ELIGIBLE,all,sufficient,4467,2873,68,Unity,fw_063,framework_library,59,2.05,1.6,2.64
+ALL_ELIGIBLE,all,sufficient,4467,2873,69,Scala,lang_scala,programming_language,58,2.02,1.56,2.6
+ALL_ELIGIBLE,all,sufficient,4467,2873,70,JUnit,fw_049,framework_library,56,1.95,1.5,2.52
+ALL_ELIGIBLE,all,sufficient,4467,2873,71,Hadoop,fw_033,framework_library,50,1.74,1.32,2.29
+ALL_ELIGIBLE,all,sufficient,4467,2873,72,Maven,fw_081,framework_library,48,1.67,1.26,2.21
+ALL_ELIGIBLE,all,sufficient,4467,2873,73,Playwright,fw_052,framework_library,47,1.64,1.23,2.17
+ALL_ELIGIBLE,all,sufficient,4467,2873,74,Swagger,fw_073,framework_library,45,1.57,1.17,2.09
+ALL_ELIGIBLE,all,sufficient,4467,2873,75,Kanban,skill_kanban,methodology,42,1.46,1.08,1.97
+ALL_ELIGIBLE,all,sufficient,4467,2873,76,LangChain,fw_038,framework_library,41,1.43,1.05,1.93
+ALL_ELIGIBLE,all,sufficient,4467,2873,77,Nginx,skill_nginx,web_server,39,1.36,0.99,1.85
+ALL_ELIGIBLE,all,sufficient,4467,2873,78,Entity Framework,fw_022,framework_library,39,1.36,0.99,1.85
+ALL_ELIGIBLE,all,sufficient,4467,2873,79,Objective-C,lang_objective_c,programming_language,37,1.29,0.94,1.77
+ALL_ELIGIBLE,all,sufficient,4467,2873,80,PowerShell,lang_powershell,programming_language,37,1.29,0.94,1.77
+ALL_ELIGIBLE,all,sufficient,4467,2873,81,Gradle,fw_082,framework_library,36,1.25,0.91,1.73
+ALL_ELIGIBLE,all,sufficient,4467,2873,82,Cypress,fw_051,framework_library,36,1.25,0.91,1.73
+ALL_ELIGIBLE,all,sufficient,4467,2873,83,Spring Security,fw_015,framework_library,35,1.22,0.88,1.69
+ALL_ELIGIBLE,all,sufficient,4467,2873,84,Rails,fw_056,framework_library,34,1.18,0.85,1.65
+ALL_ELIGIBLE,all,sufficient,4467,2873,85,Dart,lang_dart,programming_language,34,1.18,0.85,1.65
+ALL_ELIGIBLE,all,sufficient,4467,2873,86,Rust,lang_rust,programming_language,33,1.15,0.82,1.61
+ALL_ELIGIBLE,all,sufficient,4467,2873,87,BigQuery,skill_bigquery,data_platform,32,1.11,0.79,1.57
+ALL_ELIGIBLE,all,sufficient,4467,2873,88,Vite,fw_046,framework_library,30,1.04,0.73,1.49
+ALL_ELIGIBLE,all,sufficient,4467,2873,89,Tailwind CSS,fw_043,framework_library,30,1.04,0.73,1.49
+ALL_ELIGIBLE,all,sufficient,4467,2873,90,Spring Data,fw_016,framework_library,29,1.01,0.7,1.45
+ALL_ELIGIBLE,all,sufficient,4467,2873,91,Pandas,fw_027,framework_library,29,1.01,0.7,1.45
+ALL_ELIGIBLE,all,sufficient,4467,2873,92,OpenAPI,fw_072,framework_library,28,0.97,0.68,1.4
+ALL_ELIGIBLE,all,sufficient,4467,2873,93,DynamoDB,skill_dynamodb,database,27,0.94,0.65,1.36
+ALL_ELIGIBLE,all,sufficient,4467,2873,94,Helm,skill_helm,containerization,27,0.94,0.65,1.36
+ALL_ELIGIBLE,all,sufficient,4467,2873,95,npm,fw_083,framework_library,26,0.9,0.62,1.32
+ALL_ELIGIBLE,all,sufficient,4467,2873,96,Datadog,skill_datadog,observability,26,0.9,0.62,1.32
+ALL_ELIGIBLE,all,sufficient,4467,2873,97,Scikit-learn,fw_032,framework_library,26,0.9,0.62,1.32
+ALL_ELIGIBLE,all,sufficient,4467,2873,98,Snowflake,skill_snowflake,data_platform,25,0.87,0.59,1.28
+ALL_ELIGIBLE,all,sufficient,4467,2873,99,Databricks,skill_databricks,data_platform,25,0.87,0.59,1.28
+ALL_ELIGIBLE,all,sufficient,4467,2873,100,Cassandra,skill_cassandra,database,25,0.87,0.59,1.28
+ALL_ELIGIBLE,all,sufficient,4467,2873,101,.NET Framework,fw_021,framework_library,23,0.8,0.53,1.2
+ALL_ELIGIBLE,all,sufficient,4467,2873,102,dbt,fw_037,framework_library,23,0.8,0.53,1.2
+ALL_ELIGIBLE,all,sufficient,4467,2873,103,MariaDB,skill_mariadb,database,22,0.77,0.51,1.16
+ALL_ELIGIBLE,all,sufficient,4467,2873,104,WPF,fw_023,framework_library,21,0.73,0.48,1.11
+ALL_ELIGIBLE,all,sufficient,4467,2873,105,ASP.NET Core,fw_020,framework_library,21,0.73,0.48,1.11
+ALL_ELIGIBLE,all,sufficient,4467,2873,106,Oracle Database,skill_oracle_database,database,20,0.7,0.45,1.07
+ALL_ELIGIBLE,all,sufficient,4467,2873,107,Amazon Redshift,skill_amazon_redshift,data_platform,20,0.7,0.45,1.07
+ALL_ELIGIBLE,all,sufficient,4467,2873,108,MyBatis,fw_079,framework_library,20,0.7,0.45,1.07
+ALL_ELIGIBLE,all,sufficient,4467,2873,109,SQLite,skill_sqlite,database,19,0.66,0.42,1.03
+ALL_ELIGIBLE,all,sufficient,4467,2873,110,NumPy,fw_028,framework_library,19,0.66,0.42,1.03
+ALL_ELIGIBLE,all,sufficient,4467,2873,111,Apache Kafka,fw_035,framework_library,19,0.66,0.42,1.03
+ALL_ELIGIBLE,all,sufficient,4467,2873,112,Sentry,skill_sentry,observability,18,0.63,0.4,0.99
+ALL_ELIGIBLE,all,sufficient,4467,2873,113,Keras,fw_031,framework_library,18,0.63,0.4,0.99
+ALL_ELIGIBLE,all,sufficient,4467,2873,114,Storybook,fw_053,framework_library,16,0.56,0.34,0.9
+ALL_ELIGIBLE,all,sufficient,4467,2873,115,OpenCV,fw_065,framework_library,16,0.56,0.34,0.9
+ALL_ELIGIBLE,all,sufficient,4467,2873,116,Symfony,fw_055,framework_library,14,0.49,0.29,0.82
+ALL_ELIGIBLE,all,sufficient,4467,2873,117,Spring Cloud,fw_078,framework_library,13,0.45,0.26,0.77
+ALL_ELIGIBLE,all,sufficient,4467,2873,118,Express.js,fw_040,framework_library,13,0.45,0.26,0.77
+ALL_ELIGIBLE,all,sufficient,4467,2873,119,Splunk,skill_splunk,observability,11,0.38,0.21,0.68
+ALL_ELIGIBLE,all,sufficient,4467,2873,120,OpenTelemetry,skill_opentelemetry,observability,11,0.38,0.21,0.68
+ALL_ELIGIBLE,all,sufficient,4467,2873,121,LlamaIndex,fw_039,framework_library,11,0.38,0.21,0.68
+ALL_ELIGIBLE,all,sufficient,4467,2873,122,Apache Airflow,fw_036,framework_library,10,0.35,0.19,0.64
+ALL_ELIGIBLE,all,sufficient,4467,2873,123,CMake,fw_088,framework_library,10,0.35,0.19,0.64
+ALL_ELIGIBLE,all,sufficient,4467,2873,124,Yarn,fw_085,framework_library,9,0.31,0.16,0.59
+ALL_ELIGIBLE,all,sufficient,4467,2873,125,Android SDK,fw_011,framework_library,9,0.31,0.16,0.59
+ALL_ELIGIBLE,all,sufficient,4467,2873,126,Perl,lang_perl,programming_language,9,0.31,0.16,0.59
+ALL_ELIGIBLE,all,sufficient,4467,2873,127,Wireshark,skill_wireshark,network_tool,8,0.28,0.14,0.55
+ALL_ELIGIBLE,all,sufficient,4467,2873,128,Quarkus,fw_017,framework_library,8,0.28,0.14,0.55
+ALL_ELIGIBLE,all,sufficient,4467,2873,129,Nuxt.js,fw_005,framework_library,8,0.28,0.14,0.55
+ALL_ELIGIBLE,all,sufficient,4467,2873,130,Visual Basic .NET,lang_vbnet,programming_language,8,0.28,0.14,0.55
+ALL_ELIGIBLE,all,sufficient,4467,2873,131,Svelte,fw_006,framework_library,8,0.28,0.14,0.55
+ALL_ELIGIBLE,all,sufficient,4467,2873,132,Ionic,fw_062,framework_library,8,0.28,0.14,0.55
+ALL_ELIGIBLE,all,sufficient,4467,2873,133,Neo4j,skill_neo4j,database,7,0.24,0.12,0.5
+ALL_ELIGIBLE,all,sufficient,4467,2873,134,Apache Spark,fw_034,framework_library,7,0.24,0.12,0.5
+ALL_ELIGIBLE,all,sufficient,4467,2873,135,Elixir,lang_elixir,programming_language,6,0.21,0.1,0.45
+ALL_ELIGIBLE,all,sufficient,4467,2873,136,Lua,lang_lua,programming_language,5,0.17,0.07,0.41
+ALL_ELIGIBLE,all,sufficient,4467,2873,137,Gin,fw_057,framework_library,5,0.17,0.07,0.41
+ALL_ELIGIBLE,all,sufficient,4467,2873,138,Pydantic,fw_077,framework_library,4,0.14,0.05,0.36
+ALL_ELIGIBLE,all,sufficient,4467,2873,139,Groovy,lang_groovy,programming_language,4,0.14,0.05,0.36
+ALL_ELIGIBLE,all,sufficient,4467,2873,140,Axum,fw_060,framework_library,4,0.14,0.05,0.36
+ALL_ELIGIBLE,all,sufficient,4467,2873,141,Apache Flink,fw_068,framework_library,3,0.1,0.04,0.31
+ALL_ELIGIBLE,all,sufficient,4467,2873,142,Apache Beam,fw_069,framework_library,3,0.1,0.04,0.31
+ALL_ELIGIBLE,all,sufficient,4467,2873,143,Micronaut,fw_018,framework_library,3,0.1,0.04,0.31
+ALL_ELIGIBLE,all,sufficient,4467,2873,144,iOS SDK,fw_012,framework_library,3,0.1,0.04,0.31
+ALL_ELIGIBLE,all,sufficient,4467,2873,145,Unreal Engine,fw_064,framework_library,3,0.1,0.04,0.31
+ALL_ELIGIBLE,all,sufficient,4467,2873,146,InfluxDB,skill_influxdb,database,3,0.1,0.04,0.31
+ALL_ELIGIBLE,all,sufficient,4467,2873,147,Xamarin,fw_061,framework_library,3,0.1,0.04,0.31
+ALL_ELIGIBLE,all,sufficient,4467,2873,148,Pytest,fw_048,framework_library,3,0.1,0.04,0.31
+ALL_ELIGIBLE,all,sufficient,4467,2873,149,Argo CD,skill_argo_cd,ci_cd,3,0.1,0.04,0.31
+ALL_ELIGIBLE,all,sufficient,4467,2873,150,Jakarta EE,fw_019,framework_library,2,0.07,0.02,0.25
+ALL_ELIGIBLE,all,sufficient,4467,2873,151,Composer,fw_086,framework_library,2,0.07,0.02,0.25
+ALL_ELIGIBLE,all,sufficient,4467,2873,152,Cargo,fw_087,framework_library,2,0.07,0.02,0.25
+ALL_ELIGIBLE,all,sufficient,4467,2873,153,Tokio,fw_059,framework_library,2,0.07,0.02,0.25
+ALL_ELIGIBLE,all,sufficient,4467,2873,154,SQL optimization,skill_sql_optimization,database,2,0.07,0.02,0.25
+ALL_ELIGIBLE,all,sufficient,4467,2873,155,Hugging Face Transformers,fw_066,framework_library,1,0.03,0.01,0.2
+ALL_ELIGIBLE,all,sufficient,4467,2873,156,MSBuild,fw_090,framework_library,1,0.03,0.01,0.2
+ALL_ELIGIBLE,all,sufficient,4467,2873,157,F#,lang_fsharp,programming_language,1,0.03,0.01,0.2
+ALL_ELIGIBLE,all,sufficient,4467,2873,158,Apache HTTP Server,skill_apache_http_server,web_server,1,0.03,0.01,0.2
+ALL_ELIGIBLE,all,sufficient,4467,2873,159,pnpm,fw_084,framework_library,1,0.03,0.01,0.2
+ALL_KNOWN_ROLES,all,sufficient,3310,2026,1,Python,lang_python,programming_language,657,32.43,30.42,34.5
+ALL_KNOWN_ROLES,all,sufficient,3310,2026,2,SQL,db_sql,database,560,27.64,25.74,29.63
+ALL_KNOWN_ROLES,all,sufficient,3310,2026,3,Agile,skill_agile,methodology,532,26.26,24.39,28.22
+ALL_KNOWN_ROLES,all,sufficient,3310,2026,4,CI/CD,skill_ci_cd,ci_cd,504,24.88,23.04,26.81
+ALL_KNOWN_ROLES,all,sufficient,3310,2026,5,Amazon Web Services,skill_amazon_web_services,cloud,456,22.51,20.74,24.38
+ALL_KNOWN_ROLES,all,sufficient,3310,2026,6,Git,skill_git,version_control,442,21.82,20.07,23.67
+ALL_KNOWN_ROLES,all,sufficient,3310,2026,7,JavaScript,lang_javascript,programming_language,419,20.68,18.97,22.5
+ALL_KNOWN_ROLES,all,sufficient,3310,2026,8,Docker,skill_docker,containerization,400,19.74,18.07,21.53
+ALL_KNOWN_ROLES,all,sufficient,3310,2026,9,PostgreSQL,skill_postgresql,database,340,16.78,15.22,18.47
+ALL_KNOWN_ROLES,all,sufficient,3310,2026,10,React,fw_001,framework_library,317,15.65,14.13,17.29
+ALL_KNOWN_ROLES,all,sufficient,3310,2026,11,TypeScript,lang_typescript,programming_language,301,14.86,13.37,16.47
+ALL_KNOWN_ROLES,all,sufficient,3310,2026,12,Scrum,skill_scrum,methodology,297,14.66,13.19,16.27
+ALL_KNOWN_ROLES,all,sufficient,3310,2026,13,Kubernetes,skill_kubernetes,containerization,293,14.46,13.0,16.06
+ALL_KNOWN_ROLES,all,sufficient,3310,2026,14,MySQL,skill_mysql,database,281,13.87,12.43,15.44
+ALL_KNOWN_ROLES,all,sufficient,3310,2026,15,Microsoft Azure,skill_microsoft_azure,cloud,249,12.29,10.93,13.79
+ALL_KNOWN_ROLES,all,sufficient,3310,2026,16,Linux,skill_linux,operating_system,248,12.24,10.88,13.74
+ALL_KNOWN_ROLES,all,sufficient,3310,2026,17,Microservices,skill_microservices,architecture,238,11.75,10.42,13.22
+ALL_KNOWN_ROLES,all,sufficient,3310,2026,18,MongoDB,skill_mongodb,database,235,11.6,10.28,13.07
+ALL_KNOWN_ROLES,all,sufficient,3310,2026,19,Google Cloud Platform,skill_google_cloud_platform,cloud,235,11.6,10.28,13.07
+ALL_KNOWN_ROLES,all,sufficient,3310,2026,20,Make,fw_089,framework_library,232,11.45,10.14,12.91
+ALL_KNOWN_ROLES,all,sufficient,3310,2026,21,NoSQL,db_nosql,database,193,9.53,8.32,10.88
+ALL_KNOWN_ROLES,all,sufficient,3310,2026,22,Redis,skill_redis,database,190,9.38,8.18,10.73
+ALL_KNOWN_ROLES,all,sufficient,3310,2026,23,Node.js,fw_042,framework_library,181,8.93,7.77,10.25
+ALL_KNOWN_ROLES,all,sufficient,3310,2026,24,Jira,skill_jira,project_tool,177,8.74,7.58,10.05
+ALL_KNOWN_ROLES,all,sufficient,3310,2026,25,C++,lang_cpp,programming_language,129,6.37,5.38,7.52
+ALL_KNOWN_ROLES,all,sufficient,3310,2026,26,Microsoft SQL Server,skill_microsoft_sql_server,database,124,6.12,5.16,7.25
+ALL_KNOWN_ROLES,all,sufficient,3310,2026,27,Spring Boot,fw_014,framework_library,121,5.97,5.02,7.09
+ALL_KNOWN_ROLES,all,sufficient,3310,2026,28,Angular,fw_002,framework_library,119,5.87,4.93,6.98
+ALL_KNOWN_ROLES,all,sufficient,3310,2026,29,Jenkins,skill_jenkins,ci_cd,119,5.87,4.93,6.98
+ALL_KNOWN_ROLES,all,sufficient,3310,2026,30,C#,lang_csharp,programming_language,114,5.63,4.7,6.72
+ALL_KNOWN_ROLES,all,sufficient,3310,2026,31,Figma,skill_figma,design_tool,114,5.63,4.7,6.72
+ALL_KNOWN_ROLES,all,sufficient,3310,2026,32,PHP,lang_php,programming_language,113,5.58,4.66,6.66
+ALL_KNOWN_ROLES,all,sufficient,3310,2026,33,Redux,fw_008,framework_library,110,5.43,4.52,6.5
+ALL_KNOWN_ROLES,all,sufficient,3310,2026,34,GraphQL,fw_071,framework_library,105,5.18,4.3,6.24
+ALL_KNOWN_ROLES,all,sufficient,3310,2026,35,Elasticsearch,skill_elasticsearch,database,93,4.59,3.76,5.59
+ALL_KNOWN_ROLES,all,sufficient,3310,2026,36,Terraform,skill_terraform,infrastructure_as_code,91,4.49,3.67,5.48
+ALL_KNOWN_ROLES,all,sufficient,3310,2026,37,React Native,fw_009,framework_library,84,4.15,3.36,5.1
+ALL_KNOWN_ROLES,all,sufficient,3310,2026,38,Kotlin,lang_kotlin,programming_language,79,3.9,3.14,4.83
+ALL_KNOWN_ROLES,all,sufficient,3310,2026,39,Bash,lang_bash,programming_language,79,3.9,3.14,4.83
+ALL_KNOWN_ROLES,all,sufficient,3310,2026,40,Flutter,fw_010,framework_library,76,3.75,3.01,4.67
+ALL_KNOWN_ROLES,all,sufficient,3310,2026,41,Next.js,fw_004,framework_library,73,3.6,2.88,4.51
+ALL_KNOWN_ROLES,all,sufficient,3310,2026,42,Vue.js,fw_003,framework_library,71,3.5,2.79,4.4
+ALL_KNOWN_ROLES,all,sufficient,3310,2026,43,PyTorch,fw_030,framework_library,71,3.5,2.79,4.4
+ALL_KNOWN_ROLES,all,sufficient,3310,2026,44,Grafana,skill_grafana,observability,69,3.41,2.7,4.29
+ALL_KNOWN_ROLES,all,sufficient,3310,2026,45,NestJS,fw_041,framework_library,68,3.36,2.66,4.23
+ALL_KNOWN_ROLES,all,sufficient,3310,2026,46,TensorFlow,fw_029,framework_library,68,3.36,2.66,4.23
+ALL_KNOWN_ROLES,all,sufficient,3310,2026,47,GitHub Actions,skill_github_actions,ci_cd,67,3.31,2.61,4.18
+ALL_KNOWN_ROLES,all,sufficient,3310,2026,48,Confluence,skill_confluence,project_tool,67,3.31,2.61,4.18
+ALL_KNOWN_ROLES,all,sufficient,3310,2026,49,Postman,skill_postman,api_testing,67,3.31,2.61,4.18
+ALL_KNOWN_ROLES,all,sufficient,3310,2026,50,Prometheus,skill_prometheus,observability,64,3.16,2.48,4.01
+ALL_KNOWN_ROLES,all,sufficient,3310,2026,51,Swift,lang_swift,programming_language,63,3.11,2.44,3.96
+ALL_KNOWN_ROLES,all,sufficient,3310,2026,52,Jest,fw_047,framework_library,60,2.96,2.31,3.79
+ALL_KNOWN_ROLES,all,sufficient,3310,2026,53,FastAPI,fw_026,framework_library,57,2.81,2.18,3.63
+ALL_KNOWN_ROLES,all,sufficient,3310,2026,54,Selenium,fw_050,framework_library,56,2.76,2.13,3.57
+ALL_KNOWN_ROLES,all,sufficient,3310,2026,55,Ansible,skill_ansible,configuration_management,56,2.76,2.13,3.57
+ALL_KNOWN_ROLES,all,sufficient,3310,2026,56,Webpack,fw_045,framework_library,55,2.71,2.09,3.52
+ALL_KNOWN_ROLES,all,sufficient,3310,2026,57,jQuery,fw_007,framework_library,55,2.71,2.09,3.52
+ALL_KNOWN_ROLES,all,sufficient,3310,2026,58,Scala,lang_scala,programming_language,53,2.62,2.01,3.41
+ALL_KNOWN_ROLES,all,sufficient,3310,2026,59,GitLab CI/CD,skill_gitlab_ci_cd,ci_cd,52,2.57,1.96,3.35
+ALL_KNOWN_ROLES,all,sufficient,3310,2026,60,gRPC,fw_070,framework_library,51,2.52,1.92,3.29
+ALL_KNOWN_ROLES,all,sufficient,3310,2026,61,Django,fw_024,framework_library,49,2.42,1.83,3.18
+ALL_KNOWN_ROLES,all,sufficient,3310,2026,62,Bootstrap,fw_044,framework_library,47,2.32,1.75,3.07
+ALL_KNOWN_ROLES,all,sufficient,3310,2026,63,Flask,fw_025,framework_library,46,2.27,1.71,3.02
+ALL_KNOWN_ROLES,all,sufficient,3310,2026,64,Hadoop,fw_033,framework_library,46,2.27,1.71,3.02
+ALL_KNOWN_ROLES,all,sufficient,3310,2026,65,Ruby,lang_ruby,programming_language,44,2.17,1.62,2.9
+ALL_KNOWN_ROLES,all,sufficient,3310,2026,66,Laravel,fw_054,framework_library,43,2.12,1.58,2.85
+ALL_KNOWN_ROLES,all,sufficient,3310,2026,67,WebSocket,fw_075,framework_library,42,2.07,1.54,2.79
+ALL_KNOWN_ROLES,all,sufficient,3310,2026,68,Playwright,fw_052,framework_library,38,1.88,1.37,2.56
+ALL_KNOWN_ROLES,all,sufficient,3310,2026,69,LangChain,fw_038,framework_library,36,1.78,1.29,2.45
+ALL_KNOWN_ROLES,all,sufficient,3310,2026,70,Spring Framework,fw_013,framework_library,35,1.73,1.24,2.39
+ALL_KNOWN_ROLES,all,sufficient,3310,2026,71,Swagger,fw_073,framework_library,34,1.68,1.2,2.34
+ALL_KNOWN_ROLES,all,sufficient,3310,2026,72,PowerShell,lang_powershell,programming_language,32,1.58,1.12,2.22
+ALL_KNOWN_ROLES,all,sufficient,3310,2026,73,Hibernate,fw_080,framework_library,30,1.48,1.04,2.11
+ALL_KNOWN_ROLES,all,sufficient,3310,2026,74,Dart,lang_dart,programming_language,30,1.48,1.04,2.11
+ALL_KNOWN_ROLES,all,sufficient,3310,2026,75,Cypress,fw_051,framework_library,30,1.48,1.04,2.11
+ALL_KNOWN_ROLES,all,sufficient,3310,2026,76,Objective-C,lang_objective_c,programming_language,28,1.38,0.96,1.99
+ALL_KNOWN_ROLES,all,sufficient,3310,2026,77,Maven,fw_081,framework_library,28,1.38,0.96,1.99
+ALL_KNOWN_ROLES,all,sufficient,3310,2026,78,Nginx,skill_nginx,web_server,27,1.33,0.92,1.93
+ALL_KNOWN_ROLES,all,sufficient,3310,2026,79,Pandas,fw_027,framework_library,27,1.33,0.92,1.93
+ALL_KNOWN_ROLES,all,sufficient,3310,2026,80,BigQuery,skill_bigquery,data_platform,27,1.33,0.92,1.93
+ALL_KNOWN_ROLES,all,sufficient,3310,2026,81,JUnit,fw_049,framework_library,26,1.28,0.88,1.87
+ALL_KNOWN_ROLES,all,sufficient,3310,2026,82,Rails,fw_056,framework_library,25,1.23,0.84,1.82
+ALL_KNOWN_ROLES,all,sufficient,3310,2026,83,Datadog,skill_datadog,observability,24,1.18,0.8,1.76
+ALL_KNOWN_ROLES,all,sufficient,3310,2026,84,Tailwind CSS,fw_043,framework_library,24,1.18,0.8,1.76
+ALL_KNOWN_ROLES,all,sufficient,3310,2026,85,OpenAPI,fw_072,framework_library,24,1.18,0.8,1.76
+ALL_KNOWN_ROLES,all,sufficient,3310,2026,86,Vite,fw_046,framework_library,23,1.14,0.76,1.7
+ALL_KNOWN_ROLES,all,sufficient,3310,2026,87,Rust,lang_rust,programming_language,23,1.14,0.76,1.7
+ALL_KNOWN_ROLES,all,sufficient,3310,2026,88,npm,fw_083,framework_library,23,1.14,0.76,1.7
+ALL_KNOWN_ROLES,all,sufficient,3310,2026,89,Helm,skill_helm,containerization,23,1.14,0.76,1.7
+ALL_KNOWN_ROLES,all,sufficient,3310,2026,90,Scikit-learn,fw_032,framework_library,23,1.14,0.76,1.7
+ALL_KNOWN_ROLES,all,sufficient,3310,2026,91,DynamoDB,skill_dynamodb,database,22,1.09,0.72,1.64
+ALL_KNOWN_ROLES,all,sufficient,3310,2026,92,Entity Framework,fw_022,framework_library,22,1.09,0.72,1.64
+ALL_KNOWN_ROLES,all,sufficient,3310,2026,93,dbt,fw_037,framework_library,22,1.09,0.72,1.64
+ALL_KNOWN_ROLES,all,sufficient,3310,2026,94,Spring Security,fw_015,framework_library,21,1.04,0.68,1.58
+ALL_KNOWN_ROLES,all,sufficient,3310,2026,95,Databricks,skill_databricks,data_platform,21,1.04,0.68,1.58
+ALL_KNOWN_ROLES,all,sufficient,3310,2026,96,Kanban,skill_kanban,methodology,21,1.04,0.68,1.58
+ALL_KNOWN_ROLES,all,sufficient,3310,2026,97,Cassandra,skill_cassandra,database,19,0.94,0.6,1.46
+ALL_KNOWN_ROLES,all,sufficient,3310,2026,98,Spring Data,fw_016,framework_library,18,0.89,0.56,1.4
+ALL_KNOWN_ROLES,all,sufficient,3310,2026,99,Gradle,fw_082,framework_library,18,0.89,0.56,1.4
+ALL_KNOWN_ROLES,all,sufficient,3310,2026,100,Sentry,skill_sentry,observability,18,0.89,0.56,1.4
+ALL_KNOWN_ROLES,all,sufficient,3310,2026,101,Keras,fw_031,framework_library,18,0.89,0.56,1.4
+ALL_KNOWN_ROLES,all,sufficient,3310,2026,102,Snowflake,skill_snowflake,data_platform,17,0.84,0.52,1.34
+ALL_KNOWN_ROLES,all,sufficient,3310,2026,103,NumPy,fw_028,framework_library,17,0.84,0.52,1.34
+ALL_KNOWN_ROLES,all,sufficient,3310,2026,104,MariaDB,skill_mariadb,database,16,0.79,0.49,1.28
+ALL_KNOWN_ROLES,all,sufficient,3310,2026,105,Amazon Redshift,skill_amazon_redshift,data_platform,16,0.79,0.49,1.28
+ALL_KNOWN_ROLES,all,sufficient,3310,2026,106,Storybook,fw_053,framework_library,15,0.74,0.45,1.22
+ALL_KNOWN_ROLES,all,sufficient,3310,2026,107,Unity,fw_063,framework_library,14,0.69,0.41,1.16
+ALL_KNOWN_ROLES,all,sufficient,3310,2026,108,Oracle Database,skill_oracle_database,database,13,0.64,0.38,1.09
+ALL_KNOWN_ROLES,all,sufficient,3310,2026,109,SQLite,skill_sqlite,database,13,0.64,0.38,1.09
+ALL_KNOWN_ROLES,all,sufficient,3310,2026,110,ASP.NET Core,fw_020,framework_library,13,0.64,0.38,1.09
+ALL_KNOWN_ROLES,all,sufficient,3310,2026,111,Apache Kafka,fw_035,framework_library,13,0.64,0.38,1.09
+ALL_KNOWN_ROLES,all,sufficient,3310,2026,112,Spring Cloud,fw_078,framework_library,12,0.59,0.34,1.03
+ALL_KNOWN_ROLES,all,sufficient,3310,2026,113,Express.js,fw_040,framework_library,12,0.59,0.34,1.03
+ALL_KNOWN_ROLES,all,sufficient,3310,2026,114,OpenCV,fw_065,framework_library,12,0.59,0.34,1.03
+ALL_KNOWN_ROLES,all,sufficient,3310,2026,115,Splunk,skill_splunk,observability,11,0.54,0.3,0.97
+ALL_KNOWN_ROLES,all,sufficient,3310,2026,116,LlamaIndex,fw_039,framework_library,11,0.54,0.3,0.97
+ALL_KNOWN_ROLES,all,sufficient,3310,2026,117,Symfony,fw_055,framework_library,10,0.49,0.27,0.91
+ALL_KNOWN_ROLES,all,sufficient,3310,2026,118,OpenTelemetry,skill_opentelemetry,observability,10,0.49,0.27,0.91
+ALL_KNOWN_ROLES,all,sufficient,3310,2026,119,CMake,fw_088,framework_library,9,0.44,0.23,0.84
+ALL_KNOWN_ROLES,all,sufficient,3310,2026,120,Apache Airflow,fw_036,framework_library,8,0.39,0.2,0.78
+ALL_KNOWN_ROLES,all,sufficient,3310,2026,121,Android SDK,fw_011,framework_library,8,0.39,0.2,0.78
+ALL_KNOWN_ROLES,all,sufficient,3310,2026,122,Nuxt.js,fw_005,framework_library,8,0.39,0.2,0.78
+ALL_KNOWN_ROLES,all,sufficient,3310,2026,123,Ionic,fw_062,framework_library,8,0.39,0.2,0.78
+ALL_KNOWN_ROLES,all,sufficient,3310,2026,124,Yarn,fw_085,framework_library,7,0.35,0.17,0.71
+ALL_KNOWN_ROLES,all,sufficient,3310,2026,125,.NET Framework,fw_021,framework_library,7,0.35,0.17,0.71
+ALL_KNOWN_ROLES,all,sufficient,3310,2026,126,Svelte,fw_006,framework_library,7,0.35,0.17,0.71
+ALL_KNOWN_ROLES,all,sufficient,3310,2026,127,Perl,lang_perl,programming_language,7,0.35,0.17,0.71
+ALL_KNOWN_ROLES,all,sufficient,3310,2026,128,MyBatis,fw_079,framework_library,7,0.35,0.17,0.71
+ALL_KNOWN_ROLES,all,sufficient,3310,2026,129,Wireshark,skill_wireshark,network_tool,6,0.3,0.14,0.64
+ALL_KNOWN_ROLES,all,sufficient,3310,2026,130,Neo4j,skill_neo4j,database,6,0.3,0.14,0.64
+ALL_KNOWN_ROLES,all,sufficient,3310,2026,131,Quarkus,fw_017,framework_library,6,0.3,0.14,0.64
+ALL_KNOWN_ROLES,all,sufficient,3310,2026,132,Apache Spark,fw_034,framework_library,6,0.3,0.14,0.64
+ALL_KNOWN_ROLES,all,sufficient,3310,2026,133,Elixir,lang_elixir,programming_language,6,0.3,0.14,0.64
+ALL_KNOWN_ROLES,all,sufficient,3310,2026,134,WPF,fw_023,framework_library,4,0.2,0.08,0.51
+ALL_KNOWN_ROLES,all,sufficient,3310,2026,135,Gin,fw_057,framework_library,4,0.2,0.08,0.51
+ALL_KNOWN_ROLES,all,sufficient,3310,2026,136,Axum,fw_060,framework_library,4,0.2,0.08,0.51
+ALL_KNOWN_ROLES,all,sufficient,3310,2026,137,Apache Beam,fw_069,framework_library,3,0.15,0.05,0.43
+ALL_KNOWN_ROLES,all,sufficient,3310,2026,138,Pydantic,fw_077,framework_library,3,0.15,0.05,0.43
+ALL_KNOWN_ROLES,all,sufficient,3310,2026,139,Visual Basic .NET,lang_vbnet,programming_language,3,0.15,0.05,0.43
+ALL_KNOWN_ROLES,all,sufficient,3310,2026,140,Groovy,lang_groovy,programming_language,3,0.15,0.05,0.43
+ALL_KNOWN_ROLES,all,sufficient,3310,2026,141,InfluxDB,skill_influxdb,database,3,0.15,0.05,0.43
+ALL_KNOWN_ROLES,all,sufficient,3310,2026,142,Pytest,fw_048,framework_library,3,0.15,0.05,0.43
+ALL_KNOWN_ROLES,all,sufficient,3310,2026,143,Argo CD,skill_argo_cd,ci_cd,3,0.15,0.05,0.43
+ALL_KNOWN_ROLES,all,sufficient,3310,2026,144,Jakarta EE,fw_019,framework_library,2,0.1,0.03,0.36
+ALL_KNOWN_ROLES,all,sufficient,3310,2026,145,Composer,fw_086,framework_library,2,0.1,0.03,0.36
+ALL_KNOWN_ROLES,all,sufficient,3310,2026,146,Tokio,fw_059,framework_library,2,0.1,0.03,0.36
+ALL_KNOWN_ROLES,all,sufficient,3310,2026,147,SQL optimization,skill_sql_optimization,database,2,0.1,0.03,0.36
+ALL_KNOWN_ROLES,all,sufficient,3310,2026,148,Apache Flink,fw_068,framework_library,1,0.05,0.01,0.28
+ALL_KNOWN_ROLES,all,sufficient,3310,2026,149,Hugging Face Transformers,fw_066,framework_library,1,0.05,0.01,0.28
+ALL_KNOWN_ROLES,all,sufficient,3310,2026,150,Micronaut,fw_018,framework_library,1,0.05,0.01,0.28
+ALL_KNOWN_ROLES,all,sufficient,3310,2026,151,iOS SDK,fw_012,framework_library,1,0.05,0.01,0.28
+ALL_KNOWN_ROLES,all,sufficient,3310,2026,152,Xamarin,fw_061,framework_library,1,0.05,0.01,0.28
+ALL_KNOWN_ROLES,all,sufficient,3310,2026,153,pnpm,fw_084,framework_library,1,0.05,0.01,0.28
+AI/ML Engineer,all,sufficient,235,98,1,Python,lang_python,programming_language,87,88.78,81.01,93.62
+AI/ML Engineer,all,sufficient,235,98,2,PyTorch,fw_030,framework_library,49,50.0,40.29,59.71
+AI/ML Engineer,all,sufficient,235,98,3,TensorFlow,fw_029,framework_library,46,46.94,37.36,56.75
+AI/ML Engineer,all,sufficient,235,98,4,C++,lang_cpp,programming_language,28,28.57,20.57,38.19
+AI/ML Engineer,all,sufficient,235,98,5,Amazon Web Services,skill_amazon_web_services,cloud,22,22.45,15.32,31.66
+AI/ML Engineer,all,sufficient,235,98,6,SQL,db_sql,database,21,21.43,14.46,30.55
+AI/ML Engineer,all,sufficient,235,98,7,Microsoft Azure,skill_microsoft_azure,cloud,20,20.41,13.62,29.43
+AI/ML Engineer,all,sufficient,235,98,8,Docker,skill_docker,containerization,20,20.41,13.62,29.43
+AI/ML Engineer,all,sufficient,235,98,9,Google Cloud Platform,skill_google_cloud_platform,cloud,19,19.39,12.78,28.31
+AI/ML Engineer,all,sufficient,235,98,10,Scikit-learn,fw_032,framework_library,18,18.37,11.95,27.18
+AI/ML Engineer,all,sufficient,235,98,11,Git,skill_git,version_control,17,17.35,11.12,26.04
+AI/ML Engineer,all,sufficient,235,98,12,FastAPI,fw_026,framework_library,17,17.35,11.12,26.04
+AI/ML Engineer,all,sufficient,235,98,13,Pandas,fw_027,framework_library,16,16.33,10.31,24.89
+AI/ML Engineer,all,sufficient,235,98,14,LangChain,fw_038,framework_library,16,16.33,10.31,24.89
+AI/ML Engineer,all,sufficient,235,98,15,Agile,skill_agile,methodology,13,13.27,7.92,21.38
+AI/ML Engineer,all,sufficient,235,98,16,Flask,fw_025,framework_library,13,13.27,7.92,21.38
+AI/ML Engineer,all,sufficient,235,98,17,NumPy,fw_028,framework_library,11,11.22,6.38,18.99
+AI/ML Engineer,all,sufficient,235,98,18,Make,fw_089,framework_library,11,11.22,6.38,18.99
+AI/ML Engineer,all,sufficient,235,98,19,Keras,fw_031,framework_library,10,10.2,5.64,17.77
+AI/ML Engineer,all,sufficient,235,98,20,Django,fw_024,framework_library,10,10.2,5.64,17.77
+AI/ML Engineer,all,sufficient,235,98,21,Kubernetes,skill_kubernetes,containerization,9,9.18,4.91,16.54
+AI/ML Engineer,all,sufficient,235,98,22,NoSQL,db_nosql,database,9,9.18,4.91,16.54
+AI/ML Engineer,all,sufficient,235,98,23,LlamaIndex,fw_039,framework_library,7,7.14,3.5,14.02
+AI/ML Engineer,all,sufficient,235,98,24,CI/CD,skill_ci_cd,ci_cd,7,7.14,3.5,14.02
+AI/ML Engineer,all,sufficient,235,98,25,gRPC,fw_070,framework_library,7,7.14,3.5,14.02
+AI/ML Engineer,all,sufficient,235,98,26,Scrum,skill_scrum,methodology,6,6.12,2.84,12.72
+AI/ML Engineer,all,sufficient,235,98,27,MongoDB,skill_mongodb,database,6,6.12,2.84,12.72
+AI/ML Engineer,all,sufficient,235,98,28,PostgreSQL,skill_postgresql,database,6,6.12,2.84,12.72
+AI/ML Engineer,all,sufficient,235,98,29,Microservices,skill_microservices,architecture,5,5.1,2.2,11.39
+AI/ML Engineer,all,sufficient,235,98,30,C#,lang_csharp,programming_language,4,4.08,1.6,10.03
+AI/ML Engineer,all,sufficient,235,98,31,TypeScript,lang_typescript,programming_language,4,4.08,1.6,10.03
+AI/ML Engineer,all,sufficient,235,98,32,OpenCV,fw_065,framework_library,4,4.08,1.6,10.03
+AI/ML Engineer,all,sufficient,235,98,33,React,fw_001,framework_library,3,3.06,1.05,8.62
+AI/ML Engineer,all,sufficient,235,98,34,Node.js,fw_042,framework_library,3,3.06,1.05,8.62
+AI/ML Engineer,all,sufficient,235,98,35,BigQuery,skill_bigquery,data_platform,3,3.06,1.05,8.62
+AI/ML Engineer,all,sufficient,235,98,36,Linux,skill_linux,operating_system,3,3.06,1.05,8.62
+AI/ML Engineer,all,sufficient,235,98,37,JavaScript,lang_javascript,programming_language,2,2.04,0.56,7.14
+AI/ML Engineer,all,sufficient,235,98,38,Redis,skill_redis,database,2,2.04,0.56,7.14
+AI/ML Engineer,all,sufficient,235,98,39,Hadoop,fw_033,framework_library,2,2.04,0.56,7.14
+AI/ML Engineer,all,sufficient,235,98,40,OpenTelemetry,skill_opentelemetry,observability,1,1.02,0.18,5.56
+AI/ML Engineer,all,sufficient,235,98,41,GitHub Actions,skill_github_actions,ci_cd,1,1.02,0.18,5.56
+AI/ML Engineer,all,sufficient,235,98,42,Hugging Face Transformers,fw_066,framework_library,1,1.02,0.18,5.56
+AI/ML Engineer,all,sufficient,235,98,43,Grafana,skill_grafana,observability,1,1.02,0.18,5.56
+AI/ML Engineer,all,sufficient,235,98,44,Prometheus,skill_prometheus,observability,1,1.02,0.18,5.56
+AI/ML Engineer,all,sufficient,235,98,45,Rails,fw_056,framework_library,1,1.02,0.18,5.56
+AI/ML Engineer,all,sufficient,235,98,46,Pydantic,fw_077,framework_library,1,1.02,0.18,5.56
+AI/ML Engineer,all,sufficient,235,98,47,Neo4j,skill_neo4j,database,1,1.02,0.18,5.56
+AI/ML Engineer,all,sufficient,235,98,48,MySQL,skill_mysql,database,1,1.02,0.18,5.56
+AI/ML Engineer,all,sufficient,235,98,49,Jenkins,skill_jenkins,ci_cd,1,1.02,0.18,5.56
+AI/ML Engineer,all,sufficient,235,98,50,Next.js,fw_004,framework_library,1,1.02,0.18,5.56
+AI/ML Engineer,all,sufficient,235,98,51,Databricks,skill_databricks,data_platform,1,1.02,0.18,5.56
+AI/ML Engineer,all,sufficient,235,98,52,Jira,skill_jira,project_tool,1,1.02,0.18,5.56
+AI/ML Engineer,all,sufficient,235,98,53,Unity,fw_063,framework_library,1,1.02,0.18,5.56
+AI/ML Engineer,entry_level,insufficient_data,20,13,1,Python,lang_python,programming_language,11,84.62,57.76,95.67
+AI/ML Engineer,entry_level,insufficient_data,20,13,2,TensorFlow,fw_029,framework_library,7,53.85,29.14,76.79
+AI/ML Engineer,entry_level,insufficient_data,20,13,3,PyTorch,fw_030,framework_library,7,53.85,29.14,76.79
+AI/ML Engineer,entry_level,insufficient_data,20,13,4,Scikit-learn,fw_032,framework_library,5,38.46,17.71,64.48
+AI/ML Engineer,entry_level,insufficient_data,20,13,5,C++,lang_cpp,programming_language,5,38.46,17.71,64.48
+AI/ML Engineer,entry_level,insufficient_data,20,13,6,FastAPI,fw_026,framework_library,4,30.77,12.68,57.63
+AI/ML Engineer,entry_level,insufficient_data,20,13,7,Flask,fw_025,framework_library,4,30.77,12.68,57.63
+AI/ML Engineer,entry_level,insufficient_data,20,13,8,NumPy,fw_028,framework_library,3,23.08,8.18,50.26
+AI/ML Engineer,entry_level,insufficient_data,20,13,9,Pandas,fw_027,framework_library,3,23.08,8.18,50.26
+AI/ML Engineer,entry_level,insufficient_data,20,13,10,Git,skill_git,version_control,3,23.08,8.18,50.26
+AI/ML Engineer,entry_level,insufficient_data,20,13,11,Django,fw_024,framework_library,3,23.08,8.18,50.26
+AI/ML Engineer,entry_level,insufficient_data,20,13,12,Docker,skill_docker,containerization,3,23.08,8.18,50.26
+AI/ML Engineer,entry_level,insufficient_data,20,13,13,Make,fw_089,framework_library,2,15.38,4.33,42.24
+AI/ML Engineer,entry_level,insufficient_data,20,13,14,Microsoft Azure,skill_microsoft_azure,cloud,2,15.38,4.33,42.24
+AI/ML Engineer,entry_level,insufficient_data,20,13,15,Kubernetes,skill_kubernetes,containerization,2,15.38,4.33,42.24
+AI/ML Engineer,entry_level,insufficient_data,20,13,16,Amazon Web Services,skill_amazon_web_services,cloud,2,15.38,4.33,42.24
+AI/ML Engineer,entry_level,insufficient_data,20,13,17,gRPC,fw_070,framework_library,2,15.38,4.33,42.24
+AI/ML Engineer,entry_level,insufficient_data,20,13,18,Hugging Face Transformers,fw_066,framework_library,1,7.69,1.37,33.31
+AI/ML Engineer,entry_level,insufficient_data,20,13,19,SQL,db_sql,database,1,7.69,1.37,33.31
+AI/ML Engineer,entry_level,insufficient_data,20,13,20,CI/CD,skill_ci_cd,ci_cd,1,7.69,1.37,33.31
+AI/ML Engineer,entry_level,insufficient_data,20,13,21,NoSQL,db_nosql,database,1,7.69,1.37,33.31
+AI/ML Engineer,entry_level,insufficient_data,20,13,22,C#,lang_csharp,programming_language,1,7.69,1.37,33.31
+AI/ML Engineer,entry_level,insufficient_data,20,13,23,Hadoop,fw_033,framework_library,1,7.69,1.37,33.31
+AI/ML Engineer,entry_level,insufficient_data,20,13,24,Google Cloud Platform,skill_google_cloud_platform,cloud,1,7.69,1.37,33.31
+AI/ML Engineer,entry_level,insufficient_data,20,13,25,Microservices,skill_microservices,architecture,1,7.69,1.37,33.31
+AI/ML Engineer,entry_level,insufficient_data,20,13,26,Keras,fw_031,framework_library,1,7.69,1.37,33.31
+Backend,all,sufficient,331,325,1,Docker,skill_docker,containerization,146,44.92,39.61,50.36
+Backend,all,sufficient,331,325,2,PostgreSQL,skill_postgresql,database,135,41.54,36.31,46.96
+Backend,all,sufficient,331,325,3,CI/CD,skill_ci_cd,ci_cd,119,36.62,31.56,41.98
+Backend,all,sufficient,331,325,4,Amazon Web Services,skill_amazon_web_services,cloud,116,35.69,30.68,41.04
+Backend,all,sufficient,331,325,5,SQL,db_sql,database,115,35.38,30.38,40.73
+Backend,all,sufficient,331,325,6,Kubernetes,skill_kubernetes,containerization,115,35.38,30.38,40.73
+Backend,all,sufficient,331,325,7,MySQL,skill_mysql,database,113,34.77,29.8,40.1
+Backend,all,sufficient,331,325,8,Microservices,skill_microservices,architecture,113,34.77,29.8,40.1
+Backend,all,sufficient,331,325,9,MongoDB,skill_mongodb,database,112,34.46,29.5,39.78
+Backend,all,sufficient,331,325,10,Agile,skill_agile,methodology,106,32.62,27.75,37.89
+Backend,all,sufficient,331,325,11,Python,lang_python,programming_language,105,32.31,27.46,37.57
+Backend,all,sufficient,331,325,12,Redis,skill_redis,database,101,31.08,26.29,36.31
+Backend,all,sufficient,331,325,13,Git,skill_git,version_control,100,30.77,26.0,35.99
+Backend,all,sufficient,331,325,14,NoSQL,db_nosql,database,93,28.62,23.97,33.76
+Backend,all,sufficient,331,325,15,Spring Boot,fw_014,framework_library,65,20.0,16.01,24.69
+Backend,all,sufficient,331,325,16,Scrum,skill_scrum,methodology,62,19.08,15.18,23.7
+Backend,all,sufficient,331,325,17,Google Cloud Platform,skill_google_cloud_platform,cloud,59,18.15,14.34,22.71
+Backend,all,sufficient,331,325,18,Node.js,fw_042,framework_library,58,17.85,14.07,22.38
+Backend,all,sufficient,331,325,19,JavaScript,lang_javascript,programming_language,50,15.38,11.87,19.71
+Backend,all,sufficient,331,325,20,Make,fw_089,framework_library,48,14.77,11.32,19.04
+Backend,all,sufficient,331,325,21,Microsoft Azure,skill_microsoft_azure,cloud,47,14.46,11.05,18.7
+Backend,all,sufficient,331,325,22,Linux,skill_linux,operating_system,43,13.23,9.97,17.35
+Backend,all,sufficient,331,325,23,TypeScript,lang_typescript,programming_language,39,12.0,8.9,15.98
+Backend,all,sufficient,331,325,24,Elasticsearch,skill_elasticsearch,database,37,11.38,8.37,15.3
+Backend,all,sufficient,331,325,25,PHP,lang_php,programming_language,35,10.77,7.85,14.61
+Backend,all,sufficient,331,325,26,C#,lang_csharp,programming_language,35,10.77,7.85,14.61
+Backend,all,sufficient,331,325,27,React,fw_001,framework_library,31,9.54,6.8,13.22
+Backend,all,sufficient,331,325,28,GraphQL,fw_071,framework_library,31,9.54,6.8,13.22
+Backend,all,sufficient,331,325,29,Microsoft SQL Server,skill_microsoft_sql_server,database,29,8.92,6.28,12.52
+Backend,all,sufficient,331,325,30,NestJS,fw_041,framework_library,27,8.31,5.77,11.82
+Backend,all,sufficient,331,325,31,gRPC,fw_070,framework_library,27,8.31,5.77,11.82
+Backend,all,sufficient,331,325,32,Jenkins,skill_jenkins,ci_cd,24,7.38,5.01,10.75
+Backend,all,sufficient,331,325,33,FastAPI,fw_026,framework_library,21,6.46,4.26,9.68
+Backend,all,sufficient,331,325,34,Django,fw_024,framework_library,20,6.15,4.02,9.31
+Backend,all,sufficient,331,325,35,C++,lang_cpp,programming_language,18,5.54,3.53,8.58
+Backend,all,sufficient,331,325,36,Ruby,lang_ruby,programming_language,17,5.23,3.29,8.22
+Backend,all,sufficient,331,325,37,Spring Framework,fw_013,framework_library,17,5.23,3.29,8.22
+Backend,all,sufficient,331,325,38,Jira,skill_jira,project_tool,16,4.92,3.05,7.85
+Backend,all,sufficient,331,325,39,Laravel,fw_054,framework_library,16,4.92,3.05,7.85
+Backend,all,sufficient,331,325,40,Hibernate,fw_080,framework_library,15,4.62,2.82,7.47
+Backend,all,sufficient,331,325,41,Flask,fw_025,framework_library,14,4.31,2.58,7.1
+Backend,all,sufficient,331,325,42,WebSocket,fw_075,framework_library,14,4.31,2.58,7.1
+Backend,all,sufficient,331,325,43,Angular,fw_002,framework_library,13,4.0,2.35,6.72
+Backend,all,sufficient,331,325,44,GitHub Actions,skill_github_actions,ci_cd,13,4.0,2.35,6.72
+Backend,all,sufficient,331,325,45,Swagger,fw_073,framework_library,12,3.69,2.12,6.34
+Backend,all,sufficient,331,325,46,Entity Framework,fw_022,framework_library,11,3.38,1.9,5.96
+Backend,all,sufficient,331,325,47,Rust,lang_rust,programming_language,10,3.08,1.68,5.57
+Backend,all,sufficient,331,325,48,Kotlin,lang_kotlin,programming_language,10,3.08,1.68,5.57
+Backend,all,sufficient,331,325,49,LangChain,fw_038,framework_library,9,2.77,1.46,5.18
+Backend,all,sufficient,331,325,50,Scala,lang_scala,programming_language,9,2.77,1.46,5.18
+Backend,all,sufficient,331,325,51,Postman,skill_postman,api_testing,9,2.77,1.46,5.18
+Backend,all,sufficient,331,325,52,Spring Cloud,fw_078,framework_library,9,2.77,1.46,5.18
+Backend,all,sufficient,331,325,53,Grafana,skill_grafana,observability,9,2.77,1.46,5.18
+Backend,all,sufficient,331,325,54,Prometheus,skill_prometheus,observability,9,2.77,1.46,5.18
+Backend,all,sufficient,331,325,55,GitLab CI/CD,skill_gitlab_ci_cd,ci_cd,9,2.77,1.46,5.18
+Backend,all,sufficient,331,325,56,Rails,fw_056,framework_library,9,2.77,1.46,5.18
+Backend,all,sufficient,331,325,57,Cassandra,skill_cassandra,database,9,2.77,1.46,5.18
+Backend,all,sufficient,331,325,58,Vue.js,fw_003,framework_library,8,2.46,1.25,4.78
+Backend,all,sufficient,331,325,59,Maven,fw_081,framework_library,8,2.46,1.25,4.78
+Backend,all,sufficient,331,325,60,OpenAPI,fw_072,framework_library,8,2.46,1.25,4.78
+Backend,all,sufficient,331,325,61,Confluence,skill_confluence,project_tool,8,2.46,1.25,4.78
+Backend,all,sufficient,331,325,62,Spring Data,fw_016,framework_library,8,2.46,1.25,4.78
+Backend,all,sufficient,331,325,63,Spring Security,fw_015,framework_library,8,2.46,1.25,4.78
+Backend,all,sufficient,331,325,64,Terraform,skill_terraform,infrastructure_as_code,8,2.46,1.25,4.78
+Backend,all,sufficient,331,325,65,Nginx,skill_nginx,web_server,7,2.15,1.05,4.38
+Backend,all,sufficient,331,325,66,JUnit,fw_049,framework_library,7,2.15,1.05,4.38
+Backend,all,sufficient,331,325,67,DynamoDB,skill_dynamodb,database,7,2.15,1.05,4.38
+Backend,all,sufficient,331,325,68,Datadog,skill_datadog,observability,7,2.15,1.05,4.38
+Backend,all,sufficient,331,325,69,Gradle,fw_082,framework_library,6,1.85,0.85,3.97
+Backend,all,sufficient,331,325,70,jQuery,fw_007,framework_library,6,1.85,0.85,3.97
+Backend,all,sufficient,331,325,71,Unity,fw_063,framework_library,6,1.85,0.85,3.97
+Backend,all,sufficient,331,325,72,Kanban,skill_kanban,methodology,6,1.85,0.85,3.97
+Backend,all,sufficient,331,325,73,Express.js,fw_040,framework_library,6,1.85,0.85,3.97
+Backend,all,sufficient,331,325,74,Ansible,skill_ansible,configuration_management,5,1.54,0.66,3.55
+Backend,all,sufficient,331,325,75,ASP.NET Core,fw_020,framework_library,5,1.54,0.66,3.55
+Backend,all,sufficient,331,325,76,Next.js,fw_004,framework_library,5,1.54,0.66,3.55
+Backend,all,sufficient,331,325,77,MariaDB,skill_mariadb,database,5,1.54,0.66,3.55
+Backend,all,sufficient,331,325,78,PyTorch,fw_030,framework_library,5,1.54,0.66,3.55
+Backend,all,sufficient,331,325,79,Symfony,fw_055,framework_library,5,1.54,0.66,3.55
+Backend,all,sufficient,331,325,80,BigQuery,skill_bigquery,data_platform,5,1.54,0.66,3.55
+Backend,all,sufficient,331,325,81,MyBatis,fw_079,framework_library,5,1.54,0.66,3.55
+Backend,all,sufficient,331,325,82,Gin,fw_057,framework_library,4,1.23,0.48,3.12
+Backend,all,sufficient,331,325,83,Sentry,skill_sentry,observability,4,1.23,0.48,3.12
+Backend,all,sufficient,331,325,84,Hadoop,fw_033,framework_library,4,1.23,0.48,3.12
+Backend,all,sufficient,331,325,85,Jest,fw_047,framework_library,4,1.23,0.48,3.12
+Backend,all,sufficient,331,325,86,TensorFlow,fw_029,framework_library,4,1.23,0.48,3.12
+Backend,all,sufficient,331,325,87,Apache Kafka,fw_035,framework_library,4,1.23,0.48,3.12
+Backend,all,sufficient,331,325,88,.NET Framework,fw_021,framework_library,4,1.23,0.48,3.12
+Backend,all,sufficient,331,325,89,Neo4j,skill_neo4j,database,3,0.92,0.31,2.68
+Backend,all,sufficient,331,325,90,Storybook,fw_053,framework_library,3,0.92,0.31,2.68
+Backend,all,sufficient,331,325,91,Quarkus,fw_017,framework_library,3,0.92,0.31,2.68
+Backend,all,sufficient,331,325,92,Swift,lang_swift,programming_language,3,0.92,0.31,2.68
+Backend,all,sufficient,331,325,93,Redux,fw_008,framework_library,3,0.92,0.31,2.68
+Backend,all,sufficient,331,325,94,Helm,skill_helm,containerization,3,0.92,0.31,2.68
+Backend,all,sufficient,331,325,95,React Native,fw_009,framework_library,3,0.92,0.31,2.68
+Backend,all,sufficient,331,325,96,SQLite,skill_sqlite,database,2,0.62,0.17,2.22
+Backend,all,sufficient,331,325,97,Oracle Database,skill_oracle_database,database,2,0.62,0.17,2.22
+Backend,all,sufficient,331,325,98,Jakarta EE,fw_019,framework_library,2,0.62,0.17,2.22
+Backend,all,sufficient,331,325,99,Bootstrap,fw_044,framework_library,2,0.62,0.17,2.22
+Backend,all,sufficient,331,325,100,Bash,lang_bash,programming_language,2,0.62,0.17,2.22
+Backend,all,sufficient,331,325,101,Flutter,fw_010,framework_library,2,0.62,0.17,2.22
+Backend,all,sufficient,331,325,102,Axum,fw_060,framework_library,2,0.62,0.17,2.22
+Backend,all,sufficient,331,325,103,OpenCV,fw_065,framework_library,2,0.62,0.17,2.22
+Backend,all,sufficient,331,325,104,dbt,fw_037,framework_library,2,0.62,0.17,2.22
+Backend,all,sufficient,331,325,105,Figma,skill_figma,design_tool,2,0.62,0.17,2.22
+Backend,all,sufficient,331,325,106,Amazon Redshift,skill_amazon_redshift,data_platform,2,0.62,0.17,2.22
+Backend,all,sufficient,331,325,107,Snowflake,skill_snowflake,data_platform,2,0.62,0.17,2.22
+Backend,all,sufficient,331,325,108,Micronaut,fw_018,framework_library,1,0.31,0.05,1.72
+Backend,all,sufficient,331,325,109,Playwright,fw_052,framework_library,1,0.31,0.05,1.72
+Backend,all,sufficient,331,325,110,Apache Airflow,fw_036,framework_library,1,0.31,0.05,1.72
+Backend,all,sufficient,331,325,111,LlamaIndex,fw_039,framework_library,1,0.31,0.05,1.72
+Backend,all,sufficient,331,325,112,OpenTelemetry,skill_opentelemetry,observability,1,0.31,0.05,1.72
+Backend,all,sufficient,331,325,113,Webpack,fw_045,framework_library,1,0.31,0.05,1.72
+Backend,all,sufficient,331,325,114,Objective-C,lang_objective_c,programming_language,1,0.31,0.05,1.72
+Backend,all,sufficient,331,325,115,Visual Basic .NET,lang_vbnet,programming_language,1,0.31,0.05,1.72
+Backend,all,sufficient,331,325,116,Pydantic,fw_077,framework_library,1,0.31,0.05,1.72
+Backend,all,sufficient,331,325,117,Databricks,skill_databricks,data_platform,1,0.31,0.05,1.72
+Backend,all,sufficient,331,325,118,Tailwind CSS,fw_043,framework_library,1,0.31,0.05,1.72
+Backend,all,sufficient,331,325,119,Selenium,fw_050,framework_library,1,0.31,0.05,1.72
+Backend,all,sufficient,331,325,120,Groovy,lang_groovy,programming_language,1,0.31,0.05,1.72
+Backend,all,sufficient,331,325,121,Apache Spark,fw_034,framework_library,1,0.31,0.05,1.72
+Backend,all,sufficient,331,325,122,WPF,fw_023,framework_library,1,0.31,0.05,1.72
+Backend,all,sufficient,331,325,123,Tokio,fw_059,framework_library,1,0.31,0.05,1.72
+Backend,all,sufficient,331,325,124,InfluxDB,skill_influxdb,database,1,0.31,0.05,1.72
+Backend,entry_level,insufficient_data,21,21,1,PostgreSQL,skill_postgresql,database,11,52.38,32.37,71.66
+Backend,entry_level,insufficient_data,21,21,2,Git,skill_git,version_control,9,42.86,24.47,63.45
+Backend,entry_level,insufficient_data,21,21,3,SQL,db_sql,database,9,42.86,24.47,63.45
+Backend,entry_level,insufficient_data,21,21,4,Docker,skill_docker,containerization,9,42.86,24.47,63.45
+Backend,entry_level,insufficient_data,21,21,5,MySQL,skill_mysql,database,8,38.1,20.75,59.12
+Backend,entry_level,insufficient_data,21,21,6,CI/CD,skill_ci_cd,ci_cd,8,38.1,20.75,59.12
+Backend,entry_level,insufficient_data,21,21,7,Node.js,fw_042,framework_library,7,33.33,17.19,54.63
+Backend,entry_level,insufficient_data,21,21,8,Python,lang_python,programming_language,7,33.33,17.19,54.63
+Backend,entry_level,insufficient_data,21,21,9,MongoDB,skill_mongodb,database,7,33.33,17.19,54.63
+Backend,entry_level,insufficient_data,21,21,10,Redis,skill_redis,database,7,33.33,17.19,54.63
+Backend,entry_level,insufficient_data,21,21,11,Kubernetes,skill_kubernetes,containerization,7,33.33,17.19,54.63
+Backend,entry_level,insufficient_data,21,21,12,JavaScript,lang_javascript,programming_language,5,23.81,10.63,45.09
+Backend,entry_level,insufficient_data,21,21,13,Microservices,skill_microservices,architecture,5,23.81,10.63,45.09
+Backend,entry_level,insufficient_data,21,21,14,NoSQL,db_nosql,database,4,19.05,7.67,40.0
+Backend,entry_level,insufficient_data,21,21,15,GitHub Actions,skill_github_actions,ci_cd,4,19.05,7.67,40.0
+Backend,entry_level,insufficient_data,21,21,16,Amazon Web Services,skill_amazon_web_services,cloud,4,19.05,7.67,40.0
+Backend,entry_level,insufficient_data,21,21,17,NestJS,fw_041,framework_library,3,14.29,4.98,34.64
+Backend,entry_level,insufficient_data,21,21,18,FastAPI,fw_026,framework_library,3,14.29,4.98,34.64
+Backend,entry_level,insufficient_data,21,21,19,PHP,lang_php,programming_language,3,14.29,4.98,34.64
+Backend,entry_level,insufficient_data,21,21,20,TypeScript,lang_typescript,programming_language,3,14.29,4.98,34.64
+Backend,entry_level,insufficient_data,21,21,21,Spring Boot,fw_014,framework_library,3,14.29,4.98,34.64
+Backend,entry_level,insufficient_data,21,21,22,Microsoft SQL Server,skill_microsoft_sql_server,database,3,14.29,4.98,34.64
+Backend,entry_level,insufficient_data,21,21,23,C#,lang_csharp,programming_language,3,14.29,4.98,34.64
+Backend,entry_level,insufficient_data,21,21,24,C++,lang_cpp,programming_language,2,9.52,2.65,28.91
+Backend,entry_level,insufficient_data,21,21,25,Linux,skill_linux,operating_system,2,9.52,2.65,28.91
+Backend,entry_level,insufficient_data,21,21,26,Swagger,fw_073,framework_library,2,9.52,2.65,28.91
+Backend,entry_level,insufficient_data,21,21,27,Grafana,skill_grafana,observability,2,9.52,2.65,28.91
+Backend,entry_level,insufficient_data,21,21,28,Prometheus,skill_prometheus,observability,2,9.52,2.65,28.91
+Backend,entry_level,insufficient_data,21,21,29,Google Cloud Platform,skill_google_cloud_platform,cloud,2,9.52,2.65,28.91
+Backend,entry_level,insufficient_data,21,21,30,Postman,skill_postman,api_testing,2,9.52,2.65,28.91
+Backend,entry_level,insufficient_data,21,21,31,Make,fw_089,framework_library,2,9.52,2.65,28.91
+Backend,entry_level,insufficient_data,21,21,32,gRPC,fw_070,framework_library,2,9.52,2.65,28.91
+Backend,entry_level,insufficient_data,21,21,33,React,fw_001,framework_library,2,9.52,2.65,28.91
+Backend,entry_level,insufficient_data,21,21,34,Kotlin,lang_kotlin,programming_language,2,9.52,2.65,28.91
+Backend,entry_level,insufficient_data,21,21,35,Scrum,skill_scrum,methodology,2,9.52,2.65,28.91
+Backend,entry_level,insufficient_data,21,21,36,Agile,skill_agile,methodology,2,9.52,2.65,28.91
+Backend,entry_level,insufficient_data,21,21,37,GraphQL,fw_071,framework_library,2,9.52,2.65,28.91
+Backend,entry_level,insufficient_data,21,21,38,Spring Framework,fw_013,framework_library,2,9.52,2.65,28.91
+Backend,entry_level,insufficient_data,21,21,39,Oracle Database,skill_oracle_database,database,1,4.76,0.85,22.67
+Backend,entry_level,insufficient_data,21,21,40,Hibernate,fw_080,framework_library,1,4.76,0.85,22.67
+Backend,entry_level,insufficient_data,21,21,41,Sentry,skill_sentry,observability,1,4.76,0.85,22.67
+Backend,entry_level,insufficient_data,21,21,42,GitLab CI/CD,skill_gitlab_ci_cd,ci_cd,1,4.76,0.85,22.67
+Backend,entry_level,insufficient_data,21,21,43,WebSocket,fw_075,framework_library,1,4.76,0.85,22.67
+Backend,entry_level,insufficient_data,21,21,44,OpenAPI,fw_072,framework_library,1,4.76,0.85,22.67
+Backend,entry_level,insufficient_data,21,21,45,Ruby,lang_ruby,programming_language,1,4.76,0.85,22.67
+Backend,entry_level,insufficient_data,21,21,46,Rails,fw_056,framework_library,1,4.76,0.85,22.67
+Backend,entry_level,insufficient_data,21,21,47,JUnit,fw_049,framework_library,1,4.76,0.85,22.67
+Backend,entry_level,insufficient_data,21,21,48,Spring Data,fw_016,framework_library,1,4.76,0.85,22.67
+Backend,entry_level,insufficient_data,21,21,49,Swift,lang_swift,programming_language,1,4.76,0.85,22.67
+Backend,entry_level,insufficient_data,21,21,50,Objective-C,lang_objective_c,programming_language,1,4.76,0.85,22.67
+Backend,entry_level,insufficient_data,21,21,51,Flutter,fw_010,framework_library,1,4.76,0.85,22.67
+Backend,entry_level,insufficient_data,21,21,52,Spring Security,fw_015,framework_library,1,4.76,0.85,22.67
+Backend,entry_level,insufficient_data,21,21,53,Visual Basic .NET,lang_vbnet,programming_language,1,4.76,0.85,22.67
+Backend,entry_level,insufficient_data,21,21,54,Laravel,fw_054,framework_library,1,4.76,0.85,22.67
+Backend,entry_level,insufficient_data,21,21,55,Neo4j,skill_neo4j,database,1,4.76,0.85,22.67
+Backend,entry_level,insufficient_data,21,21,56,Cassandra,skill_cassandra,database,1,4.76,0.85,22.67
+Backend,entry_level,insufficient_data,21,21,57,Scala,lang_scala,programming_language,1,4.76,0.85,22.67
+Backend,entry_level,insufficient_data,21,21,58,Jenkins,skill_jenkins,ci_cd,1,4.76,0.85,22.67
+Backend,entry_level,insufficient_data,21,21,59,Next.js,fw_004,framework_library,1,4.76,0.85,22.67
+Backend,entry_level,insufficient_data,21,21,60,DynamoDB,skill_dynamodb,database,1,4.76,0.85,22.67
+Backend,entry_level,insufficient_data,21,21,61,Datadog,skill_datadog,observability,1,4.76,0.85,22.67
+Backend,entry_level,insufficient_data,21,21,62,Elasticsearch,skill_elasticsearch,database,1,4.76,0.85,22.67
+Backend,entry_level,insufficient_data,21,21,63,Microsoft Azure,skill_microsoft_azure,cloud,1,4.76,0.85,22.67
+Backend,entry_level,insufficient_data,21,21,64,BigQuery,skill_bigquery,data_platform,1,4.76,0.85,22.67
+Backend,entry_level,insufficient_data,21,21,65,.NET Framework,fw_021,framework_library,1,4.76,0.85,22.67
+Backend,entry_level,insufficient_data,21,21,66,Entity Framework,fw_022,framework_library,1,4.76,0.85,22.67
+Backend,entry_level,insufficient_data,21,21,67,Unity,fw_063,framework_library,1,4.76,0.85,22.67
+Business Analyst,all,sufficient,137,83,1,Agile,skill_agile,methodology,38,45.78,35.49,56.45
+Business Analyst,all,sufficient,137,83,2,Jira,skill_jira,project_tool,26,31.33,22.36,41.94
+Business Analyst,all,sufficient,137,83,3,Scrum,skill_scrum,methodology,24,28.92,20.27,39.43
+Business Analyst,all,sufficient,137,83,4,SQL,db_sql,database,23,27.71,19.23,38.16
+Business Analyst,all,sufficient,137,83,5,Figma,skill_figma,design_tool,21,25.3,17.19,35.6
+Business Analyst,all,sufficient,137,83,6,Confluence,skill_confluence,project_tool,17,20.48,13.2,30.38
+Business Analyst,all,sufficient,137,83,7,Python,lang_python,programming_language,9,10.84,5.81,19.34
+Business Analyst,all,sufficient,137,83,8,PHP,lang_php,programming_language,8,9.64,4.97,17.88
+Business Analyst,all,sufficient,137,83,9,Amazon Web Services,skill_amazon_web_services,cloud,7,8.43,4.15,16.4
+Business Analyst,all,sufficient,137,83,10,Make,fw_089,framework_library,7,8.43,4.15,16.4
+Business Analyst,all,sufficient,137,83,11,Git,skill_git,version_control,5,6.02,2.6,13.34
+Business Analyst,all,sufficient,137,83,12,C#,lang_csharp,programming_language,5,6.02,2.6,13.34
+Business Analyst,all,sufficient,137,83,13,Microsoft SQL Server,skill_microsoft_sql_server,database,4,4.82,1.89,11.75
+Business Analyst,all,sufficient,137,83,14,C++,lang_cpp,programming_language,3,3.61,1.24,10.1
+Business Analyst,all,sufficient,137,83,15,JavaScript,lang_javascript,programming_language,3,3.61,1.24,10.1
+Business Analyst,all,sufficient,137,83,16,Docker,skill_docker,containerization,3,3.61,1.24,10.1
+Business Analyst,all,sufficient,137,83,17,MySQL,skill_mysql,database,3,3.61,1.24,10.1
+Business Analyst,all,sufficient,137,83,18,Ruby,lang_ruby,programming_language,2,2.41,0.66,8.37
+Business Analyst,all,sufficient,137,83,19,WPF,fw_023,framework_library,2,2.41,0.66,8.37
+Business Analyst,all,sufficient,137,83,20,TypeScript,lang_typescript,programming_language,2,2.41,0.66,8.37
+Business Analyst,all,sufficient,137,83,21,Kubernetes,skill_kubernetes,containerization,2,2.41,0.66,8.37
+Business Analyst,all,sufficient,137,83,22,Linux,skill_linux,operating_system,2,2.41,0.66,8.37
+Business Analyst,all,sufficient,137,83,23,Node.js,fw_042,framework_library,2,2.41,0.66,8.37
+Business Analyst,all,sufficient,137,83,24,Swagger,fw_073,framework_library,2,2.41,0.66,8.37
+Business Analyst,all,sufficient,137,83,25,Microsoft Azure,skill_microsoft_azure,cloud,2,2.41,0.66,8.37
+Business Analyst,all,sufficient,137,83,26,NoSQL,db_nosql,database,1,1.2,0.21,6.51
+Business Analyst,all,sufficient,137,83,27,Hibernate,fw_080,framework_library,1,1.2,0.21,6.51
+Business Analyst,all,sufficient,137,83,28,Kanban,skill_kanban,methodology,1,1.2,0.21,6.51
+Business Analyst,all,sufficient,137,83,29,Google Cloud Platform,skill_google_cloud_platform,cloud,1,1.2,0.21,6.51
+Business Analyst,all,sufficient,137,83,30,Vue.js,fw_003,framework_library,1,1.2,0.21,6.51
+Business Analyst,all,sufficient,137,83,31,Nuxt.js,fw_005,framework_library,1,1.2,0.21,6.51
+Business Analyst,all,sufficient,137,83,32,Swift,lang_swift,programming_language,1,1.2,0.21,6.51
+Business Analyst,all,sufficient,137,83,33,Objective-C,lang_objective_c,programming_language,1,1.2,0.21,6.51
+Business Analyst,all,sufficient,137,83,34,Spring Framework,fw_013,framework_library,1,1.2,0.21,6.51
+Business Analyst,all,sufficient,137,83,35,Kotlin,lang_kotlin,programming_language,1,1.2,0.21,6.51
+Business Analyst,all,sufficient,137,83,36,Dart,lang_dart,programming_language,1,1.2,0.21,6.51
+Business Analyst,all,sufficient,137,83,37,Groovy,lang_groovy,programming_language,1,1.2,0.21,6.51
+Business Analyst,all,sufficient,137,83,38,Spring Boot,fw_014,framework_library,1,1.2,0.21,6.51
+Business Analyst,all,sufficient,137,83,39,BigQuery,skill_bigquery,data_platform,1,1.2,0.21,6.51
+Business Analyst,all,sufficient,137,83,40,Bash,lang_bash,programming_language,1,1.2,0.21,6.51
+Business Analyst,all,sufficient,137,83,41,Ansible,skill_ansible,configuration_management,1,1.2,0.21,6.51
+Business Analyst,all,sufficient,137,83,42,Postman,skill_postman,api_testing,1,1.2,0.21,6.51
+Business Analyst,entry_level,insufficient_data,14,8,1,Agile,skill_agile,methodology,4,50.0,21.52,78.48
+Business Analyst,entry_level,insufficient_data,14,8,2,Scrum,skill_scrum,methodology,3,37.5,13.68,69.43
+Business Analyst,entry_level,insufficient_data,14,8,3,Figma,skill_figma,design_tool,3,37.5,13.68,69.43
+Business Analyst,entry_level,insufficient_data,14,8,4,Jira,skill_jira,project_tool,3,37.5,13.68,69.43
+Business Analyst,entry_level,insufficient_data,14,8,5,SQL,db_sql,database,3,37.5,13.68,69.43
+Business Analyst,entry_level,insufficient_data,14,8,6,Python,lang_python,programming_language,2,25.0,7.15,59.07
+Business Analyst,entry_level,insufficient_data,14,8,7,Ruby,lang_ruby,programming_language,1,12.5,2.24,47.09
+Business Analyst,entry_level,insufficient_data,14,8,8,Amazon Web Services,skill_amazon_web_services,cloud,1,12.5,2.24,47.09
+Business Analyst,entry_level,insufficient_data,14,8,9,PHP,lang_php,programming_language,1,12.5,2.24,47.09
+Business Analyst,entry_level,insufficient_data,14,8,10,Kubernetes,skill_kubernetes,containerization,1,12.5,2.24,47.09
+Business Analyst,entry_level,insufficient_data,14,8,11,Google Cloud Platform,skill_google_cloud_platform,cloud,1,12.5,2.24,47.09
+Business Analyst,entry_level,insufficient_data,14,8,12,Make,fw_089,framework_library,1,12.5,2.24,47.09
+Business Analyst,entry_level,insufficient_data,14,8,13,Docker,skill_docker,containerization,1,12.5,2.24,47.09
+Business Analyst,entry_level,insufficient_data,14,8,14,Confluence,skill_confluence,project_tool,1,12.5,2.24,47.09
+Cloud,all,insufficient_data,18,17,1,Microsoft Azure,skill_microsoft_azure,cloud,13,76.47,52.74,90.45
+Cloud,all,insufficient_data,18,17,2,Terraform,skill_terraform,infrastructure_as_code,11,64.71,41.3,82.69
+Cloud,all,insufficient_data,18,17,3,Amazon Web Services,skill_amazon_web_services,cloud,11,64.71,41.3,82.69
+Cloud,all,insufficient_data,18,17,4,CI/CD,skill_ci_cd,ci_cd,9,52.94,30.96,73.84
+Cloud,all,insufficient_data,18,17,5,Kubernetes,skill_kubernetes,containerization,7,41.18,21.61,63.99
+Cloud,all,insufficient_data,18,17,6,Python,lang_python,programming_language,7,41.18,21.61,63.99
+Cloud,all,insufficient_data,18,17,7,Bash,lang_bash,programming_language,7,41.18,21.61,63.99
+Cloud,all,insufficient_data,18,17,8,Linux,skill_linux,operating_system,6,35.29,17.31,58.7
+Cloud,all,insufficient_data,18,17,9,Docker,skill_docker,containerization,5,29.41,13.28,53.13
+Cloud,all,insufficient_data,18,17,10,PowerShell,lang_powershell,programming_language,4,23.53,9.55,47.26
+Cloud,all,insufficient_data,18,17,11,Ansible,skill_ansible,configuration_management,4,23.53,9.55,47.26
+Cloud,all,insufficient_data,18,17,12,Google Cloud Platform,skill_google_cloud_platform,cloud,3,17.65,6.19,41.03
+Cloud,all,insufficient_data,18,17,13,GitHub Actions,skill_github_actions,ci_cd,3,17.65,6.19,41.03
+Cloud,all,insufficient_data,18,17,14,Make,fw_089,framework_library,2,11.76,3.29,34.34
+Cloud,all,insufficient_data,18,17,15,GitLab CI/CD,skill_gitlab_ci_cd,ci_cd,2,11.76,3.29,34.34
+Cloud,all,insufficient_data,18,17,16,Jenkins,skill_jenkins,ci_cd,2,11.76,3.29,34.34
+Cloud,all,insufficient_data,18,17,17,SQL,db_sql,database,2,11.76,3.29,34.34
+Cloud,all,insufficient_data,18,17,18,Grafana,skill_grafana,observability,2,11.76,3.29,34.34
+Cloud,all,insufficient_data,18,17,19,Prometheus,skill_prometheus,observability,2,11.76,3.29,34.34
+Cloud,all,insufficient_data,18,17,20,Pydantic,fw_077,framework_library,1,5.88,1.05,26.98
+Cloud,all,insufficient_data,18,17,21,OpenAPI,fw_072,framework_library,1,5.88,1.05,26.98
+Cloud,all,insufficient_data,18,17,22,Swagger,fw_073,framework_library,1,5.88,1.05,26.98
+Cloud,all,insufficient_data,18,17,23,React,fw_001,framework_library,1,5.88,1.05,26.98
+Cloud,all,insufficient_data,18,17,24,FastAPI,fw_026,framework_library,1,5.88,1.05,26.98
+Cloud,all,insufficient_data,18,17,25,Redis,skill_redis,database,1,5.88,1.05,26.98
+Cloud,all,insufficient_data,18,17,26,Pytest,fw_048,framework_library,1,5.88,1.05,26.98
+Cloud,all,insufficient_data,18,17,27,LangChain,fw_038,framework_library,1,5.88,1.05,26.98
+Cloud,all,insufficient_data,18,17,28,OpenTelemetry,skill_opentelemetry,observability,1,5.88,1.05,26.98
+Cloud,all,insufficient_data,18,17,29,Microsoft SQL Server,skill_microsoft_sql_server,database,1,5.88,1.05,26.98
+Cloud,all,insufficient_data,18,17,30,PostgreSQL,skill_postgresql,database,1,5.88,1.05,26.98
+Cloud,all,insufficient_data,18,17,31,Scrum,skill_scrum,methodology,1,5.88,1.05,26.98
+Cloud,all,insufficient_data,18,17,32,Agile,skill_agile,methodology,1,5.88,1.05,26.98
+Cloud,all,insufficient_data,18,17,33,Maven,fw_081,framework_library,1,5.88,1.05,26.98
+Cloud,entry_level,insufficient_data,2,2,1,Microsoft Azure,skill_microsoft_azure,cloud,2,100.0,34.24,100.0
+Cloud,entry_level,insufficient_data,2,2,2,Make,fw_089,framework_library,2,100.0,34.24,100.0
+Cybersecurity,all,sufficient,65,42,1,Python,lang_python,programming_language,22,52.38,37.72,66.64
+Cybersecurity,all,sufficient,65,42,2,Amazon Web Services,skill_amazon_web_services,cloud,17,40.48,27.04,55.51
+Cybersecurity,all,sufficient,65,42,3,Linux,skill_linux,operating_system,15,35.71,22.99,50.83
+Cybersecurity,all,sufficient,65,42,4,Microsoft Azure,skill_microsoft_azure,cloud,11,26.19,15.3,41.07
+Cybersecurity,all,sufficient,65,42,5,Google Cloud Platform,skill_google_cloud_platform,cloud,10,23.81,13.48,38.53
+Cybersecurity,all,sufficient,65,42,6,C#,lang_csharp,programming_language,7,16.67,8.32,30.6
+Cybersecurity,all,sufficient,65,42,7,Kubernetes,skill_kubernetes,containerization,7,16.67,8.32,30.6
+Cybersecurity,all,sufficient,65,42,8,Git,skill_git,version_control,6,14.29,6.72,27.84
+Cybersecurity,all,sufficient,65,42,9,PowerShell,lang_powershell,programming_language,6,14.29,6.72,27.84
+Cybersecurity,all,sufficient,65,42,10,JavaScript,lang_javascript,programming_language,6,14.29,6.72,27.84
+Cybersecurity,all,sufficient,65,42,11,Splunk,skill_splunk,observability,5,11.9,5.19,25.0
+Cybersecurity,all,sufficient,65,42,12,Bash,lang_bash,programming_language,5,11.9,5.19,25.0
+Cybersecurity,all,sufficient,65,42,13,Agile,skill_agile,methodology,4,9.52,3.77,22.07
+Cybersecurity,all,sufficient,65,42,14,Make,fw_089,framework_library,4,9.52,3.77,22.07
+Cybersecurity,all,sufficient,65,42,15,Microservices,skill_microservices,architecture,4,9.52,3.77,22.07
+Cybersecurity,all,sufficient,65,42,16,Docker,skill_docker,containerization,4,9.52,3.77,22.07
+Cybersecurity,all,sufficient,65,42,17,CI/CD,skill_ci_cd,ci_cd,4,9.52,3.77,22.07
+Cybersecurity,all,sufficient,65,42,18,C++,lang_cpp,programming_language,4,9.52,3.77,22.07
+Cybersecurity,all,sufficient,65,42,19,Rust,lang_rust,programming_language,3,7.14,2.46,19.01
+Cybersecurity,all,sufficient,65,42,20,Jira,skill_jira,project_tool,2,4.76,1.32,15.79
+Cybersecurity,all,sufficient,65,42,21,SQL,db_sql,database,2,4.76,1.32,15.79
+Cybersecurity,all,sufficient,65,42,22,Confluence,skill_confluence,project_tool,2,4.76,1.32,15.79
+Cybersecurity,all,sufficient,65,42,23,Perl,lang_perl,programming_language,2,4.76,1.32,15.79
+Cybersecurity,all,sufficient,65,42,24,Node.js,fw_042,framework_library,2,4.76,1.32,15.79
+Cybersecurity,all,sufficient,65,42,25,TypeScript,lang_typescript,programming_language,2,4.76,1.32,15.79
+Cybersecurity,all,sufficient,65,42,26,Postman,skill_postman,api_testing,2,4.76,1.32,15.79
+Cybersecurity,all,sufficient,65,42,27,Wireshark,skill_wireshark,network_tool,2,4.76,1.32,15.79
+Cybersecurity,all,sufficient,65,42,28,NoSQL,db_nosql,database,1,2.38,0.42,12.32
+Cybersecurity,all,sufficient,65,42,29,Grafana,skill_grafana,observability,1,2.38,0.42,12.32
+Cybersecurity,all,sufficient,65,42,30,Prometheus,skill_prometheus,observability,1,2.38,0.42,12.32
+Cybersecurity,all,sufficient,65,42,31,Figma,skill_figma,design_tool,1,2.38,0.42,12.32
+Cybersecurity,all,sufficient,65,42,32,GraphQL,fw_071,framework_library,1,2.38,0.42,12.32
+Cybersecurity,all,sufficient,65,42,33,MySQL,skill_mysql,database,1,2.38,0.42,12.32
+Cybersecurity,all,sufficient,65,42,34,React,fw_001,framework_library,1,2.38,0.42,12.32
+Cybersecurity,all,sufficient,65,42,35,React Native,fw_009,framework_library,1,2.38,0.42,12.32
+Cybersecurity,all,sufficient,65,42,36,Rails,fw_056,framework_library,1,2.38,0.42,12.32
+Cybersecurity,all,sufficient,65,42,37,PostgreSQL,skill_postgresql,database,1,2.38,0.42,12.32
+Cybersecurity,all,sufficient,65,42,38,Ansible,skill_ansible,configuration_management,1,2.38,0.42,12.32
+Cybersecurity,all,sufficient,65,42,39,Android SDK,fw_011,framework_library,1,2.38,0.42,12.32
+Cybersecurity,all,sufficient,65,42,40,PHP,lang_php,programming_language,1,2.38,0.42,12.32
+Cybersecurity,all,sufficient,65,42,41,Nginx,skill_nginx,web_server,1,2.38,0.42,12.32
+Cybersecurity,all,sufficient,65,42,42,LangChain,fw_038,framework_library,1,2.38,0.42,12.32
+Cybersecurity,all,sufficient,65,42,43,Microsoft SQL Server,skill_microsoft_sql_server,database,1,2.38,0.42,12.32
+Cybersecurity,entry_level,insufficient_data,7,5,1,Google Cloud Platform,skill_google_cloud_platform,cloud,3,60.0,23.07,88.24
+Cybersecurity,entry_level,insufficient_data,7,5,2,Python,lang_python,programming_language,3,60.0,23.07,88.24
+Cybersecurity,entry_level,insufficient_data,7,5,3,Amazon Web Services,skill_amazon_web_services,cloud,3,60.0,23.07,88.24
+Cybersecurity,entry_level,insufficient_data,7,5,4,Agile,skill_agile,methodology,2,40.0,11.76,76.93
+Cybersecurity,entry_level,insufficient_data,7,5,5,C#,lang_csharp,programming_language,2,40.0,11.76,76.93
+Cybersecurity,entry_level,insufficient_data,7,5,6,Splunk,skill_splunk,observability,2,40.0,11.76,76.93
+Cybersecurity,entry_level,insufficient_data,7,5,7,Microsoft Azure,skill_microsoft_azure,cloud,2,40.0,11.76,76.93
+Cybersecurity,entry_level,insufficient_data,7,5,8,JavaScript,lang_javascript,programming_language,2,40.0,11.76,76.93
+Cybersecurity,entry_level,insufficient_data,7,5,9,Kubernetes,skill_kubernetes,containerization,1,20.0,3.62,62.45
+Cybersecurity,entry_level,insufficient_data,7,5,10,Git,skill_git,version_control,1,20.0,3.62,62.45
+Cybersecurity,entry_level,insufficient_data,7,5,11,Bash,lang_bash,programming_language,1,20.0,3.62,62.45
+Cybersecurity,entry_level,insufficient_data,7,5,12,Docker,skill_docker,containerization,1,20.0,3.62,62.45
+Cybersecurity,entry_level,insufficient_data,7,5,13,CI/CD,skill_ci_cd,ci_cd,1,20.0,3.62,62.45
+Cybersecurity,entry_level,insufficient_data,7,5,14,Android SDK,fw_011,framework_library,1,20.0,3.62,62.45
+Cybersecurity,entry_level,insufficient_data,7,5,15,SQL,db_sql,database,1,20.0,3.62,62.45
+Data Analyst/BI,all,sufficient,561,144,1,SQL,db_sql,database,126,87.5,81.11,91.94
+Data Analyst/BI,all,sufficient,561,144,2,Python,lang_python,programming_language,64,44.44,36.58,52.6
+Data Analyst/BI,all,sufficient,561,144,3,Microsoft SQL Server,skill_microsoft_sql_server,database,7,4.86,2.37,9.69
+Data Analyst/BI,all,sufficient,561,144,4,Make,fw_089,framework_library,6,4.17,1.92,8.79
+Data Analyst/BI,all,sufficient,561,144,5,NoSQL,db_nosql,database,5,3.47,1.49,7.87
+Data Analyst/BI,all,sufficient,561,144,6,Microsoft Azure,skill_microsoft_azure,cloud,5,3.47,1.49,7.87
+Data Analyst/BI,all,sufficient,561,144,7,C#,lang_csharp,programming_language,3,2.08,0.71,5.95
+Data Analyst/BI,all,sufficient,561,144,8,JavaScript,lang_javascript,programming_language,3,2.08,0.71,5.95
+Data Analyst/BI,all,sufficient,561,144,9,Pandas,fw_027,framework_library,3,2.08,0.71,5.95
+Data Analyst/BI,all,sufficient,561,144,10,Oracle Database,skill_oracle_database,database,3,2.08,0.71,5.95
+Data Analyst/BI,all,sufficient,561,144,11,Scala,lang_scala,programming_language,2,1.39,0.38,4.92
+Data Analyst/BI,all,sufficient,561,144,12,Jira,skill_jira,project_tool,2,1.39,0.38,4.92
+Data Analyst/BI,all,sufficient,561,144,13,Confluence,skill_confluence,project_tool,2,1.39,0.38,4.92
+Data Analyst/BI,all,sufficient,561,144,14,Hadoop,fw_033,framework_library,2,1.39,0.38,4.92
+Data Analyst/BI,all,sufficient,561,144,15,Amazon Web Services,skill_amazon_web_services,cloud,2,1.39,0.38,4.92
+Data Analyst/BI,all,sufficient,561,144,16,MySQL,skill_mysql,database,2,1.39,0.38,4.92
+Data Analyst/BI,all,sufficient,561,144,17,NumPy,fw_028,framework_library,2,1.39,0.38,4.92
+Data Analyst/BI,all,sufficient,561,144,18,BigQuery,skill_bigquery,data_platform,2,1.39,0.38,4.92
+Data Analyst/BI,all,sufficient,561,144,19,Snowflake,skill_snowflake,data_platform,2,1.39,0.38,4.92
+Data Analyst/BI,all,sufficient,561,144,20,MongoDB,skill_mongodb,database,1,0.69,0.12,3.83
+Data Analyst/BI,all,sufficient,561,144,21,Agile,skill_agile,methodology,1,0.69,0.12,3.83
+Data Analyst/BI,all,sufficient,561,144,22,Spring Boot,fw_014,framework_library,1,0.69,0.12,3.83
+Data Analyst/BI,all,sufficient,561,144,23,jQuery,fw_007,framework_library,1,0.69,0.12,3.83
+Data Analyst/BI,all,sufficient,561,144,24,Apache Spark,fw_034,framework_library,1,0.69,0.12,3.83
+Data Analyst/BI,all,sufficient,561,144,25,Google Cloud Platform,skill_google_cloud_platform,cloud,1,0.69,0.12,3.83
+Data Analyst/BI,all,sufficient,561,144,26,TensorFlow,fw_029,framework_library,1,0.69,0.12,3.83
+Data Analyst/BI,all,sufficient,561,144,27,Scikit-learn,fw_032,framework_library,1,0.69,0.12,3.83
+Data Analyst/BI,all,sufficient,561,144,28,Keras,fw_031,framework_library,1,0.69,0.12,3.83
+Data Analyst/BI,all,sufficient,561,144,29,PyTorch,fw_030,framework_library,1,0.69,0.12,3.83
+Data Analyst/BI,all,sufficient,561,144,30,Grafana,skill_grafana,observability,1,0.69,0.12,3.83
+Data Analyst/BI,all,sufficient,561,144,31,Datadog,skill_datadog,observability,1,0.69,0.12,3.83
+Data Analyst/BI,all,sufficient,561,144,32,CI/CD,skill_ci_cd,ci_cd,1,0.69,0.12,3.83
+Data Analyst/BI,all,sufficient,561,144,33,Apache Airflow,fw_036,framework_library,1,0.69,0.12,3.83
+Data Analyst/BI,all,sufficient,561,144,34,PostgreSQL,skill_postgresql,database,1,0.69,0.12,3.83
+Data Analyst/BI,all,sufficient,561,144,35,Figma,skill_figma,design_tool,1,0.69,0.12,3.83
+Data Analyst/BI,entry_level,insufficient_data,39,10,1,SQL,db_sql,database,9,90.0,59.58,98.21
+Data Analyst/BI,entry_level,insufficient_data,39,10,2,Python,lang_python,programming_language,4,40.0,16.82,68.73
+Data Analyst/BI,entry_level,insufficient_data,39,10,3,Make,fw_089,framework_library,2,20.0,5.67,50.98
+Data Analyst/BI,entry_level,insufficient_data,39,10,4,Scala,lang_scala,programming_language,1,10.0,1.79,40.42
+Data Analyst/BI,entry_level,insufficient_data,39,10,5,JavaScript,lang_javascript,programming_language,1,10.0,1.79,40.42
+Data Engineer,all,sufficient,626,209,1,Python,lang_python,programming_language,123,58.85,52.08,65.31
+Data Engineer,all,sufficient,626,209,2,SQL,db_sql,database,97,46.41,39.78,53.18
+Data Engineer,all,sufficient,626,209,3,Amazon Web Services,skill_amazon_web_services,cloud,39,18.66,13.96,24.49
+Data Engineer,all,sufficient,626,209,4,Scala,lang_scala,programming_language,36,17.22,12.71,22.92
+Data Engineer,all,sufficient,626,209,5,Hadoop,fw_033,framework_library,34,16.27,11.88,21.87
+Data Engineer,all,sufficient,626,209,6,Microsoft Azure,skill_microsoft_azure,cloud,33,15.79,11.47,21.34
+Data Engineer,all,sufficient,626,209,7,PostgreSQL,skill_postgresql,database,27,12.92,9.03,18.14
+Data Engineer,all,sufficient,626,209,8,NoSQL,db_nosql,database,25,11.96,8.23,17.06
+Data Engineer,all,sufficient,626,209,9,Google Cloud Platform,skill_google_cloud_platform,cloud,23,11.0,7.45,15.97
+Data Engineer,all,sufficient,626,209,10,MongoDB,skill_mongodb,database,20,9.57,6.28,14.32
+Data Engineer,all,sufficient,626,209,11,MySQL,skill_mysql,database,20,9.57,6.28,14.32
+Data Engineer,all,sufficient,626,209,12,Databricks,skill_databricks,data_platform,18,8.61,5.52,13.2
+Data Engineer,all,sufficient,626,209,13,dbt,fw_037,framework_library,18,8.61,5.52,13.2
+Data Engineer,all,sufficient,626,209,14,Elasticsearch,skill_elasticsearch,database,17,8.13,5.14,12.64
+Data Engineer,all,sufficient,626,209,15,Agile,skill_agile,methodology,15,7.18,4.4,11.5
+Data Engineer,all,sufficient,626,209,16,Microsoft SQL Server,skill_microsoft_sql_server,database,14,6.7,4.03,10.93
+Data Engineer,all,sufficient,626,209,17,Snowflake,skill_snowflake,data_platform,12,5.74,3.31,9.77
+Data Engineer,all,sufficient,626,209,18,BigQuery,skill_bigquery,data_platform,12,5.74,3.31,9.77
+Data Engineer,all,sufficient,626,209,19,Amazon Redshift,skill_amazon_redshift,data_platform,12,5.74,3.31,9.77
+Data Engineer,all,sufficient,626,209,20,CI/CD,skill_ci_cd,ci_cd,11,5.26,2.96,9.18
+Data Engineer,all,sufficient,626,209,21,Linux,skill_linux,operating_system,9,4.31,2.28,7.98
+Data Engineer,all,sufficient,626,209,22,Docker,skill_docker,containerization,8,3.83,1.95,7.37
+Data Engineer,all,sufficient,626,209,23,Kubernetes,skill_kubernetes,containerization,8,3.83,1.95,7.37
+Data Engineer,all,sufficient,626,209,24,Make,fw_089,framework_library,8,3.83,1.95,7.37
+Data Engineer,all,sufficient,626,209,25,Git,skill_git,version_control,7,3.35,1.63,6.75
+Data Engineer,all,sufficient,626,209,26,Bash,lang_bash,programming_language,7,3.35,1.63,6.75
+Data Engineer,all,sufficient,626,209,27,Apache Airflow,fw_036,framework_library,6,2.87,1.32,6.12
+Data Engineer,all,sufficient,626,209,28,Pandas,fw_027,framework_library,5,2.39,1.03,5.48
+Data Engineer,all,sufficient,626,209,29,Cassandra,skill_cassandra,database,5,2.39,1.03,5.48
+Data Engineer,all,sufficient,626,209,30,Microservices,skill_microservices,architecture,5,2.39,1.03,5.48
+Data Engineer,all,sufficient,626,209,31,Terraform,skill_terraform,infrastructure_as_code,5,2.39,1.03,5.48
+Data Engineer,all,sufficient,626,209,32,Apache Spark,fw_034,framework_library,4,1.91,0.75,4.82
+Data Engineer,all,sufficient,626,209,33,Redis,skill_redis,database,4,1.91,0.75,4.82
+Data Engineer,all,sufficient,626,209,34,C#,lang_csharp,programming_language,4,1.91,0.75,4.82
+Data Engineer,all,sufficient,626,209,35,Grafana,skill_grafana,observability,4,1.91,0.75,4.82
+Data Engineer,all,sufficient,626,209,36,Jira,skill_jira,project_tool,4,1.91,0.75,4.82
+Data Engineer,all,sufficient,626,209,37,Oracle Database,skill_oracle_database,database,3,1.44,0.49,4.13
+Data Engineer,all,sufficient,626,209,38,Apache Beam,fw_069,framework_library,3,1.44,0.49,4.13
+Data Engineer,all,sufficient,626,209,39,TensorFlow,fw_029,framework_library,3,1.44,0.49,4.13
+Data Engineer,all,sufficient,626,209,40,Confluence,skill_confluence,project_tool,3,1.44,0.49,4.13
+Data Engineer,all,sufficient,626,209,41,Prometheus,skill_prometheus,observability,3,1.44,0.49,4.13
+Data Engineer,all,sufficient,626,209,42,Apache Kafka,fw_035,framework_library,2,0.96,0.26,3.42
+Data Engineer,all,sufficient,626,209,43,NumPy,fw_028,framework_library,2,0.96,0.26,3.42
+Data Engineer,all,sufficient,626,209,44,Keras,fw_031,framework_library,2,0.96,0.26,3.42
+Data Engineer,all,sufficient,626,209,45,PyTorch,fw_030,framework_library,2,0.96,0.26,3.42
+Data Engineer,all,sufficient,626,209,46,GraphQL,fw_071,framework_library,2,0.96,0.26,3.42
+Data Engineer,all,sufficient,626,209,47,Sentry,skill_sentry,observability,2,0.96,0.26,3.42
+Data Engineer,all,sufficient,626,209,48,C++,lang_cpp,programming_language,2,0.96,0.26,3.42
+Data Engineer,all,sufficient,626,209,49,Rust,lang_rust,programming_language,2,0.96,0.26,3.42
+Data Engineer,all,sufficient,626,209,50,Kotlin,lang_kotlin,programming_language,2,0.96,0.26,3.42
+Data Engineer,all,sufficient,626,209,51,Scrum,skill_scrum,methodology,2,0.96,0.26,3.42
+Data Engineer,all,sufficient,626,209,52,Apache Flink,fw_068,framework_library,1,0.48,0.08,2.66
+Data Engineer,all,sufficient,626,209,53,Splunk,skill_splunk,observability,1,0.48,0.08,2.66
+Data Engineer,all,sufficient,626,209,54,Visual Basic .NET,lang_vbnet,programming_language,1,0.48,0.08,2.66
+Data Engineer,all,sufficient,626,209,55,GitHub Actions,skill_github_actions,ci_cd,1,0.48,0.08,2.66
+Data Engineer,all,sufficient,626,209,56,Jenkins,skill_jenkins,ci_cd,1,0.48,0.08,2.66
+Data Engineer,all,sufficient,626,209,57,Ansible,skill_ansible,configuration_management,1,0.48,0.08,2.66
+Data Engineer,all,sufficient,626,209,58,SQL optimization,skill_sql_optimization,database,1,0.48,0.08,2.66
+Data Engineer,all,sufficient,626,209,59,PHP,lang_php,programming_language,1,0.48,0.08,2.66
+Data Engineer,all,sufficient,626,209,60,Scikit-learn,fw_032,framework_library,1,0.48,0.08,2.66
+Data Engineer,all,sufficient,626,209,61,JavaScript,lang_javascript,programming_language,1,0.48,0.08,2.66
+Data Engineer,all,sufficient,626,209,62,TypeScript,lang_typescript,programming_language,1,0.48,0.08,2.66
+Data Engineer,all,sufficient,626,209,63,Yarn,fw_085,framework_library,1,0.48,0.08,2.66
+Data Engineer,all,sufficient,626,209,64,Neo4j,skill_neo4j,database,1,0.48,0.08,2.66
+Data Engineer,all,sufficient,626,209,65,Kanban,skill_kanban,methodology,1,0.48,0.08,2.66
+Data Engineer,all,sufficient,626,209,66,InfluxDB,skill_influxdb,database,1,0.48,0.08,2.66
+Data Engineer,all,sufficient,626,209,67,FastAPI,fw_026,framework_library,1,0.48,0.08,2.66
+Data Engineer,all,sufficient,626,209,68,Flask,fw_025,framework_library,1,0.48,0.08,2.66
+Data Engineer,all,sufficient,626,209,69,Django,fw_024,framework_library,1,0.48,0.08,2.66
+Data Engineer,all,sufficient,626,209,70,PowerShell,lang_powershell,programming_language,1,0.48,0.08,2.66
+Data Engineer,all,sufficient,626,209,71,Pytest,fw_048,framework_library,1,0.48,0.08,2.66
+Data Engineer,entry_level,insufficient_data,28,16,1,Python,lang_python,programming_language,13,81.25,56.99,93.41
+Data Engineer,entry_level,insufficient_data,28,16,2,SQL,db_sql,database,9,56.25,33.18,76.9
+Data Engineer,entry_level,insufficient_data,28,16,3,Amazon Web Services,skill_amazon_web_services,cloud,4,25.0,10.18,49.5
+Data Engineer,entry_level,insufficient_data,28,16,4,Scala,lang_scala,programming_language,3,18.75,6.59,43.01
+Data Engineer,entry_level,insufficient_data,28,16,5,Linux,skill_linux,operating_system,2,12.5,3.5,36.02
+Data Engineer,entry_level,insufficient_data,28,16,6,Microsoft SQL Server,skill_microsoft_sql_server,database,2,12.5,3.5,36.02
+Data Engineer,entry_level,insufficient_data,28,16,7,Microsoft Azure,skill_microsoft_azure,cloud,2,12.5,3.5,36.02
+Data Engineer,entry_level,insufficient_data,28,16,8,PostgreSQL,skill_postgresql,database,2,12.5,3.5,36.02
+Data Engineer,entry_level,insufficient_data,28,16,9,Terraform,skill_terraform,infrastructure_as_code,2,12.5,3.5,36.02
+Data Engineer,entry_level,insufficient_data,28,16,10,Make,fw_089,framework_library,2,12.5,3.5,36.02
+Data Engineer,entry_level,insufficient_data,28,16,11,Bash,lang_bash,programming_language,1,6.25,1.11,28.33
+Data Engineer,entry_level,insufficient_data,28,16,12,C#,lang_csharp,programming_language,1,6.25,1.11,28.33
+Data Engineer,entry_level,insufficient_data,28,16,13,Grafana,skill_grafana,observability,1,6.25,1.11,28.33
+Data Engineer,entry_level,insufficient_data,28,16,14,Google Cloud Platform,skill_google_cloud_platform,cloud,1,6.25,1.11,28.33
+Data Engineer,entry_level,insufficient_data,28,16,15,Jira,skill_jira,project_tool,1,6.25,1.11,28.33
+Data Engineer,entry_level,insufficient_data,28,16,16,MySQL,skill_mysql,database,1,6.25,1.11,28.33
+Data Engineer,entry_level,insufficient_data,28,16,17,Agile,skill_agile,methodology,1,6.25,1.11,28.33
+Data Engineer,entry_level,insufficient_data,28,16,18,dbt,fw_037,framework_library,1,6.25,1.11,28.33
+Data Engineer,entry_level,insufficient_data,28,16,19,Confluence,skill_confluence,project_tool,1,6.25,1.11,28.33
+Data Engineer,entry_level,insufficient_data,28,16,20,NoSQL,db_nosql,database,1,6.25,1.11,28.33
+Data Scientist,all,sufficient,184,37,1,Python,lang_python,programming_language,34,91.89,78.7,97.2
+Data Scientist,all,sufficient,184,37,2,SQL,db_sql,database,14,37.84,24.06,53.9
+Data Scientist,all,sufficient,184,37,3,PyTorch,fw_030,framework_library,9,24.32,13.36,40.12
+Data Scientist,all,sufficient,184,37,4,TensorFlow,fw_029,framework_library,9,24.32,13.36,40.12
+Data Scientist,all,sufficient,184,37,5,Scala,lang_scala,programming_language,6,16.22,7.65,31.14
+Data Scientist,all,sufficient,184,37,6,Keras,fw_031,framework_library,5,13.51,5.91,27.98
+Data Scientist,all,sufficient,184,37,7,C++,lang_cpp,programming_language,3,8.11,2.8,21.3
+Data Scientist,all,sufficient,184,37,8,Scikit-learn,fw_032,framework_library,2,5.41,1.5,17.7
+Data Scientist,all,sufficient,184,37,9,Google Cloud Platform,skill_google_cloud_platform,cloud,2,5.41,1.5,17.7
+Data Scientist,all,sufficient,184,37,10,Pandas,fw_027,framework_library,2,5.41,1.5,17.7
+Data Scientist,all,sufficient,184,37,11,Hadoop,fw_033,framework_library,2,5.41,1.5,17.7
+Data Scientist,all,sufficient,184,37,12,Amazon Web Services,skill_amazon_web_services,cloud,1,2.7,0.48,13.82
+Data Scientist,all,sufficient,184,37,13,Microsoft Azure,skill_microsoft_azure,cloud,1,2.7,0.48,13.82
+Data Scientist,all,sufficient,184,37,14,NumPy,fw_028,framework_library,1,2.7,0.48,13.82
+Data Scientist,all,sufficient,184,37,15,OpenCV,fw_065,framework_library,1,2.7,0.48,13.82
+Data Scientist,all,sufficient,184,37,16,PostgreSQL,skill_postgresql,database,1,2.7,0.48,13.82
+Data Scientist,all,sufficient,184,37,17,Agile,skill_agile,methodology,1,2.7,0.48,13.82
+Data Scientist,entry_level,insufficient_data,8,1,1,TensorFlow,fw_029,framework_library,1,100.0,20.65,100.0
+Data Scientist,entry_level,insufficient_data,8,1,2,Python,lang_python,programming_language,1,100.0,20.65,100.0
+Data Scientist,entry_level,insufficient_data,8,1,3,PyTorch,fw_030,framework_library,1,100.0,20.65,100.0
+DevOps/SRE,all,sufficient,82,82,1,CI/CD,skill_ci_cd,ci_cd,71,86.59,77.55,92.34
+DevOps/SRE,all,sufficient,82,82,2,Docker,skill_docker,containerization,56,68.29,57.6,77.35
+DevOps/SRE,all,sufficient,82,82,3,Kubernetes,skill_kubernetes,containerization,51,62.2,51.38,71.92
+DevOps/SRE,all,sufficient,82,82,4,Amazon Web Services,skill_amazon_web_services,cloud,50,60.98,50.15,70.82
+DevOps/SRE,all,sufficient,82,82,5,Linux,skill_linux,operating_system,48,58.54,47.73,68.58
+DevOps/SRE,all,sufficient,82,82,6,Python,lang_python,programming_language,44,53.66,42.94,64.05
+DevOps/SRE,all,sufficient,82,82,7,Terraform,skill_terraform,infrastructure_as_code,43,52.44,41.76,62.9
+DevOps/SRE,all,sufficient,82,82,8,Bash,lang_bash,programming_language,39,47.56,37.1,58.24
+DevOps/SRE,all,sufficient,82,82,9,Grafana,skill_grafana,observability,37,45.12,34.81,55.87
+DevOps/SRE,all,sufficient,82,82,10,Ansible,skill_ansible,configuration_management,36,43.9,33.67,54.68
+DevOps/SRE,all,sufficient,82,82,11,Prometheus,skill_prometheus,observability,34,41.46,31.42,52.27
+DevOps/SRE,all,sufficient,82,82,12,Jenkins,skill_jenkins,ci_cd,34,41.46,31.42,52.27
+DevOps/SRE,all,sufficient,82,82,13,Microsoft Azure,skill_microsoft_azure,cloud,29,35.37,25.89,46.16
+DevOps/SRE,all,sufficient,82,82,14,GitLab CI/CD,skill_gitlab_ci_cd,ci_cd,27,32.93,23.72,43.66
+DevOps/SRE,all,sufficient,82,82,15,Google Cloud Platform,skill_google_cloud_platform,cloud,27,32.93,23.72,43.66
+DevOps/SRE,all,sufficient,82,82,16,Agile,skill_agile,methodology,21,25.61,17.4,36.0
+DevOps/SRE,all,sufficient,82,82,17,Git,skill_git,version_control,19,23.17,15.37,33.38
+DevOps/SRE,all,sufficient,82,82,18,PostgreSQL,skill_postgresql,database,17,20.73,13.37,30.72
+DevOps/SRE,all,sufficient,82,82,19,Microservices,skill_microservices,architecture,16,19.51,12.38,29.37
+DevOps/SRE,all,sufficient,82,82,20,Helm,skill_helm,containerization,15,18.29,11.41,28.01
+DevOps/SRE,all,sufficient,82,82,21,GitHub Actions,skill_github_actions,ci_cd,15,18.29,11.41,28.01
+DevOps/SRE,all,sufficient,82,82,22,MongoDB,skill_mongodb,database,12,14.63,8.57,23.86
+DevOps/SRE,all,sufficient,82,82,23,PowerShell,lang_powershell,programming_language,12,14.63,8.57,23.86
+DevOps/SRE,all,sufficient,82,82,24,Nginx,skill_nginx,web_server,10,12.2,6.76,21.01
+DevOps/SRE,all,sufficient,82,82,25,Make,fw_089,framework_library,10,12.2,6.76,21.01
+DevOps/SRE,all,sufficient,82,82,26,MySQL,skill_mysql,database,9,10.98,5.88,19.56
+DevOps/SRE,all,sufficient,82,82,27,Redis,skill_redis,database,8,9.76,5.03,18.09
+DevOps/SRE,all,sufficient,82,82,28,Scrum,skill_scrum,methodology,8,9.76,5.03,18.09
+DevOps/SRE,all,sufficient,82,82,29,SQL,db_sql,database,7,8.54,4.2,16.59
+DevOps/SRE,all,sufficient,82,82,30,Elasticsearch,skill_elasticsearch,database,7,8.54,4.2,16.59
+DevOps/SRE,all,sufficient,82,82,31,Microsoft SQL Server,skill_microsoft_sql_server,database,5,6.1,2.63,13.49
+DevOps/SRE,all,sufficient,82,82,32,JavaScript,lang_javascript,programming_language,4,4.88,1.91,11.88
+DevOps/SRE,all,sufficient,82,82,33,npm,fw_083,framework_library,4,4.88,1.91,11.88
+DevOps/SRE,all,sufficient,82,82,34,Datadog,skill_datadog,observability,4,4.88,1.91,11.88
+DevOps/SRE,all,sufficient,82,82,35,OpenTelemetry,skill_opentelemetry,observability,3,3.66,1.25,10.21
+DevOps/SRE,all,sufficient,82,82,36,Maven,fw_081,framework_library,3,3.66,1.25,10.21
+DevOps/SRE,all,sufficient,82,82,37,TypeScript,lang_typescript,programming_language,3,3.66,1.25,10.21
+DevOps/SRE,all,sufficient,82,82,38,Argo CD,skill_argo_cd,ci_cd,3,3.66,1.25,10.21
+DevOps/SRE,all,sufficient,82,82,39,Node.js,fw_042,framework_library,2,2.44,0.67,8.46
+DevOps/SRE,all,sufficient,82,82,40,Splunk,skill_splunk,observability,2,2.44,0.67,8.46
+DevOps/SRE,all,sufficient,82,82,41,Sentry,skill_sentry,observability,2,2.44,0.67,8.46
+DevOps/SRE,all,sufficient,82,82,42,Apache Kafka,fw_035,framework_library,2,2.44,0.67,8.46
+DevOps/SRE,all,sufficient,82,82,43,gRPC,fw_070,framework_library,2,2.44,0.67,8.46
+DevOps/SRE,all,sufficient,82,82,44,NoSQL,db_nosql,database,1,1.22,0.22,6.59
+DevOps/SRE,all,sufficient,82,82,45,LangChain,fw_038,framework_library,1,1.22,0.22,6.59
+DevOps/SRE,all,sufficient,82,82,46,C#,lang_csharp,programming_language,1,1.22,0.22,6.59
+DevOps/SRE,all,sufficient,82,82,47,Entity Framework,fw_022,framework_library,1,1.22,0.22,6.59
+DevOps/SRE,all,sufficient,82,82,48,React,fw_001,framework_library,1,1.22,0.22,6.59
+DevOps/SRE,all,sufficient,82,82,49,Rust,lang_rust,programming_language,1,1.22,0.22,6.59
+DevOps/SRE,all,sufficient,82,82,50,Hadoop,fw_033,framework_library,1,1.22,0.22,6.59
+DevOps/SRE,all,sufficient,82,82,51,Gradle,fw_082,framework_library,1,1.22,0.22,6.59
+DevOps/SRE,all,sufficient,82,82,52,Webpack,fw_045,framework_library,1,1.22,0.22,6.59
+DevOps/SRE,all,sufficient,82,82,53,Kanban,skill_kanban,methodology,1,1.22,0.22,6.59
+DevOps/SRE,all,sufficient,82,82,54,Groovy,lang_groovy,programming_language,1,1.22,0.22,6.59
+DevOps/SRE,all,sufficient,82,82,55,Ruby,lang_ruby,programming_language,1,1.22,0.22,6.59
+DevOps/SRE,all,sufficient,82,82,56,Jira,skill_jira,project_tool,1,1.22,0.22,6.59
+DevOps/SRE,all,sufficient,82,82,57,DynamoDB,skill_dynamodb,database,1,1.22,0.22,6.59
+DevOps/SRE,all,sufficient,82,82,58,Oracle Database,skill_oracle_database,database,1,1.22,0.22,6.59
+DevOps/SRE,all,sufficient,82,82,59,Yarn,fw_085,framework_library,1,1.22,0.22,6.59
+DevOps/SRE,all,sufficient,82,82,60,C++,lang_cpp,programming_language,1,1.22,0.22,6.59
+DevOps/SRE,all,sufficient,82,82,61,CMake,fw_088,framework_library,1,1.22,0.22,6.59
+DevOps/SRE,all,sufficient,82,82,62,Kotlin,lang_kotlin,programming_language,1,1.22,0.22,6.59
+DevOps/SRE,all,sufficient,82,82,63,Playwright,fw_052,framework_library,1,1.22,0.22,6.59
+DevOps/SRE,all,sufficient,82,82,64,MariaDB,skill_mariadb,database,1,1.22,0.22,6.59
+DevOps/SRE,all,sufficient,82,82,65,PHP,lang_php,programming_language,1,1.22,0.22,6.59
+DevOps/SRE,all,sufficient,82,82,66,BigQuery,skill_bigquery,data_platform,1,1.22,0.22,6.59
+DevOps/SRE,all,sufficient,82,82,67,Next.js,fw_004,framework_library,1,1.22,0.22,6.59
+DevOps/SRE,entry_level,insufficient_data,7,7,1,Linux,skill_linux,operating_system,7,100.0,64.57,100.0
+DevOps/SRE,entry_level,insufficient_data,7,7,2,CI/CD,skill_ci_cd,ci_cd,7,100.0,64.57,100.0
+DevOps/SRE,entry_level,insufficient_data,7,7,3,Kubernetes,skill_kubernetes,containerization,4,57.14,25.05,84.18
+DevOps/SRE,entry_level,insufficient_data,7,7,4,Docker,skill_docker,containerization,4,57.14,25.05,84.18
+DevOps/SRE,entry_level,insufficient_data,7,7,5,Agile,skill_agile,methodology,3,42.86,15.82,74.95
+DevOps/SRE,entry_level,insufficient_data,7,7,6,Make,fw_089,framework_library,3,42.86,15.82,74.95
+DevOps/SRE,entry_level,insufficient_data,7,7,7,Python,lang_python,programming_language,2,28.57,8.22,64.11
+DevOps/SRE,entry_level,insufficient_data,7,7,8,Amazon Web Services,skill_amazon_web_services,cloud,2,28.57,8.22,64.11
+DevOps/SRE,entry_level,insufficient_data,7,7,9,Bash,lang_bash,programming_language,2,28.57,8.22,64.11
+DevOps/SRE,entry_level,insufficient_data,7,7,10,Ansible,skill_ansible,configuration_management,2,28.57,8.22,64.11
+DevOps/SRE,entry_level,insufficient_data,7,7,11,Terraform,skill_terraform,infrastructure_as_code,1,14.29,2.57,51.31
+DevOps/SRE,entry_level,insufficient_data,7,7,12,Rust,lang_rust,programming_language,1,14.29,2.57,51.31
+DevOps/SRE,entry_level,insufficient_data,7,7,13,Node.js,fw_042,framework_library,1,14.29,2.57,51.31
+DevOps/SRE,entry_level,insufficient_data,7,7,14,Helm,skill_helm,containerization,1,14.29,2.57,51.31
+DevOps/SRE,entry_level,insufficient_data,7,7,15,Groovy,lang_groovy,programming_language,1,14.29,2.57,51.31
+DevOps/SRE,entry_level,insufficient_data,7,7,16,Ruby,lang_ruby,programming_language,1,14.29,2.57,51.31
+DevOps/SRE,entry_level,insufficient_data,7,7,17,Jenkins,skill_jenkins,ci_cd,1,14.29,2.57,51.31
+DevOps/SRE,entry_level,insufficient_data,7,7,18,Elasticsearch,skill_elasticsearch,database,1,14.29,2.57,51.31
+DevOps/SRE,entry_level,insufficient_data,7,7,19,Google Cloud Platform,skill_google_cloud_platform,cloud,1,14.29,2.57,51.31
+DevOps/SRE,entry_level,insufficient_data,7,7,20,Microservices,skill_microservices,architecture,1,14.29,2.57,51.31
+DevOps/SRE,entry_level,insufficient_data,7,7,21,Redis,skill_redis,database,1,14.29,2.57,51.31
+DevOps/SRE,entry_level,insufficient_data,7,7,22,Microsoft SQL Server,skill_microsoft_sql_server,database,1,14.29,2.57,51.31
+DevOps/SRE,entry_level,insufficient_data,7,7,23,PowerShell,lang_powershell,programming_language,1,14.29,2.57,51.31
+DevOps/SRE,entry_level,insufficient_data,7,7,24,Nginx,skill_nginx,web_server,1,14.29,2.57,51.31
+ERP/SAP,all,insufficient_data,5,3,1,Python,lang_python,programming_language,3,100.0,43.85,100.0
+ERP/SAP,all,insufficient_data,5,3,2,SQL,db_sql,database,2,66.67,20.77,93.85
+ERP/SAP,all,insufficient_data,5,3,3,PostgreSQL,skill_postgresql,database,2,66.67,20.77,93.85
+ERP/SAP,all,insufficient_data,5,3,4,PHP,lang_php,programming_language,1,33.33,6.15,79.23
+ERP/SAP,all,insufficient_data,5,3,5,C#,lang_csharp,programming_language,1,33.33,6.15,79.23
+ERP/SAP,all,insufficient_data,5,3,6,Linux,skill_linux,operating_system,1,33.33,6.15,79.23
+ERP/SAP,all,insufficient_data,5,3,7,Git,skill_git,version_control,1,33.33,6.15,79.23
+ERP/SAP,all,insufficient_data,5,3,8,JavaScript,lang_javascript,programming_language,1,33.33,6.15,79.23
+ERP/SAP,all,insufficient_data,5,3,9,Docker,skill_docker,containerization,1,33.33,6.15,79.23
+ERP/SAP,all,insufficient_data,5,3,10,CI/CD,skill_ci_cd,ci_cd,1,33.33,6.15,79.23
+Embedded,all,sufficient,77,67,1,C++,lang_cpp,programming_language,52,77.61,66.29,85.94
+Embedded,all,sufficient,77,67,2,Linux,skill_linux,operating_system,39,58.21,46.27,69.26
+Embedded,all,sufficient,77,67,3,Python,lang_python,programming_language,24,35.82,25.4,47.78
+Embedded,all,sufficient,77,67,4,Git,skill_git,version_control,17,25.37,16.49,36.93
+Embedded,all,sufficient,77,67,5,Agile,skill_agile,methodology,16,23.88,15.27,35.33
+Embedded,all,sufficient,77,67,6,CI/CD,skill_ci_cd,ci_cd,16,23.88,15.27,35.33
+Embedded,all,sufficient,77,67,7,Make,fw_089,framework_library,13,19.4,11.71,30.42
+Embedded,all,sufficient,77,67,8,Jenkins,skill_jenkins,ci_cd,7,10.45,5.15,20.03
+Embedded,all,sufficient,77,67,9,CMake,fw_088,framework_library,7,10.45,5.15,20.03
+Embedded,all,sufficient,77,67,10,Bash,lang_bash,programming_language,6,8.96,4.17,18.19
+Embedded,all,sufficient,77,67,11,Scrum,skill_scrum,methodology,6,8.96,4.17,18.19
+Embedded,all,sufficient,77,67,12,Jira,skill_jira,project_tool,5,7.46,3.23,16.31
+Embedded,all,sufficient,77,67,13,Perl,lang_perl,programming_language,5,7.46,3.23,16.31
+Embedded,all,sufficient,77,67,14,Kotlin,lang_kotlin,programming_language,3,4.48,1.53,12.36
+Embedded,all,sufficient,77,67,15,Wireshark,skill_wireshark,network_tool,2,2.99,0.82,10.25
+Embedded,all,sufficient,77,67,16,C#,lang_csharp,programming_language,2,2.99,0.82,10.25
+Embedded,all,sufficient,77,67,17,Kanban,skill_kanban,methodology,1,1.49,0.26,7.98
+Embedded,all,sufficient,77,67,18,Amazon Web Services,skill_amazon_web_services,cloud,1,1.49,0.26,7.98
+Embedded,all,sufficient,77,67,19,Android SDK,fw_011,framework_library,1,1.49,0.26,7.98
+Embedded,all,sufficient,77,67,20,OpenCV,fw_065,framework_library,1,1.49,0.26,7.98
+Embedded,all,sufficient,77,67,21,gRPC,fw_070,framework_library,1,1.49,0.26,7.98
+Embedded,all,sufficient,77,67,22,Tokio,fw_059,framework_library,1,1.49,0.26,7.98
+Embedded,all,sufficient,77,67,23,Rust,lang_rust,programming_language,1,1.49,0.26,7.98
+Embedded,all,sufficient,77,67,24,Docker,skill_docker,containerization,1,1.49,0.26,7.98
+Embedded,all,sufficient,77,67,25,Next.js,fw_004,framework_library,1,1.49,0.26,7.98
+Embedded,all,sufficient,77,67,26,React,fw_001,framework_library,1,1.49,0.26,7.98
+Embedded,all,sufficient,77,67,27,JavaScript,lang_javascript,programming_language,1,1.49,0.26,7.98
+Embedded,all,sufficient,77,67,28,TypeScript,lang_typescript,programming_language,1,1.49,0.26,7.98
+Embedded,all,sufficient,77,67,29,Pytest,fw_048,framework_library,1,1.49,0.26,7.98
+Embedded,all,sufficient,77,67,30,Confluence,skill_confluence,project_tool,1,1.49,0.26,7.98
+Embedded,all,sufficient,77,67,31,Unity,fw_063,framework_library,1,1.49,0.26,7.98
+Embedded,entry_level,insufficient_data,8,8,1,C++,lang_cpp,programming_language,8,100.0,67.56,100.0
+Embedded,entry_level,insufficient_data,8,8,2,Python,lang_python,programming_language,5,62.5,30.57,86.32
+Embedded,entry_level,insufficient_data,8,8,3,Linux,skill_linux,operating_system,4,50.0,21.52,78.48
+Embedded,entry_level,insufficient_data,8,8,4,Perl,lang_perl,programming_language,3,37.5,13.68,69.43
+Embedded,entry_level,insufficient_data,8,8,5,Wireshark,skill_wireshark,network_tool,2,25.0,7.15,59.07
+Embedded,entry_level,insufficient_data,8,8,6,Bash,lang_bash,programming_language,2,25.0,7.15,59.07
+Embedded,entry_level,insufficient_data,8,8,7,Make,fw_089,framework_library,1,12.5,2.24,47.09
+Frontend,all,sufficient,218,213,1,JavaScript,lang_javascript,programming_language,148,69.48,63.0,75.28
+Frontend,all,sufficient,218,213,2,React,fw_001,framework_library,116,54.46,47.75,61.01
+Frontend,all,sufficient,218,213,3,TypeScript,lang_typescript,programming_language,115,53.99,47.29,60.55
+Frontend,all,sufficient,218,213,4,Git,skill_git,version_control,93,43.66,37.17,50.38
+Frontend,all,sufficient,218,213,5,Agile,skill_agile,methodology,64,30.05,24.29,36.51
+Frontend,all,sufficient,218,213,6,Redux,fw_008,framework_library,61,28.64,22.99,35.05
+Frontend,all,sufficient,218,213,7,CI/CD,skill_ci_cd,ci_cd,60,28.17,22.56,34.56
+Frontend,all,sufficient,218,213,8,Webpack,fw_045,framework_library,41,19.25,14.52,25.07
+Frontend,all,sufficient,218,213,9,Jest,fw_047,framework_library,40,18.78,14.1,24.56
+Frontend,all,sufficient,218,213,10,Scrum,skill_scrum,methodology,37,17.37,12.87,23.02
+Frontend,all,sufficient,218,213,11,Amazon Web Services,skill_amazon_web_services,cloud,37,17.37,12.87,23.02
+Frontend,all,sufficient,218,213,12,Angular,fw_002,framework_library,37,17.37,12.87,23.02
+Frontend,all,sufficient,218,213,13,Make,fw_089,framework_library,35,16.43,12.06,21.99
+Frontend,all,sufficient,218,213,14,Next.js,fw_004,framework_library,34,15.96,11.65,21.48
+Frontend,all,sufficient,218,213,15,Node.js,fw_042,framework_library,29,13.62,9.65,18.87
+Frontend,all,sufficient,218,213,16,Jira,skill_jira,project_tool,26,12.21,8.47,17.28
+Frontend,all,sufficient,218,213,17,Bootstrap,fw_044,framework_library,26,12.21,8.47,17.28
+Frontend,all,sufficient,218,213,18,Vue.js,fw_003,framework_library,26,12.21,8.47,17.28
+Frontend,all,sufficient,218,213,19,GraphQL,fw_071,framework_library,25,11.74,8.08,16.75
+Frontend,all,sufficient,218,213,20,Figma,skill_figma,design_tool,23,10.8,7.3,15.68
+Frontend,all,sufficient,218,213,21,Vite,fw_046,framework_library,20,9.39,6.16,14.06
+Frontend,all,sufficient,218,213,22,Docker,skill_docker,containerization,20,9.39,6.16,14.06
+Frontend,all,sufficient,218,213,23,Tailwind CSS,fw_043,framework_library,16,7.51,4.68,11.85
+Frontend,all,sufficient,218,213,24,PostgreSQL,skill_postgresql,database,15,7.04,4.31,11.29
+Frontend,all,sufficient,218,213,25,SQL,db_sql,database,14,6.57,3.96,10.73
+Frontend,all,sufficient,218,213,26,jQuery,fw_007,framework_library,14,6.57,3.96,10.73
+Frontend,all,sufficient,218,213,27,React Native,fw_009,framework_library,13,6.1,3.6,10.16
+Frontend,all,sufficient,218,213,28,MySQL,skill_mysql,database,13,6.1,3.6,10.16
+Frontend,all,sufficient,218,213,29,WebSocket,fw_075,framework_library,13,6.1,3.6,10.16
+Frontend,all,sufficient,218,213,30,Kubernetes,skill_kubernetes,containerization,13,6.1,3.6,10.16
+Frontend,all,sufficient,218,213,31,npm,fw_083,framework_library,12,5.63,3.25,9.59
+Frontend,all,sufficient,218,213,32,Microservices,skill_microservices,architecture,12,5.63,3.25,9.59
+Frontend,all,sufficient,218,213,33,Python,lang_python,programming_language,12,5.63,3.25,9.59
+Frontend,all,sufficient,218,213,34,Microsoft Azure,skill_microsoft_azure,cloud,11,5.16,2.91,9.01
+Frontend,all,sufficient,218,213,35,PHP,lang_php,programming_language,11,5.16,2.91,9.01
+Frontend,all,sufficient,218,213,36,Confluence,skill_confluence,project_tool,10,4.69,2.57,8.43
+Frontend,all,sufficient,218,213,37,GitHub Actions,skill_github_actions,ci_cd,9,4.23,2.24,7.83
+Frontend,all,sufficient,218,213,38,Linux,skill_linux,operating_system,9,4.23,2.24,7.83
+Frontend,all,sufficient,218,213,39,Redis,skill_redis,database,9,4.23,2.24,7.83
+Frontend,all,sufficient,218,213,40,Storybook,fw_053,framework_library,9,4.23,2.24,7.83
+Frontend,all,sufficient,218,213,41,Cypress,fw_051,framework_library,8,3.76,1.92,7.24
+Frontend,all,sufficient,218,213,42,Google Cloud Platform,skill_google_cloud_platform,cloud,8,3.76,1.92,7.24
+Frontend,all,sufficient,218,213,43,C++,lang_cpp,programming_language,8,3.76,1.92,7.24
+Frontend,all,sufficient,218,213,44,Elasticsearch,skill_elasticsearch,database,7,3.29,1.6,6.63
+Frontend,all,sufficient,218,213,45,Flutter,fw_010,framework_library,7,3.29,1.6,6.63
+Frontend,all,sufficient,218,213,46,Sentry,skill_sentry,observability,6,2.82,1.3,6.01
+Frontend,all,sufficient,218,213,47,OpenAPI,fw_072,framework_library,6,2.82,1.3,6.01
+Frontend,all,sufficient,218,213,48,Playwright,fw_052,framework_library,6,2.82,1.3,6.01
+Frontend,all,sufficient,218,213,49,Kotlin,lang_kotlin,programming_language,5,2.35,1.01,5.38
+Frontend,all,sufficient,218,213,50,C#,lang_csharp,programming_language,5,2.35,1.01,5.38
+Frontend,all,sufficient,218,213,51,Jenkins,skill_jenkins,ci_cd,5,2.35,1.01,5.38
+Frontend,all,sufficient,218,213,52,MongoDB,skill_mongodb,database,5,2.35,1.01,5.38
+Frontend,all,sufficient,218,213,53,NoSQL,db_nosql,database,5,2.35,1.01,5.38
+Frontend,all,sufficient,218,213,54,Swift,lang_swift,programming_language,4,1.88,0.73,4.73
+Frontend,all,sufficient,218,213,55,Objective-C,lang_objective_c,programming_language,4,1.88,0.73,4.73
+Frontend,all,sufficient,218,213,56,Yarn,fw_085,framework_library,4,1.88,0.73,4.73
+Frontend,all,sufficient,218,213,57,Microsoft SQL Server,skill_microsoft_sql_server,database,4,1.88,0.73,4.73
+Frontend,all,sufficient,218,213,58,Datadog,skill_datadog,observability,4,1.88,0.73,4.73
+Frontend,all,sufficient,218,213,59,Dart,lang_dart,programming_language,4,1.88,0.73,4.73
+Frontend,all,sufficient,218,213,60,Laravel,fw_054,framework_library,4,1.88,0.73,4.73
+Frontend,all,sufficient,218,213,61,Ruby,lang_ruby,programming_language,4,1.88,0.73,4.73
+Frontend,all,sufficient,218,213,62,Rails,fw_056,framework_library,4,1.88,0.73,4.73
+Frontend,all,sufficient,218,213,63,Swagger,fw_073,framework_library,4,1.88,0.73,4.73
+Frontend,all,sufficient,218,213,64,Maven,fw_081,framework_library,3,1.41,0.48,4.06
+Frontend,all,sufficient,218,213,65,Flask,fw_025,framework_library,3,1.41,0.48,4.06
+Frontend,all,sufficient,218,213,66,Nuxt.js,fw_005,framework_library,3,1.41,0.48,4.06
+Frontend,all,sufficient,218,213,67,Selenium,fw_050,framework_library,3,1.41,0.48,4.06
+Frontend,all,sufficient,218,213,68,Django,fw_024,framework_library,3,1.41,0.48,4.06
+Frontend,all,sufficient,218,213,69,DynamoDB,skill_dynamodb,database,3,1.41,0.48,4.06
+Frontend,all,sufficient,218,213,70,Terraform,skill_terraform,infrastructure_as_code,3,1.41,0.48,4.06
+Frontend,all,sufficient,218,213,71,NestJS,fw_041,framework_library,3,1.41,0.48,4.06
+Frontend,all,sufficient,218,213,72,GitLab CI/CD,skill_gitlab_ci_cd,ci_cd,2,0.94,0.26,3.36
+Frontend,all,sufficient,218,213,73,OpenTelemetry,skill_opentelemetry,observability,2,0.94,0.26,3.36
+Frontend,all,sufficient,218,213,74,LangChain,fw_038,framework_library,2,0.94,0.26,3.36
+Frontend,all,sufficient,218,213,75,Composer,fw_086,framework_library,2,0.94,0.26,3.36
+Frontend,all,sufficient,218,213,76,Rust,lang_rust,programming_language,2,0.94,0.26,3.36
+Frontend,all,sufficient,218,213,77,Ionic,fw_062,framework_library,2,0.94,0.26,3.36
+Frontend,all,sufficient,218,213,78,SQLite,skill_sqlite,database,2,0.94,0.26,3.36
+Frontend,all,sufficient,218,213,79,gRPC,fw_070,framework_library,2,0.94,0.26,3.36
+Frontend,all,sufficient,218,213,80,Postman,skill_postman,api_testing,2,0.94,0.26,3.36
+Frontend,all,sufficient,218,213,81,Kanban,skill_kanban,methodology,2,0.94,0.26,3.36
+Frontend,all,sufficient,218,213,82,Symfony,fw_055,framework_library,2,0.94,0.26,3.36
+Frontend,all,sufficient,218,213,83,FastAPI,fw_026,framework_library,1,0.47,0.08,2.61
+Frontend,all,sufficient,218,213,84,Hibernate,fw_080,framework_library,1,0.47,0.08,2.61
+Frontend,all,sufficient,218,213,85,Express.js,fw_040,framework_library,1,0.47,0.08,2.61
+Frontend,all,sufficient,218,213,86,Amazon Redshift,skill_amazon_redshift,data_platform,1,0.47,0.08,2.61
+Frontend,all,sufficient,218,213,87,Spring Framework,fw_013,framework_library,1,0.47,0.08,2.61
+Frontend,all,sufficient,218,213,88,MyBatis,fw_079,framework_library,1,0.47,0.08,2.61
+Frontend,all,sufficient,218,213,89,Bash,lang_bash,programming_language,1,0.47,0.08,2.61
+Frontend,all,sufficient,218,213,90,WPF,fw_023,framework_library,1,0.47,0.08,2.61
+Frontend,all,sufficient,218,213,91,Svelte,fw_006,framework_library,1,0.47,0.08,2.61
+Frontend,all,sufficient,218,213,92,BigQuery,skill_bigquery,data_platform,1,0.47,0.08,2.61
+Frontend,all,sufficient,218,213,93,CMake,fw_088,framework_library,1,0.47,0.08,2.61
+Frontend,all,sufficient,218,213,94,Entity Framework,fw_022,framework_library,1,0.47,0.08,2.61
+Frontend,all,sufficient,218,213,95,Unity,fw_063,framework_library,1,0.47,0.08,2.61
+Frontend,all,sufficient,218,213,96,ASP.NET Core,fw_020,framework_library,1,0.47,0.08,2.61
+Frontend,entry_level,insufficient_data,17,16,1,JavaScript,lang_javascript,programming_language,15,93.75,71.67,98.89
+Frontend,entry_level,insufficient_data,17,16,2,TypeScript,lang_typescript,programming_language,10,62.5,38.64,81.52
+Frontend,entry_level,insufficient_data,17,16,3,React,fw_001,framework_library,9,56.25,33.18,76.9
+Frontend,entry_level,insufficient_data,17,16,4,Git,skill_git,version_control,7,43.75,23.1,66.82
+Frontend,entry_level,insufficient_data,17,16,5,Angular,fw_002,framework_library,5,31.25,14.16,55.6
+Frontend,entry_level,insufficient_data,17,16,6,Node.js,fw_042,framework_library,4,25.0,10.18,49.5
+Frontend,entry_level,insufficient_data,17,16,7,Docker,skill_docker,containerization,4,25.0,10.18,49.5
+Frontend,entry_level,insufficient_data,17,16,8,GraphQL,fw_071,framework_library,3,18.75,6.59,43.01
+Frontend,entry_level,insufficient_data,17,16,9,Webpack,fw_045,framework_library,3,18.75,6.59,43.01
+Frontend,entry_level,insufficient_data,17,16,10,Redux,fw_008,framework_library,3,18.75,6.59,43.01
+Frontend,entry_level,insufficient_data,17,16,11,Vue.js,fw_003,framework_library,3,18.75,6.59,43.01
+Frontend,entry_level,insufficient_data,17,16,12,Kubernetes,skill_kubernetes,containerization,3,18.75,6.59,43.01
+Frontend,entry_level,insufficient_data,17,16,13,Next.js,fw_004,framework_library,3,18.75,6.59,43.01
+Frontend,entry_level,insufficient_data,17,16,14,CI/CD,skill_ci_cd,ci_cd,3,18.75,6.59,43.01
+Frontend,entry_level,insufficient_data,17,16,15,Figma,skill_figma,design_tool,2,12.5,3.5,36.02
+Frontend,entry_level,insufficient_data,17,16,16,React Native,fw_009,framework_library,2,12.5,3.5,36.02
+Frontend,entry_level,insufficient_data,17,16,17,Jest,fw_047,framework_library,2,12.5,3.5,36.02
+Frontend,entry_level,insufficient_data,17,16,18,Redis,skill_redis,database,2,12.5,3.5,36.02
+Frontend,entry_level,insufficient_data,17,16,19,PostgreSQL,skill_postgresql,database,2,12.5,3.5,36.02
+Frontend,entry_level,insufficient_data,17,16,20,Bootstrap,fw_044,framework_library,2,12.5,3.5,36.02
+Frontend,entry_level,insufficient_data,17,16,21,Make,fw_089,framework_library,2,12.5,3.5,36.02
+Frontend,entry_level,insufficient_data,17,16,22,GitHub Actions,skill_github_actions,ci_cd,2,12.5,3.5,36.02
+Frontend,entry_level,insufficient_data,17,16,23,NoSQL,db_nosql,database,1,6.25,1.11,28.33
+Frontend,entry_level,insufficient_data,17,16,24,Dart,lang_dart,programming_language,1,6.25,1.11,28.33
+Frontend,entry_level,insufficient_data,17,16,25,Flutter,fw_010,framework_library,1,6.25,1.11,28.33
+Frontend,entry_level,insufficient_data,17,16,26,Microsoft SQL Server,skill_microsoft_sql_server,database,1,6.25,1.11,28.33
+Frontend,entry_level,insufficient_data,17,16,27,WebSocket,fw_075,framework_library,1,6.25,1.11,28.33
+Frontend,entry_level,insufficient_data,17,16,28,Vite,fw_046,framework_library,1,6.25,1.11,28.33
+Frontend,entry_level,insufficient_data,17,16,29,MySQL,skill_mysql,database,1,6.25,1.11,28.33
+Frontend,entry_level,insufficient_data,17,16,30,MongoDB,skill_mongodb,database,1,6.25,1.11,28.33
+Frontend,entry_level,insufficient_data,17,16,31,Nuxt.js,fw_005,framework_library,1,6.25,1.11,28.33
+Frontend,entry_level,insufficient_data,17,16,32,Jira,skill_jira,project_tool,1,6.25,1.11,28.33
+Frontend,entry_level,insufficient_data,17,16,33,jQuery,fw_007,framework_library,1,6.25,1.11,28.33
+Frontend,entry_level,insufficient_data,17,16,34,Scrum,skill_scrum,methodology,1,6.25,1.11,28.33
+Frontend,entry_level,insufficient_data,17,16,35,Agile,skill_agile,methodology,1,6.25,1.11,28.33
+Frontend,entry_level,insufficient_data,17,16,36,Storybook,fw_053,framework_library,1,6.25,1.11,28.33
+Frontend,entry_level,insufficient_data,17,16,37,Django,fw_024,framework_library,1,6.25,1.11,28.33
+Frontend,entry_level,insufficient_data,17,16,38,Rails,fw_056,framework_library,1,6.25,1.11,28.33
+Frontend,entry_level,insufficient_data,17,16,39,NestJS,fw_041,framework_library,1,6.25,1.11,28.33
+Fullstack,all,sufficient,298,294,1,React,fw_001,framework_library,135,45.92,40.31,51.63
+Fullstack,all,sufficient,298,294,2,JavaScript,lang_javascript,programming_language,128,43.54,37.99,49.25
+Fullstack,all,sufficient,298,294,3,PostgreSQL,skill_postgresql,database,116,39.46,34.04,45.14
+Fullstack,all,sufficient,298,294,4,CI/CD,skill_ci_cd,ci_cd,114,38.78,33.38,44.46
+Fullstack,all,sufficient,298,294,5,Amazon Web Services,skill_amazon_web_services,cloud,110,37.41,32.08,43.08
+Fullstack,all,sufficient,298,294,6,Agile,skill_agile,methodology,106,36.05,30.78,41.69
+Fullstack,all,sufficient,298,294,7,Docker,skill_docker,containerization,105,35.71,30.45,41.34
+Fullstack,all,sufficient,298,294,8,TypeScript,lang_typescript,programming_language,103,35.03,29.81,40.65
+Fullstack,all,sufficient,298,294,9,MySQL,skill_mysql,database,99,33.67,28.51,39.26
+Fullstack,all,sufficient,298,294,10,Git,skill_git,version_control,92,31.29,26.26,36.81
+Fullstack,all,sufficient,298,294,11,SQL,db_sql,database,83,28.23,23.39,33.63
+Fullstack,all,sufficient,298,294,12,Node.js,fw_042,framework_library,79,26.87,22.13,32.21
+Fullstack,all,sufficient,298,294,13,Python,lang_python,programming_language,75,25.51,20.87,30.79
+Fullstack,all,sufficient,298,294,14,MongoDB,skill_mongodb,database,73,24.83,20.24,30.07
+Fullstack,all,sufficient,298,294,15,Microservices,skill_microservices,architecture,71,24.15,19.61,29.36
+Fullstack,all,sufficient,298,294,16,Kubernetes,skill_kubernetes,containerization,65,22.11,17.74,27.2
+Fullstack,all,sufficient,298,294,17,Google Cloud Platform,skill_google_cloud_platform,cloud,63,21.43,17.12,26.47
+Fullstack,all,sufficient,298,294,18,Redis,skill_redis,database,62,21.09,16.81,26.11
+Fullstack,all,sufficient,298,294,19,Scrum,skill_scrum,methodology,62,21.09,16.81,26.11
+Fullstack,all,sufficient,298,294,20,Angular,fw_002,framework_library,58,19.73,15.58,24.65
+Fullstack,all,sufficient,298,294,21,Make,fw_089,framework_library,53,18.03,14.05,22.82
+Fullstack,all,sufficient,298,294,22,Spring Boot,fw_014,framework_library,47,15.99,12.24,20.61
+Fullstack,all,sufficient,298,294,23,NoSQL,db_nosql,database,47,15.99,12.24,20.61
+Fullstack,all,sufficient,298,294,24,PHP,lang_php,programming_language,47,15.99,12.24,20.61
+Fullstack,all,sufficient,298,294,25,Microsoft SQL Server,skill_microsoft_sql_server,database,46,15.65,11.94,20.24
+Fullstack,all,sufficient,298,294,26,Microsoft Azure,skill_microsoft_azure,cloud,46,15.65,11.94,20.24
+Fullstack,all,sufficient,298,294,27,GraphQL,fw_071,framework_library,38,12.93,9.56,17.24
+Fullstack,all,sufficient,298,294,28,NestJS,fw_041,framework_library,38,12.93,9.56,17.24
+Fullstack,all,sufficient,298,294,29,Linux,skill_linux,operating_system,35,11.9,8.69,16.11
+Fullstack,all,sufficient,298,294,30,Vue.js,fw_003,framework_library,32,10.88,7.82,14.96
+Fullstack,all,sufficient,298,294,31,Redux,fw_008,framework_library,31,10.54,7.53,14.58
+Fullstack,all,sufficient,298,294,32,C#,lang_csharp,programming_language,31,10.54,7.53,14.58
+Fullstack,all,sufficient,298,294,33,Next.js,fw_004,framework_library,30,10.2,7.24,14.19
+Fullstack,all,sufficient,298,294,34,jQuery,fw_007,framework_library,24,8.16,5.55,11.86
+Fullstack,all,sufficient,298,294,35,Elasticsearch,skill_elasticsearch,database,23,7.82,5.27,11.47
+Fullstack,all,sufficient,298,294,36,Laravel,fw_054,framework_library,22,7.48,4.99,11.07
+Fullstack,all,sufficient,298,294,37,Jenkins,skill_jenkins,ci_cd,19,6.46,4.18,9.87
+Fullstack,all,sufficient,298,294,38,React Native,fw_009,framework_library,17,5.78,3.64,9.06
+Fullstack,all,sufficient,298,294,39,Terraform,skill_terraform,infrastructure_as_code,17,5.78,3.64,9.06
+Fullstack,all,sufficient,298,294,40,Jira,skill_jira,project_tool,17,5.78,3.64,9.06
+Fullstack,all,sufficient,298,294,41,FastAPI,fw_026,framework_library,16,5.44,3.38,8.66
+Fullstack,all,sufficient,298,294,42,Ruby,lang_ruby,programming_language,16,5.44,3.38,8.66
+Fullstack,all,sufficient,298,294,43,Django,fw_024,framework_library,15,5.1,3.12,8.25
+Fullstack,all,sufficient,298,294,44,Bootstrap,fw_044,framework_library,15,5.1,3.12,8.25
+Fullstack,all,sufficient,298,294,45,GitHub Actions,skill_github_actions,ci_cd,15,5.1,3.12,8.25
+Fullstack,all,sufficient,298,294,46,Flask,fw_025,framework_library,15,5.1,3.12,8.25
+Fullstack,all,sufficient,298,294,47,Spring Framework,fw_013,framework_library,14,4.76,2.86,7.83
+Fullstack,all,sufficient,298,294,48,Figma,skill_figma,design_tool,14,4.76,2.86,7.83
+Fullstack,all,sufficient,298,294,49,Spring Security,fw_015,framework_library,13,4.42,2.6,7.42
+Fullstack,all,sufficient,298,294,50,JUnit,fw_049,framework_library,11,3.74,2.1,6.57
+Fullstack,all,sufficient,298,294,51,gRPC,fw_070,framework_library,11,3.74,2.1,6.57
+Fullstack,all,sufficient,298,294,52,Spring Data,fw_016,framework_library,10,3.4,1.86,6.15
+Fullstack,all,sufficient,298,294,53,Maven,fw_081,framework_library,10,3.4,1.86,6.15
+Fullstack,all,sufficient,298,294,54,Hibernate,fw_080,framework_library,10,3.4,1.86,6.15
+Fullstack,all,sufficient,298,294,55,DynamoDB,skill_dynamodb,database,9,3.06,1.62,5.71
+Fullstack,all,sufficient,298,294,56,Webpack,fw_045,framework_library,9,3.06,1.62,5.71
+Fullstack,all,sufficient,298,294,57,OpenAPI,fw_072,framework_library,9,3.06,1.62,5.71
+Fullstack,all,sufficient,298,294,58,Flutter,fw_010,framework_library,8,2.72,1.39,5.28
+Fullstack,all,sufficient,298,294,59,WebSocket,fw_075,framework_library,8,2.72,1.39,5.28
+Fullstack,all,sufficient,298,294,60,MariaDB,skill_mariadb,database,7,2.38,1.16,4.83
+Fullstack,all,sufficient,298,294,61,Datadog,skill_datadog,observability,7,2.38,1.16,4.83
+Fullstack,all,sufficient,298,294,62,Jest,fw_047,framework_library,7,2.38,1.16,4.83
+Fullstack,all,sufficient,298,294,63,Tailwind CSS,fw_043,framework_library,7,2.38,1.16,4.83
+Fullstack,all,sufficient,298,294,64,Swagger,fw_073,framework_library,7,2.38,1.16,4.83
+Fullstack,all,sufficient,298,294,65,Confluence,skill_confluence,project_tool,7,2.38,1.16,4.83
+Fullstack,all,sufficient,298,294,66,Rails,fw_056,framework_library,7,2.38,1.16,4.83
+Fullstack,all,sufficient,298,294,67,npm,fw_083,framework_library,6,2.04,0.94,4.38
+Fullstack,all,sufficient,298,294,68,Selenium,fw_050,framework_library,6,2.04,0.94,4.38
+Fullstack,all,sufficient,298,294,69,LangChain,fw_038,framework_library,6,2.04,0.94,4.38
+Fullstack,all,sufficient,298,294,70,ASP.NET Core,fw_020,framework_library,6,2.04,0.94,4.38
+Fullstack,all,sufficient,298,294,71,Svelte,fw_006,framework_library,6,2.04,0.94,4.38
+Fullstack,all,sufficient,298,294,72,Elixir,lang_elixir,programming_language,6,2.04,0.94,4.38
+Fullstack,all,sufficient,298,294,73,Entity Framework,fw_022,framework_library,6,2.04,0.94,4.38
+Fullstack,all,sufficient,298,294,74,Cassandra,skill_cassandra,database,5,1.7,0.73,3.92
+Fullstack,all,sufficient,298,294,75,Playwright,fw_052,framework_library,5,1.7,0.73,3.92
+Fullstack,all,sufficient,298,294,76,Express.js,fw_040,framework_library,5,1.7,0.73,3.92
+Fullstack,all,sufficient,298,294,77,Helm,skill_helm,containerization,5,1.7,0.73,3.92
+Fullstack,all,sufficient,298,294,78,Prometheus,skill_prometheus,observability,5,1.7,0.73,3.92
+Fullstack,all,sufficient,298,294,79,Postman,skill_postman,api_testing,4,1.36,0.53,3.45
+Fullstack,all,sufficient,298,294,80,PyTorch,fw_030,framework_library,4,1.36,0.53,3.45
+Fullstack,all,sufficient,298,294,81,GitLab CI/CD,skill_gitlab_ci_cd,ci_cd,4,1.36,0.53,3.45
+Fullstack,all,sufficient,298,294,82,Grafana,skill_grafana,observability,4,1.36,0.53,3.45
+Fullstack,all,sufficient,298,294,83,Sentry,skill_sentry,observability,4,1.36,0.53,3.45
+Fullstack,all,sufficient,298,294,84,Rust,lang_rust,programming_language,4,1.36,0.53,3.45
+Fullstack,all,sufficient,298,294,85,Apache Kafka,fw_035,framework_library,4,1.36,0.53,3.45
+Fullstack,all,sufficient,298,294,86,Cypress,fw_051,framework_library,4,1.36,0.53,3.45
+Fullstack,all,sufficient,298,294,87,Symfony,fw_055,framework_library,3,1.02,0.35,2.96
+Fullstack,all,sufficient,298,294,88,Quarkus,fw_017,framework_library,3,1.02,0.35,2.96
+Fullstack,all,sufficient,298,294,89,LlamaIndex,fw_039,framework_library,3,1.02,0.35,2.96
+Fullstack,all,sufficient,298,294,90,Ansible,skill_ansible,configuration_management,3,1.02,0.35,2.96
+Fullstack,all,sufficient,298,294,91,Nginx,skill_nginx,web_server,3,1.02,0.35,2.96
+Fullstack,all,sufficient,298,294,92,Nuxt.js,fw_005,framework_library,3,1.02,0.35,2.96
+Fullstack,all,sufficient,298,294,93,Spring Cloud,fw_078,framework_library,3,1.02,0.35,2.96
+Fullstack,all,sufficient,298,294,94,Kanban,skill_kanban,methodology,3,1.02,0.35,2.96
+Fullstack,all,sufficient,298,294,95,Swift,lang_swift,programming_language,3,1.02,0.35,2.96
+Fullstack,all,sufficient,298,294,96,Storybook,fw_053,framework_library,3,1.02,0.35,2.96
+Fullstack,all,sufficient,298,294,97,Kotlin,lang_kotlin,programming_language,3,1.02,0.35,2.96
+Fullstack,all,sufficient,298,294,98,Vite,fw_046,framework_library,3,1.02,0.35,2.96
+Fullstack,all,sufficient,298,294,99,TensorFlow,fw_029,framework_library,2,0.68,0.19,2.45
+Fullstack,all,sufficient,298,294,100,Unity,fw_063,framework_library,2,0.68,0.19,2.45
+Fullstack,all,sufficient,298,294,101,Splunk,skill_splunk,observability,2,0.68,0.19,2.45
+Fullstack,all,sufficient,298,294,102,Ionic,fw_062,framework_library,2,0.68,0.19,2.45
+Fullstack,all,sufficient,298,294,103,Objective-C,lang_objective_c,programming_language,2,0.68,0.19,2.45
+Fullstack,all,sufficient,298,294,104,OpenTelemetry,skill_opentelemetry,observability,2,0.68,0.19,2.45
+Fullstack,all,sufficient,298,294,105,Axum,fw_060,framework_library,2,0.68,0.19,2.45
+Fullstack,all,sufficient,298,294,106,OpenCV,fw_065,framework_library,2,0.68,0.19,2.45
+Fullstack,all,sufficient,298,294,107,dbt,fw_037,framework_library,2,0.68,0.19,2.45
+Fullstack,all,sufficient,298,294,108,BigQuery,skill_bigquery,data_platform,2,0.68,0.19,2.45
+Fullstack,all,sufficient,298,294,109,Gradle,fw_082,framework_library,2,0.68,0.19,2.45
+Fullstack,all,sufficient,298,294,110,C++,lang_cpp,programming_language,2,0.68,0.19,2.45
+Fullstack,all,sufficient,298,294,111,Databricks,skill_databricks,data_platform,1,0.34,0.06,1.9
+Fullstack,all,sufficient,298,294,112,.NET Framework,fw_021,framework_library,1,0.34,0.06,1.9
+Fullstack,all,sufficient,298,294,113,Visual Basic .NET,lang_vbnet,programming_language,1,0.34,0.06,1.9
+Fullstack,all,sufficient,298,294,114,InfluxDB,skill_influxdb,database,1,0.34,0.06,1.9
+Fullstack,all,sufficient,298,294,115,Bash,lang_bash,programming_language,1,0.34,0.06,1.9
+Fullstack,all,sufficient,298,294,116,NumPy,fw_028,framework_library,1,0.34,0.06,1.9
+Fullstack,all,sufficient,298,294,117,Pandas,fw_027,framework_library,1,0.34,0.06,1.9
+Fullstack,all,sufficient,298,294,118,Snowflake,skill_snowflake,data_platform,1,0.34,0.06,1.9
+Fullstack,all,sufficient,298,294,119,Scikit-learn,fw_032,framework_library,1,0.34,0.06,1.9
+Fullstack,all,sufficient,298,294,120,Hadoop,fw_033,framework_library,1,0.34,0.06,1.9
+Fullstack,all,sufficient,298,294,121,SQL optimization,skill_sql_optimization,database,1,0.34,0.06,1.9
+Fullstack,all,sufficient,298,294,122,Amazon Redshift,skill_amazon_redshift,data_platform,1,0.34,0.06,1.9
+Fullstack,all,sufficient,298,294,123,Neo4j,skill_neo4j,database,1,0.34,0.06,1.9
+Fullstack,all,sufficient,298,294,124,Oracle Database,skill_oracle_database,database,1,0.34,0.06,1.9
+Fullstack,all,sufficient,298,294,125,MyBatis,fw_079,framework_library,1,0.34,0.06,1.9
+Fullstack,all,sufficient,298,294,126,pnpm,fw_084,framework_library,1,0.34,0.06,1.9
+Fullstack,all,sufficient,298,294,127,Yarn,fw_085,framework_library,1,0.34,0.06,1.9
+Fullstack,entry_level,insufficient_data,16,15,1,JavaScript,lang_javascript,programming_language,11,73.33,48.05,89.1
+Fullstack,entry_level,insufficient_data,16,15,2,MySQL,skill_mysql,database,6,40.0,19.82,64.25
+Fullstack,entry_level,insufficient_data,16,15,3,React,fw_001,framework_library,6,40.0,19.82,64.25
+Fullstack,entry_level,insufficient_data,16,15,4,SQL,db_sql,database,6,40.0,19.82,64.25
+Fullstack,entry_level,insufficient_data,16,15,5,TypeScript,lang_typescript,programming_language,6,40.0,19.82,64.25
+Fullstack,entry_level,insufficient_data,16,15,6,Git,skill_git,version_control,6,40.0,19.82,64.25
+Fullstack,entry_level,insufficient_data,16,15,7,Amazon Web Services,skill_amazon_web_services,cloud,5,33.33,15.18,58.29
+Fullstack,entry_level,insufficient_data,16,15,8,Agile,skill_agile,methodology,4,26.67,10.9,51.95
+Fullstack,entry_level,insufficient_data,16,15,9,CI/CD,skill_ci_cd,ci_cd,4,26.67,10.9,51.95
+Fullstack,entry_level,insufficient_data,16,15,10,PHP,lang_php,programming_language,3,20.0,7.05,45.19
+Fullstack,entry_level,insufficient_data,16,15,11,Kubernetes,skill_kubernetes,containerization,3,20.0,7.05,45.19
+Fullstack,entry_level,insufficient_data,16,15,12,Make,fw_089,framework_library,3,20.0,7.05,45.19
+Fullstack,entry_level,insufficient_data,16,15,13,Microservices,skill_microservices,architecture,3,20.0,7.05,45.19
+Fullstack,entry_level,insufficient_data,16,15,14,NestJS,fw_041,framework_library,3,20.0,7.05,45.19
+Fullstack,entry_level,insufficient_data,16,15,15,PostgreSQL,skill_postgresql,database,3,20.0,7.05,45.19
+Fullstack,entry_level,insufficient_data,16,15,16,Python,lang_python,programming_language,3,20.0,7.05,45.19
+Fullstack,entry_level,insufficient_data,16,15,17,Microsoft SQL Server,skill_microsoft_sql_server,database,3,20.0,7.05,45.19
+Fullstack,entry_level,insufficient_data,16,15,18,jQuery,fw_007,framework_library,3,20.0,7.05,45.19
+Fullstack,entry_level,insufficient_data,16,15,19,Docker,skill_docker,containerization,3,20.0,7.05,45.19
+Fullstack,entry_level,insufficient_data,16,15,20,Scrum,skill_scrum,methodology,3,20.0,7.05,45.19
+Fullstack,entry_level,insufficient_data,16,15,21,GraphQL,fw_071,framework_library,2,13.33,3.74,37.88
+Fullstack,entry_level,insufficient_data,16,15,22,React Native,fw_009,framework_library,2,13.33,3.74,37.88
+Fullstack,entry_level,insufficient_data,16,15,23,Google Cloud Platform,skill_google_cloud_platform,cloud,2,13.33,3.74,37.88
+Fullstack,entry_level,insufficient_data,16,15,24,MongoDB,skill_mongodb,database,2,13.33,3.74,37.88
+Fullstack,entry_level,insufficient_data,16,15,25,Redis,skill_redis,database,2,13.33,3.74,37.88
+Fullstack,entry_level,insufficient_data,16,15,26,Node.js,fw_042,framework_library,2,13.33,3.74,37.88
+Fullstack,entry_level,insufficient_data,16,15,27,Redux,fw_008,framework_library,2,13.33,3.74,37.88
+Fullstack,entry_level,insufficient_data,16,15,28,C#,lang_csharp,programming_language,2,13.33,3.74,37.88
+Fullstack,entry_level,insufficient_data,16,15,29,Bootstrap,fw_044,framework_library,2,13.33,3.74,37.88
+Fullstack,entry_level,insufficient_data,16,15,30,LlamaIndex,fw_039,framework_library,1,6.67,1.19,29.82
+Fullstack,entry_level,insufficient_data,16,15,31,LangChain,fw_038,framework_library,1,6.67,1.19,29.82
+Fullstack,entry_level,insufficient_data,16,15,32,Flask,fw_025,framework_library,1,6.67,1.19,29.82
+Fullstack,entry_level,insufficient_data,16,15,33,Helm,skill_helm,containerization,1,6.67,1.19,29.82
+Fullstack,entry_level,insufficient_data,16,15,34,Entity Framework,fw_022,framework_library,1,6.67,1.19,29.82
+Fullstack,entry_level,insufficient_data,16,15,35,Angular,fw_002,framework_library,1,6.67,1.19,29.82
+Fullstack,entry_level,insufficient_data,16,15,36,Microsoft Azure,skill_microsoft_azure,cloud,1,6.67,1.19,29.82
+Fullstack,entry_level,insufficient_data,16,15,37,Jenkins,skill_jenkins,ci_cd,1,6.67,1.19,29.82
+Fullstack,entry_level,insufficient_data,16,15,38,Linux,skill_linux,operating_system,1,6.67,1.19,29.82
+Fullstack,entry_level,insufficient_data,16,15,39,Webpack,fw_045,framework_library,1,6.67,1.19,29.82
+Fullstack,entry_level,insufficient_data,16,15,40,Elasticsearch,skill_elasticsearch,database,1,6.67,1.19,29.82
+Fullstack,entry_level,insufficient_data,16,15,41,gRPC,fw_070,framework_library,1,6.67,1.19,29.82
+Fullstack,entry_level,insufficient_data,16,15,42,ASP.NET Core,fw_020,framework_library,1,6.67,1.19,29.82
+Fullstack,entry_level,insufficient_data,16,15,43,Laravel,fw_054,framework_library,1,6.67,1.19,29.82
+Fullstack,entry_level,insufficient_data,16,15,44,JUnit,fw_049,framework_library,1,6.67,1.19,29.82
+Fullstack,entry_level,insufficient_data,16,15,45,Tailwind CSS,fw_043,framework_library,1,6.67,1.19,29.82
+Fullstack,entry_level,insufficient_data,16,15,46,Spring Boot,fw_014,framework_library,1,6.67,1.19,29.82
+Fullstack,entry_level,insufficient_data,16,15,47,Vite,fw_046,framework_library,1,6.67,1.19,29.82
+Fullstack,entry_level,insufficient_data,16,15,48,Maven,fw_081,framework_library,1,6.67,1.19,29.82
+Fullstack,entry_level,insufficient_data,16,15,49,Next.js,fw_004,framework_library,1,6.67,1.19,29.82
+Fullstack,entry_level,insufficient_data,16,15,50,FastAPI,fw_026,framework_library,1,6.67,1.19,29.82
+Fullstack,entry_level,insufficient_data,16,15,51,Django,fw_024,framework_library,1,6.67,1.19,29.82
+Mobile,all,sufficient,158,153,1,Git,skill_git,version_control,60,39.22,31.83,47.13
+Mobile,all,sufficient,158,153,2,Flutter,fw_010,framework_library,56,36.6,29.38,44.48
+Mobile,all,sufficient,158,153,3,Kotlin,lang_kotlin,programming_language,53,34.64,27.56,42.47
+Mobile,all,sufficient,158,153,4,React Native,fw_009,framework_library,50,32.68,25.75,40.46
+Mobile,all,sufficient,158,153,5,Swift,lang_swift,programming_language,48,31.37,24.55,39.11
+Mobile,all,sufficient,158,153,6,CI/CD,skill_ci_cd,ci_cd,46,30.07,23.36,37.75
+Mobile,all,sufficient,158,153,7,Agile,skill_agile,methodology,44,28.76,22.18,36.38
+Mobile,all,sufficient,158,153,8,JavaScript,lang_javascript,programming_language,39,25.49,19.24,32.94
+Mobile,all,sufficient,158,153,9,Scrum,skill_scrum,methodology,28,18.3,12.98,25.18
+Mobile,all,sufficient,158,153,10,Dart,lang_dart,programming_language,24,15.69,10.77,22.28
+Mobile,all,sufficient,158,153,11,React,fw_001,framework_library,22,14.38,9.69,20.81
+Mobile,all,sufficient,158,153,12,Objective-C,lang_objective_c,programming_language,18,11.76,7.57,17.83
+Mobile,all,sufficient,158,153,13,TypeScript,lang_typescript,programming_language,17,11.11,7.05,17.07
+Mobile,all,sufficient,158,153,14,Redux,fw_008,framework_library,15,9.8,6.03,15.55
+Mobile,all,sufficient,158,153,15,Jira,skill_jira,project_tool,15,9.8,6.03,15.55
+Mobile,all,sufficient,158,153,16,Make,fw_089,framework_library,10,6.54,3.59,11.61
+Mobile,all,sufficient,158,153,17,SQLite,skill_sqlite,database,9,5.88,3.13,10.8
+Mobile,all,sufficient,158,153,18,MySQL,skill_mysql,database,9,5.88,3.13,10.8
+Mobile,all,sufficient,158,153,19,Angular,fw_002,framework_library,9,5.88,3.13,10.8
+Mobile,all,sufficient,158,153,20,Amazon Web Services,skill_amazon_web_services,cloud,9,5.88,3.13,10.8
+Mobile,all,sufficient,158,153,21,Gradle,fw_082,framework_library,8,5.23,2.67,9.98
+Mobile,all,sufficient,158,153,22,Python,lang_python,programming_language,8,5.23,2.67,9.98
+Mobile,all,sufficient,158,153,23,SQL,db_sql,database,8,5.23,2.67,9.98
+Mobile,all,sufficient,158,153,24,Docker,skill_docker,containerization,8,5.23,2.67,9.98
+Mobile,all,sufficient,158,153,25,jQuery,fw_007,framework_library,8,5.23,2.67,9.98
+Mobile,all,sufficient,158,153,26,Jenkins,skill_jenkins,ci_cd,8,5.23,2.67,9.98
+Mobile,all,sufficient,158,153,27,PostgreSQL,skill_postgresql,database,7,4.58,2.23,9.14
+Mobile,all,sufficient,158,153,28,Google Cloud Platform,skill_google_cloud_platform,cloud,7,4.58,2.23,9.14
+Mobile,all,sufficient,158,153,29,WebSocket,fw_075,framework_library,7,4.58,2.23,9.14
+Mobile,all,sufficient,158,153,30,Spring Boot,fw_014,framework_library,7,4.58,2.23,9.14
+Mobile,all,sufficient,158,153,31,Figma,skill_figma,design_tool,6,3.92,1.81,8.29
+Mobile,all,sufficient,158,153,32,Node.js,fw_042,framework_library,6,3.92,1.81,8.29
+Mobile,all,sufficient,158,153,33,Android SDK,fw_011,framework_library,6,3.92,1.81,8.29
+Mobile,all,sufficient,158,153,34,Jest,fw_047,framework_library,6,3.92,1.81,8.29
+Mobile,all,sufficient,158,153,35,GraphQL,fw_071,framework_library,6,3.92,1.81,8.29
+Mobile,all,sufficient,158,153,36,Confluence,skill_confluence,project_tool,5,3.27,1.4,7.42
+Mobile,all,sufficient,158,153,37,Linux,skill_linux,operating_system,5,3.27,1.4,7.42
+Mobile,all,sufficient,158,153,38,GitHub Actions,skill_github_actions,ci_cd,5,3.27,1.4,7.42
+Mobile,all,sufficient,158,153,39,C++,lang_cpp,programming_language,5,3.27,1.4,7.42
+Mobile,all,sufficient,158,153,40,NoSQL,db_nosql,database,5,3.27,1.4,7.42
+Mobile,all,sufficient,158,153,41,JUnit,fw_049,framework_library,4,2.61,1.02,6.53
+Mobile,all,sufficient,158,153,42,Microsoft SQL Server,skill_microsoft_sql_server,database,4,2.61,1.02,6.53
+Mobile,all,sufficient,158,153,43,Ionic,fw_062,framework_library,4,2.61,1.02,6.53
+Mobile,all,sufficient,158,153,44,C#,lang_csharp,programming_language,4,2.61,1.02,6.53
+Mobile,all,sufficient,158,153,45,Microservices,skill_microservices,architecture,4,2.61,1.02,6.53
+Mobile,all,sufficient,158,153,46,Bootstrap,fw_044,framework_library,3,1.96,0.67,5.61
+Mobile,all,sufficient,158,153,47,PHP,lang_php,programming_language,3,1.96,0.67,5.61
+Mobile,all,sufficient,158,153,48,Microsoft Azure,skill_microsoft_azure,cloud,3,1.96,0.67,5.61
+Mobile,all,sufficient,158,153,49,TensorFlow,fw_029,framework_library,3,1.96,0.67,5.61
+Mobile,all,sufficient,158,153,50,Webpack,fw_045,framework_library,3,1.96,0.67,5.61
+Mobile,all,sufficient,158,153,51,Rails,fw_056,framework_library,2,1.31,0.36,4.64
+Mobile,all,sufficient,158,153,52,Kubernetes,skill_kubernetes,containerization,2,1.31,0.36,4.64
+Mobile,all,sufficient,158,153,53,MongoDB,skill_mongodb,database,2,1.31,0.36,4.64
+Mobile,all,sufficient,158,153,54,Redis,skill_redis,database,2,1.31,0.36,4.64
+Mobile,all,sufficient,158,153,55,Entity Framework,fw_022,framework_library,2,1.31,0.36,4.64
+Mobile,all,sufficient,158,153,56,Vue.js,fw_003,framework_library,2,1.31,0.36,4.64
+Mobile,all,sufficient,158,153,57,Ruby,lang_ruby,programming_language,2,1.31,0.36,4.64
+Mobile,all,sufficient,158,153,58,GitLab CI/CD,skill_gitlab_ci_cd,ci_cd,2,1.31,0.36,4.64
+Mobile,all,sufficient,158,153,59,Hibernate,fw_080,framework_library,2,1.31,0.36,4.64
+Mobile,all,sufficient,158,153,60,Cypress,fw_051,framework_library,2,1.31,0.36,4.64
+Mobile,all,sufficient,158,153,61,OpenCV,fw_065,framework_library,2,1.31,0.36,4.64
+Mobile,all,sufficient,158,153,62,Maven,fw_081,framework_library,1,0.65,0.12,3.61
+Mobile,all,sufficient,158,153,63,gRPC,fw_070,framework_library,1,0.65,0.12,3.61
+Mobile,all,sufficient,158,153,64,MariaDB,skill_mariadb,database,1,0.65,0.12,3.61
+Mobile,all,sufficient,158,153,65,Elasticsearch,skill_elasticsearch,database,1,0.65,0.12,3.61
+Mobile,all,sufficient,158,153,66,Nginx,skill_nginx,web_server,1,0.65,0.12,3.61
+Mobile,all,sufficient,158,153,67,Spring Framework,fw_013,framework_library,1,0.65,0.12,3.61
+Mobile,all,sufficient,158,153,68,Apache Kafka,fw_035,framework_library,1,0.65,0.12,3.61
+Mobile,all,sufficient,158,153,69,PyTorch,fw_030,framework_library,1,0.65,0.12,3.61
+Mobile,all,sufficient,158,153,70,Bash,lang_bash,programming_language,1,0.65,0.12,3.61
+Mobile,all,sufficient,158,153,71,Kanban,skill_kanban,methodology,1,0.65,0.12,3.61
+Mobile,all,sufficient,158,153,72,Postman,skill_postman,api_testing,1,0.65,0.12,3.61
+Mobile,all,sufficient,158,153,73,Swagger,fw_073,framework_library,1,0.65,0.12,3.61
+Mobile,all,sufficient,158,153,74,iOS SDK,fw_012,framework_library,1,0.65,0.12,3.61
+Mobile,all,sufficient,158,153,75,npm,fw_083,framework_library,1,0.65,0.12,3.61
+Mobile,all,sufficient,158,153,76,Next.js,fw_004,framework_library,1,0.65,0.12,3.61
+Mobile,all,sufficient,158,153,77,.NET Framework,fw_021,framework_library,1,0.65,0.12,3.61
+Mobile,all,sufficient,158,153,78,Xamarin,fw_061,framework_library,1,0.65,0.12,3.61
+Mobile,entry_level,insufficient_data,19,17,1,Git,skill_git,version_control,10,58.82,36.01,78.39
+Mobile,entry_level,insufficient_data,19,17,2,Kotlin,lang_kotlin,programming_language,7,41.18,21.61,63.99
+Mobile,entry_level,insufficient_data,19,17,3,Swift,lang_swift,programming_language,6,35.29,17.31,58.7
+Mobile,entry_level,insufficient_data,19,17,4,React Native,fw_009,framework_library,4,23.53,9.55,47.26
+Mobile,entry_level,insufficient_data,19,17,5,JavaScript,lang_javascript,programming_language,4,23.53,9.55,47.26
+Mobile,entry_level,insufficient_data,19,17,6,Dart,lang_dart,programming_language,4,23.53,9.55,47.26
+Mobile,entry_level,insufficient_data,19,17,7,Flutter,fw_010,framework_library,4,23.53,9.55,47.26
+Mobile,entry_level,insufficient_data,19,17,8,Redux,fw_008,framework_library,3,17.65,6.19,41.03
+Mobile,entry_level,insufficient_data,19,17,9,Scrum,skill_scrum,methodology,3,17.65,6.19,41.03
+Mobile,entry_level,insufficient_data,19,17,10,Agile,skill_agile,methodology,3,17.65,6.19,41.03
+Mobile,entry_level,insufficient_data,19,17,11,Figma,skill_figma,design_tool,3,17.65,6.19,41.03
+Mobile,entry_level,insufficient_data,19,17,12,React,fw_001,framework_library,2,11.76,3.29,34.34
+Mobile,entry_level,insufficient_data,19,17,13,TypeScript,lang_typescript,programming_language,2,11.76,3.29,34.34
+Mobile,entry_level,insufficient_data,19,17,14,Android SDK,fw_011,framework_library,2,11.76,3.29,34.34
+Mobile,entry_level,insufficient_data,19,17,15,Make,fw_089,framework_library,2,11.76,3.29,34.34
+Mobile,entry_level,insufficient_data,19,17,16,Angular,fw_002,framework_library,2,11.76,3.29,34.34
+Mobile,entry_level,insufficient_data,19,17,17,jQuery,fw_007,framework_library,2,11.76,3.29,34.34
+Mobile,entry_level,insufficient_data,19,17,18,Jira,skill_jira,project_tool,2,11.76,3.29,34.34
+Mobile,entry_level,insufficient_data,19,17,19,PostgreSQL,skill_postgresql,database,1,5.88,1.05,26.98
+Mobile,entry_level,insufficient_data,19,17,20,CI/CD,skill_ci_cd,ci_cd,1,5.88,1.05,26.98
+Mobile,entry_level,insufficient_data,19,17,21,JUnit,fw_049,framework_library,1,5.88,1.05,26.98
+Mobile,entry_level,insufficient_data,19,17,22,SQLite,skill_sqlite,database,1,5.88,1.05,26.98
+Mobile,entry_level,insufficient_data,19,17,23,gRPC,fw_070,framework_library,1,5.88,1.05,26.98
+Mobile,entry_level,insufficient_data,19,17,24,SQL,db_sql,database,1,5.88,1.05,26.98
+Mobile,entry_level,insufficient_data,19,17,25,Microsoft Azure,skill_microsoft_azure,cloud,1,5.88,1.05,26.98
+Mobile,entry_level,insufficient_data,19,17,26,Node.js,fw_042,framework_library,1,5.88,1.05,26.98
+Mobile,entry_level,insufficient_data,19,17,27,Linux,skill_linux,operating_system,1,5.88,1.05,26.98
+QA/Testing,all,sufficient,181,157,1,Agile,skill_agile,methodology,91,57.96,50.14,65.4
+QA/Testing,all,sufficient,181,157,2,Scrum,skill_scrum,methodology,55,35.03,28.01,42.77
+QA/Testing,all,sufficient,181,157,3,Jira,skill_jira,project_tool,54,34.39,27.42,42.12
+QA/Testing,all,sufficient,181,157,4,Postman,skill_postman,api_testing,48,30.57,23.9,38.17
+QA/Testing,all,sufficient,181,157,5,Selenium,fw_050,framework_library,46,29.3,22.74,36.85
+QA/Testing,all,sufficient,181,157,6,SQL,db_sql,database,38,24.2,18.17,31.47
+QA/Testing,all,sufficient,181,157,7,CI/CD,skill_ci_cd,ci_cd,34,21.66,15.93,28.73
+QA/Testing,all,sufficient,181,157,8,JavaScript,lang_javascript,programming_language,30,19.11,13.73,25.97
+QA/Testing,all,sufficient,181,157,9,Python,lang_python,programming_language,27,17.2,12.1,23.87
+QA/Testing,all,sufficient,181,157,10,Playwright,fw_052,framework_library,25,15.92,11.02,22.45
+QA/Testing,all,sufficient,181,157,11,Amazon Web Services,skill_amazon_web_services,cloud,19,12.1,7.89,18.13
+QA/Testing,all,sufficient,181,157,12,Make,fw_089,framework_library,18,11.46,7.38,17.39
+QA/Testing,all,sufficient,181,157,13,Microsoft Azure,skill_microsoft_azure,cloud,17,10.83,6.87,16.66
+QA/Testing,all,sufficient,181,157,14,Git,skill_git,version_control,16,10.19,6.37,15.91
+QA/Testing,all,sufficient,181,157,15,Jenkins,skill_jenkins,ci_cd,16,10.19,6.37,15.91
+QA/Testing,all,sufficient,181,157,16,Cypress,fw_051,framework_library,16,10.19,6.37,15.91
+QA/Testing,all,sufficient,181,157,17,TypeScript,lang_typescript,programming_language,14,8.92,5.39,14.41
+QA/Testing,all,sufficient,181,157,18,Confluence,skill_confluence,project_tool,11,7.01,3.96,12.11
+QA/Testing,all,sufficient,181,157,19,C#,lang_csharp,programming_language,9,5.73,3.04,10.53
+QA/Testing,all,sufficient,181,157,20,Docker,skill_docker,containerization,8,5.1,2.6,9.73
+QA/Testing,all,sufficient,181,157,21,Linux,skill_linux,operating_system,7,4.46,2.18,8.92
+QA/Testing,all,sufficient,181,157,22,Microservices,skill_microservices,architecture,7,4.46,2.18,8.92
+QA/Testing,all,sufficient,181,157,23,GitLab CI/CD,skill_gitlab_ci_cd,ci_cd,5,3.18,1.37,7.24
+QA/Testing,all,sufficient,181,157,24,Kanban,skill_kanban,methodology,5,3.18,1.37,7.24
+QA/Testing,all,sufficient,181,157,25,Swagger,fw_073,framework_library,5,3.18,1.37,7.24
+QA/Testing,all,sufficient,181,157,26,PostgreSQL,skill_postgresql,database,5,3.18,1.37,7.24
+QA/Testing,all,sufficient,181,157,27,Google Cloud Platform,skill_google_cloud_platform,cloud,5,3.18,1.37,7.24
+QA/Testing,all,sufficient,181,157,28,Microsoft SQL Server,skill_microsoft_sql_server,database,4,2.55,1.0,6.37
+QA/Testing,all,sufficient,181,157,29,React,fw_001,framework_library,4,2.55,1.0,6.37
+QA/Testing,all,sufficient,181,157,30,GitHub Actions,skill_github_actions,ci_cd,4,2.55,1.0,6.37
+QA/Testing,all,sufficient,181,157,31,MySQL,skill_mysql,database,3,1.91,0.65,5.47
+QA/Testing,all,sufficient,181,157,32,PowerShell,lang_powershell,programming_language,3,1.91,0.65,5.47
+QA/Testing,all,sufficient,181,157,33,Jest,fw_047,framework_library,3,1.91,0.65,5.47
+QA/Testing,all,sufficient,181,157,34,Swift,lang_swift,programming_language,3,1.91,0.65,5.47
+QA/Testing,all,sufficient,181,157,35,Figma,skill_figma,design_tool,2,1.27,0.35,4.53
+QA/Testing,all,sufficient,181,157,36,C++,lang_cpp,programming_language,2,1.27,0.35,4.53
+QA/Testing,all,sufficient,181,157,37,Kubernetes,skill_kubernetes,containerization,2,1.27,0.35,4.53
+QA/Testing,all,sufficient,181,157,38,Flutter,fw_010,framework_library,2,1.27,0.35,4.53
+QA/Testing,all,sufficient,181,157,39,JUnit,fw_049,framework_library,2,1.27,0.35,4.53
+QA/Testing,all,sufficient,181,157,40,Unity,fw_063,framework_library,2,1.27,0.35,4.53
+QA/Testing,all,sufficient,181,157,41,Ruby,lang_ruby,programming_language,2,1.27,0.35,4.53
+QA/Testing,all,sufficient,181,157,42,Vue.js,fw_003,framework_library,2,1.27,0.35,4.53
+QA/Testing,all,sufficient,181,157,43,Angular,fw_002,framework_library,2,1.27,0.35,4.53
+QA/Testing,all,sufficient,181,157,44,jQuery,fw_007,framework_library,2,1.27,0.35,4.53
+QA/Testing,all,sufficient,181,157,45,Grafana,skill_grafana,observability,1,0.64,0.11,3.52
+QA/Testing,all,sufficient,181,157,46,Prometheus,skill_prometheus,observability,1,0.64,0.11,3.52
+QA/Testing,all,sufficient,181,157,47,Splunk,skill_splunk,observability,1,0.64,0.11,3.52
+QA/Testing,all,sufficient,181,157,48,Bash,lang_bash,programming_language,1,0.64,0.11,3.52
+QA/Testing,all,sufficient,181,157,49,Redis,skill_redis,database,1,0.64,0.11,3.52
+QA/Testing,all,sufficient,181,157,50,GraphQL,fw_071,framework_library,1,0.64,0.11,3.52
+QA/Testing,all,sufficient,181,157,51,DynamoDB,skill_dynamodb,database,1,0.64,0.11,3.52
+QA/Testing,all,sufficient,181,157,52,Elasticsearch,skill_elasticsearch,database,1,0.64,0.11,3.52
+QA/Testing,all,sufficient,181,157,53,Nuxt.js,fw_005,framework_library,1,0.64,0.11,3.52
+QA/Testing,all,sufficient,181,157,54,Kotlin,lang_kotlin,programming_language,1,0.64,0.11,3.52
+QA/Testing,all,sufficient,181,157,55,Rails,fw_056,framework_library,1,0.64,0.11,3.52
+QA/Testing,all,sufficient,181,157,56,Datadog,skill_datadog,observability,1,0.64,0.11,3.52
+QA/Testing,all,sufficient,181,157,57,Objective-C,lang_objective_c,programming_language,1,0.64,0.11,3.52
+QA/Testing,all,sufficient,181,157,58,Dart,lang_dart,programming_language,1,0.64,0.11,3.52
+QA/Testing,all,sufficient,181,157,59,PHP,lang_php,programming_language,1,0.64,0.11,3.52
+QA/Testing,all,sufficient,181,157,60,MongoDB,skill_mongodb,database,1,0.64,0.11,3.52
+QA/Testing,all,sufficient,181,157,61,Bootstrap,fw_044,framework_library,1,0.64,0.11,3.52
+QA/Testing,all,sufficient,181,157,62,Entity Framework,fw_022,framework_library,1,0.64,0.11,3.52
+QA/Testing,entry_level,insufficient_data,17,14,1,Agile,skill_agile,methodology,8,57.14,32.59,78.62
+QA/Testing,entry_level,insufficient_data,17,14,2,Postman,skill_postman,api_testing,5,35.71,16.34,61.24
+QA/Testing,entry_level,insufficient_data,17,14,3,JavaScript,lang_javascript,programming_language,5,35.71,16.34,61.24
+QA/Testing,entry_level,insufficient_data,17,14,4,Make,fw_089,framework_library,5,35.71,16.34,61.24
+QA/Testing,entry_level,insufficient_data,17,14,5,Jira,skill_jira,project_tool,5,35.71,16.34,61.24
+QA/Testing,entry_level,insufficient_data,17,14,6,Scrum,skill_scrum,methodology,4,28.57,11.72,54.65
+QA/Testing,entry_level,insufficient_data,17,14,7,Selenium,fw_050,framework_library,4,28.57,11.72,54.65
+QA/Testing,entry_level,insufficient_data,17,14,8,Python,lang_python,programming_language,3,21.43,7.57,47.59
+QA/Testing,entry_level,insufficient_data,17,14,9,SQL,db_sql,database,3,21.43,7.57,47.59
+QA/Testing,entry_level,insufficient_data,17,14,10,Cypress,fw_051,framework_library,2,14.29,4.01,39.94
+QA/Testing,entry_level,insufficient_data,17,14,11,Playwright,fw_052,framework_library,2,14.29,4.01,39.94
+QA/Testing,entry_level,insufficient_data,17,14,12,Git,skill_git,version_control,1,7.14,1.27,31.47
+QA/Testing,entry_level,insufficient_data,17,14,13,JUnit,fw_049,framework_library,1,7.14,1.27,31.47
+QA/Testing,entry_level,insufficient_data,17,14,14,Swagger,fw_073,framework_library,1,7.14,1.27,31.47
+QA/Testing,entry_level,insufficient_data,17,14,15,Microservices,skill_microservices,architecture,1,7.14,1.27,31.47
+System/Network/IT Support,all,sufficient,78,48,1,Linux,skill_linux,operating_system,26,54.17,40.29,67.42
+System/Network/IT Support,all,sufficient,78,48,2,Python,lang_python,programming_language,13,27.08,16.57,41.0
+System/Network/IT Support,all,sufficient,78,48,3,Docker,skill_docker,containerization,12,25.0,14.92,38.78
+System/Network/IT Support,all,sufficient,78,48,4,Amazon Web Services,skill_amazon_web_services,cloud,12,25.0,14.92,38.78
+System/Network/IT Support,all,sufficient,78,48,5,Kubernetes,skill_kubernetes,containerization,10,20.83,11.73,34.26
+System/Network/IT Support,all,sufficient,78,48,6,Microsoft Azure,skill_microsoft_azure,cloud,10,20.83,11.73,34.26
+System/Network/IT Support,all,sufficient,78,48,7,Grafana,skill_grafana,observability,9,18.75,10.19,31.94
+System/Network/IT Support,all,sufficient,78,48,8,CI/CD,skill_ci_cd,ci_cd,8,16.67,8.7,29.58
+System/Network/IT Support,all,sufficient,78,48,9,Prometheus,skill_prometheus,observability,8,16.67,8.7,29.58
+System/Network/IT Support,all,sufficient,78,48,10,Bash,lang_bash,programming_language,8,16.67,8.7,29.58
+System/Network/IT Support,all,sufficient,78,48,11,MySQL,skill_mysql,database,6,12.5,5.86,24.7
+System/Network/IT Support,all,sufficient,78,48,12,Google Cloud Platform,skill_google_cloud_platform,cloud,6,12.5,5.86,24.7
+System/Network/IT Support,all,sufficient,78,48,13,PowerShell,lang_powershell,programming_language,6,12.5,5.86,24.7
+System/Network/IT Support,all,sufficient,78,48,14,Ansible,skill_ansible,configuration_management,5,10.42,4.53,22.17
+System/Network/IT Support,all,sufficient,78,48,15,SQL,db_sql,database,5,10.42,4.53,22.17
+System/Network/IT Support,all,sufficient,78,48,16,Jira,skill_jira,project_tool,5,10.42,4.53,22.17
+System/Network/IT Support,all,sufficient,78,48,17,Make,fw_089,framework_library,4,8.33,3.29,19.55
+System/Network/IT Support,all,sufficient,78,48,18,Nginx,skill_nginx,web_server,4,8.33,3.29,19.55
+System/Network/IT Support,all,sufficient,78,48,19,Agile,skill_agile,methodology,4,8.33,3.29,19.55
+System/Network/IT Support,all,sufficient,78,48,20,Terraform,skill_terraform,infrastructure_as_code,4,8.33,3.29,19.55
+System/Network/IT Support,all,sufficient,78,48,21,MongoDB,skill_mongodb,database,3,6.25,2.15,16.84
+System/Network/IT Support,all,sufficient,78,48,22,Microsoft SQL Server,skill_microsoft_sql_server,database,3,6.25,2.15,16.84
+System/Network/IT Support,all,sufficient,78,48,23,PostgreSQL,skill_postgresql,database,3,6.25,2.15,16.84
+System/Network/IT Support,all,sufficient,78,48,24,Oracle Database,skill_oracle_database,database,3,6.25,2.15,16.84
+System/Network/IT Support,all,sufficient,78,48,25,Git,skill_git,version_control,3,6.25,2.15,16.84
+System/Network/IT Support,all,sufficient,78,48,26,PHP,lang_php,programming_language,2,4.17,1.15,13.98
+System/Network/IT Support,all,sufficient,78,48,27,Scrum,skill_scrum,methodology,2,4.17,1.15,13.98
+System/Network/IT Support,all,sufficient,78,48,28,Wireshark,skill_wireshark,network_tool,2,4.17,1.15,13.98
+System/Network/IT Support,all,sufficient,78,48,29,GitLab CI/CD,skill_gitlab_ci_cd,ci_cd,1,2.08,0.37,10.9
+System/Network/IT Support,all,sufficient,78,48,30,C++,lang_cpp,programming_language,1,2.08,0.37,10.9
+System/Network/IT Support,all,sufficient,78,48,31,GitHub Actions,skill_github_actions,ci_cd,1,2.08,0.37,10.9
+System/Network/IT Support,all,sufficient,78,48,32,DynamoDB,skill_dynamodb,database,1,2.08,0.37,10.9
+System/Network/IT Support,all,sufficient,78,48,33,Microservices,skill_microservices,architecture,1,2.08,0.37,10.9
+System/Network/IT Support,entry_level,insufficient_data,9,5,1,Linux,skill_linux,operating_system,3,60.0,23.07,88.24
+System/Network/IT Support,entry_level,insufficient_data,9,5,2,Amazon Web Services,skill_amazon_web_services,cloud,3,60.0,23.07,88.24
+System/Network/IT Support,entry_level,insufficient_data,9,5,3,MySQL,skill_mysql,database,2,40.0,11.76,76.93
+System/Network/IT Support,entry_level,insufficient_data,9,5,4,Microsoft Azure,skill_microsoft_azure,cloud,2,40.0,11.76,76.93
+System/Network/IT Support,entry_level,insufficient_data,9,5,5,Nginx,skill_nginx,web_server,1,20.0,3.62,62.45
+System/Network/IT Support,entry_level,insufficient_data,9,5,6,Python,lang_python,programming_language,1,20.0,3.62,62.45
+System/Network/IT Support,entry_level,insufficient_data,9,5,7,Bash,lang_bash,programming_language,1,20.0,3.62,62.45
+System/Network/IT Support,entry_level,insufficient_data,9,5,8,Microsoft SQL Server,skill_microsoft_sql_server,database,1,20.0,3.62,62.45
+System/Network/IT Support,entry_level,insufficient_data,9,5,9,PHP,lang_php,programming_language,1,20.0,3.62,62.45
+System/Network/IT Support,entry_level,insufficient_data,9,5,10,Scrum,skill_scrum,methodology,1,20.0,3.62,62.45
+System/Network/IT Support,entry_level,insufficient_data,9,5,11,Agile,skill_agile,methodology,1,20.0,3.62,62.45
+System/Network/IT Support,entry_level,insufficient_data,9,5,12,Google Cloud Platform,skill_google_cloud_platform,cloud,1,20.0,3.62,62.45
+System/Network/IT Support,entry_level,insufficient_data,9,5,13,Grafana,skill_grafana,observability,1,20.0,3.62,62.45
+System/Network/IT Support,entry_level,insufficient_data,9,5,14,GitHub Actions,skill_github_actions,ci_cd,1,20.0,3.62,62.45
+System/Network/IT Support,entry_level,insufficient_data,9,5,15,Terraform,skill_terraform,infrastructure_as_code,1,20.0,3.62,62.45
+System/Network/IT Support,entry_level,insufficient_data,9,5,16,MongoDB,skill_mongodb,database,1,20.0,3.62,62.45
+System/Network/IT Support,entry_level,insufficient_data,9,5,17,Docker,skill_docker,containerization,1,20.0,3.62,62.45
+System/Network/IT Support,entry_level,insufficient_data,9,5,18,PostgreSQL,skill_postgresql,database,1,20.0,3.62,62.45
+System/Network/IT Support,entry_level,insufficient_data,9,5,19,CI/CD,skill_ci_cd,ci_cd,1,20.0,3.62,62.45
+UI/UX,all,sufficient,56,54,1,Figma,skill_figma,design_tool,44,81.48,69.16,89.62
+UI/UX,all,sufficient,56,54,2,Agile,skill_agile,methodology,7,12.96,6.42,24.42
+UI/UX,all,sufficient,56,54,3,Git,skill_git,version_control,6,11.11,5.19,22.19
+UI/UX,all,sufficient,56,54,4,Scrum,skill_scrum,methodology,4,7.41,2.92,17.55
+UI/UX,all,sufficient,56,54,5,Make,fw_089,framework_library,3,5.56,1.91,15.11
+UI/UX,all,sufficient,56,54,6,Jira,skill_jira,project_tool,3,5.56,1.91,15.11
+UI/UX,all,sufficient,56,54,7,SQL,db_sql,database,3,5.56,1.91,15.11
+UI/UX,all,sufficient,56,54,8,Docker,skill_docker,containerization,3,5.56,1.91,15.11
+UI/UX,all,sufficient,56,54,9,C#,lang_csharp,programming_language,3,5.56,1.91,15.11
+UI/UX,all,sufficient,56,54,10,JavaScript,lang_javascript,programming_language,3,5.56,1.91,15.11
+UI/UX,all,sufficient,56,54,11,PostgreSQL,skill_postgresql,database,3,5.56,1.91,15.11
+UI/UX,all,sufficient,56,54,12,CI/CD,skill_ci_cd,ci_cd,3,5.56,1.91,15.11
+UI/UX,all,sufficient,56,54,13,Amazon Web Services,skill_amazon_web_services,cloud,3,5.56,1.91,15.11
+UI/UX,all,sufficient,56,54,14,JUnit,fw_049,framework_library,2,3.7,1.02,12.54
+UI/UX,all,sufficient,56,54,15,Jenkins,skill_jenkins,ci_cd,2,3.7,1.02,12.54
+UI/UX,all,sufficient,56,54,16,Swagger,fw_073,framework_library,2,3.7,1.02,12.54
+UI/UX,all,sufficient,56,54,17,Maven,fw_081,framework_library,2,3.7,1.02,12.54
+UI/UX,all,sufficient,56,54,18,PHP,lang_php,programming_language,2,3.7,1.02,12.54
+UI/UX,all,sufficient,56,54,19,MariaDB,skill_mariadb,database,2,3.7,1.02,12.54
+UI/UX,all,sufficient,56,54,20,React,fw_001,framework_library,2,3.7,1.02,12.54
+UI/UX,all,sufficient,56,54,21,MySQL,skill_mysql,database,2,3.7,1.02,12.54
+UI/UX,all,sufficient,56,54,22,Kubernetes,skill_kubernetes,containerization,2,3.7,1.02,12.54
+UI/UX,all,sufficient,56,54,23,Microsoft SQL Server,skill_microsoft_sql_server,database,2,3.7,1.02,12.54
+UI/UX,all,sufficient,56,54,24,NoSQL,db_nosql,database,1,1.85,0.33,9.77
+UI/UX,all,sufficient,56,54,25,Spring Framework,fw_013,framework_library,1,1.85,0.33,9.77
+UI/UX,all,sufficient,56,54,26,Nginx,skill_nginx,web_server,1,1.85,0.33,9.77
+UI/UX,all,sufficient,56,54,27,.NET Framework,fw_021,framework_library,1,1.85,0.33,9.77
+UI/UX,all,sufficient,56,54,28,Swift,lang_swift,programming_language,1,1.85,0.33,9.77
+UI/UX,all,sufficient,56,54,29,Objective-C,lang_objective_c,programming_language,1,1.85,0.33,9.77
+UI/UX,all,sufficient,56,54,30,Laravel,fw_054,framework_library,1,1.85,0.33,9.77
+UI/UX,all,sufficient,56,54,31,Microsoft Azure,skill_microsoft_azure,cloud,1,1.85,0.33,9.77
+UI/UX,all,sufficient,56,54,32,Gradle,fw_082,framework_library,1,1.85,0.33,9.77
+UI/UX,all,sufficient,56,54,33,Google Cloud Platform,skill_google_cloud_platform,cloud,1,1.85,0.33,9.77
+UI/UX,all,sufficient,56,54,34,Confluence,skill_confluence,project_tool,1,1.85,0.33,9.77
+UI/UX,all,sufficient,56,54,35,Hibernate,fw_080,framework_library,1,1.85,0.33,9.77
+UI/UX,all,sufficient,56,54,36,GraphQL,fw_071,framework_library,1,1.85,0.33,9.77
+UI/UX,all,sufficient,56,54,37,Flutter,fw_010,framework_library,1,1.85,0.33,9.77
+UI/UX,all,sufficient,56,54,38,ASP.NET Core,fw_020,framework_library,1,1.85,0.33,9.77
+UI/UX,all,sufficient,56,54,39,Unity,fw_063,framework_library,1,1.85,0.33,9.77
+UI/UX,entry_level,insufficient_data,6,6,1,Figma,skill_figma,design_tool,6,100.0,60.97,100.0
+UI/UX,entry_level,insufficient_data,6,6,2,Scrum,skill_scrum,methodology,1,16.67,3.01,56.35
+UI/UX,entry_level,insufficient_data,6,6,3,Jira,skill_jira,project_tool,1,16.67,3.01,56.35
+UI/UX,entry_level,insufficient_data,6,6,4,Agile,skill_agile,methodology,1,16.67,3.01,56.35
