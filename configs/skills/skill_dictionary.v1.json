@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0",
-  "dictionary_version": "0.1.0",
+  "dictionary_version": "0.2.0",
   "normalization_version": "skill-normalization-v1",
-  "status": "candidate_seed",
+  "status": "reviewed_seed",
   "attribution": [],
   "skills": [
     {
@@ -35,7 +35,7 @@
           "text": "java",
           "language": "en",
           "match_context": "bounded_exact",
-          "review_status": "candidate"
+          "review_status": "approved"
         }
       ],
       "match_context": "context_required",
@@ -45,7 +45,7 @@
           "reference": "official documentation/name plus corpus candidate; verify before downstream use"
         }
       ],
-      "review_status": "candidate"
+      "review_status": "approved"
     },
     {
       "skill_id": "lang_javascript",
@@ -109,8 +109,8 @@
         {
           "text": "c",
           "language": "en",
-          "match_context": "bounded_exact",
-          "review_status": "candidate"
+          "match_context": "context_required",
+          "review_status": "approved"
         }
       ],
       "match_context": "context_required",
@@ -120,7 +120,7 @@
           "reference": "official documentation/name plus corpus candidate; verify before downstream use"
         }
       ],
-      "review_status": "candidate"
+      "review_status": "approved"
     },
     {
       "skill_id": "lang_cpp",
@@ -185,12 +185,18 @@
           "text": "golang",
           "language": "en",
           "match_context": "bounded_exact",
-          "review_status": "candidate"
+          "review_status": "approved"
         },
         {
           "text": "go language",
           "language": "en",
           "match_context": "bounded_exact",
+          "review_status": "approved"
+        },
+        {
+          "text": "go",
+          "language": "en",
+          "match_context": "context_required",
           "review_status": "approved"
         }
       ],
@@ -201,7 +207,7 @@
           "reference": "official documentation/name plus corpus candidate; verify before downstream use"
         }
       ],
-      "review_status": "candidate"
+      "review_status": "approved"
     },
     {
       "skill_id": "lang_rust",
@@ -338,7 +344,19 @@
           "text": "r language",
           "language": "en",
           "match_context": "bounded_exact",
-          "review_status": "candidate"
+          "review_status": "approved"
+        },
+        {
+          "text": "r",
+          "language": "en",
+          "match_context": "context_required",
+          "review_status": "approved"
+        },
+        {
+          "text": "r programming",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
         }
       ],
       "match_context": "context_required",
@@ -348,7 +366,7 @@
           "reference": "official documentation/name plus corpus candidate; verify before downstream use"
         }
       ],
-      "review_status": "candidate"
+      "review_status": "approved"
     },
     {
       "skill_id": "lang_dart",
@@ -2160,27 +2178,6 @@
       "review_status": "approved"
     },
     {
-      "skill_id": "fw_074",
-      "canonical_name": "REST API",
-      "category": "framework_library",
-      "aliases": [
-        {
-          "text": "rest api",
-          "language": "en",
-          "match_context": "bounded_exact",
-          "review_status": "approved"
-        }
-      ],
-      "match_context": "bounded_exact",
-      "source": [
-        {
-          "type": "curated_seed",
-          "reference": "official documentation/name plus corpus candidate; verify before downstream use"
-        }
-      ],
-      "review_status": "candidate"
-    },
-    {
       "skill_id": "fw_075",
       "canonical_name": "WebSocket",
       "category": "framework_library",
@@ -3669,6 +3666,12 @@
           "language": "en",
           "match_context": "bounded_exact",
           "review_status": "approved"
+        },
+        {
+          "text": "rest apis",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
         }
       ],
       "match_context": "bounded_exact",
@@ -3678,7 +3681,7 @@
           "reference": "official documentation/name plus corpus candidate; verify before downstream use"
         }
       ],
-      "review_status": "candidate"
+      "review_status": "approved"
     },
     {
       "skill_id": "skill_sql_optimization",

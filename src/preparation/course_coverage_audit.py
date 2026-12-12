@@ -10,6 +10,7 @@ import unicodedata
 from collections import Counter, defaultdict
 from datetime import datetime, timezone
 from pathlib import Path
+from .skill_dictionary import extract as extract_dictionary_skills, load as load_dictionary
 
 ROOT = Path(__file__).resolve().parents[2]
 COURSE_DIR = ROOT / "data/curated/courses"
@@ -40,7 +41,7 @@ def main() -> None:
     mappings = read_csv(args.mappings)
     provenance = {r["course_id"]: r for r in read_csv(args.provenance)}
     jds = read_csv(args.jds)
-    dictionary = json.loads(args.dictionary.read_text(encoding="utf-8"))
+    dictionary, _ = load_dictionary(args.dictionary)
     skills = dictionary.get("skills", [])
     skill_by_id = {s["skill_id"]: s for s in skills}
 
@@ -74,10 +75,7 @@ def main() -> None:
         role = row.get("primary_role") or "unknown"
         eligible_role_jds[role] += 1
         text = "\n".join(row.get(k, "") or "" for k in ("duties", "requirements", "jd_text"))
-        found = set()
-        folded = unicodedata.normalize("NFC", text).casefold()
-        if combined_pattern:
-            found.update(alias_to_skill[norm(m.group(1))] for m in combined_pattern.finditer(folded))
+        found = {hit['skill_id'] for hit in extract_dictionary_skills(text, 'jd_text', args.dictionary)}
         if found:
             jd_match_rate += 1
         jd_counts.update(found)
