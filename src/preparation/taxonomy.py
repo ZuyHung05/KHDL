@@ -6,6 +6,7 @@ import re
 
 from pathlib import Path
 import hashlib
+from .skill_dictionary import extract as extract_dictionary_skills, DEFAULT as DEFAULT_DICTIONARY
 from functools import lru_cache
 
 DEFAULT_CATALOG = Path(__file__).resolve().parents[2] / 'configs/taxonomy/role_catalog.v1.json'
@@ -53,7 +54,7 @@ def load_catalog(path=DEFAULT_CATALOG):
 SKILLS = re.compile(r'(?<![\w])(?:C\+\+|C#|\.NET|Node\.js|JavaScript|TypeScript|Python|Java|SQL|PostgreSQL|MySQL|MongoDB|Kubernetes|Docker|Terraform|AWS|Azure|GCP|React|Angular|Linux|Git|CI/CD|Spark|Hadoop|Kafka|HTML|CSS)(?![\w])', re.I)
 
 
-def enrich(row: dict, catalog_path=DEFAULT_CATALOG) -> dict:
+def enrich(row: dict, catalog_path=DEFAULT_CATALOG, dictionary_path=DEFAULT_DICTIONARY) -> dict:
     """Title anchors the role; explicit body phrases can resolve generic titles."""
     catalog, title_matchers, body_matchers, generic_matcher = load_catalog(catalog_path)
     fields = {'title': row.get('title') or '', 'duties': row.get('duties') or '',
@@ -105,11 +106,11 @@ def enrich(row: dict, catalog_path=DEFAULT_CATALOG) -> dict:
 
     skills, seen = [], set()
     for field in ('requirements', 'duties'):
-        for match in SKILLS.finditer(fields[field][:12000]):
-            key = match.group().casefold()
+        for match in extract_dictionary_skills(fields[field][:12000],field,path=dictionary_path):
+            key = match['skill_id']
             if key not in seen:
                 seen.add(key)
-                skills.append({'skill': match.group(), 'field': field})
+                skills.append({'skill': match['canonical_name'], 'skill_id': key, 'field': field, 'quote': match['quote'], 'start': match['start'], 'end': match['end'], 'dictionary_version': match['dictionary_version']})
     candidates = [{'family': f, 'role': r, 'evidence': hits} for (f, r), hits in evidence.items()]
     role_def = next((r for r in catalog['roles'] if r['name'] == role), None)
     family_def = next((f for f in catalog['families'] if f['name'] == family), None)

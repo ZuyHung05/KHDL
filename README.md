@@ -1,5 +1,7 @@
 # KHDL — Thu thập và chuẩn bị JD IT
 
+Skill dictionary `0.2.0` nhận Java, C, Go, R và REST API. Preparation và mining dùng cùng quy tắc trích xuất; các tên ngắn C, Go, R cần ngữ cảnh lập trình. Chạy `python -m src.preparation.skill_dictionary check` để kiểm tra dictionary. Khi thay dictionary, tạo release preparation với `--dictionary` và `--run-id` mới; không ghi đè release đã phát hành. Evidence trích xuất tự động vẫn cần người kiểm tra trước khi dùng làm nhãn chuẩn.
+
 Một luồng hiện hành: **crawl TopCV/ITviec → lấy JD chi tiết → preparation → báo cáo và biểu đồ**. Nhãn nghề và trạng thái phù hợp là nhãn quy tắc, cần kiểm toán mẫu trước khi dùng làm ground truth.
 
 ## Cấu trúc

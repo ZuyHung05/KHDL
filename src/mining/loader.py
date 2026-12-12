@@ -8,6 +8,7 @@ from pathlib import Path
 from typing import Any
 
 import pandas as pd
+from src.preparation.skill_dictionary import _context_ok, _pattern, load as validate_dictionary
 
 ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_DATASET = ROOT / "datasets/eligible_jds.csv"
@@ -15,18 +16,6 @@ DEFAULT_DICTIONARY = ROOT / "configs/skills/skill_dictionary.v1.json"
 DEFAULT_TAXONOMY = ROOT / "configs/taxonomy/role_catalog.v1.json"
 
 ENTRY_SENIORITIES = {"intern", "fresher", "junior"}
-
-
-def _context_ok(text: str, start: int, end: int, skill_id: str) -> bool:
-    """Apply context guardrails so Java != JavaScript and C/Go are not false-matched."""
-    window = text[max(0, start - 35):min(len(text), end + 35)].casefold()
-    if skill_id == "lang_java":
-        return not re.search(r"javascript|typescript|coffee ?script", window)
-    if skill_id == "lang_c":
-        return bool(re.search(r"\b(programming|language|embedded|c developer|c programmer)\b", window))
-    if skill_id == "lang_go":
-        return bool(re.search(r"\b(golang|go language|go developer|go engineer)\b", window))
-    return True
 
 
 def load_role_taxonomy(path: Path = DEFAULT_TAXONOMY) -> dict[str, Any]:
@@ -56,7 +45,7 @@ def load_skill_dictionary(
     path: Path = DEFAULT_DICTIONARY,
 ) -> tuple[dict[str, Any], list[tuple[re.Pattern[str], dict[str, Any], dict[str, Any]]], dict[str, dict[str, str]], dict[str, str]]:
     """Load and pre-compile approved skills and aliases from skill_dictionary.v1.json."""
-    data = json.loads(Path(path).read_text(encoding="utf-8"))
+    data, _ = validate_dictionary(path)
     if data.get("schema_version") != "1.0" or not data.get("dictionary_version"):
         raise ValueError(f"Invalid skill dictionary version in {path}")
     compiled: list[tuple[re.Pattern[str], dict[str, Any], dict[str, Any]]] = []
@@ -85,7 +74,7 @@ def load_skill_dictionary(
                     ambiguous_aliases.add(akey)
                 else:
                     alias_lookup[akey] = cname
-            pattern = re.compile(r"(?<![\w])" + re.escape(atext) + r"(?![\w])", re.I)
+            pattern = _pattern(atext)
             compiled.append((pattern, skill, alias))
 
     for akey in ambiguous_aliases:
