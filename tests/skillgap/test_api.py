@@ -1,0 +1,108 @@
+"""Offline unit tests for the skill-gap HTTP API (Person 4, interactive dashboard).
+
+Uses the same toy corpus as ``tests/skillgap/test_skillgap.py`` but injected through
+``create_app(context=...)`` so the endpoints are exercised by Starlette's TestClient
+without a running server and without touching the full curated dataset. Expected
+values mirror the offline helper tests (same pure functions), so the API is verified
+to be a faithful, thin wrapper and nothing more.
+"""
+from __future__ import annotations
+
+from pathlib import Path
+
+import pandas as pd
+import pytest
+from fastapi.testclient import TestClient
+
+from src.mining.loader import load_jds
+from src.skillgap.api import create_app
+from src.skillgap.context import load_context
+
+
+def _write_sample_csv(path: Path) -> None:
+    rows = [
+        {"jd_id": "1", "primary_role": "Backend", "role_family": "Software Engineering", "seniority_norm": "junior", "location_norm": '["ho_chi_minh"]', "skills": "SQL; Docker", "duties": "Build backend APIs with SQL and Docker", "requirements": "Git", "jd_text": ""},
+        {"jd_id": "2", "primary_role": "Backend", "role_family": "Software Engineering", "seniority_norm": "intern", "location_norm": '["ha_noi"]', "skills": "SQL", "duties": "Develop services with SQL", "requirements": "Docker and Git", "jd_text": ""},
+        {"jd_id": "3", "primary_role": "Frontend", "role_family": "Software Engineering", "seniority_norm": "fresher", "location_norm": '["ho_chi_minh"]', "skills": "React; TypeScript", "duties": "Build UI with React, TypeScript", "requirements": "Git", "jd_text": ""},
+        {"jd_id": "4", "primary_role": "Data Analyst/BI", "role_family": "Data & AI", "seniority_norm": "junior", "location_norm": '["da_nang"]', "skills": "SQL; Python", "duties": "Analyze data with SQL and Python", "requirements": "", "jd_text": ""},
+        {"jd_id": "5", "primary_role": "Data Engineer", "role_family": "Data & AI", "seniority_norm": "senior", "location_norm": '["ha_noi"]', "skills": "Python; Docker", "duties": "Build pipelines with Python, Docker", "requirements": "SQL", "jd_text": ""},
+        {"jd_id": "6", "primary_role": "unknown", "role_family": "unknown", "seniority_norm": "", "location_norm": '[]', "skills": "", "duties": "Software role", "requirements": "", "jd_text": ""},
+    ]
+    pd.DataFrame(rows).to_csv(path, index=False, encoding="utf-8-sig")
+
+
+@pytest.fixture()
+def client(tmp_path: Path):
+    csv = tmp_path / "sample.csv"
+    _write_sample_csv(csv)
+    ctx = load_context(input_csv=csv, min_jds=1)
+    app = create_app(context=ctx)
+    with TestClient(app) as c:
+        yield c
+
+
+def test_health_reports_context(client: TestClient) -> None:
+    r = client.get("/api/health")
+    assert r.status_code == 200
+    body = r.json()
+    assert body["status"] == "ok"
+    assert body["context"]["min_jds"] == 1
+    assert body["context"]["total_eligible_jds"] == 6
+
+
+def test_meta_exposes_skills_and_families(client: TestClient) -> None:
+    r = client.get("/api/meta")
+    assert r.status_code == 200
+    body = r.json()
+    assert "Software Engineering" in body["families"]
+    assert "Data & AI" in body["families"]
+    assert "Backend" in body["roles"]
+    # Dictionary-backed canonical skill names (for autocomplete).
+    for skill in ("SQL", "Python", "Docker", "Git"):
+        assert skill in body["skills"]
+
+
+def test_coverage_ranks_families(client: TestClient) -> None:
+    r = client.post("/api/coverage", json={"skills": ["Python"]})
+    assert r.status_code == 200
+    data = r.json()
+    assert data["user_skills_canonical"] == ["Python"]
+    da = next(f for f in data["families"] if f["family"] == "Data & AI")
+    # Mirrors test_fit_user_families: (0.5 + 1/3) / 2.
+    assert da["coverage"] == round((0.5 + 1 / 3) / 2, 4)
+
+
+def test_gap_matched_missing_evidence(client: TestClient) -> None:
+    r = client.post("/api/gap", json={"skills": ["SQL"], "target": "Backend", "target_kind": "role"})
+    assert r.status_code == 200
+    data = r.json()
+    assert data["data_status"] == "sufficient"
+    assert [m["skill"] for m in data["matched_skills"]] == ["SQL"]
+    assert {m["skill"] for m in data["missing_skills"]} == {"Git", "Docker"}
+
+
+def test_gap_family_target(client: TestClient) -> None:
+    r = client.post("/api/gap", json={"skills": ["Python"], "target": "Data & AI", "target_kind": "family"})
+    assert r.status_code == 200
+    assert r.json()["target_kind"] == "family"
+
+
+def test_whatif_before_after_gain(client: TestClient) -> None:
+    r = client.post("/api/whatif", json={"skills": ["SQL"], "add": ["Docker"], "target": "Backend", "target_kind": "role"})
+    assert r.status_code == 200
+    data = r.json()
+    assert data["coverage_before"] == round(1 / 3, 4)
+    assert data["coverage_after"] == round(2 / 3, 4)
+    assert data["marginal_gain"] == round(1 / 3, 4)
+
+
+def test_unknown_target_returns_insufficient(client: TestClient) -> None:
+    r = client.post("/api/gap", json={"skills": ["SQL"], "target": "Nonexistent Role", "target_kind": "role"})
+    assert r.status_code == 200
+    # No cohort -> insufficient_data, never a fabricated positive gap.
+    assert r.json()["data_status"] == "insufficient_data"
+
+
+def test_invalid_target_kind_rejected(client: TestClient) -> None:
+    r = client.post("/api/gap", json={"skills": ["SQL"], "target": "Backend", "target_kind": "bogus"})
+    assert r.status_code == 422

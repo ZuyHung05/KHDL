@@ -49,7 +49,6 @@ Mỗi lần `prepare` tạo thư mục bất biến `data/curated/preparation/<r
 Release tổng hợp hiện có cho nhóm: `data/curated/preparation/share_20261128/` (10.125 JD; 4.467 phù hợp; 3.279 phù hợp và đã có nghề chính). Xem `manifest.json` cùng thư mục khi trao đổi tệp để kiểm tra phiên bản và checksum.
 
 ## Dataset chia sẻ cho nhóm
-
 [**datasets/eligible_jds.csv**](datasets/eligible_jds.csv) là một tệp CSV UTF-8 có BOM, **4.467 JD duy nhất** từ release `share_20261128` (28/11/2026). Mỗi dòng có `jd_id`, nguồn và URL gốc, title, công ty, địa điểm, trạng thái Việt Nam/IT, nhóm nghề, nghề chính, mức chứng cứ gán nghề, kỹ năng và nội dung nhiệm vụ/yêu cầu/quyền lợi trong `jd_text`. Tất cả dòng đều có `eligibility_status=eligible` theo quy tắc hiện tại; **1.188 dòng có `primary_role=unknown`** nên chưa dùng làm nhãn nghề. Có 1.757 dòng `transformed_text`, 1.048 `partial_jd` và 1.662 `full_jd`; các trạng thái này đánh dấu chất lượng văn bản, không chứng minh HTML gốc đầy đủ.
 
 Nguồn theo `source_id`: `it_job_posting` 2.076, `data_job_analysis` 1.757, `dpl_evaluation` 262, TopCV 262, ITviec 110. `source_url` giúp truy xuất bài gốc khi còn tồn tại. Bản công bố đã thay **194 email và 65 số điện thoại** trong nội dung bằng nhãn giữ chỗ; bản gốc vẫn ở `data/` local. Đây là nhãn tự động phục vụ nghiên cứu, chưa phải ground truth; kiểm toán mẫu trước khi huấn luyện hoặc kết luận thị trường. Nội dung đến từ bên thứ ba; thành viên cần kiểm tra điều kiện sử dụng của từng nguồn trước khi tái phát hành ở nơi khác.
@@ -63,6 +62,30 @@ known_roles = jobs[jobs['primary_role'] != 'unknown']
 ```
 
 CSV này bắt đầu từ release `share_20261128`. Mỗi tháng, workflow chạy preparation cho batch mới, che thông tin liên hệ, gộp JD phù hợp vào tệp này theo URL/ID TopCV và commit nếu nội dung đổi. Khi URL trùng, bản có nội dung đầy đủ hơn được giữ lại. Vì GitHub runner không có toàn bộ đầu vào lịch sử, đây là **tập JD phù hợp tích lũy theo các lần chạy**, không phải bản chạy lại toàn corpus theo quy tắc mới. Tin cũ có thể đã hết hạn; kiểm tra `source_url` trước khi xem là vị trí đang tuyển. Nếu quy tắc preparation thay đổi, cần chạy lại toàn bộ input trên máy và thay thế bản công bố sau khi kiểm toán.
+
+## Dashboard & API (Person 4)
+
+Ngoài báo cáo tĩnh (`reports/skillgap/P4_DASHBOARD.html`, dùng artifact có sẵn), module
+`src/skillgap/api.py` là một API nhẹ, chỉ đọc, bọc đúng các hàm phân tích offline
+(`family_fit` / `gap` / `whatif`) — số liệu trả về luôn khớp báo cáo. Khi khởi chạy, nó
+còn phục vụ luôn dashboard tương tác (FE) tại cùng origin, nên **FE + BE chỉ cần một
+lệnh**:
+
+```bash
+# Nạp corpus ~4.4k JD lần đầu (~30s), rồi mở:
+#   http://127.0.0.1:8000/   -> dashboard tương tác (gõ kỹ năng của bạn)
+#   http://127.0.0.1:8000/docs -> API docs, thử được từng endpoint
+.venv/bin/uvicorn src.skillgap.api:app --reload --port 8000
+```
+
+Endpoints: `GET /api/health` (trạng thái + thống kê nguồn), `GET /api/meta` (nhóm nghề,
+role, từ điển kỹ năng cho autocomplete), `POST /api/coverage` `{skills}` (multi-role fit),
+`POST /api/gap` `{skills,target,target_kind}` (gap + minh chứng JD), `POST /api/whatif`
+`{skills,add,target,target_kind}` (mô phỏng bổ sung kỹ năng).
+
+Cấu hình qua biến môi trường: `SKILLGAP_DATASET`, `SKILLGAP_DICTIONARY`,
+`SKILLGAP_TAXONOMY`, `SKILLGAP_MIN_JDS`. API không ghi dữ liệu, không cần đăng nhập;
+để public chỉ an toàn cho demo — khoá CORS/auth nếu đưa ra khỏi máy local.
 
 ## Lịch GitHub Actions
 
