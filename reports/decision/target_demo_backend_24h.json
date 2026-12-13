@@ -1,0 +1,2715 @@
+{
+  "gap": {
+    "status": "ok",
+    "is_exploratory": false,
+    "corpus_version": "skills_v020_20261212_final",
+    "dictionary_version": "0.2.0",
+    "taxonomy_version": "1.0.0",
+    "skill_source_mode": "p2_export:jd_skills_extracted.csv",
+    "cohort": {
+      "requested_role": "Backend",
+      "resolved_role": "Backend",
+      "target_seniority": null,
+      "location": null,
+      "count_total": 331,
+      "count_eligible": 326,
+      "count_without_skills": 5,
+      "min_jds_threshold": 30
+    },
+    "user_skills_canonical": [
+      "Python",
+      "SQL",
+      "Git"
+    ],
+    "user_skills_unrecognized": [],
+    "coverage": 0.114485,
+    "matched_skills": [
+      {
+        "skill": "SQL",
+        "skill_id": "db_sql",
+        "category": "database",
+        "jd_count": 115,
+        "demand_pct": 35.28,
+        "requirement_type": "mentioned",
+        "evidence_jd_ids": [
+          "0098d420d9ab81a54be6ceced5bc2a98bb4b60390c296e910fbd7aedbac5c2be",
+          "0383586f82dbf16ecfc9f5a34df92dde3cff7b382bbe45d26484b7250755c1fe",
+          "0607c6d333f339858e5ef9d83861df96ccc9cb51e7d83037059fde96eacbf3a4",
+          "083a475212836dfeae699a28437d7a7b8992c433811f966597fe87e0b9f83d3e",
+          "088382271d72e654222313d60047966fca5eca1da92e32238ceab9c5df253879"
+        ]
+      },
+      {
+        "skill": "Python",
+        "skill_id": "lang_python",
+        "category": "programming_language",
+        "jd_count": 105,
+        "demand_pct": 32.21,
+        "requirement_type": "mentioned",
+        "evidence_jd_ids": [
+          "0056469f2b643691e4c7929eb6e01288fa00a6b67fbdfd171e9fd274de6dfb5e",
+          "0098d420d9ab81a54be6ceced5bc2a98bb4b60390c296e910fbd7aedbac5c2be",
+          "027978045b959d664b0a64aff54cb98add65d7e49166fe6c33f6ca2021ef3d65",
+          "03f567ee4561f4ca7c3a4b607539958fb415a8c36687692a15cb917a02d94d29",
+          "0607c6d333f339858e5ef9d83861df96ccc9cb51e7d83037059fde96eacbf3a4"
+        ]
+      },
+      {
+        "skill": "Git",
+        "skill_id": "skill_git",
+        "category": "version_control",
+        "jd_count": 100,
+        "demand_pct": 30.67,
+        "requirement_type": "mentioned",
+        "evidence_jd_ids": [
+          "03f567ee4561f4ca7c3a4b607539958fb415a8c36687692a15cb917a02d94d29",
+          "0557531bea27012cfe6810e379b12688067e45ae3730b3e57e3f21a585882f17",
+          "0f91df183a630c49413216ca072c8cd7c3b2276d97e160cd3b3b62804fd6e02b",
+          "189fbbd69bc2a20b40cd2311de093ce0b7316b6abd13355da2461580ad2d1326",
+          "18f0e7cbe5a69a6e22a2541bec2f0e849c3a491fb8be6a69a07b6eac84d6e8c8"
+        ]
+      }
+    ],
+    "user_skills_not_in_role": [],
+    "missing_skills": [
+      {
+        "skill": "Java",
+        "skill_id": "lang_java",
+        "category": "programming_language",
+        "jd_count": 162,
+        "demand_pct": 49.69,
+        "single_skill_coverage_gain": 0.059966,
+        "estimated_hours": 30.0,
+        "cost_status": "estimated",
+        "requirement_type": "mentioned",
+        "evidence_jd_ids": [
+          "0056469f2b643691e4c7929eb6e01288fa00a6b67fbdfd171e9fd274de6dfb5e",
+          "0098d420d9ab81a54be6ceced5bc2a98bb4b60390c296e910fbd7aedbac5c2be",
+          "0383586f82dbf16ecfc9f5a34df92dde3cff7b382bbe45d26484b7250755c1fe",
+          "0607c6d333f339858e5ef9d83861df96ccc9cb51e7d83037059fde96eacbf3a4",
+          "083a475212836dfeae699a28437d7a7b8992c433811f966597fe87e0b9f83d3e"
+        ]
+      },
+      {
+        "skill": "Docker",
+        "skill_id": "skill_docker",
+        "category": "containerization",
+        "jd_count": 146,
+        "demand_pct": 44.79,
+        "single_skill_coverage_gain": 0.041695,
+        "estimated_hours": 12.0,
+        "cost_status": "estimated",
+        "requirement_type": "mentioned",
+        "evidence_jd_ids": [
+          "014bb5a9b24159b8507198cd78eec7c18d40dee8670f9a12ad285c58c778b630",
+          "027978045b959d664b0a64aff54cb98add65d7e49166fe6c33f6ca2021ef3d65",
+          "02a18a5ddb5478f87fe49385ad098101e2a88397846fffaa49562e50a179e2a1",
+          "083a475212836dfeae699a28437d7a7b8992c433811f966597fe87e0b9f83d3e",
+          "0be2aa1539d33ed6334a46d4293d20ef40c8510cd3b2bf6def73e2e9e0afdec6"
+        ]
+      },
+      {
+        "skill": "PostgreSQL",
+        "skill_id": "skill_postgresql",
+        "category": "database",
+        "jd_count": 135,
+        "demand_pct": 41.41,
+        "single_skill_coverage_gain": 0.040588,
+        "estimated_hours": 14.0,
+        "cost_status": "estimated",
+        "requirement_type": "mentioned",
+        "evidence_jd_ids": [
+          "0056469f2b643691e4c7929eb6e01288fa00a6b67fbdfd171e9fd274de6dfb5e",
+          "0557531bea27012cfe6810e379b12688067e45ae3730b3e57e3f21a585882f17",
+          "083a475212836dfeae699a28437d7a7b8992c433811f966597fe87e0b9f83d3e",
+          "088382271d72e654222313d60047966fca5eca1da92e32238ceab9c5df253879",
+          "0af3dc46c742e9601ae147fd972a1dc96eb8afbdfc820acb83f9aaf86155b3ca"
+        ]
+      },
+      {
+        "skill": "MySQL",
+        "skill_id": "skill_mysql",
+        "category": "database",
+        "jd_count": 113,
+        "demand_pct": 34.66,
+        "single_skill_coverage_gain": 0.0359,
+        "estimated_hours": 12.0,
+        "cost_status": "estimated",
+        "requirement_type": "mentioned",
+        "evidence_jd_ids": [
+          "0056469f2b643691e4c7929eb6e01288fa00a6b67fbdfd171e9fd274de6dfb5e",
+          "083a475212836dfeae699a28437d7a7b8992c433811f966597fe87e0b9f83d3e",
+          "088382271d72e654222313d60047966fca5eca1da92e32238ceab9c5df253879",
+          "0fc56d598836090f3e0ec8b996f627275630ce0dbcfafa85292d993b5365357a",
+          "11c385f54db3c857737bdd5166e3ac1a212eef598027dd90ce6a859aab53eeed"
+        ]
+      },
+      {
+        "skill": "CI/CD",
+        "skill_id": "skill_ci_cd",
+        "category": "ci_cd",
+        "jd_count": 119,
+        "demand_pct": 36.5,
+        "single_skill_coverage_gain": 0.034967,
+        "estimated_hours": 12.0,
+        "cost_status": "estimated",
+        "requirement_type": "mentioned",
+        "evidence_jd_ids": [
+          "0098d420d9ab81a54be6ceced5bc2a98bb4b60390c296e910fbd7aedbac5c2be",
+          "02a18a5ddb5478f87fe49385ad098101e2a88397846fffaa49562e50a179e2a1",
+          "03f567ee4561f4ca7c3a4b607539958fb415a8c36687692a15cb917a02d94d29",
+          "0557531bea27012cfe6810e379b12688067e45ae3730b3e57e3f21a585882f17",
+          "083a475212836dfeae699a28437d7a7b8992c433811f966597fe87e0b9f83d3e"
+        ]
+      },
+      {
+        "skill": "REST API",
+        "skill_id": "skill_rest_api",
+        "category": "api_architecture",
+        "jd_count": 116,
+        "demand_pct": 35.58,
+        "single_skill_coverage_gain": 0.034932,
+        "estimated_hours": 10.0,
+        "cost_status": "estimated",
+        "requirement_type": "mentioned",
+        "evidence_jd_ids": [
+          "0557531bea27012cfe6810e379b12688067e45ae3730b3e57e3f21a585882f17",
+          "083a475212836dfeae699a28437d7a7b8992c433811f966597fe87e0b9f83d3e",
+          "0d8c903b8209346c16b04075ed281269eeff17179ae45f6fb2642a78cb4b91d8",
+          "0f91df183a630c49413216ca072c8cd7c3b2276d97e160cd3b3b62804fd6e02b",
+          "11c385f54db3c857737bdd5166e3ac1a212eef598027dd90ce6a859aab53eeed"
+        ]
+      },
+      {
+        "skill": "Amazon Web Services",
+        "skill_id": "skill_amazon_web_services",
+        "category": "cloud",
+        "jd_count": 116,
+        "demand_pct": 35.58,
+        "single_skill_coverage_gain": 0.034594,
+        "estimated_hours": 24.0,
+        "cost_status": "estimated",
+        "requirement_type": "mentioned",
+        "evidence_jd_ids": [
+          "0056469f2b643691e4c7929eb6e01288fa00a6b67fbdfd171e9fd274de6dfb5e",
+          "027978045b959d664b0a64aff54cb98add65d7e49166fe6c33f6ca2021ef3d65",
+          "02a18a5ddb5478f87fe49385ad098101e2a88397846fffaa49562e50a179e2a1",
+          "0557531bea27012cfe6810e379b12688067e45ae3730b3e57e3f21a585882f17",
+          "0be2aa1539d33ed6334a46d4293d20ef40c8510cd3b2bf6def73e2e9e0afdec6"
+        ]
+      },
+      {
+        "skill": "Agile",
+        "skill_id": "skill_agile",
+        "category": "methodology",
+        "jd_count": 106,
+        "demand_pct": 32.52,
+        "single_skill_coverage_gain": 0.030985,
+        "estimated_hours": 6.0,
+        "cost_status": "estimated",
+        "requirement_type": "mentioned",
+        "evidence_jd_ids": [
+          "0056469f2b643691e4c7929eb6e01288fa00a6b67fbdfd171e9fd274de6dfb5e",
+          "0098d420d9ab81a54be6ceced5bc2a98bb4b60390c296e910fbd7aedbac5c2be",
+          "027978045b959d664b0a64aff54cb98add65d7e49166fe6c33f6ca2021ef3d65",
+          "02a18a5ddb5478f87fe49385ad098101e2a88397846fffaa49562e50a179e2a1",
+          "03f567ee4561f4ca7c3a4b607539958fb415a8c36687692a15cb917a02d94d29"
+        ]
+      },
+      {
+        "skill": "Kubernetes",
+        "skill_id": "skill_kubernetes",
+        "category": "containerization",
+        "jd_count": 115,
+        "demand_pct": 35.28,
+        "single_skill_coverage_gain": 0.03031,
+        "estimated_hours": 24.0,
+        "cost_status": "estimated",
+        "requirement_type": "mentioned",
+        "evidence_jd_ids": [
+          "027978045b959d664b0a64aff54cb98add65d7e49166fe6c33f6ca2021ef3d65",
+          "02a18a5ddb5478f87fe49385ad098101e2a88397846fffaa49562e50a179e2a1",
+          "0557531bea27012cfe6810e379b12688067e45ae3730b3e57e3f21a585882f17",
+          "083a475212836dfeae699a28437d7a7b8992c433811f966597fe87e0b9f83d3e",
+          "0be2aa1539d33ed6334a46d4293d20ef40c8510cd3b2bf6def73e2e9e0afdec6"
+        ]
+      },
+      {
+        "skill": "Microservices",
+        "skill_id": "skill_microservices",
+        "category": "architecture",
+        "jd_count": 113,
+        "demand_pct": 34.66,
+        "single_skill_coverage_gain": 0.030236,
+        "estimated_hours": 18.0,
+        "cost_status": "estimated",
+        "requirement_type": "mentioned",
+        "evidence_jd_ids": [
+          "0557531bea27012cfe6810e379b12688067e45ae3730b3e57e3f21a585882f17",
+          "083a475212836dfeae699a28437d7a7b8992c433811f966597fe87e0b9f83d3e",
+          "0af3dc46c742e9601ae147fd972a1dc96eb8afbdfc820acb83f9aaf86155b3ca",
+          "0d8c903b8209346c16b04075ed281269eeff17179ae45f6fb2642a78cb4b91d8",
+          "0f91df183a630c49413216ca072c8cd7c3b2276d97e160cd3b3b62804fd6e02b"
+        ]
+      },
+      {
+        "skill": "MongoDB",
+        "skill_id": "skill_mongodb",
+        "category": "database",
+        "jd_count": 112,
+        "demand_pct": 34.36,
+        "single_skill_coverage_gain": 0.0302,
+        "estimated_hours": 12.0,
+        "cost_status": "estimated",
+        "requirement_type": "mentioned",
+        "evidence_jd_ids": [
+          "0056469f2b643691e4c7929eb6e01288fa00a6b67fbdfd171e9fd274de6dfb5e",
+          "014bb5a9b24159b8507198cd78eec7c18d40dee8670f9a12ad285c58c778b630",
+          "0af3dc46c742e9601ae147fd972a1dc96eb8afbdfc820acb83f9aaf86155b3ca",
+          "0d8c903b8209346c16b04075ed281269eeff17179ae45f6fb2642a78cb4b91d8",
+          "0f91df183a630c49413216ca072c8cd7c3b2276d97e160cd3b3b62804fd6e02b"
+        ]
+      },
+      {
+        "skill": "Redis",
+        "skill_id": "skill_redis",
+        "category": "database",
+        "jd_count": 101,
+        "demand_pct": 30.98,
+        "single_skill_coverage_gain": 0.027101,
+        "estimated_hours": 8.0,
+        "cost_status": "estimated",
+        "requirement_type": "mentioned",
+        "evidence_jd_ids": [
+          "0098d420d9ab81a54be6ceced5bc2a98bb4b60390c296e910fbd7aedbac5c2be",
+          "014bb5a9b24159b8507198cd78eec7c18d40dee8670f9a12ad285c58c778b630",
+          "0af3dc46c742e9601ae147fd972a1dc96eb8afbdfc820acb83f9aaf86155b3ca",
+          "0be2aa1539d33ed6334a46d4293d20ef40c8510cd3b2bf6def73e2e9e0afdec6",
+          "0d8c903b8209346c16b04075ed281269eeff17179ae45f6fb2642a78cb4b91d8"
+        ]
+      },
+      {
+        "skill": "NoSQL",
+        "skill_id": "db_nosql",
+        "category": "database",
+        "jd_count": 93,
+        "demand_pct": 28.53,
+        "single_skill_coverage_gain": 0.026617,
+        "estimated_hours": 10.0,
+        "cost_status": "estimated",
+        "requirement_type": "mentioned",
+        "evidence_jd_ids": [
+          "0098d420d9ab81a54be6ceced5bc2a98bb4b60390c296e910fbd7aedbac5c2be",
+          "0607c6d333f339858e5ef9d83861df96ccc9cb51e7d83037059fde96eacbf3a4",
+          "0bc5dc98d1965afb92ccf203bc3c819e2187b828a49d980171bd0c592d7f014e",
+          "11c385f54db3c857737bdd5166e3ac1a212eef598027dd90ce6a859aab53eeed",
+          "189fbbd69bc2a20b40cd2311de093ce0b7316b6abd13355da2461580ad2d1326"
+        ]
+      },
+      {
+        "skill": "Go",
+        "skill_id": "lang_go",
+        "category": "programming_language",
+        "jd_count": 76,
+        "demand_pct": 23.31,
+        "single_skill_coverage_gain": 0.026388,
+        "estimated_hours": 22.0,
+        "cost_status": "estimated",
+        "requirement_type": "mentioned",
+        "evidence_jd_ids": [
+          "0098d420d9ab81a54be6ceced5bc2a98bb4b60390c296e910fbd7aedbac5c2be",
+          "014bb5a9b24159b8507198cd78eec7c18d40dee8670f9a12ad285c58c778b630",
+          "02a18a5ddb5478f87fe49385ad098101e2a88397846fffaa49562e50a179e2a1",
+          "0557531bea27012cfe6810e379b12688067e45ae3730b3e57e3f21a585882f17",
+          "0bc5dc98d1965afb92ccf203bc3c819e2187b828a49d980171bd0c592d7f014e"
+        ]
+      },
+      {
+        "skill": "Spring Boot",
+        "skill_id": "fw_014",
+        "category": "framework_library",
+        "jd_count": 65,
+        "demand_pct": 19.94,
+        "single_skill_coverage_gain": 0.022532,
+        "estimated_hours": 24.0,
+        "cost_status": "estimated",
+        "requirement_type": "mentioned",
+        "evidence_jd_ids": [
+          "083a475212836dfeae699a28437d7a7b8992c433811f966597fe87e0b9f83d3e",
+          "0af3dc46c742e9601ae147fd972a1dc96eb8afbdfc820acb83f9aaf86155b3ca",
+          "0be2aa1539d33ed6334a46d4293d20ef40c8510cd3b2bf6def73e2e9e0afdec6",
+          "0d8c903b8209346c16b04075ed281269eeff17179ae45f6fb2642a78cb4b91d8",
+          "1b2f8d8b9720753801d8a3bc4f5a2cf97c0946bcbe70f15f602e21a9bb114508"
+        ]
+      },
+      {
+        "skill": "Node.js",
+        "skill_id": "fw_042",
+        "category": "framework_library",
+        "jd_count": 58,
+        "demand_pct": 17.79,
+        "single_skill_coverage_gain": 0.020358,
+        "estimated_hours": 20.0,
+        "cost_status": "estimated",
+        "requirement_type": "mentioned",
+        "evidence_jd_ids": [
+          "0056469f2b643691e4c7929eb6e01288fa00a6b67fbdfd171e9fd274de6dfb5e",
+          "0607c6d333f339858e5ef9d83861df96ccc9cb51e7d83037059fde96eacbf3a4",
+          "088382271d72e654222313d60047966fca5eca1da92e32238ceab9c5df253879",
+          "18f0e7cbe5a69a6e22a2541bec2f0e849c3a491fb8be6a69a07b6eac84d6e8c8",
+          "19d606b733100b3da0bd1401132a594772da8e1e0f05b034581f2f860cc12bd0"
+        ]
+      },
+      {
+        "skill": "JavaScript",
+        "skill_id": "lang_javascript",
+        "category": "programming_language",
+        "jd_count": 50,
+        "demand_pct": 15.34,
+        "single_skill_coverage_gain": 0.019272,
+        "estimated_hours": 28.0,
+        "cost_status": "estimated",
+        "requirement_type": "mentioned",
+        "evidence_jd_ids": [
+          "02a18a5ddb5478f87fe49385ad098101e2a88397846fffaa49562e50a179e2a1",
+          "0383586f82dbf16ecfc9f5a34df92dde3cff7b382bbe45d26484b7250755c1fe",
+          "03f567ee4561f4ca7c3a4b607539958fb415a8c36687692a15cb917a02d94d29",
+          "10ac9c4fa9a3ca9a2c4c5e78390c5e8d7bdcd840cc5e86adee3de7c8d1e36d75",
+          "15022711aff9aee63ac741bd491e2d0de31939a2fad47e3f2e4bea61f15e069d"
+        ]
+      },
+      {
+        "skill": "Make",
+        "skill_id": "fw_089",
+        "category": "framework_library",
+        "jd_count": 48,
+        "demand_pct": 14.72,
+        "single_skill_coverage_gain": 0.018087,
+        "estimated_hours": null,
+        "cost_status": "unknown_cost",
+        "requirement_type": "mentioned",
+        "evidence_jd_ids": [
+          "0bc5dc98d1965afb92ccf203bc3c819e2187b828a49d980171bd0c592d7f014e",
+          "0f91df183a630c49413216ca072c8cd7c3b2276d97e160cd3b3b62804fd6e02b",
+          "10ac9c4fa9a3ca9a2c4c5e78390c5e8d7bdcd840cc5e86adee3de7c8d1e36d75",
+          "189fbbd69bc2a20b40cd2311de093ce0b7316b6abd13355da2461580ad2d1326",
+          "1a5ef9d6da97ea55696888859c2fa659a8c23498c996cca06d04c24e49c70d90"
+        ]
+      },
+      {
+        "skill": "Scrum",
+        "skill_id": "skill_scrum",
+        "category": "methodology",
+        "jd_count": 62,
+        "demand_pct": 19.02,
+        "single_skill_coverage_gain": 0.016222,
+        "estimated_hours": 6.0,
+        "cost_status": "estimated",
+        "requirement_type": "mentioned",
+        "evidence_jd_ids": [
+          "0056469f2b643691e4c7929eb6e01288fa00a6b67fbdfd171e9fd274de6dfb5e",
+          "02a18a5ddb5478f87fe49385ad098101e2a88397846fffaa49562e50a179e2a1",
+          "03f567ee4561f4ca7c3a4b607539958fb415a8c36687692a15cb917a02d94d29",
+          "083a475212836dfeae699a28437d7a7b8992c433811f966597fe87e0b9f83d3e",
+          "0be2aa1539d33ed6334a46d4293d20ef40c8510cd3b2bf6def73e2e9e0afdec6"
+        ]
+      },
+      {
+        "skill": "Google Cloud Platform",
+        "skill_id": "skill_google_cloud_platform",
+        "category": "cloud",
+        "jd_count": 59,
+        "demand_pct": 18.1,
+        "single_skill_coverage_gain": 0.015949,
+        "estimated_hours": 22.0,
+        "cost_status": "estimated",
+        "requirement_type": "mentioned",
+        "evidence_jd_ids": [
+          "0056469f2b643691e4c7929eb6e01288fa00a6b67fbdfd171e9fd274de6dfb5e",
+          "02a18a5ddb5478f87fe49385ad098101e2a88397846fffaa49562e50a179e2a1",
+          "0557531bea27012cfe6810e379b12688067e45ae3730b3e57e3f21a585882f17",
+          "0f91df183a630c49413216ca072c8cd7c3b2276d97e160cd3b3b62804fd6e02b",
+          "1f016e95c555ab2d8fbc80bc1f6c3ad5168abe9f873c0e0f53a6533a5edb3bdf"
+        ]
+      },
+      {
+        "skill": "PHP",
+        "skill_id": "lang_php",
+        "category": "programming_language",
+        "jd_count": 35,
+        "demand_pct": 10.74,
+        "single_skill_coverage_gain": 0.015919,
+        "estimated_hours": 22.0,
+        "cost_status": "estimated",
+        "requirement_type": "mentioned",
+        "evidence_jd_ids": [
+          "0056469f2b643691e4c7929eb6e01288fa00a6b67fbdfd171e9fd274de6dfb5e",
+          "0607c6d333f339858e5ef9d83861df96ccc9cb51e7d83037059fde96eacbf3a4",
+          "0d4ffc7f26ef4c3aa81c34f58428c373eb48af7389225d2ed9d78ff93435ac76",
+          "1aeb1c24eb0d09bbe36106307b61f311c8ab00a0347cbc7cc1ffcd7ef1c36f25",
+          "27ec442c1ae48c210b0666d533d3c40bbfd11ac2f49720f717ef1181d4ff927c"
+        ]
+      },
+      {
+        "skill": "Linux",
+        "skill_id": "skill_linux",
+        "category": "operating_system",
+        "jd_count": 43,
+        "demand_pct": 13.19,
+        "single_skill_coverage_gain": 0.014797,
+        "estimated_hours": 16.0,
+        "cost_status": "estimated",
+        "requirement_type": "mentioned",
+        "evidence_jd_ids": [
+          "0098d420d9ab81a54be6ceced5bc2a98bb4b60390c296e910fbd7aedbac5c2be",
+          "014bb5a9b24159b8507198cd78eec7c18d40dee8670f9a12ad285c58c778b630",
+          "0bc5dc98d1965afb92ccf203bc3c819e2187b828a49d980171bd0c592d7f014e",
+          "19e03ca10a314e972fc97e52ecc56e6e26c262c48e3519267487eb4b883dd8b2",
+          "279a3f4d755948facc18a8001b3294982e2400c35d22631706979b0ae7d01882"
+        ]
+      },
+      {
+        "skill": "C#",
+        "skill_id": "lang_csharp",
+        "category": "programming_language",
+        "jd_count": 35,
+        "demand_pct": 10.74,
+        "single_skill_coverage_gain": 0.012944,
+        "estimated_hours": 28.0,
+        "cost_status": "estimated",
+        "requirement_type": "mentioned",
+        "evidence_jd_ids": [
+          "02a18a5ddb5478f87fe49385ad098101e2a88397846fffaa49562e50a179e2a1",
+          "0383586f82dbf16ecfc9f5a34df92dde3cff7b382bbe45d26484b7250755c1fe",
+          "0af3dc46c742e9601ae147fd972a1dc96eb8afbdfc820acb83f9aaf86155b3ca",
+          "0bc5dc98d1965afb92ccf203bc3c819e2187b828a49d980171bd0c592d7f014e",
+          "10ac9c4fa9a3ca9a2c4c5e78390c5e8d7bdcd840cc5e86adee3de7c8d1e36d75"
+        ]
+      },
+      {
+        "skill": "TypeScript",
+        "skill_id": "lang_typescript",
+        "category": "programming_language",
+        "jd_count": 39,
+        "demand_pct": 11.96,
+        "single_skill_coverage_gain": 0.012939,
+        "estimated_hours": 16.0,
+        "cost_status": "estimated",
+        "requirement_type": "mentioned",
+        "evidence_jd_ids": [
+          "15022711aff9aee63ac741bd491e2d0de31939a2fad47e3f2e4bea61f15e069d",
+          "1aeb1c24eb0d09bbe36106307b61f311c8ab00a0347cbc7cc1ffcd7ef1c36f25",
+          "2086ea91c713b862a829001e3fc020de0146ac99d1cd006f4c7e84cef2550f22",
+          "29d14c8899f219893e260f9d88d083070d46629d53ebcffdbd01a4072fab9a37",
+          "2d18e8031883f0189bf7c96b2be78f12d03cdc7410668c1d73b85be613c0e069"
+        ]
+      },
+      {
+        "skill": "Microsoft Azure",
+        "skill_id": "skill_microsoft_azure",
+        "category": "cloud",
+        "jd_count": 47,
+        "demand_pct": 14.42,
+        "single_skill_coverage_gain": 0.012264,
+        "estimated_hours": 22.0,
+        "cost_status": "estimated",
+        "requirement_type": "mentioned",
+        "evidence_jd_ids": [
+          "0056469f2b643691e4c7929eb6e01288fa00a6b67fbdfd171e9fd274de6dfb5e",
+          "02a18a5ddb5478f87fe49385ad098101e2a88397846fffaa49562e50a179e2a1",
+          "0383586f82dbf16ecfc9f5a34df92dde3cff7b382bbe45d26484b7250755c1fe",
+          "0557531bea27012cfe6810e379b12688067e45ae3730b3e57e3f21a585882f17",
+          "1f016e95c555ab2d8fbc80bc1f6c3ad5168abe9f873c0e0f53a6533a5edb3bdf"
+        ]
+      },
+      {
+        "skill": "Microsoft SQL Server",
+        "skill_id": "skill_microsoft_sql_server",
+        "category": "database",
+        "jd_count": 29,
+        "demand_pct": 8.9,
+        "single_skill_coverage_gain": 0.009838,
+        "estimated_hours": 14.0,
+        "cost_status": "estimated",
+        "requirement_type": "mentioned",
+        "evidence_jd_ids": [
+          "0098d420d9ab81a54be6ceced5bc2a98bb4b60390c296e910fbd7aedbac5c2be",
+          "0d4ffc7f26ef4c3aa81c34f58428c373eb48af7389225d2ed9d78ff93435ac76",
+          "10ac9c4fa9a3ca9a2c4c5e78390c5e8d7bdcd840cc5e86adee3de7c8d1e36d75",
+          "1f016e95c555ab2d8fbc80bc1f6c3ad5168abe9f873c0e0f53a6533a5edb3bdf",
+          "25c314f2aed9dbcb4951181d7b20d4e242fa23e2d1cbd759c840b3f08223858f"
+        ]
+      },
+      {
+        "skill": "React",
+        "skill_id": "fw_001",
+        "category": "framework_library",
+        "jd_count": 31,
+        "demand_pct": 9.51,
+        "single_skill_coverage_gain": 0.00935,
+        "estimated_hours": 24.0,
+        "cost_status": "estimated",
+        "requirement_type": "mentioned",
+        "evidence_jd_ids": [
+          "0056469f2b643691e4c7929eb6e01288fa00a6b67fbdfd171e9fd274de6dfb5e",
+          "0383586f82dbf16ecfc9f5a34df92dde3cff7b382bbe45d26484b7250755c1fe",
+          "15022711aff9aee63ac741bd491e2d0de31939a2fad47e3f2e4bea61f15e069d",
+          "189fbbd69bc2a20b40cd2311de093ce0b7316b6abd13355da2461580ad2d1326",
+          "1a5ef9d6da97ea55696888859c2fa659a8c23498c996cca06d04c24e49c70d90"
+        ]
+      },
+      {
+        "skill": "Elasticsearch",
+        "skill_id": "skill_elasticsearch",
+        "category": "database",
+        "jd_count": 37,
+        "demand_pct": 11.35,
+        "single_skill_coverage_gain": 0.009063,
+        "estimated_hours": 14.0,
+        "cost_status": "estimated",
+        "requirement_type": "mentioned",
+        "evidence_jd_ids": [
+          "03f567ee4561f4ca7c3a4b607539958fb415a8c36687692a15cb917a02d94d29",
+          "0d8c903b8209346c16b04075ed281269eeff17179ae45f6fb2642a78cb4b91d8",
+          "2a8354d1abf7546d4354e3425c9e2e2a82af32345dbb4f196a47005be3c85646",
+          "38bf216f315f78b9d130dc19b7ce704c6fffb7634ff42e9468d2fb49e45543ed",
+          "3d271dadd651b68b5bb97c3664a94544943c7f4ee86b7877ee17bd60e6ac30a4"
+        ]
+      },
+      {
+        "skill": "Ruby",
+        "skill_id": "lang_ruby",
+        "category": "programming_language",
+        "jd_count": 17,
+        "demand_pct": 5.21,
+        "single_skill_coverage_gain": 0.009015,
+        "estimated_hours": 20.0,
+        "cost_status": "estimated",
+        "requirement_type": "mentioned",
+        "evidence_jd_ids": [
+          "27ec442c1ae48c210b0666d533d3c40bbfd11ac2f49720f717ef1181d4ff927c",
+          "32e9f769cac21f22f2fb3b1c321b46a8a87c0cec52b7b1a32e696bdd5ca898c9",
+          "572cbdd3b2bfd568e7bfdd324b9a42f3cc5df35158ffc56173ef6f34d263cd60",
+          "6e0bf3944e936ac11e965a62af68fe875e794f54c3ef65da61f174eeecf9eee0",
+          "8c8bfed6db926b1caca5dc86ed766fe7ab02538f172fa71f26199063288f0e57"
+        ]
+      },
+      {
+        "skill": "NestJS",
+        "skill_id": "fw_041",
+        "category": "framework_library",
+        "jd_count": 27,
+        "demand_pct": 8.28,
+        "single_skill_coverage_gain": 0.007988,
+        "estimated_hours": 16.0,
+        "cost_status": "estimated",
+        "requirement_type": "mentioned",
+        "evidence_jd_ids": [
+          "0056469f2b643691e4c7929eb6e01288fa00a6b67fbdfd171e9fd274de6dfb5e",
+          "088382271d72e654222313d60047966fca5eca1da92e32238ceab9c5df253879",
+          "19e03ca10a314e972fc97e52ecc56e6e26c262c48e3519267487eb4b883dd8b2",
+          "25eb2291728d991de8754b89c3c1927027d40c1b45b8335e20590c0fb5a3faef",
+          "279a3f4d755948facc18a8001b3294982e2400c35d22631706979b0ae7d01882"
+        ]
+      },
+      {
+        "skill": "C++",
+        "skill_id": "lang_cpp",
+        "category": "programming_language",
+        "jd_count": 18,
+        "demand_pct": 5.52,
+        "single_skill_coverage_gain": 0.007943,
+        "estimated_hours": 36.0,
+        "cost_status": "estimated",
+        "requirement_type": "mentioned",
+        "evidence_jd_ids": [
+          "0098d420d9ab81a54be6ceced5bc2a98bb4b60390c296e910fbd7aedbac5c2be",
+          "19d606b733100b3da0bd1401132a594772da8e1e0f05b034581f2f860cc12bd0",
+          "23fd2ed1f5ff62dfef2640b9c31cf077cbf0ff59a9dede9222712999512e1a14",
+          "24f51f82f6ccb3ba5a377731429e9e8484c51b418bd85892bdc8a0208e672d3f",
+          "50143c7f23e9caa28451053bda66b9801ac7bd3323d8830aad63a1efaef65135"
+        ]
+      },
+      {
+        "skill": "GraphQL",
+        "skill_id": "fw_071",
+        "category": "framework_library",
+        "jd_count": 31,
+        "demand_pct": 9.51,
+        "single_skill_coverage_gain": 0.007421,
+        "estimated_hours": 12.0,
+        "cost_status": "estimated",
+        "requirement_type": "mentioned",
+        "evidence_jd_ids": [
+          "0557531bea27012cfe6810e379b12688067e45ae3730b3e57e3f21a585882f17",
+          "0f91df183a630c49413216ca072c8cd7c3b2276d97e160cd3b3b62804fd6e02b",
+          "279a3f4d755948facc18a8001b3294982e2400c35d22631706979b0ae7d01882",
+          "29d14c8899f219893e260f9d88d083070d46629d53ebcffdbd01a4072fab9a37",
+          "376d03f8dd9c9858302db31664c426d90dc8baddbebdc2bc2a95925d94836458"
+        ]
+      },
+      {
+        "skill": "gRPC",
+        "skill_id": "fw_070",
+        "category": "framework_library",
+        "jd_count": 27,
+        "demand_pct": 8.28,
+        "single_skill_coverage_gain": 0.006256,
+        "estimated_hours": 12.0,
+        "cost_status": "estimated",
+        "requirement_type": "mentioned",
+        "evidence_jd_ids": [
+          "014bb5a9b24159b8507198cd78eec7c18d40dee8670f9a12ad285c58c778b630",
+          "23fd2ed1f5ff62dfef2640b9c31cf077cbf0ff59a9dede9222712999512e1a14",
+          "2a8354d1abf7546d4354e3425c9e2e2a82af32345dbb4f196a47005be3c85646",
+          "341f3eff18c5f8711478aac90c4954b0c5cf0ea0cf230194e4602df6d7ab48c8",
+          "376d03f8dd9c9858302db31664c426d90dc8baddbebdc2bc2a95925d94836458"
+        ]
+      },
+      {
+        "skill": "Laravel",
+        "skill_id": "fw_054",
+        "category": "framework_library",
+        "jd_count": 16,
+        "demand_pct": 4.91,
+        "single_skill_coverage_gain": 0.005773,
+        "estimated_hours": 20.0,
+        "cost_status": "estimated",
+        "requirement_type": "mentioned",
+        "evidence_jd_ids": [
+          "409305d31c4a8460b0d521415d258d2d9995d26cf340f9377a99d4611ffaedb8",
+          "4180993658afbcdd5b70b540e4ccfe162fad2547eadfebb56ea6b516b1b53119",
+          "572cbdd3b2bfd568e7bfdd324b9a42f3cc5df35158ffc56173ef6f34d263cd60",
+          "737f4cf1f6c01220d3bd83a3f3f947b398ac548d5c4a7ae0c09c12f664d17cca",
+          "7e3728094531aa31cbb7812d6f7d784f08582a09a6be6543a8934118ab82fbc0"
+        ]
+      },
+      {
+        "skill": "Spring Framework",
+        "skill_id": "fw_013",
+        "category": "framework_library",
+        "jd_count": 17,
+        "demand_pct": 5.21,
+        "single_skill_coverage_gain": 0.005557,
+        "estimated_hours": 22.0,
+        "cost_status": "estimated",
+        "requirement_type": "mentioned",
+        "evidence_jd_ids": [
+          "29715906efecfd1e9bdafa013cc355c5c50acbf0aec79a06c952a35c5a2761ab",
+          "38bf216f315f78b9d130dc19b7ce704c6fffb7634ff42e9468d2fb49e45543ed",
+          "3975ef113d22417e1ddfb50b92d45453fd395c8753478749ca36f2d51675b32c",
+          "43e24455be18e1c832de2dbe46efcd037854692150281cb0f71da22955ea0f96",
+          "64a169feea96fd02111aaf1b67a4e0c98cac995f627d0d49a7722c2efb8562ac"
+        ]
+      },
+      {
+        "skill": "Django",
+        "skill_id": "fw_024",
+        "category": "framework_library",
+        "jd_count": 20,
+        "demand_pct": 6.13,
+        "single_skill_coverage_gain": 0.005105,
+        "estimated_hours": 20.0,
+        "cost_status": "estimated",
+        "requirement_type": "mentioned",
+        "evidence_jd_ids": [
+          "0056469f2b643691e4c7929eb6e01288fa00a6b67fbdfd171e9fd274de6dfb5e",
+          "189fbbd69bc2a20b40cd2311de093ce0b7316b6abd13355da2461580ad2d1326",
+          "23fd2ed1f5ff62dfef2640b9c31cf077cbf0ff59a9dede9222712999512e1a14",
+          "279a3f4d755948facc18a8001b3294982e2400c35d22631706979b0ae7d01882",
+          "3d09ccc059753ff086aaedefeea1c09ffdec95835b62a25e8f52c18d3faca17b"
+        ]
+      },
+      {
+        "skill": "FastAPI",
+        "skill_id": "fw_026",
+        "category": "framework_library",
+        "jd_count": 21,
+        "demand_pct": 6.44,
+        "single_skill_coverage_gain": 0.004953,
+        "estimated_hours": 12.0,
+        "cost_status": "estimated",
+        "requirement_type": "mentioned",
+        "evidence_jd_ids": [
+          "0056469f2b643691e4c7929eb6e01288fa00a6b67fbdfd171e9fd274de6dfb5e",
+          "03f567ee4561f4ca7c3a4b607539958fb415a8c36687692a15cb917a02d94d29",
+          "189fbbd69bc2a20b40cd2311de093ce0b7316b6abd13355da2461580ad2d1326",
+          "23fd2ed1f5ff62dfef2640b9c31cf077cbf0ff59a9dede9222712999512e1a14",
+          "25eb2291728d991de8754b89c3c1927027d40c1b45b8335e20590c0fb5a3faef"
+        ]
+      },
+      {
+        "skill": "Unity",
+        "skill_id": "fw_063",
+        "category": "framework_library",
+        "jd_count": 6,
+        "demand_pct": 1.84,
+        "single_skill_coverage_gain": 0.004702,
+        "estimated_hours": 28.0,
+        "cost_status": "estimated",
+        "requirement_type": "mentioned",
+        "evidence_jd_ids": [
+          "2cda12c62bcf0d87e55393babfd1fa93478d1b60ff7d8f6010b0e2a491693bde",
+          "4180993658afbcdd5b70b540e4ccfe162fad2547eadfebb56ea6b516b1b53119",
+          "7cbb35124c82a32893e282fe942c707e14e3d890449812bf088e8b90d6af476f",
+          "b814850dfc1f9e44c2a71f0b8e38cd6cbad891f762a8713b6ca2b1968cfcb194",
+          "cd346eafb79b68a7778a8f145f2d900988df8b70797fd76dddb7fd178895c147"
+        ]
+      },
+      {
+        "skill": "Jenkins",
+        "skill_id": "skill_jenkins",
+        "category": "ci_cd",
+        "jd_count": 24,
+        "demand_pct": 7.36,
+        "single_skill_coverage_gain": 0.004654,
+        "estimated_hours": 12.0,
+        "cost_status": "estimated",
+        "requirement_type": "mentioned",
+        "evidence_jd_ids": [
+          "2a8354d1abf7546d4354e3425c9e2e2a82af32345dbb4f196a47005be3c85646",
+          "2ffb96fbca9532b44fd1c60c1100b0432ccac55a70e88efc62efe5878ee620ba",
+          "376d03f8dd9c9858302db31664c426d90dc8baddbebdc2bc2a95925d94836458",
+          "38325a86bdd55e6ab7fba1c2b5b38a0c2c14533d0ac06908327045f85b716d0b",
+          "43e24455be18e1c832de2dbe46efcd037854692150281cb0f71da22955ea0f96"
+        ]
+      },
+      {
+        "skill": "Hibernate",
+        "skill_id": "fw_080",
+        "category": "framework_library",
+        "jd_count": 15,
+        "demand_pct": 4.6,
+        "single_skill_coverage_gain": 0.004607,
+        "estimated_hours": 12.0,
+        "cost_status": "estimated",
+        "requirement_type": "mentioned",
+        "evidence_jd_ids": [
+          "19d606b733100b3da0bd1401132a594772da8e1e0f05b034581f2f860cc12bd0",
+          "1ed4352fe0fc7578a8d5712fcdbb4b4ad113ac60765ad1dd93a185e4f2ea6c15",
+          "21b969a08ae4b5afa784ebc0ddca351819c55f2f02ee525ee256ced1d79be782",
+          "2428636d56463f366671c866bd88e3c66fa5133be8524c2fc42683792cd2e961",
+          "2ffb96fbca9532b44fd1c60c1100b0432ccac55a70e88efc62efe5878ee620ba"
+        ]
+      },
+      {
+        "skill": "WebSocket",
+        "skill_id": "fw_075",
+        "category": "framework_library",
+        "jd_count": 14,
+        "demand_pct": 4.29,
+        "single_skill_coverage_gain": 0.004147,
+        "estimated_hours": 8.0,
+        "cost_status": "estimated",
+        "requirement_type": "mentioned",
+        "evidence_jd_ids": [
+          "25eb2291728d991de8754b89c3c1927027d40c1b45b8335e20590c0fb5a3faef",
+          "279a3f4d755948facc18a8001b3294982e2400c35d22631706979b0ae7d01882",
+          "409305d31c4a8460b0d521415d258d2d9995d26cf340f9377a99d4611ffaedb8",
+          "43e59c7937601462977a950c368c40cf9996ebe388875984f38fe9bae8e325f1",
+          "6036efbca126029a1207a21c445dfa89d722361cd5eb3254dc6ffaa4562fbd68"
+        ]
+      },
+      {
+        "skill": "Kotlin",
+        "skill_id": "lang_kotlin",
+        "category": "programming_language",
+        "jd_count": 10,
+        "demand_pct": 3.07,
+        "single_skill_coverage_gain": 0.003757,
+        "estimated_hours": 22.0,
+        "cost_status": "estimated",
+        "requirement_type": "mentioned",
+        "evidence_jd_ids": [
+          "3295aeaf5d12f4408df2d3a8e7a347f368684f5311da7bdf6f1ca7f9ac47e5a2",
+          "56ca45ba552a411b41c46d95c74b3d63eef84eb845387067c7657784a0c44193",
+          "8259896bfb6569046938ebed41edba0ca9aa056e70ae91ab63bcdf42b8103e7e",
+          "a7bc50a5374551512689eadee0e308821cffbdf1b355d9b8385aaf04243b072e",
+          "aad0ce86b403c9c87a0fd249b3e5b1249cb3fdbbc9eabb88d58e1b2ba3a9ad53"
+        ]
+      },
+      {
+        "skill": "Jira",
+        "skill_id": "skill_jira",
+        "category": "project_tool",
+        "jd_count": 16,
+        "demand_pct": 4.91,
+        "single_skill_coverage_gain": 0.003663,
+        "estimated_hours": 4.0,
+        "cost_status": "estimated",
+        "requirement_type": "mentioned",
+        "evidence_jd_ids": [
+          "1f016e95c555ab2d8fbc80bc1f6c3ad5168abe9f873c0e0f53a6533a5edb3bdf",
+          "2e07db2361d5380228a91da78359b85f0f3a6a09391fb37a4c94d08617d81671",
+          "58d90b5954518074d86147890fa64c3f603c5da38226e0bc3f35e89b4cbddb8b",
+          "5b4346e28ea9506db9d96593507cdef9ae013d429a86ca8fd2166c9441f481e7",
+          "752fa21016eafd5493612d64b9169330358f54eb8b2137f74de724ff3e11732b"
+        ]
+      },
+      {
+        "skill": "Angular",
+        "skill_id": "fw_002",
+        "category": "framework_library",
+        "jd_count": 13,
+        "demand_pct": 3.99,
+        "single_skill_coverage_gain": 0.00349,
+        "estimated_hours": 28.0,
+        "cost_status": "estimated",
+        "requirement_type": "mentioned",
+        "evidence_jd_ids": [
+          "0383586f82dbf16ecfc9f5a34df92dde3cff7b382bbe45d26484b7250755c1fe",
+          "15022711aff9aee63ac741bd491e2d0de31939a2fad47e3f2e4bea61f15e069d",
+          "189fbbd69bc2a20b40cd2311de093ce0b7316b6abd13355da2461580ad2d1326",
+          "8aad6b17e5db1a7bceb47209ae0bbeed7ff8e447decb2e9b6535d36ee27e2980",
+          "9893042f391ea8e0b8f1cec65deec246d023c3ab36009b3197a14b458de94870"
+        ]
+      },
+      {
+        "skill": "Rust",
+        "skill_id": "lang_rust",
+        "category": "programming_language",
+        "jd_count": 10,
+        "demand_pct": 3.07,
+        "single_skill_coverage_gain": 0.003347,
+        "estimated_hours": 36.0,
+        "cost_status": "estimated",
+        "requirement_type": "mentioned",
+        "evidence_jd_ids": [
+          "014bb5a9b24159b8507198cd78eec7c18d40dee8670f9a12ad285c58c778b630",
+          "8856236b84ee8003c2d0a192cecd3ece43e4475fe95330904781a47f9ec3200b",
+          "90ebdb343ecfbf45914bb329962f91c0edeef38d82d398f80cf2e7a67bcf0878",
+          "9823e12f70e110812853f8951e1eca255bb92247cb579919603a20c43e3b9ea5",
+          "984e51f80dccaab8718a548a502f4606db0b5bdfb28d0fb40dfaada7bd84010a"
+        ]
+      },
+      {
+        "skill": "Flask",
+        "skill_id": "fw_025",
+        "category": "framework_library",
+        "jd_count": 14,
+        "demand_pct": 4.29,
+        "single_skill_coverage_gain": 0.00323,
+        "estimated_hours": 12.0,
+        "cost_status": "estimated",
+        "requirement_type": "mentioned",
+        "evidence_jd_ids": [
+          "03f567ee4561f4ca7c3a4b607539958fb415a8c36687692a15cb917a02d94d29",
+          "189fbbd69bc2a20b40cd2311de093ce0b7316b6abd13355da2461580ad2d1326",
+          "23fd2ed1f5ff62dfef2640b9c31cf077cbf0ff59a9dede9222712999512e1a14",
+          "279a3f4d755948facc18a8001b3294982e2400c35d22631706979b0ae7d01882",
+          "59e443aa0e9fd068768afd0ec436d9c6154a9815d88eea05186e0b3bccb361c0"
+        ]
+      },
+      {
+        "skill": "Entity Framework",
+        "skill_id": "fw_022",
+        "category": "framework_library",
+        "jd_count": 11,
+        "demand_pct": 3.37,
+        "single_skill_coverage_gain": 0.003228,
+        "estimated_hours": 12.0,
+        "cost_status": "estimated",
+        "requirement_type": "mentioned",
+        "evidence_jd_ids": [
+          "189fbbd69bc2a20b40cd2311de093ce0b7316b6abd13355da2461580ad2d1326",
+          "1f016e95c555ab2d8fbc80bc1f6c3ad5168abe9f873c0e0f53a6533a5edb3bdf",
+          "25c314f2aed9dbcb4951181d7b20d4e242fa23e2d1cbd759c840b3f08223858f",
+          "9893042f391ea8e0b8f1cec65deec246d023c3ab36009b3197a14b458de94870",
+          "ae6ed7eff231849a5540bcf8fab4d9d3878d9da163c13eb54bdd98e533d06cce"
+        ]
+      },
+      {
+        "skill": "Swagger",
+        "skill_id": "fw_073",
+        "category": "framework_library",
+        "jd_count": 12,
+        "demand_pct": 3.68,
+        "single_skill_coverage_gain": 0.003043,
+        "estimated_hours": 5.0,
+        "cost_status": "estimated",
+        "requirement_type": "mentioned",
+        "evidence_jd_ids": [
+          "0d8c903b8209346c16b04075ed281269eeff17179ae45f6fb2642a78cb4b91d8",
+          "1e54f87c5bc53939c81cfc7137dc73ad97b5a98e04a8a842397f3c0fb46c0504",
+          "25eb2291728d991de8754b89c3c1927027d40c1b45b8335e20590c0fb5a3faef",
+          "2d18e8031883f0189bf7c96b2be78f12d03cdc7410668c1d73b85be613c0e069",
+          "3d36e48625316f833778bf2ef663606c5dccc0377159d7037303c79eccd1c168"
+        ]
+      },
+      {
+        "skill": "Rails",
+        "skill_id": "fw_056",
+        "category": "framework_library",
+        "jd_count": 9,
+        "demand_pct": 2.76,
+        "single_skill_coverage_gain": 0.002866,
+        "estimated_hours": 20.0,
+        "cost_status": "estimated",
+        "requirement_type": "mentioned",
+        "evidence_jd_ids": [
+          "27ec442c1ae48c210b0666d533d3c40bbfd11ac2f49720f717ef1181d4ff927c",
+          "6e0bf3944e936ac11e965a62af68fe875e794f54c3ef65da61f174eeecf9eee0",
+          "8c8bfed6db926b1caca5dc86ed766fe7ab02538f172fa71f26199063288f0e57",
+          "91aea052bd9ea82456d6731ccf4e0fad2f1c990356f8ed56cccfd6156b670802",
+          "c5167cf4defd167989dcf0a9aef4097b96583ce0636f8559be03c376f7d27074"
+        ]
+      },
+      {
+        "skill": "Scala",
+        "skill_id": "lang_scala",
+        "category": "programming_language",
+        "jd_count": 9,
+        "demand_pct": 2.76,
+        "single_skill_coverage_gain": 0.002854,
+        "estimated_hours": 26.0,
+        "cost_status": "estimated",
+        "requirement_type": "mentioned",
+        "evidence_jd_ids": [
+          "0bc5dc98d1965afb92ccf203bc3c819e2187b828a49d980171bd0c592d7f014e",
+          "8856236b84ee8003c2d0a192cecd3ece43e4475fe95330904781a47f9ec3200b",
+          "984e51f80dccaab8718a548a502f4606db0b5bdfb28d0fb40dfaada7bd84010a",
+          "ba003f0bc5583985589f0e82c24dbd011cb51657a985c7f941f21fbd2706ca17",
+          "c0704702ae23912d7e9c233ca01db116583a04561ed87278baff5fa24ddf58c8"
+        ]
+      },
+      {
+        "skill": "Spring Cloud",
+        "skill_id": "fw_078",
+        "category": "framework_library",
+        "jd_count": 9,
+        "demand_pct": 2.76,
+        "single_skill_coverage_gain": 0.002646,
+        "estimated_hours": null,
+        "cost_status": "unknown_cost",
+        "requirement_type": "mentioned",
+        "evidence_jd_ids": [
+          "2428636d56463f366671c866bd88e3c66fa5133be8524c2fc42683792cd2e961",
+          "38bf216f315f78b9d130dc19b7ce704c6fffb7634ff42e9468d2fb49e45543ed",
+          "752fa21016eafd5493612d64b9169330358f54eb8b2137f74de724ff3e11732b",
+          "af51e125c0327e8efe89ba76c0ba9e2b73932da8c80d8b272e57e2fcab1f8371",
+          "c5167cf4defd167989dcf0a9aef4097b96583ce0636f8559be03c376f7d27074"
+        ]
+      },
+      {
+        "skill": "MyBatis",
+        "skill_id": "fw_079",
+        "category": "framework_library",
+        "jd_count": 5,
+        "demand_pct": 1.53,
+        "single_skill_coverage_gain": 0.002624,
+        "estimated_hours": null,
+        "cost_status": "unknown_cost",
+        "requirement_type": "mentioned",
+        "evidence_jd_ids": [
+          "9cf7ec1a068899d09f59f0b14fd6faea343ed06949f9d962f606c8c38e6b81cb",
+          "af06904398836cb25c8845abdb1a138cd365699a8ccc1010e8ad1f50c13186bb",
+          "b814850dfc1f9e44c2a71f0b8e38cd6cbad891f762a8713b6ca2b1968cfcb194",
+          "c1800004bc04c5987fbd3eba1eb44a4bb62eb9843ceb40215beb1d67c0896c4d",
+          "ea033361a93a1ad5dcf6ccec83a14f05db296348ba1a636093faa2089c26df81"
+        ]
+      },
+      {
+        "skill": "GitHub Actions",
+        "skill_id": "skill_github_actions",
+        "category": "ci_cd",
+        "jd_count": 13,
+        "demand_pct": 3.99,
+        "single_skill_coverage_gain": 0.002496,
+        "estimated_hours": 8.0,
+        "cost_status": "estimated",
+        "requirement_type": "mentioned",
+        "evidence_jd_ids": [
+          "2428636d56463f366671c866bd88e3c66fa5133be8524c2fc42683792cd2e961",
+          "25eb2291728d991de8754b89c3c1927027d40c1b45b8335e20590c0fb5a3faef",
+          "279a3f4d755948facc18a8001b3294982e2400c35d22631706979b0ae7d01882",
+          "341f3eff18c5f8711478aac90c4954b0c5cf0ea0cf230194e4602df6d7ab48c8",
+          "3d36e48625316f833778bf2ef663606c5dccc0377159d7037303c79eccd1c168"
+        ]
+      },
+      {
+        "skill": "C",
+        "skill_id": "lang_c",
+        "category": "programming_language",
+        "jd_count": 9,
+        "demand_pct": 2.76,
+        "single_skill_coverage_gain": 0.002434,
+        "estimated_hours": 32.0,
+        "cost_status": "estimated",
+        "requirement_type": "mentioned",
+        "evidence_jd_ids": [
+          "23fd2ed1f5ff62dfef2640b9c31cf077cbf0ff59a9dede9222712999512e1a14",
+          "50143c7f23e9caa28451053bda66b9801ac7bd3323d8830aad63a1efaef65135",
+          "6adf5f179285a3daed03185db3940fffe7d9a89ef097b20bf9a35fcb3637c391",
+          "8f4040acb3537ce231e75c2227d644b9fd86c08a4637abe719d1a62640db3431",
+          "a7476f79042e341c84913f714dd47fc689664ed80f44d72377f6dae695a139cd"
+        ]
+      },
+      {
+        "skill": "OpenAPI",
+        "skill_id": "fw_072",
+        "category": "framework_library",
+        "jd_count": 8,
+        "demand_pct": 2.45,
+        "single_skill_coverage_gain": 0.002181,
+        "estimated_hours": 6.0,
+        "cost_status": "estimated",
+        "requirement_type": "mentioned",
+        "evidence_jd_ids": [
+          "0d8c903b8209346c16b04075ed281269eeff17179ae45f6fb2642a78cb4b91d8",
+          "2d18e8031883f0189bf7c96b2be78f12d03cdc7410668c1d73b85be613c0e069",
+          "3d36e48625316f833778bf2ef663606c5dccc0377159d7037303c79eccd1c168",
+          "4b4f927e8dbf1e9b6ed8e0197011a4de24b746220f2e222279f78e2293588070",
+          "806e145d93ecf52820aef432df0a161642f0d48c275015c5fd58a7ff8794f407"
+        ]
+      },
+      {
+        "skill": "SQLite",
+        "skill_id": "skill_sqlite",
+        "category": "database",
+        "jd_count": 2,
+        "demand_pct": 0.61,
+        "single_skill_coverage_gain": 0.002045,
+        "estimated_hours": null,
+        "cost_status": "unknown_cost",
+        "requirement_type": "mentioned",
+        "evidence_jd_ids": [
+          "18f0e7cbe5a69a6e22a2541bec2f0e849c3a491fb8be6a69a07b6eac84d6e8c8",
+          "29bd4c859e4ca5ad388b62d3bd0715474c3e7b1518c7db10ed36a51cf0d82cbe"
+        ]
+      },
+      {
+        "skill": "Nginx",
+        "skill_id": "skill_nginx",
+        "category": "web_server",
+        "jd_count": 7,
+        "demand_pct": 2.15,
+        "single_skill_coverage_gain": 0.002042,
+        "estimated_hours": 8.0,
+        "cost_status": "estimated",
+        "requirement_type": "mentioned",
+        "evidence_jd_ids": [
+          "1e54f87c5bc53939c81cfc7137dc73ad97b5a98e04a8a842397f3c0fb46c0504",
+          "43e59c7937601462977a950c368c40cf9996ebe388875984f38fe9bae8e325f1",
+          "5e188095aedbaeaf17c936f6bd380bb2d8713f33112a457a00d88688948b58a1",
+          "737f4cf1f6c01220d3bd83a3f3f947b398ac548d5c4a7ae0c09c12f664d17cca",
+          "922736f44cc04d0666d964d9c4cfaca404a30361fe3f10916b990f42e07c8615"
+        ]
+      },
+      {
+        "skill": "Vue.js",
+        "skill_id": "fw_003",
+        "category": "framework_library",
+        "jd_count": 8,
+        "demand_pct": 2.45,
+        "single_skill_coverage_gain": 0.002033,
+        "estimated_hours": 20.0,
+        "cost_status": "estimated",
+        "requirement_type": "mentioned",
+        "evidence_jd_ids": [
+          "0056469f2b643691e4c7929eb6e01288fa00a6b67fbdfd171e9fd274de6dfb5e",
+          "0383586f82dbf16ecfc9f5a34df92dde3cff7b382bbe45d26484b7250755c1fe",
+          "ae6ed7eff231849a5540bcf8fab4d9d3878d9da163c13eb54bdd98e533d06cce",
+          "b33a50f78a61cb68f3e3755a008836a7bd11b1c47e9b16a13c54da0f7c0025e5",
+          "d877a707b8a4f45667d1591758ed3da705ba508c85f8f0c016597d6f1c37872b"
+        ]
+      },
+      {
+        "skill": "Postman",
+        "skill_id": "skill_postman",
+        "category": "api_testing",
+        "jd_count": 9,
+        "demand_pct": 2.76,
+        "single_skill_coverage_gain": 0.001991,
+        "estimated_hours": 5.0,
+        "cost_status": "estimated",
+        "requirement_type": "mentioned",
+        "evidence_jd_ids": [
+          "0d8c903b8209346c16b04075ed281269eeff17179ae45f6fb2642a78cb4b91d8",
+          "25eb2291728d991de8754b89c3c1927027d40c1b45b8335e20590c0fb5a3faef",
+          "38325a86bdd55e6ab7fba1c2b5b38a0c2c14533d0ac06908327045f85b716d0b",
+          "43e24455be18e1c832de2dbe46efcd037854692150281cb0f71da22955ea0f96",
+          "4b4f927e8dbf1e9b6ed8e0197011a4de24b746220f2e222279f78e2293588070"
+        ]
+      },
+      {
+        "skill": "Prometheus",
+        "skill_id": "skill_prometheus",
+        "category": "observability",
+        "jd_count": 9,
+        "demand_pct": 2.76,
+        "single_skill_coverage_gain": 0.001954,
+        "estimated_hours": 10.0,
+        "cost_status": "estimated",
+        "requirement_type": "mentioned",
+        "evidence_jd_ids": [
+          "25eb2291728d991de8754b89c3c1927027d40c1b45b8335e20590c0fb5a3faef",
+          "376d03f8dd9c9858302db31664c426d90dc8baddbebdc2bc2a95925d94836458",
+          "4584ea634613091b10bb6f6ded4348044e01a3f38a369ffbff6ff80f2171581e",
+          "59e443aa0e9fd068768afd0ec436d9c6154a9815d88eea05186e0b3bccb361c0",
+          "6b540e4ec7c33939aa0f8b56919c9e0af81cb3f0f96cdeb9841a56c3e4b592a9"
+        ]
+      },
+      {
+        "skill": "LangChain",
+        "skill_id": "fw_038",
+        "category": "framework_library",
+        "jd_count": 9,
+        "demand_pct": 2.76,
+        "single_skill_coverage_gain": 0.001926,
+        "estimated_hours": 14.0,
+        "cost_status": "estimated",
+        "requirement_type": "mentioned",
+        "evidence_jd_ids": [
+          "0056469f2b643691e4c7929eb6e01288fa00a6b67fbdfd171e9fd274de6dfb5e",
+          "03f567ee4561f4ca7c3a4b607539958fb415a8c36687692a15cb917a02d94d29",
+          "23fd2ed1f5ff62dfef2640b9c31cf077cbf0ff59a9dede9222712999512e1a14",
+          "59e443aa0e9fd068768afd0ec436d9c6154a9815d88eea05186e0b3bccb361c0",
+          "81cf5f9193d621c69883b3c0286b1987607acd63eb53320dc7436d9c24a428e1"
+        ]
+      },
+      {
+        "skill": "Cassandra",
+        "skill_id": "skill_cassandra",
+        "category": "database",
+        "jd_count": 9,
+        "demand_pct": 2.76,
+        "single_skill_coverage_gain": 0.001916,
+        "estimated_hours": 16.0,
+        "cost_status": "estimated",
+        "requirement_type": "mentioned",
+        "evidence_jd_ids": [
+          "2ffb96fbca9532b44fd1c60c1100b0432ccac55a70e88efc62efe5878ee620ba",
+          "6b540e4ec7c33939aa0f8b56919c9e0af81cb3f0f96cdeb9841a56c3e4b592a9",
+          "846a9b07e227959a2497f58d6b0be8d9eb9e34e807788ff3087e51c340b248af",
+          "a2d3df57bdec8e2b5d7e1866b42331144dc888fdba8d6205541e5ab79b1176b3",
+          "ac07939105b3c4e866b0dc44ba2873bd8c6899c6697712cdc5358e0ee9e70186"
+        ]
+      },
+      {
+        "skill": "MariaDB",
+        "skill_id": "skill_mariadb",
+        "category": "database",
+        "jd_count": 5,
+        "demand_pct": 1.53,
+        "single_skill_coverage_gain": 0.001879,
+        "estimated_hours": null,
+        "cost_status": "unknown_cost",
+        "requirement_type": "mentioned",
+        "evidence_jd_ids": [
+          "3d271dadd651b68b5bb97c3664a94544943c7f4ee86b7877ee17bd60e6ac30a4",
+          "4443f8895a7b71c05eaa5560c450c52a1639dcfaabb9a41d74e171b9f16dc5a0",
+          "5c79a35132d0bc3b200e74a861bf3905864bea456b60edad5feda9dbf70ed63b",
+          "b1d6675337db7339d8099f7562a927298cd467e847ba3ab2724bcef41ec261ca",
+          "f73c45252942cb0fcf0e7306083061c8fca548d51e6ff997dd3f9477b21d9a08"
+        ]
+      },
+      {
+        "skill": "jQuery",
+        "skill_id": "fw_007",
+        "category": "framework_library",
+        "jd_count": 6,
+        "demand_pct": 1.84,
+        "single_skill_coverage_gain": 0.001842,
+        "estimated_hours": 8.0,
+        "cost_status": "estimated",
+        "requirement_type": "mentioned",
+        "evidence_jd_ids": [
+          "1a5ef9d6da97ea55696888859c2fa659a8c23498c996cca06d04c24e49c70d90",
+          "409305d31c4a8460b0d521415d258d2d9995d26cf340f9377a99d4611ffaedb8",
+          "512af58551d73b7834bf638f04e50b50f5a29b5a8a654806963172177ab04ee5",
+          "cb557400c9519f1193dab8e130fb0dbdaf0248b3fd839f201c892a301533d1fd",
+          "d7f91cfc673940bf4f9f7409290e90c60bd15b15af73f3ac829bc3e5f1d4f400"
+        ]
+      },
+      {
+        "skill": "Maven",
+        "skill_id": "fw_081",
+        "category": "framework_library",
+        "jd_count": 8,
+        "demand_pct": 2.45,
+        "single_skill_coverage_gain": 0.001811,
+        "estimated_hours": 6.0,
+        "cost_status": "estimated",
+        "requirement_type": "mentioned",
+        "evidence_jd_ids": [
+          "03f567ee4561f4ca7c3a4b607539958fb415a8c36687692a15cb917a02d94d29",
+          "2ffb96fbca9532b44fd1c60c1100b0432ccac55a70e88efc62efe5878ee620ba",
+          "a7bc50a5374551512689eadee0e308821cffbdf1b355d9b8385aaf04243b072e",
+          "b1d6675337db7339d8099f7562a927298cd467e847ba3ab2724bcef41ec261ca",
+          "b814850dfc1f9e44c2a71f0b8e38cd6cbad891f762a8713b6ca2b1968cfcb194"
+        ]
+      },
+      {
+        "skill": "Symfony",
+        "skill_id": "fw_055",
+        "category": "framework_library",
+        "jd_count": 5,
+        "demand_pct": 1.53,
+        "single_skill_coverage_gain": 0.00179,
+        "estimated_hours": null,
+        "cost_status": "unknown_cost",
+        "requirement_type": "mentioned",
+        "evidence_jd_ids": [
+          "7e3728094531aa31cbb7812d6f7d784f08582a09a6be6543a8934118ab82fbc0",
+          "8778c41a62366d0cb8d6999ad3348cc553daa6a3a755e166dc011ac99c211765",
+          "b9d07e066c74c6470346f7bfc108e28f8c82304b9a4a996f3051221321fbb7cb",
+          "da350d3663267c23c8f9f6daec556fa6740e30f6b1c6c9bac90011e4b0194f77",
+          "e54382f0b704780ad7a9c42cf2a218317f5658cdf12639e77c64e424b67b727e"
+        ]
+      },
+      {
+        "skill": "Spring Data",
+        "skill_id": "fw_016",
+        "category": "framework_library",
+        "jd_count": 8,
+        "demand_pct": 2.45,
+        "single_skill_coverage_gain": 0.001788,
+        "estimated_hours": 10.0,
+        "cost_status": "estimated",
+        "requirement_type": "mentioned",
+        "evidence_jd_ids": [
+          "38bf216f315f78b9d130dc19b7ce704c6fffb7634ff42e9468d2fb49e45543ed",
+          "43e24455be18e1c832de2dbe46efcd037854692150281cb0f71da22955ea0f96",
+          "7cab6f2c0f068811dac638887fd8ab7dbc928059013126f0aaa21502f893d7cb",
+          "8144fe572349612e0c7b77d07b3aed239db845e912edfcd434962320d2dfffd9",
+          "9cb0f1f3d9cb15e5249a0e91823bee7992265387199fab1861d872dc65a64904"
+        ]
+      },
+      {
+        "skill": "GitLab CI/CD",
+        "skill_id": "skill_gitlab_ci_cd",
+        "category": "ci_cd",
+        "jd_count": 9,
+        "demand_pct": 2.76,
+        "single_skill_coverage_gain": 0.001787,
+        "estimated_hours": 8.0,
+        "cost_status": "estimated",
+        "requirement_type": "mentioned",
+        "evidence_jd_ids": [
+          "25eb2291728d991de8754b89c3c1927027d40c1b45b8335e20590c0fb5a3faef",
+          "279a3f4d755948facc18a8001b3294982e2400c35d22631706979b0ae7d01882",
+          "341f3eff18c5f8711478aac90c4954b0c5cf0ea0cf230194e4602df6d7ab48c8",
+          "376d03f8dd9c9858302db31664c426d90dc8baddbebdc2bc2a95925d94836458",
+          "8640ed68ded053197706db3a236432f363f042799432d2fb9cf5c3a38d68b85a"
+        ]
+      },
+      {
+        "skill": "Spring Security",
+        "skill_id": "fw_015",
+        "category": "framework_library",
+        "jd_count": 8,
+        "demand_pct": 2.45,
+        "single_skill_coverage_gain": 0.001756,
+        "estimated_hours": 12.0,
+        "cost_status": "estimated",
+        "requirement_type": "mentioned",
+        "evidence_jd_ids": [
+          "38bf216f315f78b9d130dc19b7ce704c6fffb7634ff42e9468d2fb49e45543ed",
+          "43e24455be18e1c832de2dbe46efcd037854692150281cb0f71da22955ea0f96",
+          "7b858b903d68f22ba41ebe0de7793a756287f57069bf555800f63d8b1c5572fe",
+          "84eff1a3488fab108440a5e34edb6f0a0fbbf753c6dbae62c152b220c2d9c5fa",
+          "852eac69bc2622a224927356693ad1c794fb95083680178540ce011b774321c2"
+        ]
+      },
+      {
+        "skill": "Grafana",
+        "skill_id": "skill_grafana",
+        "category": "observability",
+        "jd_count": 9,
+        "demand_pct": 2.76,
+        "single_skill_coverage_gain": 0.001721,
+        "estimated_hours": 8.0,
+        "cost_status": "estimated",
+        "requirement_type": "mentioned",
+        "evidence_jd_ids": [
+          "25eb2291728d991de8754b89c3c1927027d40c1b45b8335e20590c0fb5a3faef",
+          "376d03f8dd9c9858302db31664c426d90dc8baddbebdc2bc2a95925d94836458",
+          "43e59c7937601462977a950c368c40cf9996ebe388875984f38fe9bae8e325f1",
+          "4584ea634613091b10bb6f6ded4348044e01a3f38a369ffbff6ff80f2171581e",
+          "59e443aa0e9fd068768afd0ec436d9c6154a9815d88eea05186e0b3bccb361c0"
+        ]
+      },
+      {
+        "skill": "TensorFlow",
+        "skill_id": "fw_029",
+        "category": "framework_library",
+        "jd_count": 4,
+        "demand_pct": 1.23,
+        "single_skill_coverage_gain": 0.001674,
+        "estimated_hours": 24.0,
+        "cost_status": "estimated",
+        "requirement_type": "mentioned",
+        "evidence_jd_ids": [
+          "5ed55f1503b34d0192f0dd6c696cdc62392e89efd483a3d68bc8392fc6fa46cb",
+          "6036efbca126029a1207a21c445dfa89d722361cd5eb3254dc6ffaa4562fbd68",
+          "6adf5f179285a3daed03185db3940fffe7d9a89ef097b20bf9a35fcb3637c391",
+          "d0f8273fc02790ebc67074a88f2574839843af065577864470923b59d152ec0f"
+        ]
+      },
+      {
+        "skill": "Kanban",
+        "skill_id": "skill_kanban",
+        "category": "methodology",
+        "jd_count": 6,
+        "demand_pct": 1.84,
+        "single_skill_coverage_gain": 0.001656,
+        "estimated_hours": 4.0,
+        "cost_status": "estimated",
+        "requirement_type": "mentioned",
+        "evidence_jd_ids": [
+          "2ffb96fbca9532b44fd1c60c1100b0432ccac55a70e88efc62efe5878ee620ba",
+          "5923572425dcea9eb52a448006438db8f086548583f7047cf60b86d5a3e355ee",
+          "9893042f391ea8e0b8f1cec65deec246d023c3ab36009b3197a14b458de94870",
+          "a7bc50a5374551512689eadee0e308821cffbdf1b355d9b8385aaf04243b072e",
+          "b7964a2c20628a28c0caff6530341030d40459baf3a37bcb2acbace2fc8289d0"
+        ]
+      },
+      {
+        "skill": "Terraform",
+        "skill_id": "skill_terraform",
+        "category": "infrastructure_as_code",
+        "jd_count": 8,
+        "demand_pct": 2.45,
+        "single_skill_coverage_gain": 0.001646,
+        "estimated_hours": 16.0,
+        "cost_status": "estimated",
+        "requirement_type": "mentioned",
+        "evidence_jd_ids": [
+          "4180993658afbcdd5b70b540e4ccfe162fad2547eadfebb56ea6b516b1b53119",
+          "54349fbff88814cdd4b454f99ee745548ce3b357cf10d60ca3d64e015f9ce18e",
+          "7914dee2e0e016ee871a1d4dd17e2d9f7dec5fedf7d0652366df552ce1029df2",
+          "8856236b84ee8003c2d0a192cecd3ece43e4475fe95330904781a47f9ec3200b",
+          "93c86867426102104ee5011ca87bab95fae1f1779200a039c4b960f626af73f5"
+        ]
+      },
+      {
+        "skill": "DynamoDB",
+        "skill_id": "skill_dynamodb",
+        "category": "database",
+        "jd_count": 7,
+        "demand_pct": 2.15,
+        "single_skill_coverage_gain": 0.00155,
+        "estimated_hours": 10.0,
+        "cost_status": "estimated",
+        "requirement_type": "mentioned",
+        "evidence_jd_ids": [
+          "4180993658afbcdd5b70b540e4ccfe162fad2547eadfebb56ea6b516b1b53119",
+          "43e24455be18e1c832de2dbe46efcd037854692150281cb0f71da22955ea0f96",
+          "7914dee2e0e016ee871a1d4dd17e2d9f7dec5fedf7d0652366df552ce1029df2",
+          "7cab6f2c0f068811dac638887fd8ab7dbc928059013126f0aaa21502f893d7cb",
+          "be0900bd395355ba7553d0e8b1f3ff998a4ce2cf5f7b6135c626bacf37270b76"
+        ]
+      },
+      {
+        "skill": "Confluence",
+        "skill_id": "skill_confluence",
+        "category": "project_tool",
+        "jd_count": 8,
+        "demand_pct": 2.45,
+        "single_skill_coverage_gain": 0.001493,
+        "estimated_hours": 3.0,
+        "cost_status": "estimated",
+        "requirement_type": "mentioned",
+        "evidence_jd_ids": [
+          "2e07db2361d5380228a91da78359b85f0f3a6a09391fb37a4c94d08617d81671",
+          "806e145d93ecf52820aef432df0a161642f0d48c275015c5fd58a7ff8794f407",
+          "8856236b84ee8003c2d0a192cecd3ece43e4475fe95330904781a47f9ec3200b",
+          "984e51f80dccaab8718a548a502f4606db0b5bdfb28d0fb40dfaada7bd84010a",
+          "af51e125c0327e8efe89ba76c0ba9e2b73932da8c80d8b272e57e2fcab1f8371"
+        ]
+      },
+      {
+        "skill": "Swift",
+        "skill_id": "lang_swift",
+        "category": "programming_language",
+        "jd_count": 3,
+        "demand_pct": 0.92,
+        "single_skill_coverage_gain": 0.00147,
+        "estimated_hours": 24.0,
+        "cost_status": "estimated",
+        "requirement_type": "mentioned",
+        "evidence_jd_ids": [
+          "4b78a8317326f16679833837a113aa801328c615c609d3f5f873c6fb8d273678",
+          "8259896bfb6569046938ebed41edba0ca9aa056e70ae91ab63bcdf42b8103e7e",
+          "daec5940a76fca17a15d93465d6975b41d458a7c1702c58b438a04145f7d32c5"
+        ]
+      },
+      {
+        "skill": "Gradle",
+        "skill_id": "fw_082",
+        "category": "framework_library",
+        "jd_count": 6,
+        "demand_pct": 1.84,
+        "single_skill_coverage_gain": 0.001439,
+        "estimated_hours": 6.0,
+        "cost_status": "estimated",
+        "requirement_type": "mentioned",
+        "evidence_jd_ids": [
+          "03f567ee4561f4ca7c3a4b607539958fb415a8c36687692a15cb917a02d94d29",
+          "a7bc50a5374551512689eadee0e308821cffbdf1b355d9b8385aaf04243b072e",
+          "b1d6675337db7339d8099f7562a927298cd467e847ba3ab2724bcef41ec261ca",
+          "b814850dfc1f9e44c2a71f0b8e38cd6cbad891f762a8713b6ca2b1968cfcb194",
+          "e745d9265c38a56b1fc01e7aff5c1892a97b27e6fa9e9c3eab68b9735b1fb201"
+        ]
+      },
+      {
+        "skill": "JUnit",
+        "skill_id": "fw_049",
+        "category": "framework_library",
+        "jd_count": 7,
+        "demand_pct": 2.15,
+        "single_skill_coverage_gain": 0.001438,
+        "estimated_hours": 8.0,
+        "cost_status": "estimated",
+        "requirement_type": "mentioned",
+        "evidence_jd_ids": [
+          "2ffb96fbca9532b44fd1c60c1100b0432ccac55a70e88efc62efe5878ee620ba",
+          "43e24455be18e1c832de2dbe46efcd037854692150281cb0f71da22955ea0f96",
+          "64a169feea96fd02111aaf1b67a4e0c98cac995f627d0d49a7722c2efb8562ac",
+          "8144fe572349612e0c7b77d07b3aed239db845e912edfcd434962320d2dfffd9",
+          "b1d6675337db7339d8099f7562a927298cd467e847ba3ab2724bcef41ec261ca"
+        ]
+      },
+      {
+        "skill": "Ansible",
+        "skill_id": "skill_ansible",
+        "category": "configuration_management",
+        "jd_count": 5,
+        "demand_pct": 1.53,
+        "single_skill_coverage_gain": 0.001433,
+        "estimated_hours": 14.0,
+        "cost_status": "estimated",
+        "requirement_type": "mentioned",
+        "evidence_jd_ids": [
+          "0be2aa1539d33ed6334a46d4293d20ef40c8510cd3b2bf6def73e2e9e0afdec6",
+          "3c4b53c31a6ff8cfe1e46cc9a494ebd1f5fb14d93ac9977c473542e249fb1ae5",
+          "4a6683d016dc4039fcf9bd5b6f825199b11e17fd95370426da823924b2c48a0c",
+          "83fc79a380c13d71c031d57e7ad681db747f915419e843d414f6bf080c779236",
+          "e22ea6cd642929c7278620a9f301d495675c4caa1e0fa271e73b5c6e92f4362a"
+        ]
+      },
+      {
+        "skill": "PyTorch",
+        "skill_id": "fw_030",
+        "category": "framework_library",
+        "jd_count": 5,
+        "demand_pct": 1.53,
+        "single_skill_coverage_gain": 0.001358,
+        "estimated_hours": 24.0,
+        "cost_status": "estimated",
+        "requirement_type": "mentioned",
+        "evidence_jd_ids": [
+          "5ed55f1503b34d0192f0dd6c696cdc62392e89efd483a3d68bc8392fc6fa46cb",
+          "6036efbca126029a1207a21c445dfa89d722361cd5eb3254dc6ffaa4562fbd68",
+          "8856236b84ee8003c2d0a192cecd3ece43e4475fe95330904781a47f9ec3200b",
+          "984e51f80dccaab8718a548a502f4606db0b5bdfb28d0fb40dfaada7bd84010a",
+          "d0f8273fc02790ebc67074a88f2574839843af065577864470923b59d152ec0f"
+        ]
+      },
+      {
+        "skill": "Datadog",
+        "skill_id": "skill_datadog",
+        "category": "observability",
+        "jd_count": 7,
+        "demand_pct": 2.15,
+        "single_skill_coverage_gain": 0.001292,
+        "estimated_hours": 8.0,
+        "cost_status": "estimated",
+        "requirement_type": "mentioned",
+        "evidence_jd_ids": [
+          "7cab6f2c0f068811dac638887fd8ab7dbc928059013126f0aaa21502f893d7cb",
+          "8856236b84ee8003c2d0a192cecd3ece43e4475fe95330904781a47f9ec3200b",
+          "93c86867426102104ee5011ca87bab95fae1f1779200a039c4b960f626af73f5",
+          "984e51f80dccaab8718a548a502f4606db0b5bdfb28d0fb40dfaada7bd84010a",
+          "c0704702ae23912d7e9c233ca01db116583a04561ed87278baff5fa24ddf58c8"
+        ]
+      },
+      {
+        "skill": "Express.js",
+        "skill_id": "fw_040",
+        "category": "framework_library",
+        "jd_count": 6,
+        "demand_pct": 1.84,
+        "single_skill_coverage_gain": 0.00128,
+        "estimated_hours": null,
+        "cost_status": "unknown_cost",
+        "requirement_type": "mentioned",
+        "evidence_jd_ids": [
+          "43e59c7937601462977a950c368c40cf9996ebe388875984f38fe9bae8e325f1",
+          "81cf5f9193d621c69883b3c0286b1987607acd63eb53320dc7436d9c24a428e1",
+          "b9d07e066c74c6470346f7bfc108e28f8c82304b9a4a996f3051221321fbb7cb",
+          "c00fcbb100f778226f3265517661e60bf711448b66c165f4c402e4184930ac72",
+          "c33f1a6cab56fcedfffa6af08b353a04645aa79b08818793e8188aa99427c117"
+        ]
+      },
+      {
+        "skill": "Quarkus",
+        "skill_id": "fw_017",
+        "category": "framework_library",
+        "jd_count": 3,
+        "demand_pct": 0.92,
+        "single_skill_coverage_gain": 0.00126,
+        "estimated_hours": null,
+        "cost_status": "unknown_cost",
+        "requirement_type": "mentioned",
+        "evidence_jd_ids": [
+          "3d271dadd651b68b5bb97c3664a94544943c7f4ee86b7877ee17bd60e6ac30a4",
+          "5c79a35132d0bc3b200e74a861bf3905864bea456b60edad5feda9dbf70ed63b",
+          "f73c45252942cb0fcf0e7306083061c8fca548d51e6ff997dd3f9477b21d9a08"
+        ]
+      },
+      {
+        "skill": "Redux",
+        "skill_id": "fw_008",
+        "category": "framework_library",
+        "jd_count": 3,
+        "demand_pct": 0.92,
+        "single_skill_coverage_gain": 0.001233,
+        "estimated_hours": 10.0,
+        "cost_status": "estimated",
+        "requirement_type": "mentioned",
+        "evidence_jd_ids": [
+          "64a169feea96fd02111aaf1b67a4e0c98cac995f627d0d49a7722c2efb8562ac",
+          "a9f011b98f05b0a8984c43914beed7fde34f6e2a692a21b520fe4b4edb587a48",
+          "e766fc0b1de473e8a7996926f865cf71998155eb4c18f5a755171175b803e49b"
+        ]
+      },
+      {
+        "skill": "Gin",
+        "skill_id": "fw_057",
+        "category": "framework_library",
+        "jd_count": 4,
+        "demand_pct": 1.23,
+        "single_skill_coverage_gain": 0.00123,
+        "estimated_hours": null,
+        "cost_status": "unknown_cost",
+        "requirement_type": "mentioned",
+        "evidence_jd_ids": [
+          "0fc56d598836090f3e0ec8b996f627275630ce0dbcfafa85292d993b5365357a",
+          "35b9e9a60812b47155251d78a48a154b61a2262b1ad786ef28affbaa6bf7f7cc",
+          "922736f44cc04d0666d964d9c4cfaca404a30361fe3f10916b990f42e07c8615",
+          "daec5940a76fca17a15d93465d6975b41d458a7c1702c58b438a04145f7d32c5"
+        ]
+      },
+      {
+        "skill": "Jakarta EE",
+        "skill_id": "fw_019",
+        "category": "framework_library",
+        "jd_count": 2,
+        "demand_pct": 0.61,
+        "single_skill_coverage_gain": 0.001227,
+        "estimated_hours": null,
+        "cost_status": "unknown_cost",
+        "requirement_type": "mentioned",
+        "evidence_jd_ids": [
+          "1ed4352fe0fc7578a8d5712fcdbb4b4ad113ac60765ad1dd93a185e4f2ea6c15",
+          "21b969a08ae4b5afa784ebc0ddca351819c55f2f02ee525ee256ced1d79be782"
+        ]
+      },
+      {
+        "skill": "Hadoop",
+        "skill_id": "fw_033",
+        "category": "framework_library",
+        "jd_count": 4,
+        "demand_pct": 1.23,
+        "single_skill_coverage_gain": 0.001139,
+        "estimated_hours": 20.0,
+        "cost_status": "estimated",
+        "requirement_type": "mentioned",
+        "evidence_jd_ids": [
+          "2ffb96fbca9532b44fd1c60c1100b0432ccac55a70e88efc62efe5878ee620ba",
+          "846a9b07e227959a2497f58d6b0be8d9eb9e34e807788ff3087e51c340b248af",
+          "cb557400c9519f1193dab8e130fb0dbdaf0248b3fd839f201c892a301533d1fd",
+          "e745d9265c38a56b1fc01e7aff5c1892a97b27e6fa9e9c3eab68b9735b1fb201"
+        ]
+      },
+      {
+        "skill": "Apache Kafka",
+        "skill_id": "fw_035",
+        "category": "framework_library",
+        "jd_count": 4,
+        "demand_pct": 1.23,
+        "single_skill_coverage_gain": 0.001137,
+        "estimated_hours": null,
+        "cost_status": "unknown_cost",
+        "requirement_type": "mentioned",
+        "evidence_jd_ids": [
+          "6b4f4c799116a2f425ac0d7013308b474bd70816d95d40960515cfde87416dcd",
+          "a0f8a479b0c4826687a28e34282a18a0143f0e1a2b1ceb00925c21282a99fddb",
+          "b0ccb4ac02f3b1934e915fc2e14557204d4fe1c5cc2c66bbea7ad63e0aea2865",
+          "topcv:f18e0e32a7893fbf3b737c4e7f99116f0470a4d55f0c91032f10259f8b4607fd"
+        ]
+      },
+      {
+        "skill": "ASP.NET Core",
+        "skill_id": "fw_020",
+        "category": "framework_library",
+        "jd_count": 5,
+        "demand_pct": 1.53,
+        "single_skill_coverage_gain": 0.00109,
+        "estimated_hours": null,
+        "cost_status": "unknown_cost",
+        "requirement_type": "mentioned",
+        "evidence_jd_ids": [
+          "189fbbd69bc2a20b40cd2311de093ce0b7316b6abd13355da2461580ad2d1326",
+          "376d03f8dd9c9858302db31664c426d90dc8baddbebdc2bc2a95925d94836458",
+          "ae6ed7eff231849a5540bcf8fab4d9d3878d9da163c13eb54bdd98e533d06cce",
+          "fa36a988f732160909c5381e0fb27c4c4bae2ad506b484fd22dbbfe684fbfa86",
+          "topcv:914594ba4389c5c8d19e9dbf4a497537a0d23d9e82e23fa5a2d5f34d219376a2"
+        ]
+      },
+      {
+        "skill": "Neo4j",
+        "skill_id": "skill_neo4j",
+        "category": "database",
+        "jd_count": 3,
+        "demand_pct": 0.92,
+        "single_skill_coverage_gain": 0.001081,
+        "estimated_hours": null,
+        "cost_status": "unknown_cost",
+        "requirement_type": "mentioned",
+        "evidence_jd_ids": [
+          "0607c6d333f339858e5ef9d83861df96ccc9cb51e7d83037059fde96eacbf3a4",
+          "49dfdb173e1766afdbf02710509fd608b8e6e52a6cd0c5895c2315227d13870b",
+          "a2d3df57bdec8e2b5d7e1866b42331144dc888fdba8d6205541e5ab79b1176b3"
+        ]
+      },
+      {
+        "skill": "BigQuery",
+        "skill_id": "skill_bigquery",
+        "category": "data_platform",
+        "jd_count": 5,
+        "demand_pct": 1.53,
+        "single_skill_coverage_gain": 0.001078,
+        "estimated_hours": 12.0,
+        "cost_status": "estimated",
+        "requirement_type": "mentioned",
+        "evidence_jd_ids": [
+          "8856236b84ee8003c2d0a192cecd3ece43e4475fe95330904781a47f9ec3200b",
+          "9823e12f70e110812853f8951e1eca255bb92247cb579919603a20c43e3b9ea5",
+          "984e51f80dccaab8718a548a502f4606db0b5bdfb28d0fb40dfaada7bd84010a",
+          "a6ed7a932350c6770563ee7f4feace0a6d3db04c992d9badf9270d03c470500c",
+          "db1552662fb7aa0b391b15fd285a5910076122b2941fbbe30eda340377a44584"
+        ]
+      },
+      {
+        "skill": "Jest",
+        "skill_id": "fw_047",
+        "category": "framework_library",
+        "jd_count": 4,
+        "demand_pct": 1.23,
+        "single_skill_coverage_gain": 0.001073,
+        "estimated_hours": 8.0,
+        "cost_status": "estimated",
+        "requirement_type": "mentioned",
+        "evidence_jd_ids": [
+          "57bed62d37f48bff192d7f9e8205001d296e485b376def3e3529687914e8e7d7",
+          "61c07011b8815c5ae720406d1415386fd61375dc33e2990d43bdb46bbf61da7e",
+          "a39ee2d3de9abeb90f4179655b5c350d6f64b9ae9ee9d7836f2c6d51552339ac",
+          "bf2d06456c66ce06b4e88e0c7e2ad745ed509d1bb80ef0fd9d3f40d7c00d11fc"
+        ]
+      },
+      {
+        "skill": "Oracle Database",
+        "skill_id": "skill_oracle_database",
+        "category": "database",
+        "jd_count": 2,
+        "demand_pct": 0.61,
+        "single_skill_coverage_gain": 0.000949,
+        "estimated_hours": null,
+        "cost_status": "unknown_cost",
+        "requirement_type": "mentioned",
+        "evidence_jd_ids": [
+          "19d606b733100b3da0bd1401132a594772da8e1e0f05b034581f2f860cc12bd0",
+          "b7d22f2506579b7d05279fea561cbfa51d6d40569ddd9473d7b380efa27ed705"
+        ]
+      },
+      {
+        "skill": ".NET Framework",
+        "skill_id": "fw_021",
+        "category": "framework_library",
+        "jd_count": 4,
+        "demand_pct": 1.23,
+        "single_skill_coverage_gain": 0.000942,
+        "estimated_hours": null,
+        "cost_status": "unknown_cost",
+        "requirement_type": "mentioned",
+        "evidence_jd_ids": [
+          "ae6ed7eff231849a5540bcf8fab4d9d3878d9da163c13eb54bdd98e533d06cce",
+          "b7964a2c20628a28c0caff6530341030d40459baf3a37bcb2acbace2fc8289d0",
+          "c27e1bf5eb82cc4b89afe1d9abf1d1e0480b554961bedd062e9964ed4545616d",
+          "topcv:727213c94bee80ee3f923e089e59cb745657423b41578f7c94984fdf589ae688"
+        ]
+      },
+      {
+        "skill": "Bash",
+        "skill_id": "lang_bash",
+        "category": "programming_language",
+        "jd_count": 2,
+        "demand_pct": 0.61,
+        "single_skill_coverage_gain": 0.000892,
+        "estimated_hours": 10.0,
+        "cost_status": "estimated",
+        "requirement_type": "mentioned",
+        "evidence_jd_ids": [
+          "6f4928ef95863752785b7122e73d45fba95cfd08cd656d94c1d160888b0b0f48",
+          "e177dc3818127c019cc935c593486d4ab246f35bcc83efa0027cb015d84d8c10"
+        ]
+      },
+      {
+        "skill": "Next.js",
+        "skill_id": "fw_004",
+        "category": "framework_library",
+        "jd_count": 5,
+        "demand_pct": 1.53,
+        "single_skill_coverage_gain": 0.000861,
+        "estimated_hours": 16.0,
+        "cost_status": "estimated",
+        "requirement_type": "mentioned",
+        "evidence_jd_ids": [
+          "2086ea91c713b862a829001e3fc020de0146ac99d1cd006f4c7e84cef2550f22",
+          "8856236b84ee8003c2d0a192cecd3ece43e4475fe95330904781a47f9ec3200b",
+          "984e51f80dccaab8718a548a502f4606db0b5bdfb28d0fb40dfaada7bd84010a",
+          "c0704702ae23912d7e9c233ca01db116583a04561ed87278baff5fa24ddf58c8",
+          "c33f1a6cab56fcedfffa6af08b353a04645aa79b08818793e8188aa99427c117"
+        ]
+      },
+      {
+        "skill": "React Native",
+        "skill_id": "fw_009",
+        "category": "framework_library",
+        "jd_count": 3,
+        "demand_pct": 0.92,
+        "single_skill_coverage_gain": 0.000811,
+        "estimated_hours": 24.0,
+        "cost_status": "estimated",
+        "requirement_type": "mentioned",
+        "evidence_jd_ids": [
+          "8c7853994ada13b6f537a77bcbd29b662bc45f1c2b2f6cd5da0d232327393441",
+          "a9f011b98f05b0a8984c43914beed7fde34f6e2a692a21b520fe4b4edb587a48",
+          "daec5940a76fca17a15d93465d6975b41d458a7c1702c58b438a04145f7d32c5"
+        ]
+      },
+      {
+        "skill": "Flutter",
+        "skill_id": "fw_010",
+        "category": "framework_library",
+        "jd_count": 2,
+        "demand_pct": 0.61,
+        "single_skill_coverage_gain": 0.000747,
+        "estimated_hours": 24.0,
+        "cost_status": "estimated",
+        "requirement_type": "mentioned",
+        "evidence_jd_ids": [
+          "8259896bfb6569046938ebed41edba0ca9aa056e70ae91ab63bcdf42b8103e7e",
+          "84eff1a3488fab108440a5e34edb6f0a0fbbf753c6dbae62c152b220c2d9c5fa"
+        ]
+      },
+      {
+        "skill": "Snowflake",
+        "skill_id": "skill_snowflake",
+        "category": "data_platform",
+        "jd_count": 2,
+        "demand_pct": 0.61,
+        "single_skill_coverage_gain": 0.000575,
+        "estimated_hours": 14.0,
+        "cost_status": "estimated",
+        "requirement_type": "mentioned",
+        "evidence_jd_ids": [
+          "ea459cfe0122ddd0a72128e074909cde1dd82b2fd76dfd02b30fa62d73ea0f80",
+          "f23b00f69d898d21f3ed9f86f20c363a36d82ec2396ef1cbc24e662a1b95743f"
+        ]
+      },
+      {
+        "skill": "Sentry",
+        "skill_id": "skill_sentry",
+        "category": "observability",
+        "jd_count": 4,
+        "demand_pct": 1.23,
+        "single_skill_coverage_gain": 0.00056,
+        "estimated_hours": null,
+        "cost_status": "unknown_cost",
+        "requirement_type": "mentioned",
+        "evidence_jd_ids": [
+          "25eb2291728d991de8754b89c3c1927027d40c1b45b8335e20590c0fb5a3faef",
+          "8856236b84ee8003c2d0a192cecd3ece43e4475fe95330904781a47f9ec3200b",
+          "93c86867426102104ee5011ca87bab95fae1f1779200a039c4b960f626af73f5",
+          "984e51f80dccaab8718a548a502f4606db0b5bdfb28d0fb40dfaada7bd84010a"
+        ]
+      },
+      {
+        "skill": "Storybook",
+        "skill_id": "fw_053",
+        "category": "framework_library",
+        "jd_count": 3,
+        "demand_pct": 0.92,
+        "single_skill_coverage_gain": 0.000536,
+        "estimated_hours": null,
+        "cost_status": "unknown_cost",
+        "requirement_type": "mentioned",
+        "evidence_jd_ids": [
+          "2086ea91c713b862a829001e3fc020de0146ac99d1cd006f4c7e84cef2550f22",
+          "8856236b84ee8003c2d0a192cecd3ece43e4475fe95330904781a47f9ec3200b",
+          "984e51f80dccaab8718a548a502f4606db0b5bdfb28d0fb40dfaada7bd84010a"
+        ]
+      },
+      {
+        "skill": "Bootstrap",
+        "skill_id": "fw_044",
+        "category": "framework_library",
+        "jd_count": 2,
+        "demand_pct": 0.61,
+        "single_skill_coverage_gain": 0.000521,
+        "estimated_hours": 6.0,
+        "cost_status": "estimated",
+        "requirement_type": "mentioned",
+        "evidence_jd_ids": [
+          "409305d31c4a8460b0d521415d258d2d9995d26cf340f9377a99d4611ffaedb8",
+          "cb557400c9519f1193dab8e130fb0dbdaf0248b3fd839f201c892a301533d1fd"
+        ]
+      },
+      {
+        "skill": "Objective-C",
+        "skill_id": "lang_objective_c",
+        "category": "programming_language",
+        "jd_count": 1,
+        "demand_pct": 0.31,
+        "single_skill_coverage_gain": 0.000511,
+        "estimated_hours": 24.0,
+        "cost_status": "estimated",
+        "requirement_type": "mentioned",
+        "evidence_jd_ids": [
+          "8259896bfb6569046938ebed41edba0ca9aa056e70ae91ab63bcdf42b8103e7e"
+        ]
+      },
+      {
+        "skill": "WPF",
+        "skill_id": "fw_023",
+        "category": "framework_library",
+        "jd_count": 1,
+        "demand_pct": 0.31,
+        "single_skill_coverage_gain": 0.000511,
+        "estimated_hours": null,
+        "cost_status": "unknown_cost",
+        "requirement_type": "mentioned",
+        "evidence_jd_ids": [
+          "f7974b99a5b10f23e233b2e859e4344a0cb3575162c4c86756ab9b9a1a8978cb"
+        ]
+      },
+      {
+        "skill": "Amazon Redshift",
+        "skill_id": "skill_amazon_redshift",
+        "category": "data_platform",
+        "jd_count": 2,
+        "demand_pct": 0.61,
+        "single_skill_coverage_gain": 0.000447,
+        "estimated_hours": null,
+        "cost_status": "unknown_cost",
+        "requirement_type": "mentioned",
+        "evidence_jd_ids": [
+          "ea459cfe0122ddd0a72128e074909cde1dd82b2fd76dfd02b30fa62d73ea0f80",
+          "edc9718b8df827bf407fb940ae18a5653158633b70ffa0568a1a20b1c68a18ba"
+        ]
+      },
+      {
+        "skill": "Visual Basic .NET",
+        "skill_id": "lang_vbnet",
+        "category": "programming_language",
+        "jd_count": 1,
+        "demand_pct": 0.31,
+        "single_skill_coverage_gain": 0.000383,
+        "estimated_hours": null,
+        "cost_status": "unknown_cost",
+        "requirement_type": "mentioned",
+        "evidence_jd_ids": [
+          "a1d569b4dabd7a2dcdfcf9e7ebe99726b36fc9adf967d5d7cc0f5dbecda1d012"
+        ]
+      },
+      {
+        "skill": "Helm",
+        "skill_id": "skill_helm",
+        "category": "containerization",
+        "jd_count": 3,
+        "demand_pct": 0.92,
+        "single_skill_coverage_gain": 0.000365,
+        "estimated_hours": 10.0,
+        "cost_status": "estimated",
+        "requirement_type": "mentioned",
+        "evidence_jd_ids": [
+          "8856236b84ee8003c2d0a192cecd3ece43e4475fe95330904781a47f9ec3200b",
+          "984e51f80dccaab8718a548a502f4606db0b5bdfb28d0fb40dfaada7bd84010a",
+          "topcv:6c9fd1a4c63da000223eee5aa4f4080fa66909d73fb2e5fd1050e3866ee1cebd"
+        ]
+      },
+      {
+        "skill": "Apache Airflow",
+        "skill_id": "fw_036",
+        "category": "framework_library",
+        "jd_count": 1,
+        "demand_pct": 0.31,
+        "single_skill_coverage_gain": 0.000341,
+        "estimated_hours": null,
+        "cost_status": "unknown_cost",
+        "requirement_type": "mentioned",
+        "evidence_jd_ids": [
+          "3295aeaf5d12f4408df2d3a8e7a347f368684f5311da7bdf6f1ca7f9ac47e5a2"
+        ]
+      },
+      {
+        "skill": "Playwright",
+        "skill_id": "fw_052",
+        "category": "framework_library",
+        "jd_count": 1,
+        "demand_pct": 0.31,
+        "single_skill_coverage_gain": 0.000341,
+        "estimated_hours": 14.0,
+        "cost_status": "estimated",
+        "requirement_type": "mentioned",
+        "evidence_jd_ids": [
+          "2086ea91c713b862a829001e3fc020de0146ac99d1cd006f4c7e84cef2550f22"
+        ]
+      },
+      {
+        "skill": "Tailwind CSS",
+        "skill_id": "fw_043",
+        "category": "framework_library",
+        "jd_count": 1,
+        "demand_pct": 0.31,
+        "single_skill_coverage_gain": 0.000341,
+        "estimated_hours": 8.0,
+        "cost_status": "estimated",
+        "requirement_type": "mentioned",
+        "evidence_jd_ids": [
+          "a9f011b98f05b0a8984c43914beed7fde34f6e2a692a21b520fe4b4edb587a48"
+        ]
+      },
+      {
+        "skill": "Groovy",
+        "skill_id": "lang_groovy",
+        "category": "programming_language",
+        "jd_count": 1,
+        "demand_pct": 0.31,
+        "single_skill_coverage_gain": 0.000307,
+        "estimated_hours": null,
+        "cost_status": "unknown_cost",
+        "requirement_type": "mentioned",
+        "evidence_jd_ids": [
+          "e04c392362ddce2f0f671369df356b18295434516af3059f4a35334143f62a3f"
+        ]
+      },
+      {
+        "skill": "Micronaut",
+        "skill_id": "fw_018",
+        "category": "framework_library",
+        "jd_count": 1,
+        "demand_pct": 0.31,
+        "single_skill_coverage_gain": 0.000307,
+        "estimated_hours": null,
+        "cost_status": "unknown_cost",
+        "requirement_type": "mentioned",
+        "evidence_jd_ids": [
+          "1b2f8d8b9720753801d8a3bc4f5a2cf97c0946bcbe70f15f602e21a9bb114508"
+        ]
+      },
+      {
+        "skill": "Webpack",
+        "skill_id": "fw_045",
+        "category": "framework_library",
+        "jd_count": 1,
+        "demand_pct": 0.31,
+        "single_skill_coverage_gain": 0.000279,
+        "estimated_hours": 8.0,
+        "cost_status": "estimated",
+        "requirement_type": "mentioned",
+        "evidence_jd_ids": [
+          "64a169feea96fd02111aaf1b67a4e0c98cac995f627d0d49a7722c2efb8562ac"
+        ]
+      },
+      {
+        "skill": "Databricks",
+        "skill_id": "skill_databricks",
+        "category": "data_platform",
+        "jd_count": 1,
+        "demand_pct": 0.31,
+        "single_skill_coverage_gain": 0.000236,
+        "estimated_hours": 18.0,
+        "cost_status": "estimated",
+        "requirement_type": "mentioned",
+        "evidence_jd_ids": [
+          "a6ed7a932350c6770563ee7f4feace0a6d3db04c992d9badf9270d03c470500c"
+        ]
+      },
+      {
+        "skill": "InfluxDB",
+        "skill_id": "skill_influxdb",
+        "category": "database",
+        "jd_count": 1,
+        "demand_pct": 0.31,
+        "single_skill_coverage_gain": 0.000236,
+        "estimated_hours": null,
+        "cost_status": "unknown_cost",
+        "requirement_type": "mentioned",
+        "evidence_jd_ids": [
+          "topcv:f18e0e32a7893fbf3b737c4e7f99116f0470a4d55f0c91032f10259f8b4607fd"
+        ]
+      },
+      {
+        "skill": "Pydantic",
+        "skill_id": "fw_077",
+        "category": "framework_library",
+        "jd_count": 1,
+        "demand_pct": 0.31,
+        "single_skill_coverage_gain": 0.000236,
+        "estimated_hours": null,
+        "cost_status": "unknown_cost",
+        "requirement_type": "mentioned",
+        "evidence_jd_ids": [
+          "a6ed7a932350c6770563ee7f4feace0a6d3db04c992d9badf9270d03c470500c"
+        ]
+      },
+      {
+        "skill": "Tokio",
+        "skill_id": "fw_059",
+        "category": "framework_library",
+        "jd_count": 1,
+        "demand_pct": 0.31,
+        "single_skill_coverage_gain": 0.000236,
+        "estimated_hours": null,
+        "cost_status": "unknown_cost",
+        "requirement_type": "mentioned",
+        "evidence_jd_ids": [
+          "topcv:f18e0e32a7893fbf3b737c4e7f99116f0470a4d55f0c91032f10259f8b4607fd"
+        ]
+      },
+      {
+        "skill": "Axum",
+        "skill_id": "fw_060",
+        "category": "framework_library",
+        "jd_count": 2,
+        "demand_pct": 0.61,
+        "single_skill_coverage_gain": 0.000195,
+        "estimated_hours": null,
+        "cost_status": "unknown_cost",
+        "requirement_type": "mentioned",
+        "evidence_jd_ids": [
+          "8856236b84ee8003c2d0a192cecd3ece43e4475fe95330904781a47f9ec3200b",
+          "984e51f80dccaab8718a548a502f4606db0b5bdfb28d0fb40dfaada7bd84010a"
+        ]
+      },
+      {
+        "skill": "Figma",
+        "skill_id": "skill_figma",
+        "category": "design_tool",
+        "jd_count": 2,
+        "demand_pct": 0.61,
+        "single_skill_coverage_gain": 0.000195,
+        "estimated_hours": 16.0,
+        "cost_status": "estimated",
+        "requirement_type": "mentioned",
+        "evidence_jd_ids": [
+          "8856236b84ee8003c2d0a192cecd3ece43e4475fe95330904781a47f9ec3200b",
+          "984e51f80dccaab8718a548a502f4606db0b5bdfb28d0fb40dfaada7bd84010a"
+        ]
+      },
+      {
+        "skill": "OpenCV",
+        "skill_id": "fw_065",
+        "category": "framework_library",
+        "jd_count": 2,
+        "demand_pct": 0.61,
+        "single_skill_coverage_gain": 0.000195,
+        "estimated_hours": null,
+        "cost_status": "unknown_cost",
+        "requirement_type": "mentioned",
+        "evidence_jd_ids": [
+          "8856236b84ee8003c2d0a192cecd3ece43e4475fe95330904781a47f9ec3200b",
+          "984e51f80dccaab8718a548a502f4606db0b5bdfb28d0fb40dfaada7bd84010a"
+        ]
+      },
+      {
+        "skill": "dbt",
+        "skill_id": "fw_037",
+        "category": "framework_library",
+        "jd_count": 2,
+        "demand_pct": 0.61,
+        "single_skill_coverage_gain": 0.000195,
+        "estimated_hours": null,
+        "cost_status": "unknown_cost",
+        "requirement_type": "mentioned",
+        "evidence_jd_ids": [
+          "8856236b84ee8003c2d0a192cecd3ece43e4475fe95330904781a47f9ec3200b",
+          "984e51f80dccaab8718a548a502f4606db0b5bdfb28d0fb40dfaada7bd84010a"
+        ]
+      },
+      {
+        "skill": "Apache Spark",
+        "skill_id": "fw_034",
+        "category": "framework_library",
+        "jd_count": 1,
+        "demand_pct": 0.31,
+        "single_skill_coverage_gain": 0.000192,
+        "estimated_hours": null,
+        "cost_status": "unknown_cost",
+        "requirement_type": "mentioned",
+        "evidence_jd_ids": [
+          "e22ea6cd642929c7278620a9f301d495675c4caa1e0fa271e73b5c6e92f4362a"
+        ]
+      },
+      {
+        "skill": "Selenium",
+        "skill_id": "fw_050",
+        "category": "framework_library",
+        "jd_count": 1,
+        "demand_pct": 0.31,
+        "single_skill_coverage_gain": 0.00018,
+        "estimated_hours": 16.0,
+        "cost_status": "estimated",
+        "requirement_type": "mentioned",
+        "evidence_jd_ids": [
+          "bf2d06456c66ce06b4e88e0c7e2ad745ed509d1bb80ef0fd9d3f40d7c00d11fc"
+        ]
+      },
+      {
+        "skill": "LlamaIndex",
+        "skill_id": "fw_039",
+        "category": "framework_library",
+        "jd_count": 1,
+        "demand_pct": 0.31,
+        "single_skill_coverage_gain": 0.00017,
+        "estimated_hours": null,
+        "cost_status": "unknown_cost",
+        "requirement_type": "mentioned",
+        "evidence_jd_ids": [
+          "59e443aa0e9fd068768afd0ec436d9c6154a9815d88eea05186e0b3bccb361c0"
+        ]
+      },
+      {
+        "skill": "OpenTelemetry",
+        "skill_id": "skill_opentelemetry",
+        "category": "observability",
+        "jd_count": 1,
+        "demand_pct": 0.31,
+        "single_skill_coverage_gain": 0.00017,
+        "estimated_hours": null,
+        "cost_status": "unknown_cost",
+        "requirement_type": "mentioned",
+        "evidence_jd_ids": [
+          "59e443aa0e9fd068768afd0ec436d9c6154a9815d88eea05186e0b3bccb361c0"
+        ]
+      }
+    ],
+    "evidence_jd_ids": [
+      "0056469f2b643691e4c7929eb6e01288fa00a6b67fbdfd171e9fd274de6dfb5e",
+      "0098d420d9ab81a54be6ceced5bc2a98bb4b60390c296e910fbd7aedbac5c2be",
+      "014bb5a9b24159b8507198cd78eec7c18d40dee8670f9a12ad285c58c778b630",
+      "027978045b959d664b0a64aff54cb98add65d7e49166fe6c33f6ca2021ef3d65",
+      "02a18a5ddb5478f87fe49385ad098101e2a88397846fffaa49562e50a179e2a1"
+    ],
+    "warnings": [
+      "unextracted_jds: 5/331 JD trong nhóm không trích xuất được kỹ năng và bị loại khỏi mẫu số J+.",
+      "requirement_type_note: Tất cả kỹ năng hiện ở mức 'mentioned' (chưa tách required/preferred ở extractor hiện tại)."
+    ],
+    "disclaimer": "Chỉ số coverage đo mức độ bao phủ các kỹ năng được đề cập trong mẫu JD đủ điều kiện, không phải năng lực được kiểm chứng và không phải xác suất trúng tuyển."
+  },
+  "optimization": {
+    "status": "ok",
+    "mode": "budget",
+    "corpus_version": "skills_v020_20261212_final",
+    "cohort": {
+      "requested_role": "Backend",
+      "resolved_role": "Backend",
+      "target_seniority": null,
+      "location": null,
+      "count_total": 331,
+      "count_eligible": 326,
+      "count_without_skills": 5,
+      "min_jds_threshold": 30
+    },
+    "budget_hours": 24.0,
+    "selected_method": "greedy_gain_per_cost",
+    "recommended_skill_set": [
+      "Agile",
+      "REST API",
+      "Redis"
+    ],
+    "recommended_details": [
+      {
+        "skill": "Agile",
+        "skill_id": "skill_agile",
+        "category": "methodology",
+        "jd_count": 106,
+        "demand_pct": 32.52,
+        "single_skill_coverage_gain": 0.030985,
+        "estimated_hours": 6.0,
+        "cost_status": "estimated",
+        "requirement_type": "mentioned",
+        "evidence_jd_ids": [
+          "0056469f2b643691e4c7929eb6e01288fa00a6b67fbdfd171e9fd274de6dfb5e",
+          "0098d420d9ab81a54be6ceced5bc2a98bb4b60390c296e910fbd7aedbac5c2be",
+          "027978045b959d664b0a64aff54cb98add65d7e49166fe6c33f6ca2021ef3d65",
+          "02a18a5ddb5478f87fe49385ad098101e2a88397846fffaa49562e50a179e2a1",
+          "03f567ee4561f4ca7c3a4b607539958fb415a8c36687692a15cb917a02d94d29"
+        ]
+      },
+      {
+        "skill": "REST API",
+        "skill_id": "skill_rest_api",
+        "category": "api_architecture",
+        "jd_count": 116,
+        "demand_pct": 35.58,
+        "single_skill_coverage_gain": 0.034932,
+        "estimated_hours": 10.0,
+        "cost_status": "estimated",
+        "requirement_type": "mentioned",
+        "evidence_jd_ids": [
+          "0557531bea27012cfe6810e379b12688067e45ae3730b3e57e3f21a585882f17",
+          "083a475212836dfeae699a28437d7a7b8992c433811f966597fe87e0b9f83d3e",
+          "0d8c903b8209346c16b04075ed281269eeff17179ae45f6fb2642a78cb4b91d8",
+          "0f91df183a630c49413216ca072c8cd7c3b2276d97e160cd3b3b62804fd6e02b",
+          "11c385f54db3c857737bdd5166e3ac1a212eef598027dd90ce6a859aab53eeed"
+        ]
+      },
+      {
+        "skill": "Redis",
+        "skill_id": "skill_redis",
+        "category": "database",
+        "jd_count": 101,
+        "demand_pct": 30.98,
+        "single_skill_coverage_gain": 0.027101,
+        "estimated_hours": 8.0,
+        "cost_status": "estimated",
+        "requirement_type": "mentioned",
+        "evidence_jd_ids": [
+          "0098d420d9ab81a54be6ceced5bc2a98bb4b60390c296e910fbd7aedbac5c2be",
+          "014bb5a9b24159b8507198cd78eec7c18d40dee8670f9a12ad285c58c778b630",
+          "0af3dc46c742e9601ae147fd972a1dc96eb8afbdfc820acb83f9aaf86155b3ca",
+          "0be2aa1539d33ed6334a46d4293d20ef40c8510cd3b2bf6def73e2e9e0afdec6",
+          "0d8c903b8209346c16b04075ed281269eeff17179ae45f6fb2642a78cb4b91d8"
+        ]
+      }
+    ],
+    "total_hours": 24.0,
+    "remaining_hours": 0.0,
+    "coverage_before": 0.114485,
+    "coverage_after_estimated": 0.207502,
+    "expected_coverage_gain": 0.093017,
+    "methods": {
+      "frequency_baseline": {
+        "method": "frequency_baseline",
+        "selected_skills": [
+          "Docker",
+          "CI/CD"
+        ],
+        "selected_details": [
+          {
+            "skill": "Docker",
+            "skill_id": "skill_docker",
+            "category": "containerization",
+            "jd_count": 146,
+            "demand_pct": 44.79,
+            "single_skill_coverage_gain": 0.041695,
+            "estimated_hours": 12.0,
+            "cost_status": "estimated",
+            "requirement_type": "mentioned",
+            "evidence_jd_ids": [
+              "014bb5a9b24159b8507198cd78eec7c18d40dee8670f9a12ad285c58c778b630",
+              "027978045b959d664b0a64aff54cb98add65d7e49166fe6c33f6ca2021ef3d65",
+              "02a18a5ddb5478f87fe49385ad098101e2a88397846fffaa49562e50a179e2a1",
+              "083a475212836dfeae699a28437d7a7b8992c433811f966597fe87e0b9f83d3e",
+              "0be2aa1539d33ed6334a46d4293d20ef40c8510cd3b2bf6def73e2e9e0afdec6"
+            ]
+          },
+          {
+            "skill": "CI/CD",
+            "skill_id": "skill_ci_cd",
+            "category": "ci_cd",
+            "jd_count": 119,
+            "demand_pct": 36.5,
+            "single_skill_coverage_gain": 0.034967,
+            "estimated_hours": 12.0,
+            "cost_status": "estimated",
+            "requirement_type": "mentioned",
+            "evidence_jd_ids": [
+              "0098d420d9ab81a54be6ceced5bc2a98bb4b60390c296e910fbd7aedbac5c2be",
+              "02a18a5ddb5478f87fe49385ad098101e2a88397846fffaa49562e50a179e2a1",
+              "03f567ee4561f4ca7c3a4b607539958fb415a8c36687692a15cb917a02d94d29",
+              "0557531bea27012cfe6810e379b12688067e45ae3730b3e57e3f21a585882f17",
+              "083a475212836dfeae699a28437d7a7b8992c433811f966597fe87e0b9f83d3e"
+            ]
+          }
+        ],
+        "total_hours": 24.0,
+        "remaining_hours": 0.0,
+        "coverage_before": 0.114485,
+        "coverage_after": 0.191147,
+        "coverage_gain": 0.076662,
+        "constraint_violations": []
+      },
+      "greedy_gain_per_cost": {
+        "method": "greedy_gain_per_cost",
+        "selected_skills": [
+          "Agile",
+          "REST API",
+          "Redis"
+        ],
+        "selected_details": [
+          {
+            "skill": "Agile",
+            "skill_id": "skill_agile",
+            "category": "methodology",
+            "jd_count": 106,
+            "demand_pct": 32.52,
+            "single_skill_coverage_gain": 0.030985,
+            "estimated_hours": 6.0,
+            "cost_status": "estimated",
+            "requirement_type": "mentioned",
+            "evidence_jd_ids": [
+              "0056469f2b643691e4c7929eb6e01288fa00a6b67fbdfd171e9fd274de6dfb5e",
+              "0098d420d9ab81a54be6ceced5bc2a98bb4b60390c296e910fbd7aedbac5c2be",
+              "027978045b959d664b0a64aff54cb98add65d7e49166fe6c33f6ca2021ef3d65",
+              "02a18a5ddb5478f87fe49385ad098101e2a88397846fffaa49562e50a179e2a1",
+              "03f567ee4561f4ca7c3a4b607539958fb415a8c36687692a15cb917a02d94d29"
+            ]
+          },
+          {
+            "skill": "REST API",
+            "skill_id": "skill_rest_api",
+            "category": "api_architecture",
+            "jd_count": 116,
+            "demand_pct": 35.58,
+            "single_skill_coverage_gain": 0.034932,
+            "estimated_hours": 10.0,
+            "cost_status": "estimated",
+            "requirement_type": "mentioned",
+            "evidence_jd_ids": [
+              "0557531bea27012cfe6810e379b12688067e45ae3730b3e57e3f21a585882f17",
+              "083a475212836dfeae699a28437d7a7b8992c433811f966597fe87e0b9f83d3e",
+              "0d8c903b8209346c16b04075ed281269eeff17179ae45f6fb2642a78cb4b91d8",
+              "0f91df183a630c49413216ca072c8cd7c3b2276d97e160cd3b3b62804fd6e02b",
+              "11c385f54db3c857737bdd5166e3ac1a212eef598027dd90ce6a859aab53eeed"
+            ]
+          },
+          {
+            "skill": "Redis",
+            "skill_id": "skill_redis",
+            "category": "database",
+            "jd_count": 101,
+            "demand_pct": 30.98,
+            "single_skill_coverage_gain": 0.027101,
+            "estimated_hours": 8.0,
+            "cost_status": "estimated",
+            "requirement_type": "mentioned",
+            "evidence_jd_ids": [
+              "0098d420d9ab81a54be6ceced5bc2a98bb4b60390c296e910fbd7aedbac5c2be",
+              "014bb5a9b24159b8507198cd78eec7c18d40dee8670f9a12ad285c58c778b630",
+              "0af3dc46c742e9601ae147fd972a1dc96eb8afbdfc820acb83f9aaf86155b3ca",
+              "0be2aa1539d33ed6334a46d4293d20ef40c8510cd3b2bf6def73e2e9e0afdec6",
+              "0d8c903b8209346c16b04075ed281269eeff17179ae45f6fb2642a78cb4b91d8"
+            ]
+          }
+        ],
+        "total_hours": 24.0,
+        "remaining_hours": 0.0,
+        "coverage_before": 0.114485,
+        "coverage_after": 0.207502,
+        "coverage_gain": 0.093017,
+        "constraint_violations": []
+      },
+      "exact_knapsack": {
+        "method": "exact_knapsack",
+        "selected_skills": [
+          "Agile",
+          "REST API",
+          "Redis"
+        ],
+        "selected_details": [
+          {
+            "skill": "Agile",
+            "skill_id": "skill_agile",
+            "category": "methodology",
+            "jd_count": 106,
+            "demand_pct": 32.52,
+            "single_skill_coverage_gain": 0.030985,
+            "estimated_hours": 6.0,
+            "cost_status": "estimated",
+            "requirement_type": "mentioned",
+            "evidence_jd_ids": [
+              "0056469f2b643691e4c7929eb6e01288fa00a6b67fbdfd171e9fd274de6dfb5e",
+              "0098d420d9ab81a54be6ceced5bc2a98bb4b60390c296e910fbd7aedbac5c2be",
+              "027978045b959d664b0a64aff54cb98add65d7e49166fe6c33f6ca2021ef3d65",
+              "02a18a5ddb5478f87fe49385ad098101e2a88397846fffaa49562e50a179e2a1",
+              "03f567ee4561f4ca7c3a4b607539958fb415a8c36687692a15cb917a02d94d29"
+            ]
+          },
+          {
+            "skill": "REST API",
+            "skill_id": "skill_rest_api",
+            "category": "api_architecture",
+            "jd_count": 116,
+            "demand_pct": 35.58,
+            "single_skill_coverage_gain": 0.034932,
+            "estimated_hours": 10.0,
+            "cost_status": "estimated",
+            "requirement_type": "mentioned",
+            "evidence_jd_ids": [
+              "0557531bea27012cfe6810e379b12688067e45ae3730b3e57e3f21a585882f17",
+              "083a475212836dfeae699a28437d7a7b8992c433811f966597fe87e0b9f83d3e",
+              "0d8c903b8209346c16b04075ed281269eeff17179ae45f6fb2642a78cb4b91d8",
+              "0f91df183a630c49413216ca072c8cd7c3b2276d97e160cd3b3b62804fd6e02b",
+              "11c385f54db3c857737bdd5166e3ac1a212eef598027dd90ce6a859aab53eeed"
+            ]
+          },
+          {
+            "skill": "Redis",
+            "skill_id": "skill_redis",
+            "category": "database",
+            "jd_count": 101,
+            "demand_pct": 30.98,
+            "single_skill_coverage_gain": 0.027101,
+            "estimated_hours": 8.0,
+            "cost_status": "estimated",
+            "requirement_type": "mentioned",
+            "evidence_jd_ids": [
+              "0098d420d9ab81a54be6ceced5bc2a98bb4b60390c296e910fbd7aedbac5c2be",
+              "014bb5a9b24159b8507198cd78eec7c18d40dee8670f9a12ad285c58c778b630",
+              "0af3dc46c742e9601ae147fd972a1dc96eb8afbdfc820acb83f9aaf86155b3ca",
+              "0be2aa1539d33ed6334a46d4293d20ef40c8510cd3b2bf6def73e2e9e0afdec6",
+              "0d8c903b8209346c16b04075ed281269eeff17179ae45f6fb2642a78cb4b91d8"
+            ]
+          }
+        ],
+        "total_hours": 24.0,
+        "remaining_hours": 0.0,
+        "coverage_before": 0.114485,
+        "coverage_after": 0.207502,
+        "coverage_gain": 0.093017,
+        "constraint_violations": [],
+        "exact_pool_size": 18
+      }
+    },
+    "excluded_unknown_cost_skills": [
+      "Make",
+      "Spring Cloud",
+      "MyBatis",
+      "SQLite",
+      "MariaDB",
+      "Symfony",
+      "Express.js",
+      "Quarkus",
+      "Gin",
+      "Jakarta EE",
+      "Apache Kafka",
+      "ASP.NET Core",
+      "Neo4j",
+      "Oracle Database",
+      ".NET Framework",
+      "Sentry",
+      "Storybook",
+      "WPF",
+      "Amazon Redshift",
+      "Visual Basic .NET",
+      "Apache Airflow",
+      "Groovy",
+      "Micronaut",
+      "InfluxDB",
+      "Pydantic",
+      "Tokio",
+      "Axum",
+      "OpenCV",
+      "dbt",
+      "Apache Spark",
+      "LlamaIndex",
+      "OpenTelemetry"
+    ],
+    "excluded_over_budget_skills": [
+      {
+        "skill": "Java",
+        "estimated_hours": 30.0
+      },
+      {
+        "skill": "JavaScript",
+        "estimated_hours": 28.0
+      },
+      {
+        "skill": "C#",
+        "estimated_hours": 28.0
+      },
+      {
+        "skill": "C++",
+        "estimated_hours": 36.0
+      },
+      {
+        "skill": "Unity",
+        "estimated_hours": 28.0
+      },
+      {
+        "skill": "Angular",
+        "estimated_hours": 28.0
+      },
+      {
+        "skill": "Rust",
+        "estimated_hours": 36.0
+      },
+      {
+        "skill": "Scala",
+        "estimated_hours": 26.0
+      },
+      {
+        "skill": "C",
+        "estimated_hours": 32.0
+      }
+    ],
+    "evidence_jd_ids": [
+      "0056469f2b643691e4c7929eb6e01288fa00a6b67fbdfd171e9fd274de6dfb5e",
+      "0098d420d9ab81a54be6ceced5bc2a98bb4b60390c296e910fbd7aedbac5c2be",
+      "027978045b959d664b0a64aff54cb98add65d7e49166fe6c33f6ca2021ef3d65",
+      "02a18a5ddb5478f87fe49385ad098101e2a88397846fffaa49562e50a179e2a1",
+      "03f567ee4561f4ca7c3a4b607539958fb415a8c36687692a15cb917a02d94d29",
+      "0557531bea27012cfe6810e379b12688067e45ae3730b3e57e3f21a585882f17",
+      "083a475212836dfeae699a28437d7a7b8992c433811f966597fe87e0b9f83d3e",
+      "0d8c903b8209346c16b04075ed281269eeff17179ae45f6fb2642a78cb4b91d8"
+    ],
+    "warnings": [
+      "unextracted_jds: 5/331 JD trong nhóm không trích xuất được kỹ năng và bị loại khỏi mẫu số J+.",
+      "requirement_type_note: Tất cả kỹ năng hiện ở mức 'mentioned' (chưa tách required/preferred ở extractor hiện tại).",
+      "unknown_cost_excluded: 32 kỹ năng chưa có ước lượng giờ học bị loại khỏi tối ưu ngân sách (không giả định = 0 giờ)."
+    ],
+    "disclaimer": "Chỉ số coverage đo mức độ bao phủ các kỹ năng được đề cập trong mẫu JD đủ điều kiện, không phải năng lực được kiểm chứng và không phải xác suất trúng tuyển."
+  },
+  "what_if_example": {
+    "status": "ok",
+    "corpus_version": "skills_v020_20261212_final",
+    "cohort": {
+      "requested_role": "Backend",
+      "resolved_role": "Backend",
+      "target_seniority": null,
+      "location": null,
+      "count_total": 331,
+      "count_eligible": 326
+    },
+    "base_skills": [
+      "Python",
+      "SQL",
+      "Git"
+    ],
+    "simulated_skills": [
+      "Docker",
+      "Git",
+      "PostgreSQL",
+      "Python",
+      "SQL"
+    ],
+    "newly_added_skills": [
+      "Docker",
+      "PostgreSQL"
+    ],
+    "already_known_skills": [],
+    "removed_skills": [],
+    "coverage_before": 0.114485,
+    "coverage_after": 0.196768,
+    "marginal_gain": 0.082283,
+    "delta_pct_points": 8.23,
+    "impacted_jd_count": 198,
+    "evidence_jd_ids": [
+      "0056469f2b643691e4c7929eb6e01288fa00a6b67fbdfd171e9fd274de6dfb5e",
+      "014bb5a9b24159b8507198cd78eec7c18d40dee8670f9a12ad285c58c778b630",
+      "027978045b959d664b0a64aff54cb98add65d7e49166fe6c33f6ca2021ef3d65",
+      "02a18a5ddb5478f87fe49385ad098101e2a88397846fffaa49562e50a179e2a1",
+      "0557531bea27012cfe6810e379b12688067e45ae3730b3e57e3f21a585882f17"
+    ],
+    "warnings": [],
+    "disclaimer": "Chỉ số coverage đo mức độ bao phủ các kỹ năng được đề cập trong mẫu JD đủ điều kiện, không phải năng lực được kiểm chứng và không phải xác suất trúng tuyển."
+  },
+  "related_to_docker_cooccurrence": [
+    {
+      "skill": "Kubernetes",
+      "relation_type": "co_occurs_with",
+      "co_count": 316,
+      "confidence": 0.5896,
+      "lift": 4.2917,
+      "support": 0.109343,
+      "evidence_jd_ids": [
+        "002287b5d9101faa6cd4a3ca240a18e505d8c6008fcc4ce987ba6eff66fd2b74",
+        "01f0c1422db4b749893f48b98e6f371ad9f2d38cede133ca5bbf1751f6da9982",
+        "02642d096a12225867e4f1293f7621eece2fd59667cd9cc734aa218d4c784162",
+        "027978045b959d664b0a64aff54cb98add65d7e49166fe6c33f6ca2021ef3d65",
+        "02a18a5ddb5478f87fe49385ad098101e2a88397846fffaa49562e50a179e2a1"
+      ]
+    },
+    {
+      "skill": "CI/CD",
+      "relation_type": "co_occurs_with",
+      "co_count": 311,
+      "confidence": 0.5802,
+      "lift": 2.5292,
+      "support": 0.107612,
+      "evidence_jd_ids": [
+        "01f0c1422db4b749893f48b98e6f371ad9f2d38cede133ca5bbf1751f6da9982",
+        "02a18a5ddb5478f87fe49385ad098101e2a88397846fffaa49562e50a179e2a1",
+        "02f1c7e5d2a41e0a50dcf5e23b1628e2a68805f6e304e8384f852235fb1ccd07",
+        "03e060c95405cf63bd8fa6e2019683e3c504b0f092cf1b20e186b1a1cc3faa42",
+        "06075c2d421ca77e07eb00d0e26af563ed2f14dcc26c886634fcaace35b29eab"
+      ]
+    },
+    {
+      "skill": "Amazon Web Services",
+      "relation_type": "co_occurs_with",
+      "co_count": 254,
+      "confidence": 0.4739,
+      "lift": 2.2125,
+      "support": 0.087889,
+      "evidence_jd_ids": [
+        "002287b5d9101faa6cd4a3ca240a18e505d8c6008fcc4ce987ba6eff66fd2b74",
+        "01f0c1422db4b749893f48b98e6f371ad9f2d38cede133ca5bbf1751f6da9982",
+        "0216317ad74ac137201fcbbe297e51aa1f198c1ef90a67e2f730600adead6136",
+        "02642d096a12225867e4f1293f7621eece2fd59667cd9cc734aa218d4c784162",
+        "027978045b959d664b0a64aff54cb98add65d7e49166fe6c33f6ca2021ef3d65"
+      ]
+    },
+    {
+      "skill": "PostgreSQL",
+      "relation_type": "co_occurs_with",
+      "co_count": 238,
+      "confidence": 0.444,
+      "lift": 2.6846,
+      "support": 0.082353,
+      "evidence_jd_ids": [
+        "002287b5d9101faa6cd4a3ca240a18e505d8c6008fcc4ce987ba6eff66fd2b74",
+        "02642d096a12225867e4f1293f7621eece2fd59667cd9cc734aa218d4c784162",
+        "02f1c7e5d2a41e0a50dcf5e23b1628e2a68805f6e304e8384f852235fb1ccd07",
+        "06075c2d421ca77e07eb00d0e26af563ed2f14dcc26c886634fcaace35b29eab",
+        "06e037bcf26bd713a7ad6ddb1f0e5c291843b2fdf0e00ff7d540cd74c24753fb"
+      ]
+    },
+    {
+      "skill": "Git",
+      "relation_type": "co_occurs_with",
+      "co_count": 207,
+      "confidence": 0.3862,
+      "lift": 1.6885,
+      "support": 0.071626,
+      "evidence_jd_ids": [
+        "002287b5d9101faa6cd4a3ca240a18e505d8c6008fcc4ce987ba6eff66fd2b74",
+        "01f0c1422db4b749893f48b98e6f371ad9f2d38cede133ca5bbf1751f6da9982",
+        "02642d096a12225867e4f1293f7621eece2fd59667cd9cc734aa218d4c784162",
+        "03e060c95405cf63bd8fa6e2019683e3c504b0f092cf1b20e186b1a1cc3faa42",
+        "066024dd9fa6ee6d79f3afeb8f18e6e2969af18367a5af10612fadd970c01da9"
+      ]
+    },
+    {
+      "skill": "Python",
+      "relation_type": "co_occurs_with",
+      "co_count": 200,
+      "confidence": 0.3731,
+      "lift": 1.2524,
+      "support": 0.069204,
+      "evidence_jd_ids": [
+        "0216317ad74ac137201fcbbe297e51aa1f198c1ef90a67e2f730600adead6136",
+        "027978045b959d664b0a64aff54cb98add65d7e49166fe6c33f6ca2021ef3d65",
+        "08b2a47edc337c44e4db99d5c35a863de1f1ae1f6f167026d6833ca3868fbf65",
+        "0a6ab373355fcdd265029ffae38f46771d506c094755250054711ced59f4f44c",
+        "0c6e0c196bf0b919498f73dc3e17e4852f1ec5b538fd8fd2623c6aff8d3c0de4"
+      ]
+    }
+  ]
+}
