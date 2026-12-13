@@ -1,0 +1,129 @@
+﻿skill,category,jd_count,support,degree,weighted_degree,pagerank,community_id
+CI/CD,ci_cd,663,0.229412,99,6587,0.038066,1
+Amazon Web Services,cloud,619,0.214187,98,6042,0.035154,0
+Docker,containerization,536,0.185467,89,5827,0.03298,0
+Java,programming_language,766,0.265052,76,5538,0.032977,2
+Git,version_control,661,0.22872,91,5482,0.03262,1
+Agile,methodology,735,0.254325,90,5370,0.031495,1
+PostgreSQL,database,478,0.165398,90,5081,0.029196,0
+Python,programming_language,861,0.297924,67,4315,0.028326,0
+REST API,api_architecture,492,0.170242,89,4576,0.026878,1
+MySQL,database,456,0.157785,79,4385,0.025205,0
+Kubernetes,containerization,397,0.13737,74,4389,0.024753,0
+JavaScript,programming_language,636,0.220069,68,4088,0.024342,1
+SQL,database,836,0.289273,59,3639,0.022953,2
+Microsoft Azure,cloud,364,0.125952,88,3642,0.021807,0
+Microservices,architecture,344,0.119031,78,3690,0.02115,0
+React,framework_library,405,0.140138,80,3407,0.020284,1
+MongoDB,database,319,0.110381,75,3460,0.02007,0
+Google Cloud Platform,cloud,305,0.105536,76,3278,0.019745,0
+Scrum,methodology,419,0.144983,80,3286,0.019584,1
+Redis,database,272,0.094118,76,3245,0.018829,0
+TypeScript,programming_language,356,0.123183,73,2867,0.017601,1
+NoSQL,database,265,0.091696,63,2634,0.015364,0
+Spring Boot,framework_library,214,0.074048,55,2103,0.012461,2
+Linux,operating_system,347,0.120069,48,1848,0.012055,0
+Node.js,framework_library,226,0.078201,57,1978,0.011927,1
+Jenkins,ci_cd,159,0.055017,57,1772,0.010689,0
+Go,programming_language,197,0.068166,57,1716,0.010517,0
+Make,framework_library,303,0.104844,61,1645,0.010421,1
+Microsoft SQL Server,database,232,0.080277,49,1656,0.010267,2
+Angular,framework_library,196,0.06782,55,1670,0.010171,1
+C#,programming_language,267,0.092388,34,1311,0.009258,2
+Elasticsearch,database,118,0.04083,66,1381,0.008732,0
+GraphQL,framework_library,119,0.041176,60,1234,0.007932,1
+Terraform,infrastructure_as_code,110,0.038062,50,1154,0.007647,0
+Grafana,observability,97,0.033564,45,1156,0.007515,0
+Jira,project_tool,233,0.080623,43,1000,0.007096,1
+Prometheus,observability,88,0.03045,42,1084,0.00709,0
+PHP,programming_language,204,0.070588,28,1068,0.007076,1
+GitHub Actions,ci_cd,82,0.028374,61,1031,0.006884,0
+jQuery,framework_library,110,0.038062,45,946,0.006359,2
+Redux,framework_library,124,0.042907,37,869,0.00608,1
+NestJS,framework_library,80,0.027682,43,919,0.005969,0
+C++,programming_language,220,0.076125,28,637,0.005904,2
+FastAPI,framework_library,74,0.025606,38,783,0.005505,0
+Next.js,framework_library,79,0.027336,43,758,0.005427,1
+Hibernate,framework_library,82,0.028374,37,776,0.005278,2
+GitLab CI/CD,ci_cd,67,0.023183,36,756,0.005169,0
+gRPC,framework_library,64,0.022145,47,722,0.005153,0
+Spring Framework,framework_library,70,0.024221,39,735,0.005091,2
+Bash,programming_language,95,0.032872,23,693,0.00502,0
+JUnit,framework_library,56,0.019377,41,700,0.004946,2
+Django,framework_library,65,0.022491,38,675,0.004904,0
+Ansible,configuration_management,68,0.023529,30,687,0.00482,0
+Flask,framework_library,59,0.020415,38,648,0.004804,0
+PyTorch,framework_library,78,0.02699,23,406,0.004629,3
+Jest,framework_library,71,0.024567,30,583,0.004542,1
+Vue.js,framework_library,83,0.02872,35,627,0.004493,1
+Maven,framework_library,48,0.016609,36,601,0.004409,2
+React Native,framework_library,97,0.033564,30,544,0.004377,1
+TensorFlow,framework_library,77,0.026644,19,354,0.004246,3
+Confluence,project_tool,86,0.029758,30,546,0.00421,1
+Laravel,framework_library,81,0.028028,29,537,0.004183,1
+Kotlin,programming_language,99,0.034256,25,460,0.00418,1
+Webpack,framework_library,62,0.021453,28,480,0.003919,1
+Figma,design_tool,131,0.045329,32,433,0.003813,1
+Spring Security,framework_library,35,0.012111,36,478,0.003752,2
+Nginx,web_server,39,0.013495,38,464,0.003638,0
+Postman,api_testing,80,0.027682,25,426,0.00359,1
+Gradle,framework_library,36,0.012457,31,439,0.003562,2
+Swift,programming_language,77,0.026644,16,335,0.003552,1
+LangChain,framework_library,41,0.014187,33,377,0.003545,0
+Flutter,framework_library,92,0.031834,17,322,0.003491,1
+Bootstrap,framework_library,74,0.025606,24,414,0.003478,1
+Swagger,framework_library,45,0.015571,32,428,0.003474,1
+Ruby,programming_language,59,0.020415,27,422,0.003446,1
+WebSocket,framework_library,63,0.021799,33,430,0.003411,1
+Selenium,framework_library,68,0.023529,20,370,0.003291,1
+Spring Data,framework_library,29,0.010035,32,395,0.003253,2
+Kanban,methodology,42,0.014533,31,368,0.003085,1
+BigQuery,data_platform,32,0.011073,35,284,0.002965,0
+Scala,programming_language,58,0.020069,20,279,0.002962,0
+C,programming_language,60,0.020761,20,274,0.002948,2
+Helm,containerization,27,0.009343,33,324,0.002914,0
+Entity Framework,framework_library,39,0.013495,26,311,0.00291,2
+Playwright,framework_library,47,0.016263,21,304,0.002903,1
+dbt,framework_library,23,0.007958,28,260,0.0029,0
+Datadog,observability,26,0.008997,33,289,0.002801,1
+Rails,framework_library,34,0.011765,29,301,0.002792,1
+OpenAPI,framework_library,28,0.009689,27,293,0.002726,1
+Cypress,framework_library,36,0.012457,21,269,0.0027,1
+Scikit-learn,framework_library,26,0.008997,14,174,0.002665,3
+MyBatis,framework_library,20,0.00692,23,271,0.002621,2
+Pandas,framework_library,29,0.010035,12,154,0.002621,3
+Objective-C,programming_language,37,0.012803,15,200,0.002598,1
+DynamoDB,database,27,0.009343,28,275,0.002592,1
+Sentry,observability,18,0.006228,30,225,0.00243,1
+Snowflake,data_platform,25,0.008651,19,176,0.002352,0
+npm,framework_library,26,0.008997,20,216,0.002315,1
+Rust,programming_language,33,0.011419,26,199,0.002313,0
+Vite,framework_library,30,0.010381,19,202,0.002305,1
+Hadoop,framework_library,50,0.017301,14,182,0.002279,0
+Dart,programming_language,34,0.011765,13,137,0.002254,1
+Amazon Redshift,data_platform,20,0.00692,18,168,0.002241,0
+Cassandra,database,25,0.008651,20,193,0.002193,0
+NumPy,framework_library,19,0.006574,10,102,0.002173,3
+ASP.NET Core,framework_library,21,0.007266,20,183,0.002133,2
+Storybook,framework_library,16,0.005536,22,159,0.002095,1
+PowerShell,programming_language,37,0.012803,14,170,0.002085,0
+Databricks,data_platform,25,0.008651,15,147,0.002081,0
+Tailwind CSS,framework_library,30,0.010381,13,154,0.002042,1
+Keras,framework_library,18,0.006228,8,77,0.001932,3
+MariaDB,database,22,0.007612,17,141,0.001887,0
+.NET Framework,framework_library,23,0.007958,15,123,0.001842,2
+Express.js,framework_library,13,0.004498,17,125,0.001801,0
+R,programming_language,49,0.016955,5,105,0.001796,0
+Unity,framework_library,59,0.020415,6,89,0.001733,2
+Apache Kafka,framework_library,19,0.006574,14,110,0.001718,0
+Spring Cloud,framework_library,13,0.004498,11,86,0.001612,2
+LlamaIndex,framework_library,11,0.003806,11,71,0.001561,0
+OpenCV,framework_library,16,0.005536,10,60,0.001559,3
+Apache Airflow,framework_library,10,0.00346,11,64,0.001554,0
+SQLite,database,19,0.006574,9,55,0.001516,1
+Symfony,framework_library,14,0.004844,8,63,0.00151,1
+WPF,framework_library,21,0.007266,6,57,0.001492,2
+OpenTelemetry,observability,11,0.003806,9,56,0.001482,0
+CMake,framework_library,10,0.00346,5,34,0.001398,2
+Splunk,observability,11,0.003806,5,29,0.001324,0
+Oracle Database,database,20,0.00692,2,16,0.001256,2
