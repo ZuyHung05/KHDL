@@ -74,6 +74,9 @@ lệnh**:
 ```bash
 # Nạp corpus ~4.4k JD lần đầu (~30s), rồi mở:
 #   http://127.0.0.1:8000/   -> dashboard tương tác (gõ kỹ năng của bạn)
+#   http://127.0.0.1:8000/story -> câu chuyện dữ liệu: 7 phát hiện về corpus (nguồn lệch, phễu JD cho
+#                                   người mới, trường còn thiếu, kỹ năng nền/đặc trưng, lợi ích biên theo giờ,
+#                                   bẫy của chỉ số coverage, cặp kỹ năng) — kết luận sinh từ số liệu
 #   http://127.0.0.1:8000/docs -> API docs, thử được từng endpoint
 .venv/bin/uvicorn src.skillgap.api:app --reload --port 8000
 ```
@@ -81,10 +84,41 @@ lệnh**:
 Endpoints: `GET /api/health` (trạng thái + thống kê nguồn), `GET /api/meta` (nhóm nghề,
 role, từ điển kỹ năng cho autocomplete), `POST /api/coverage` `{skills}` (multi-role fit),
 `POST /api/gap` `{skills,target,target_kind}` (gap + minh chứng JD), `POST /api/whatif`
-`{skills,add,target,target_kind}` (mô phỏng bổ sung kỹ năng).
+`{skills,add,target,target_kind}` (mô phỏng bổ sung kỹ năng), `GET /api/story` (số liệu trang câu chuyện dữ liệu), `POST /api/plan`
+`{skills,target,target_kind,budget_hours,costs}` (chọn **tập** kỹ năng nên học trong ngân sách giờ — M09).
+
+### Bộ nhãn tay cho H1 / M03 (gold set)
+
+`datasets/labels/batch.json` giao **120 JD** (phân tầng theo nghề × nguồn) cho 4 người; **30 JD chung** được cả
+4 người gán để đo Cohen's kappa. ~30% JD thuộc `dev` (được dùng khi chỉnh quy tắc), phần còn lại là `test`
+(đóng băng, dùng để báo cáo). Gán nhãn **mù** tại `http://127.0.0.1:8000/label`: trang chỉ hiện tiêu đề và đúng
+đoạn văn bản mà bộ trích xuất đọc, không hiện kỹ năng/nghề do hệ thống gán. Nhãn được ghi nối tiếp vào
+`datasets/labels/gold_labels.jsonl` — commit file này để cả nhóm dùng chung.
+
+```bash
+python -m src.skillgap.labeling sample             # chỉ chạy lại khi muốn đổi batch (--force)
+python -m src.skillgap.labeling evaluate           # H1 (keyword / alias / proposed, CI bootstrap),
+                                                   # M03 macro F1, kappa -> reports/mining/h1_results.json
+python -m src.mining.run --gold-roles datasets/labels/gold_roles.csv   # đưa nhãn nghề vào báo cáo M03 của Người 2
+```
+
+### Lập kế hoạch học theo ngân sách (M09 · H3)
+
+`src/skillgap/optimizer.py` giải bài toán chọn tập kỹ năng làm coverage tăng nhiều nhất mà tổng giờ học
+không vượt ngân sách. Vì coverage `C(S,J+)` cộng tính theo kỹ năng, đây là bài toán knapsack 0/1 và được giải
+**chính xác** bằng quy hoạch động; hai baseline cùng ngân sách là chọn theo tần suất và greedy lợi ích/giờ. Mỗi
+kế hoạch được kiểm chứng trên JD held-out (tách theo `duplicate_cluster_id`). Số giờ mỗi kỹ năng lấy từ
+[`configs/skills/learning_cost_assumptions.v1.json`](configs/skills/learning_cost_assumptions.v1.json) — **giả định của
+nhóm, chưa kiểm chứng**; người dùng ghi đè được từng kỹ năng. Kỹ năng không có ước lượng không bao giờ được coi là 0 giờ.
+Chưa có quan hệ tiên quyết được kiểm chứng nên kết quả là một tập, không phải thứ tự học.
+
+```bash
+# Thực nghiệm H3 (~30s): ghi reports/evaluation/{h3_results.json,H3_REPORT.md,h3_budget_curve.png}
+make h3
+```
 
 Cấu hình qua biến môi trường: `SKILLGAP_DATASET`, `SKILLGAP_DICTIONARY`,
-`SKILLGAP_TAXONOMY`, `SKILLGAP_MIN_JDS`. API không ghi dữ liệu, không cần đăng nhập;
+`SKILLGAP_TAXONOMY`, `SKILLGAP_MIN_JDS`, `SKILLGAP_COSTS`. API không ghi dữ liệu, không cần đăng nhập;
 để public chỉ an toàn cho demo — khoá CORS/auth nếu đưa ra khỏi máy local.
 
 ## Lịch GitHub Actions

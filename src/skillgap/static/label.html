@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gán nhãn JD — bộ gold H1 / M03</title>
+<style>
+  :root { color-scheme:light; --s1:#257de0; --bg:#f9f9f9; --card:#fff; --ink:#191919; --ink2:#666; --ink3:#9c9c9c;
+    --line:#e7e7e7; --border:rgba(11,11,11,.10); --good:#006c10; --good-soft:#e7f8ec; --bad:#dc3c3d;
+    --font:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
+  @media (prefers-color-scheme: dark) { :root { color-scheme:dark; --s1:#338ced; --bg:#0b0b0b; --card:#191919; --ink:#efefef;
+    --ink2:#9c9c9c; --ink3:#6a6a6a; --line:#303030; --border:rgba(255,255,255,.10); --good:#53c556; --good-soft:#12301a; --bad:#eb6263; } }
+  * { box-sizing:border-box; } body { margin:0; background:var(--bg); color:var(--ink); font:14.5px/1.55 var(--font); }
+  header { display:flex; gap:12px; align-items:center; flex-wrap:wrap; padding:12px 18px; border-bottom:1px solid var(--line); background:var(--card); position:sticky; top:0; z-index:2; }
+  header h1 { font-size:16px; margin:0 12px 0 0; }
+  select, input, textarea, button { font:inherit; color:inherit; }
+  select, input[type=text], textarea { border:1px solid var(--border); border-radius:8px; padding:7px 10px; background:var(--card); }
+  .btn { border:1px solid var(--border); background:var(--card); border-radius:999px; padding:7px 14px; font-weight:600; cursor:pointer; }
+  .btn.primary { background:var(--s1); color:#fff; border-color:transparent; }
+  .btn:disabled { opacity:.45; cursor:not-allowed; }
+  .muted { color:var(--ink2); font-size:13px; }
+  main { display:grid; grid-template-columns:200px minmax(0,1fr) 360px; gap:16px; padding:16px 18px; }
+  @media (max-width:1100px) {
+    main { grid-template-columns:minmax(0,1fr) 320px; }
+    main .queue { grid-column:1 / -1; max-height:92px; display:flex; flex-wrap:wrap; gap:2px; }
+    main .queue button { width:auto; gap:4px; }
+    .jdtext { max-height:calc(100vh - 300px); }
+  }
+  @media (max-width:700px) { main { grid-template-columns:1fr; } .jdtext { max-height:50vh; } }
+  .card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:14px; }
+  .queue { max-height:calc(100vh - 110px); overflow:auto; padding:6px; }
+  .queue button { display:flex; justify-content:space-between; width:100%; border:none; background:none; text-align:left; padding:6px 8px; border-radius:6px; cursor:pointer; font-size:12.5px; font-variant-numeric:tabular-nums; }
+  .queue button.cur { background:var(--bg); font-weight:700; }
+  .queue .ok { color:var(--good); }
+  .jdtext { white-space:pre-wrap; font-size:14px; max-height:calc(100vh - 190px); overflow:auto; margin-top:8px; }
+  h2 { font-size:17px; margin:0; }
+  .lab { font-size:11.5px; font-weight:700; letter-spacing:.07em; text-transform:uppercase; color:var(--ink2); margin:14px 0 6px; }
+  .lab:first-child { margin-top:0; }
+  .chips { display:flex; flex-wrap:wrap; gap:6px; min-height:30px; }
+  .chip { display:inline-flex; align-items:center; gap:4px; border:1px solid var(--border); border-radius:999px; padding:2px 4px 2px 10px; font-size:12.5px; font-weight:600; background:var(--bg); }
+  .chip button { border:none; background:none; cursor:pointer; color:var(--ink2); font-size:15px; line-height:1; }
+  .row { display:flex; gap:8px; } .row input { flex:1; min-width:0; }
+  details { margin-top:10px; font-size:13px; } summary { cursor:pointer; font-weight:600; color:var(--ink2); }
+  details li { margin:3px 0; }
+  .msg { min-height:20px; font-size:13px; margin-top:8px; } .msg.err { color:var(--bad); } .msg.ok { color:var(--good); }
+  .tag { font-size:11px; font-weight:700; border-radius:999px; padding:1px 8px; background:var(--good-soft); color:var(--good); margin-left:6px; }
+  table { width:100%; border-collapse:collapse; font-size:12.5px; } td,th { padding:4px 6px; border-bottom:1px solid var(--line); text-align:right; font-variant-numeric:tabular-nums; }
+  td:first-child,th:first-child { text-align:left; } th { color:var(--ink2); font-size:11px; text-transform:uppercase; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Gán nhãn JD (gold set)</h1>
+  <label class="muted">Người gán <select id="who"></select></label>
+  <span class="muted" id="prog"></span>
+  <span style="flex:1"></span>
+  <button class="btn" id="prev">← Trước</button>
+  <button class="btn" id="next">Sau →</button>
+  <a class="btn" href="/research" style="text-decoration:none">Nghiên cứu</a>
+</header>
+<main>
+  <nav class="card queue" id="queue" aria-label="Danh sách JD"></nav>
+  <section class="card">
+    <h2 id="title">—</h2>
+    <div class="muted" id="meta"></div>
+    <div class="jdtext" id="text">Chọn người gán ở góc trên.</div>
+  </section>
+  <aside class="card">
+    <div class="lab">Kỹ năng được yêu cầu (trong từ điển)</div>
+    <div class="chips" id="skills"></div>
+    <div class="row" style="margin-top:6px"><input type="text" id="skillIn" list="vocab" placeholder="Gõ tên kỹ năng, Enter"></div>
+    <datalist id="vocab"></datalist>
+    <div class="lab">Kỹ năng ngoài từ điển</div>
+    <div class="chips" id="others"></div>
+    <div class="row" style="margin-top:6px"><input type="text" id="otherIn" placeholder="VD: tiếng Anh, Figma…, Enter"></div>
+    <div class="lab">Nghề chính</div>
+    <select id="role" style="width:100%"></select>
+    <div class="lab">Ghi chú (tuỳ chọn)</div>
+    <textarea id="note" rows="2" style="width:100%"></textarea>
+    <div style="margin-top:12px"><button class="btn primary" id="save">Lưu & sang JD tiếp (Ctrl+Enter)</button></div>
+    <div class="msg" id="msg"></div>
+    <details>
+      <summary>Hướng dẫn gán nhãn</summary>
+      <ul>
+        <li>Chỉ đánh dấu kỹ năng <b>JD yêu cầu hoặc nhắc tới như yêu cầu/ưu tiên</b>; bỏ qua tên công nghệ nằm trong phần giới thiệu công ty.</li>
+        <li><b>Java ≠ JavaScript</b>; “Spring” chỉ chọn Spring Boot nếu JD ghi rõ. Không chắc → không chọn, ghi chú.</li>
+        <li>Đừng suy luận: JD ghi “React” thì <b>không</b> tự thêm JavaScript.</li>
+        <li>Nghề: theo nội dung công việc, không chỉ tiêu đề. Lẫn 2 nghề → <i>ambiguous</i>; không đủ thông tin → <i>unknown</i>.</li>
+        <li>Làm độc lập, không xem nhãn của người khác. JD có nhãn <span class="tag">chung</span> được cả nhóm gán để đo độ đồng thuận.</li>
+      </ul>
+    </details>
+    <details id="evalBox">
+      <summary>Tiến độ & kết quả tạm thời</summary>
+      <div id="eval" class="muted">…</div>
+    </details>
+  </aside>
+</main>
+<script>
+(function () {
+  "use strict";
+  var $ = function (id) { return document.getElementById(id); };
+  var task = null, idx = 0, skills = [], others = [], vocabSet = {};
+  function el(t, a, kids) { var n = document.createElement(t); if (a) for (var k in a) n.setAttribute(k, a[k]);
+    (kids || []).forEach(function (c) { n.appendChild(typeof c === "string" ? document.createTextNode(c) : c); }); return n; }
+  function msg(t, cls) { $("msg").textContent = t || ""; $("msg").className = "msg " + (cls || ""); }
+  function get(u) { return fetch(u).then(function (r) { return r.ok ? r.json() : r.json().then(function (e) { throw new Error(typeof e.detail === "string" ? e.detail : JSON.stringify(e.detail)); }); }); }
+
+  function chips(id, list) {
+    var w = $(id); w.textContent = "";
+    list.forEach(function (s, i) {
+      var b = el("button", { "aria-label": "Bỏ " + s, title: "Bỏ" }, ["×"]);
+      b.onclick = function () { list.splice(i, 1); chips(id, list); };
+      w.appendChild(el("span", { class: "chip" }, [s, b]));
+    });
+  }
+  function canon(raw) {
+    var k = raw.trim().toLowerCase(); if (!k) return null;
+    for (var s in vocabSet) if (s.toLowerCase() === k) return s;
+    return null;
+  }
+  $("skillIn").addEventListener("keydown", function (e) {
+    if (e.key !== "Enter") return; e.preventDefault();
+    var c = canon(this.value);
+    if (!c) { msg("“" + this.value + "” không có trong từ điển — thêm ở ô 'ngoài từ điển' nếu đúng là kỹ năng.", "err"); return; }
+    if (skills.indexOf(c) < 0) skills.push(c); this.value = ""; msg(""); chips("skills", skills);
+  });
+  $("otherIn").addEventListener("keydown", function (e) {
+    if (e.key !== "Enter") return; e.preventDefault();
+    var v = this.value.trim(); if (!v) return;
+    if (canon(v)) { msg("“" + v + "” có trong từ điển — đã thêm vào ô trên.", "ok"); if (skills.indexOf(canon(v)) < 0) skills.push(canon(v)); chips("skills", skills); }
+    else if (others.indexOf(v) < 0) { others.push(v); chips("others", others); }
+    this.value = "";
+  });
+
+  function renderQueue() {
+    var q = $("queue"); q.textContent = "";
+    var done = task.items.filter(function (x) { return x.done; }).length;
+    $("prog").textContent = done + " / " + task.items.length + " JD đã gán";
+    task.items.forEach(function (it, i) {
+      var b = el("button", { class: i === idx ? "cur" : "" }, [(i + 1) + ". " + it.jd_id.slice(0, 10) + (it.shared ? " ★" : ""), el("span", { class: "ok" }, [it.done ? "✓" : ""])]);
+      b.onclick = function () { open(i); };
+      q.appendChild(b);
+    });
+  }
+  function open(i) {
+    idx = Math.max(0, Math.min(task.items.length - 1, i));
+    var it = task.items[idx];
+    renderQueue();
+    $("prev").disabled = idx === 0; $("next").disabled = idx === task.items.length - 1;
+    get("/api/label/jd/" + encodeURIComponent(it.jd_id) + "?annotator=" + encodeURIComponent(task.annotator)).then(function (d) {
+      $("title").textContent = d.title || "(không có tiêu đề)";
+      $("meta").textContent = "JD " + (idx + 1) + "/" + task.items.length + " · " + d.jd_id + (it.shared ? " · JD chung (cả nhóm gán)" : "");
+      $("text").textContent = d.text || "(trống)";
+      $("text").scrollTop = 0;
+      var p = d.previous || {};
+      skills = (p.skills || []).slice(); others = (p.other_skills || []).slice();
+      $("role").value = p.role || "unknown"; $("note").value = p.note || "";
+      chips("skills", skills); chips("others", others);
+      msg(d.previous ? "Đã gán trước đó — sửa rồi lưu để ghi đè." : "");
+      $("skillIn").focus();
+    }).catch(function (e) { msg(e.message, "err"); });
+  }
+  function save() {
+    var it = task.items[idx];
+    var body = { jd_id: it.jd_id, annotator: task.annotator, skills: skills, other_skills: others, role: $("role").value, note: $("note").value };
+    fetch("/api/label", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) })
+      .then(function (r) { if (!r.ok) return r.text().then(function (t) { throw new Error(t); }); return r.json(); })
+      .then(function () {
+        it.done = true; msg("Đã lưu.", "ok");
+        var nxt = task.items.findIndex(function (x, j) { return j > idx && !x.done; });
+        if (nxt < 0) nxt = task.items.findIndex(function (x) { return !x.done; });
+        if (nxt >= 0) open(nxt); else { renderQueue(); msg("Xong toàn bộ JD được giao. Cảm ơn!", "ok"); }
+      }).catch(function (e) { msg("Lỗi lưu: " + e.message, "err"); });
+  }
+  $("save").onclick = save;
+  document.addEventListener("keydown", function (e) { if (e.key === "Enter" && (e.ctrlKey || e.metaKey) && task) { e.preventDefault(); save(); } });
+  $("prev").onclick = function () { open(idx - 1); };
+  $("next").onclick = function () { open(idx + 1); };
+
+  function load(who) {
+    try { localStorage.setItem("skg.annotator", who); } catch (e) {}
+    get("/api/label/task?annotator=" + encodeURIComponent(who)).then(function (t) {
+      task = t; vocabSet = {};
+      var dl = $("vocab"); dl.textContent = "";
+      t.skills.forEach(function (s) { vocabSet[s] = 1; dl.appendChild(el("option", { value: s })); });
+      var r = $("role"); r.textContent = "";
+      t.roles.forEach(function (x) { r.appendChild(el("option", { value: x }, [x])); });
+      var first = t.items.findIndex(function (x) { return !x.done; });
+      open(first < 0 ? 0 : first);
+    }).catch(function (e) { $("text").textContent = e.message; });
+  }
+
+  $("evalBox").addEventListener("toggle", function () {
+    if (!this.open) return;
+    get("/api/label/progress").then(function (p) {
+      var box = $("eval"); box.textContent = "";
+      var t = el("table", {}, [el("tr", {}, [el("th", {}, ["Người gán"]), el("th", {}, ["Đã gán"])])]);
+      Object.keys(p.progress).forEach(function (a) { t.appendChild(el("tr", {}, [el("td", {}, [a]), el("td", {}, [p.progress[a].done + "/" + p.progress[a].total])])); });
+      box.appendChild(t);
+      var ev = p.evaluation;
+      if (ev.status !== "evaluated") { box.appendChild(el("p", {}, ["Chưa có nhãn."])); return; }
+      var m = ev.h1.all.methods, m2 = el("table", {}, [el("tr", {}, ["Extractor", "P", "R", "F1"].map(function (h) { return el("th", {}, [h]); }))]);
+      ["keyword", "alias", "proposed"].forEach(function (k) { m2.appendChild(el("tr", {}, [k, m[k].precision, m[k].recall, m[k].f1].map(function (v) { return el("td", {}, [String(v)]); }))); });
+      box.appendChild(el("p", {}, ["H1 (tạm, " + ev.h1.all.n_jds + " JD, chưa phải kết luận):"])); box.appendChild(m2);
+      box.appendChild(el("p", {}, ["M03 macro F1: " + (ev.m03.macro_f1 == null ? "—" : ev.m03.macro_f1) +
+        " · kappa nghề: " + (ev.agreement.role_kappa == null ? "—" : ev.agreement.role_kappa) +
+        " · kappa kỹ năng: " + (ev.agreement.skill_kappa == null ? "—" : ev.agreement.skill_kappa)]));
+    }).catch(function (e) { $("eval").textContent = e.message; });
+  });
+
+  // annotator list from the batch (try a dummy name to read the allowed list)
+  get("/api/label/progress").then(function (p) {
+    var sel = $("who"); sel.appendChild(el("option", { value: "" }, ["— chọn —"]));
+    Object.keys(p.progress).forEach(function (a) { sel.appendChild(el("option", { value: a }, [a])); });
+    var saved = new URLSearchParams(location.search).get("annotator");
+    try { saved = saved || localStorage.getItem("skg.annotator"); } catch (e) {}
+    sel.onchange = function () { if (sel.value) load(sel.value); };
+    if (saved && p.progress[saved]) { sel.value = saved; load(saved); }
+  }).catch(function (e) { $("text").textContent = e.message; });
+})();
+</script>
+</body>
+</html>

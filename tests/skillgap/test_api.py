@@ -106,3 +106,41 @@ def test_unknown_target_returns_insufficient(client: TestClient) -> None:
 def test_invalid_target_kind_rejected(client: TestClient) -> None:
     r = client.post("/api/gap", json={"skills": ["SQL"], "target": "Backend", "target_kind": "bogus"})
     assert r.status_code == 422
+
+
+def test_meta_exposes_aliases_and_role_counts(client: TestClient) -> None:
+    meta = client.get("/api/meta").json()
+    assert meta["aliases"].get("sql") == "SQL"
+    assert meta["role_counts"]["Backend"] == 2
+
+
+def test_gap_missing_skills_carry_jd_count_and_evidence(client: TestClient) -> None:
+    body = client.post("/api/gap", json={"skills": ["SQL"], "target": "Backend"}).json()
+    docker = next(m for m in body["missing_skills"] if m["skill"] == "Docker")
+    assert docker["jd_count"] == 2
+    assert [e["jd_id"] for e in docker["evidence"]] == docker["evidence_jd_ids"]
+
+
+def test_plan_respects_budget_and_reports_methods(client: TestClient) -> None:
+    body = client.post("/api/plan", json={"skills": ["SQL"], "target": "Backend", "budget_hours": 10}).json()
+    assert body["status"] == "ok" and body["mode"] == "budget"
+    assert body["plan"]["total_hours"] <= 10
+    assert set(body["methods"]) == {"frequency", "greedy", "exact"}
+
+
+def test_plan_rejects_invalid_budget_and_costs(client: TestClient) -> None:
+    assert client.post("/api/plan", json={"skills": ["SQL"], "budget_hours": -1}).status_code == 422
+    assert client.post("/api/plan", json={"skills": ["SQL"], "costs": {"Docker": 0}}).status_code == 422
+
+
+def test_health_reports_loading_before_context_is_ready() -> None:
+    app = create_app()          # no context injected, lifespan not started
+    c = TestClient(app)         # (no `with`: the background load never starts)
+    assert c.get("/api/health").json()["status"] == "loading"
+    r = c.get("/api/meta")
+    assert r.status_code == 503 and r.json()["detail"] == "loading"
+
+
+def test_meta_has_avg_skills_per_role(client: TestClient) -> None:
+    meta = client.get("/api/meta").json()
+    assert meta["role_avg_skills"]["Backend"] == pytest.approx(3.0)

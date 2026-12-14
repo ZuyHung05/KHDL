@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Câu chuyện dữ liệu — tuyển dụng IT Việt Nam</title>
+<style>
+  :root {
+    color-scheme: light;
+    --surface-1:#ffffff; --surface-2:#f9f9f9;
+    --ink-1:#191919; --ink-2:#666666; --ink-3:#9c9c9c;
+    --line:#e7e7e7; --axis:#c2c2c2; --border:rgba(11,11,11,0.10);
+    --s1:#257de0; --s2:#f47230; --s3:#00b894; --s4:#f2a600; --s5:#ee7fac;
+    --muted-bar:#c2c2c2;
+    --warn:#f18a59; --good:#006c10;
+    --shadow:0 1px 2px rgba(11,11,11,.06),0 10px 28px -22px rgba(11,11,11,.22);
+    --radius:14px;
+    --font:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:where(:not([data-theme="light"])) {
+      color-scheme: dark;
+      --surface-1:#191919; --surface-2:#0b0b0b;
+      --ink-1:#efefef; --ink-2:#9c9c9c; --ink-3:#6a6a6a;
+      --line:#303030; --axis:#474747; --border:rgba(255,255,255,0.10);
+      --s1:#338ced; --s2:#e76624; --s3:#00a888; --s4:#d28e05; --s5:#e24d8b;
+      --muted-bar:#474747; --warn:#f47d4e; --good:#53c556;
+      --shadow:0 1px 2px rgba(0,0,0,.4),0 12px 32px -24px rgba(0,0,0,.8);
+    }
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --surface-1:#191919; --surface-2:#0b0b0b;
+    --ink-1:#efefef; --ink-2:#9c9c9c; --ink-3:#6a6a6a;
+    --line:#303030; --axis:#474747; --border:rgba(255,255,255,0.10);
+    --s1:#338ced; --s2:#e76624; --s3:#00a888; --s4:#d28e05; --s5:#e24d8b;
+    --muted-bar:#474747; --warn:#f47d4e; --good:#53c556;
+    --shadow:0 1px 2px rgba(0,0,0,.4),0 12px 32px -24px rgba(0,0,0,.8);
+  }
+  * { box-sizing:border-box; }
+  html,body { margin:0; }
+  body { background:var(--surface-2); color:var(--ink-1); font-family:var(--font); line-height:1.55;
+    font-size:15px; padding:0 18px 56px; }
+  .wrap { max-width:980px; margin:0 auto; }
+  header { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;
+    padding:22px 2px 6px; }
+  .eyebrow { font-size:12px; font-weight:600; letter-spacing:.13em; text-transform:uppercase; color:var(--ink-2); margin:0 0 4px; }
+  h1 { font-size:28px; line-height:1.15; margin:0; letter-spacing:-.02em; }
+  .intro { color:var(--ink-2); max-width:66ch; margin:10px 0 0; }
+  nav { display:flex; gap:8px; flex-wrap:wrap; }
+  .btn { appearance:none; border:1px solid var(--border); background:var(--surface-1); color:var(--ink-1);
+    padding:8px 14px; border-radius:999px; font-size:13px; font-weight:600; cursor:pointer; text-decoration:none; }
+  .btn:hover { border-color:var(--ink-3); }
+  .btn.icon { width:38px; height:38px; padding:0; display:grid; place-items:center; font-size:16px; }
+  .toc { display:flex; flex-wrap:wrap; gap:6px; margin:18px 0 0; padding:0; list-style:none; }
+  .toc a { display:inline-block; font-size:12.5px; color:var(--ink-2); text-decoration:none; border:1px solid var(--border);
+    border-radius:999px; padding:4px 11px; background:var(--surface-1); }
+  .toc a:hover { color:var(--ink-1); border-color:var(--ink-3); }
+
+  .chapter { background:var(--surface-1); border:1px solid var(--border); border-radius:var(--radius);
+    padding:24px; margin-top:22px; box-shadow:var(--shadow); scroll-margin-top:14px; }
+  .chapter .num { font-size:12px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--ink-3); }
+  .chapter h2 { font-size:20px; margin:2px 0 8px; letter-spacing:-.01em; }
+  .takeaway { font-size:15.5px; margin:0 0 18px; max-width:72ch; padding-left:12px; border-left:3px solid var(--s1); }
+  .basis { font-size:12.5px; color:var(--ink-2); margin-top:14px; }
+  .why { font-size:13.5px; color:var(--ink-2); margin:14px 0 0; max-width:72ch; }
+  .why b { color:var(--ink-1); }
+  details { margin-top:12px; }
+  summary { cursor:pointer; font-size:13px; font-weight:600; color:var(--ink-2); }
+  table { width:100%; border-collapse:collapse; font-size:13px; margin-top:10px; }
+  th,td { text-align:right; padding:7px 9px; border-bottom:1px solid var(--line); font-variant-numeric:tabular-nums; }
+  th { color:var(--ink-2); font-weight:700; font-size:11px; text-transform:uppercase; letter-spacing:.05em; }
+  td:first-child,th:first-child { text-align:left; }
+  td.l, th.l { text-align:left; }
+  .legend { display:flex; flex-wrap:wrap; gap:6px 16px; font-size:12.5px; color:var(--ink-2); margin:0 0 12px; }
+  .lkey { display:inline-flex; align-items:center; gap:6px; }
+  .sw { width:11px; height:11px; border-radius:3px; }
+
+  /* horizontal bars */
+  .hbars { display:flex; flex-direction:column; gap:8px; }
+  .hrow { display:grid; grid-template-columns:minmax(130px,190px) 1fr 84px; gap:12px; align-items:center; }
+  .hrow .lab { font-size:13.5px; font-weight:600; text-align:right; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .hrow .val { font-size:13px; color:var(--ink-2); font-variant-numeric:tabular-nums; }
+  .hrow .val b { color:var(--ink-1); }
+  .track { position:relative; height:20px; background:var(--surface-2); border-radius:4px; overflow:hidden; display:flex; gap:2px; }
+  .seg { height:100%; min-width:0; outline:none; }
+  .seg:first-child { border-radius:4px 0 0 4px; }
+  .seg:last-child { border-radius:0 4px 4px 0; }
+  .seg:only-child { border-radius:4px; }
+  .seg:hover, .seg:focus-visible, .mark:hover, .mark:focus-visible { filter:brightness(1.12); }
+  .seg:focus-visible, .mark:focus-visible { box-shadow:0 0 0 2px var(--ink-1); }
+
+  /* funnel */
+  .funnel .hrow { grid-template-columns:minmax(170px,280px) 1fr 120px; }
+
+  /* columns */
+  .cols { display:flex; align-items:flex-end; gap:14px; height:200px; padding:0 4px; border-bottom:1px solid var(--axis); }
+  .col { flex:1; display:flex; flex-direction:column; align-items:center; justify-content:flex-end; height:100%; }
+  .col .bar { width:100%; max-width:84px; background:var(--s1); border-radius:4px 4px 0 0; outline:none; }
+  .col .top { font-size:12.5px; font-weight:700; margin-bottom:4px; font-variant-numeric:tabular-nums; }
+  .col-labels { display:flex; gap:14px; padding:6px 4px 0; }
+  .col-labels div { flex:1; text-align:center; font-size:12px; color:var(--ink-2); }
+
+  /* split layout */
+  .split { display:grid; grid-template-columns:1fr 1.2fr; gap:28px; }
+  @media (max-width:760px) { .split { grid-template-columns:1fr; } .hrow, .funnel .hrow { grid-template-columns:1fr; gap:3px; } .hrow .lab { text-align:left; } }
+  .sub-h { font-size:11.5px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--ink-2); margin:0 0 10px; }
+  .roles { display:grid; grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); gap:10px; }
+  .rcard { border:1px solid var(--border); border-radius:10px; padding:10px 12px; background:var(--surface-2); }
+  .rcard .rn { font-weight:700; font-size:13.5px; }
+  .rcard .rnn { color:var(--ink-3); font-size:12px; font-weight:600; }
+  .chips { display:flex; flex-wrap:wrap; gap:5px; margin-top:6px; }
+  .chip { font-size:12px; border:1px solid var(--border); border-radius:999px; padding:2px 8px; background:var(--surface-1); }
+  .chip small { color:var(--ink-2); }
+
+  /* rank shift */
+  .shift td .up { color:var(--good); font-weight:700; }
+  .shift td .down { color:var(--warn); font-weight:700; }
+
+  /* scatter */
+  svg text { font-family:var(--font); }
+  .axis-t { fill:var(--ink-2); font-size:11px; }
+  .grid-l { stroke:var(--line); stroke-width:1; }
+  .axis-l { stroke:var(--axis); stroke-width:1; }
+  .pt { fill:var(--s1); stroke:var(--surface-1); stroke-width:2; outline:none; cursor:default; }
+  .pt-lab { fill:var(--ink-1); font-size:11.5px; font-weight:600; }
+
+  /* pairs */
+  .liftbar { display:inline-block; height:8px; background:var(--s1); border-radius:0 4px 4px 0; vertical-align:middle; }
+  a { color:var(--s1); }
+
+  #tip { position:fixed; z-index:20; pointer-events:none; background:var(--surface-1); color:var(--ink-1);
+    border:1px solid var(--border); border-radius:8px; padding:8px 10px; font-size:12.5px; box-shadow:var(--shadow);
+    max-width:280px; opacity:0; transition:opacity .08s; }
+  #tip.on { opacity:1; }
+  #tip .tv { font-weight:700; font-size:14px; }
+  #tip .tk { display:inline-block; width:12px; height:3px; border-radius:2px; vertical-align:middle; margin-right:6px; }
+  #tip .tl { color:var(--ink-2); }
+  .loading { color:var(--ink-2); padding:40px 0; }
+  .err { color:#dc3c3d; }
+  .foot { margin-top:34px; color:var(--ink-3); font-size:12.5px; text-align:center; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <p class="eyebrow">Câu chuyện dữ liệu · tuyển dụng IT Việt Nam</p>
+      <h1>7 điều dữ liệu nói — và không nói</h1>
+    </div>
+    <nav>
+      <a class="btn" href="/">Phân tích kỹ năng</a>
+      <a class="btn" href="/research">Nghiên cứu</a>
+      <button class="btn icon" id="themeToggle" title="Đổi sáng/tối" aria-label="Đổi sáng/tối">◐</button>
+    </nav>
+  </header>
+  <p class="intro" id="intro">Trước khi tin một con số trên dashboard, hãy biết nó đến từ đâu. Mọi số liệu dưới đây được
+    tính trực tiếp từ bộ JD dùng chung, và mỗi kết luận được sinh ra từ chính các con số đó.</p>
+  <ul class="toc" id="toc"></ul>
+  <div id="story"><div class="loading">Đang tính số liệu… (lần đầu mở server cần ~30 giây để nạp dữ liệu)</div></div>
+  <div class="foot">Person 4 · Data story · số liệu từ <code>/api/story</code></div>
+</div>
+<div id="tip" role="tooltip"></div>
+
+<script>
+(function () {
+  "use strict";
+  // ---------- theme ----------
+  try { var t = localStorage.getItem("skg.theme"); if (t === "dark" || t === "light") document.documentElement.dataset.theme = t; } catch (e) {}
+  document.getElementById("themeToggle").addEventListener("click", function () {
+    var next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+    document.documentElement.dataset.theme = next;
+    try { localStorage.setItem("skg.theme", next); } catch (e) {}
+  });
+
+  // ---------- helpers ----------
+  var SRC_COLORS = ["var(--s1)", "var(--s2)", "var(--s3)", "var(--s4)", "var(--s5)"];
+  function el(tag, attrs, kids) {
+    var n = document.createElement(tag);
+    if (attrs) Object.keys(attrs).forEach(function (k) {
+      if (k === "class") n.className = attrs[k]; else if (k === "style") n.style.cssText = attrs[k]; else n.setAttribute(k, attrs[k]);
+    });
+    (kids || []).forEach(function (c) { if (c == null) return; n.appendChild(typeof c === "string" ? document.createTextNode(c) : c); });
+    return n;
+  }
+  function svgEl(tag, attrs) {
+    var n = document.createElementNS("http://www.w3.org/2000/svg", tag);
+    Object.keys(attrs || {}).forEach(function (k) { n.setAttribute(k, attrs[k]); });
+    return n;
+  }
+  function num(x) { return Number(x || 0).toLocaleString("vi-VN"); }
+  function pct(x, d) { return (Math.round((x || 0) * Math.pow(10, 2 + (d || 0))) / Math.pow(10, d || 0)).toLocaleString("vi-VN") + "%"; }
+
+  // ---------- one tooltip for every mark (hover + keyboard focus) ----------
+  var tip = document.getElementById("tip");
+  function bindTip(node, lines) {
+    // lines: [{v, l, c}] value leads, label follows, optional series color key
+    node.setAttribute("tabindex", "0");
+    node.setAttribute("aria-label", lines.map(function (x) { return (x.l ? x.l + ": " : "") + x.v; }).join(", "));
+    function show(e) {
+      tip.textContent = "";
+      lines.forEach(function (x, i) {
+        var row = el("div", {}, []);
+        if (x.c) row.appendChild(el("span", { class: "tk", style: "background:" + x.c }));
+        row.appendChild(el("span", { class: i === 0 ? "tv" : "" }, [x.v]));
+        if (x.l) row.appendChild(el("span", { class: "tl" }, [" " + x.l]));
+        tip.appendChild(row);
+      });
+      tip.classList.add("on");
+      place(e);
+    }
+    function place(e) {
+      var r = node.getBoundingClientRect();
+      var x = e && e.clientX != null ? e.clientX : r.left + r.width / 2;
+      var y = e && e.clientY != null ? e.clientY : r.top;
+      var w = tip.offsetWidth, h = tip.offsetHeight;
+      tip.style.left = Math.min(window.innerWidth - w - 8, Math.max(8, x + 12)) + "px";
+      tip.style.top = Math.max(8, y - h - 12) + "px";
+    }
+    node.addEventListener("pointerenter", show);
+    node.addEventListener("pointermove", place);
+    node.addEventListener("pointerleave", function () { tip.classList.remove("on"); });
+    node.addEventListener("focus", function () { show(null); });
+    node.addEventListener("blur", function () { tip.classList.remove("on"); });
+  }
+
+  function table(headers, rows, leftCols) {
+    leftCols = leftCols || [0];
+    var t = el("table");
+    t.appendChild(el("thead", {}, [el("tr", {}, headers.map(function (h, i) { return el("th", { class: leftCols.indexOf(i) >= 0 ? "l" : "" }, [h]); }))]));
+    var tb = el("tbody");
+    rows.forEach(function (r) { tb.appendChild(el("tr", {}, r.map(function (c, i) {
+      return el("td", { class: leftCols.indexOf(i) >= 0 ? "l" : "" }, [c instanceof Node ? c : String(c)]); }))); });
+    t.appendChild(tb);
+    return t;
+  }
+  function details(label, content) { return el("details", {}, [el("summary", {}, [label]), content]); }
+
+  var chapters = [];
+  function chapter(id, title, takeaway, body, basis, why) {
+    chapters.push({ id: id, title: title });
+    var sec = el("section", { class: "chapter", id: id }, [
+      el("div", { class: "num" }, ["Điều " + chapters.length]),
+      el("h2", {}, [title]),
+      el("p", { class: "takeaway" }, [takeaway]),
+    ]);
+    (body || []).forEach(function (b) { if (b) sec.appendChild(b); });
+    if (why) { var w = el("p", { class: "why" }); w.innerHTML = why; sec.appendChild(w); }
+    if (basis) sec.appendChild(el("div", { class: "basis" }, [basis]));
+    return sec;
+  }
+
+  // ---------- 1. source bias ----------
+  function chSource(d) {
+    var srcIndex = {}; d.sources.forEach(function (s, i) { srcIndex[s.source_id] = i; });
+    var legend = el("div", { class: "legend" }, d.sources.map(function (s, i) {
+      return el("span", { class: "lkey" }, [el("span", { class: "sw", style: "background:" + SRC_COLORS[i % 5] }), s.label + " · " + num(s.n)]);
+    }));
+    var bars = el("div", { class: "hbars" });
+    d.roles.forEach(function (r) {
+      var track = el("div", { class: "track" });
+      d.sources.forEach(function (s, i) {
+        var v = r.by_source[s.source_id] || 0;
+        if (!v) return;
+        var seg = el("div", { class: "seg", style: "width:" + (v / r.total * 100) + "%;background:" + SRC_COLORS[i % 5] });
+        bindTip(seg, [{ v: pct(v / r.total) + " · " + num(v) + " JD", c: SRC_COLORS[i % 5] }, { v: r.role + " ← " + s.label }]);
+        track.appendChild(seg);
+      });
+      bars.appendChild(el("div", { class: "hrow" }, [el("div", { class: "lab" }, [r.role]), track,
+        el("div", { class: "val" }, [el("b", {}, [num(r.total)]), " JD"])]));
+    });
+    var dom = d.sources[0];
+    var shiftRows = d.rank_shift.map(function (r) {
+      var delta = (r.rank_all || 0) - (r.rank_without || 0);
+      var arrow = delta > 0 ? el("span", { class: "up" }, ["▲ " + delta]) : delta < 0 ? el("span", { class: "down" }, ["▼ " + (-delta)]) : el("span", {}, ["="]);
+      return [r.role, "#" + r.rank_all, "#" + r.rank_without, arrow, num(r.n_all) + " → " + num(r.n_without), pct(r.share_from_dominant)];
+    });
+    var shift = table(["Nghề", "Hạng (tất cả)", "Hạng (bỏ nguồn lớn nhất)", "Đổi", "Số JD", "% từ nguồn lớn nhất"], shiftRows);
+    shift.className = "shift";
+    return chapter("nguon", "Nguồn dữ liệu quyết định nghề nào 'hot'", d.takeaway,
+      [legend, bars, el("div", { style: "margin-top:18px" }, [el("div", { class: "sub-h" }, ["Thứ hạng nghề khi bỏ nguồn “" + (dom ? dom.label : "") + "”"]), shift])],
+      "n = " + num(d.n) + " JD có nghề rõ · top " + d.roles.length + " nghề · màu = nguồn dữ liệu",
+      "<b>Vì sao quan trọng:</b> nếu chỉ nhìn tổng, người xem sẽ tin Data Engineer là nghề tuyển nhiều nhất. Thực tế phần lớn JD nhóm Data đến từ một bộ dữ liệu chuyên ngành Data. Mọi so sánh giữa nghề cần đọc kèm biểu đồ này.");
+  }
+
+  // ---------- 2. funnel ----------
+  function chFunnel(d) {
+    var bars = el("div", { class: "hbars funnel" });
+    d.steps.forEach(function (s, i) {
+      var last = i === d.steps.length - 1;
+      var seg = el("div", { class: "seg", style: "width:" + (s.share * 100) + "%;background:" + (last ? "var(--s2)" : "var(--s1)") });
+      bindTip(seg, [{ v: num(s.n) + " JD" }, { v: pct(s.share, 1) + " so với JD hợp lệ" }]);
+      bars.appendChild(el("div", { class: "hrow" }, [el("div", { class: "lab" }, [s.label]), el("div", { class: "track" }, [seg]),
+        el("div", { class: "val" }, [el("b", {}, [num(s.n)]), " · " + pct(s.share, 1)])]));
+    });
+    return chapter("pheu", "Bao nhiêu JD thật sự dành cho sinh viên?", d.takeaway, [bars,
+      details("Xem bảng số liệu", table(["Bước lọc", "Số JD", "Tỷ lệ"], d.steps.map(function (s) { return [s.label, num(s.n), pct(s.share, 1)]; })))],
+      "n = " + num(d.n) + " JD hợp lệ · mỗi bước lọc thêm trên bước trước",
+      "<b>Vì sao quan trọng:</b> phần lớn JD không ghi cấp độ, nên con số cho người mới là <b>cận dưới</b>. Hệ thống giữ “unknown” chứ không tự đoán là intern — đúng tinh thần đặc tả (TC12).");
+  }
+
+  // ---------- 3. completeness ----------
+  function chCompleteness(d) {
+    var bars = el("div", { class: "hbars" });
+    d.fields.forEach(function (f) {
+      var seg = el("div", { class: "seg", style: "width:" + (f.present * 100) + "%;background:var(--s1)" });
+      bindTip(seg, [{ v: pct(f.present, 1) + " JD có dữ liệu" }, { v: f.impact }]);
+      var track = el("div", { class: "track" }, [seg]);
+      if (f.present === 0) bindTip(track, [{ v: "0% JD có dữ liệu" }, { v: f.impact }]);
+      bars.appendChild(el("div", { class: "hrow" }, [el("div", { class: "lab" }, [f.label]), track,
+        el("div", { class: "val" }, [el("b", {}, [pct(f.present)])])]));
+    });
+    return chapter("thieu", "Những câu hỏi dữ liệu chưa trả lời được", d.takeaway, [bars,
+      details("Xem bảng: thiếu trường nào thì mất câu trả lời nào", table(["Trường", "% có dữ liệu", "Hệ quả"],
+        d.fields.map(function (f) { return [f.label, pct(f.present, 1), f.impact]; }), [0, 2]))],
+      "n = " + num(d.n) + " JD hợp lệ · " + (d.has_salary ? "có cột lương" : "không có cột lương trong bộ dữ liệu"),
+      "<b>Hướng cải thiện:</b> crawler TopCV/ITviec có thể lấy thêm ngày đăng và mức lương ở trang chi tiết; đó là hai trường giúp app trả lời câu hỏi “tin còn mới không” và “nghề này trả bao nhiêu”.");
+  }
+
+  // ---------- 4. core vs niche ----------
+  function chCore(d) {
+    var left = el("div", {}, [el("div", { class: "sub-h" }, ["Kỹ năng nền · số nghề cần (≥" + pct(d.core_threshold) + " JD)"])]);
+    var bars = el("div", { class: "hbars" });
+    d.core.forEach(function (c) {
+      var seg = el("div", { class: "seg", style: "width:" + (c.n_roles / d.n_roles * 100) + "%;background:var(--s1)" });
+      bindTip(seg, [{ v: c.n_roles + " / " + d.n_roles + " nghề" }, { v: pct(c.overall_share, 1) + " tổng số JD nhắc đến" }]);
+      bars.appendChild(el("div", { class: "hrow", style: "grid-template-columns:150px 1fr 56px" }, [el("div", { class: "lab" }, [c.skill]),
+        el("div", { class: "track" }, [seg]), el("div", { class: "val" }, [el("b", {}, [String(c.n_roles)]), " nghề"])]));
+    });
+    left.appendChild(bars);
+    var right = el("div", {}, [el("div", { class: "sub-h" }, ["Kỹ năng đặc trưng · lift = nhu cầu trong nghề ÷ nhu cầu chung"])]);
+    var roles = el("div", { class: "roles" });
+    d.niche.forEach(function (r) {
+      var chips = el("div", { class: "chips" });
+      r.skills.forEach(function (s) {
+        var c = el("span", { class: "chip" }, [s.skill + " ", el("small", {}, ["×" + s.lift.toLocaleString("vi-VN")])]);
+        bindTip(c, [{ v: "Lift ×" + s.lift.toLocaleString("vi-VN") }, { v: pct(s.demand) + " JD " + r.role + " nhắc đến (" + num(s.jd_count) + " JD)" }]);
+        chips.appendChild(c);
+      });
+      roles.appendChild(el("div", { class: "rcard" }, [el("div", { class: "rn" }, [r.role, el("span", { class: "rnn" }, [" · " + num(r.n) + " JD"])]), chips]));
+    });
+    right.appendChild(roles);
+    return chapter("nen", "Học gì trước: kỹ năng nền và kỹ năng đặc trưng", d.takeaway,
+      [el("div", { class: "split" }, [left, right])],
+      "n = " + num(d.n) + " JD có nghề và kỹ năng · " + d.n_roles + " nghề đủ mẫu · kỹ năng đặc trưng cần ≥10 JD và ≥10% nhu cầu trong nghề",
+      "<b>Cách đọc:</b> lift ×7 nghĩa là kỹ năng đó xuất hiện trong JD của nghề này nhiều gấp 7 lần mức trung bình — dấu hiệu nhận diện nghề, nên để vào CV khi nhắm đúng nghề.");
+  }
+
+  // ---------- 5. diminishing returns ----------
+  function chDiminishing(d) {
+    if (!d.available) return chapter("giam", "Học thêm bao nhiêu giờ thì đáng?", d.takeaway, [], null, null);
+    var max = Math.max.apply(null, d.segments.map(function (s) { return s.per_hour; })) || 1;
+    var cols = el("div", { class: "cols" }), labs = el("div", { class: "col-labels" });
+    d.segments.forEach(function (s) {
+      var bar = el("div", { class: "bar mark", style: "height:" + (s.per_hour / max * 100) + "%" });
+      bindTip(bar, [{ v: (s.per_hour * 100).toLocaleString("vi-VN", { maximumFractionDigits: 2 }) + " điểm %/giờ" },
+        { v: "Giờ " + s.from + "–" + s.to + ": +" + pct(s.gain, 1) + " · lũy kế " + pct(s.cumulative, 1) }]);
+      cols.appendChild(el("div", { class: "col" }, [el("div", { class: "top" }, [(s.per_hour * 100).toLocaleString("vi-VN", { maximumFractionDigits: 2 })]), bar]));
+      labs.appendChild(el("div", {}, [s.from + "–" + s.to + "h"]));
+    });
+    return chapter("giam", "Học thêm bao nhiêu giờ thì đáng?", d.takeaway, [
+      el("div", { class: "sub-h" }, ["Coverage tăng thêm cho mỗi giờ học (điểm %/giờ), theo khoảng ngân sách"]), cols, labs,
+      details("Xem bảng số liệu", table(["Khoảng giờ", "Tăng trong khoảng", "Điểm %/giờ", "Lũy kế"],
+        d.segments.map(function (s) { return [s.from + "–" + s.to + "h", "+" + pct(s.gain, 2), (s.per_hour * 100).toLocaleString("vi-VN", { maximumFractionDigits: 3 }), pct(s.cumulative, 1)]; })))],
+      "n = " + num(d.n_profiles) + " hồ sơ mô phỏng · " + d.n_roles + " nghề · thuật toán tối ưu (knapsack) · đo trên JD held-out · số giờ học là giả định",
+      "<b>Lưu ý:</b> đây là lợi ích biên theo chỉ số coverage, dưới giả định số giờ của nhóm — không phải đo năng lực thật.");
+  }
+
+  // ---------- 6. metric caveat (scatter) ----------
+  function chCaveat(d) {
+    if (!d.available) return chapter("bay", "Cái bẫy của chỉ số coverage", d.takeaway, [], null, null);
+    var W = 860, H = 340, m = { l: 52, r: 24, t: 16, b: 44 };
+    var xs = d.points.map(function (p) { return p.avg_skills; }), ys = d.points.map(function (p) { return p.gain_24h * 100; });
+    var x0 = 0, x1 = Math.ceil(Math.max.apply(null, xs) + 1), y0 = 0, y1 = Math.ceil((Math.max.apply(null, ys) + 5) / 10) * 10;
+    function sx(v) { return m.l + (v - x0) / (x1 - x0) * (W - m.l - m.r); }
+    function sy(v) { return H - m.b - (v - y0) / (y1 - y0) * (H - m.t - m.b); }
+    var svg = svgEl("svg", { viewBox: "0 0 " + W + " " + H, width: "100%", role: "img",
+      "aria-label": "Biểu đồ phân tán: số kỹ năng trung bình mỗi JD và mức tăng coverage sau 24 giờ học, theo nghề" });
+    for (var gy = 0; gy <= y1; gy += 10) {
+      svg.appendChild(svgEl("line", { x1: m.l, x2: W - m.r, y1: sy(gy), y2: sy(gy), class: gy === 0 ? "axis-l" : "grid-l" }));
+      var ty = svgEl("text", { x: m.l - 8, y: sy(gy) + 4, "text-anchor": "end", class: "axis-t" }); ty.textContent = gy + "%"; svg.appendChild(ty);
+    }
+    for (var gx = 0; gx <= x1; gx += 2) {
+      var tx = svgEl("text", { x: sx(gx), y: H - m.b + 18, "text-anchor": "middle", class: "axis-t" }); tx.textContent = gx; svg.appendChild(tx);
+    }
+    var xl = svgEl("text", { x: (m.l + W - m.r) / 2, y: H - 6, "text-anchor": "middle", class: "axis-t" }); xl.textContent = "Số kỹ năng được nhận diện trung bình mỗi JD"; svg.appendChild(xl);
+    var yl = svgEl("text", { x: 14, y: (m.t + H - m.b) / 2, "text-anchor": "middle", class: "axis-t", transform: "rotate(-90 14 " + (m.t + H - m.b) / 2 + ")" });
+    yl.textContent = "Coverage tăng sau 24 giờ"; svg.appendChild(yl);
+    d.points.forEach(function (p) {
+      var c = svgEl("circle", { cx: sx(p.avg_skills), cy: sy(p.gain_24h * 100), r: 6, class: "pt mark" });
+      bindTip(c, [{ v: "+" + pct(p.gain_24h, 1) + " coverage sau 24h" }, { v: p.role + " · " + p.avg_skills.toLocaleString("vi-VN") + " kỹ năng/JD · " + num(p.n) + " JD" }]);
+      svg.appendChild(c);
+    });
+    // Selective direct labels: extremes first (highest gain, fewest and most skills/JD), then
+    // the rest only where they fit; every point stays reachable via tooltip + table.
+    var byGain = d.points.slice().sort(function (a, b) { return b.gain_24h - a.gain_24h; });
+    var order = [byGain[0], d.points[0], d.points[d.points.length - 1]].concat(byGain.slice(1));
+    var boxes = d.points.map(function (p) { var x = sx(p.avg_skills), y = sy(p.gain_24h * 100); return { x0: x - 7, x1: x + 7, y0: y - 7, y1: y + 7, pt: p.role }; });
+    var done = {};
+    function hits(b, owner) { return boxes.some(function (o) { return o.pt !== owner && b.x0 < o.x1 && b.x1 > o.x0 && b.y0 < o.y1 && b.y1 > o.y0; }); }
+    order.forEach(function (p) {
+      if (done[p.role]) return; done[p.role] = 1;
+      var x = sx(p.avg_skills), y = sy(p.gain_24h * 100), w = p.role.length * 6.6 + 4;
+      var cands = [{ x: x + 10, a: "start", b: { x0: x + 9, x1: x + 9 + w, y0: y - 8, y1: y + 6 } },
+                   { x: x - 10, a: "end", b: { x0: x - 9 - w, x1: x - 9, y0: y - 8, y1: y + 6 } },
+                   { x: x, a: "middle", b: { x0: x - w / 2, x1: x + w / 2, y0: y - 24, y1: y - 10 }, dy: -14 }];
+      for (var i = 0; i < cands.length; i++) {
+        var c = cands[i];
+        if (c.b.x0 < m.l || c.b.x1 > W - 2 || hits(c.b, p.role)) continue;
+        var lt = svgEl("text", { x: c.x, y: y + 4 + (c.dy || 0), "text-anchor": c.a, class: "pt-lab" });
+        lt.textContent = p.role; svg.appendChild(lt);
+        boxes.push(Object.assign({ pt: "__label" }, c.b));
+        break;
+      }
+    });
+    return chapter("bay", "Cái bẫy của chỉ số coverage", d.takeaway, [svg,
+      details("Xem bảng số liệu", table(["Nghề", "Kỹ năng/JD", "Số JD", "Coverage tăng sau 24h"],
+        d.points.map(function (p) { return [p.role, p.avg_skills.toLocaleString("vi-VN"), num(p.n), "+" + pct(p.gain_24h, 1)]; })))],
+      "n = " + d.points.length + " nghề · Spearman ρ = " + (d.spearman == null ? "—" : d.spearman.toLocaleString("vi-VN")) + " · mỗi chấm là một nghề",
+      "<b>Hệ quả cho sản phẩm:</b> không nên so coverage giữa các nghề như thể cùng thước đo. Hướng sửa: mở rộng từ điển cho nhóm thiết kế, BA, QA; hoặc chuẩn hoá coverage theo số kỹ năng trung bình của nghề.");
+  }
+
+  // ---------- 7. skill pairs ----------
+  function chPairs(d) {
+    var maxLift = Math.max.apply(null, d.pairs.map(function (p) { return p.lift; })) || 1;
+    var rows = d.pairs.map(function (p) {
+      var bar = el("span", { class: "liftbar mark", style: "width:" + Math.max(4, p.lift / maxLift * 90) + "px" });
+      bindTip(bar, [{ v: "Lift ×" + p.lift.toLocaleString("vi-VN") }, { v: num(p.count) + " JD có cả hai · confidence " + pct(p.confidence) }]);
+      var ex = p.example ? (p.example.source_url
+        ? el("a", { href: p.example.source_url, target: "_blank", rel: "noopener noreferrer" }, [p.example.title || "JD"])
+        : el("span", {}, [p.example.title || "—"])) : "—";
+      return [p.a + " → " + p.b, num(p.count), pct(p.confidence), el("span", {}, [bar, " ×" + p.lift.toLocaleString("vi-VN")]), ex];
+    });
+    var t = table(["Nếu JD có … thì cũng có …", "Số JD", "Confidence", "Lift", "Ví dụ JD"], rows, [0, 3, 4]);
+    return chapter("cap", "Kỹ năng đi theo cụm", d.takeaway, [t],
+      "n = " + num(d.n) + " JD có kỹ năng · chỉ lấy cặp xuất hiện cùng nhau ≥ " + d.min_support_count + " JD · bản xem nhanh, artifact luật kết hợp chính thức thuộc module Người 2",
+      "<b>Cách đọc:</b> confidence 75% = trong các JD nhắc kỹ năng đầu, 75% cũng nhắc kỹ năng sau. Lift càng lớn càng khó là trùng hợp. Đồng xuất hiện <b>không</b> có nghĩa phải học cái này trước cái kia.");
+  }
+
+  // ---------- boot ----------
+  function load() { return fetch("/api/story").then(function (r) {
+    if (r.status === 503) return new Promise(function (res) { setTimeout(res, 1500); }).then(load);  // corpus still loading
+    if (!r.ok) throw new Error("HTTP " + r.status);
+    return r.json();
+  }); }
+  load().then(function (s) {
+    document.getElementById("intro").appendChild(document.createTextNode(" Bộ dữ liệu: " + num(s.corpus.n_eligible) + " JD hợp lệ · từ điển " +
+      (s.corpus.dictionary_version || "") + " · taxonomy " + (s.corpus.taxonomy_version || "") + "."));
+    var root = document.getElementById("story"); root.textContent = "";
+    [chSource(s.source_bias), chFunnel(s.funnel), chCompleteness(s.completeness), chCore(s.core_vs_niche),
+      chDiminishing(s.diminishing), chCaveat(s.metric_caveat), chPairs(s.skill_pairs)].forEach(function (c) { root.appendChild(c); });
+    var toc = document.getElementById("toc");
+    chapters.forEach(function (c, i) { toc.appendChild(el("li", {}, [el("a", { href: "#" + c.id }, [(i + 1) + ". " + c.title])])); });
+  }).catch(function (e) {
+    var root = document.getElementById("story"); root.textContent = "";
+    root.appendChild(el("div", { class: "err" }, ["Không tải được câu chuyện dữ liệu: " + e.message]));
+  });
+})();
+</script>
+</body>
+</html>

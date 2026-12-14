@@ -15,7 +15,7 @@ Then open http://127.0.0.1:8000/ (live dashboard) or http://127.0.0.1:8000/docs 
 
 Configuration is via environment variables (offsets the defaults in ``mining.loader``):
 
-    SKILLGAP_DATASET, SKILLGAP_DICTIONARY, SKILLGAP_TAXONOMY, SKILLGAP_MIN_JDS
+    SKILLGAP_DATASET, SKILLGAP_DICTIONARY, SKILLGAP_TAXONOMY, SKILLGAP_MIN_JDS, SKILLGAP_COSTS
 """
 from __future__ import annotations
 
@@ -24,6 +24,7 @@ from contextlib import asynccontextmanager
 from pathlib import Path
 from typing import Any, Literal
 
+import pandas as pd
 from fastapi import Depends, FastAPI, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse
@@ -45,6 +46,9 @@ from .research import (
     explorer_facets,
     load_mining,
 )
+from .optimizer import DEFAULT_COSTS, MAX_BUDGET_HOURS, load_cost_assumptions, plan_learning
+from . import labeling
+from .story import build_story
 from .whatif import simulate_whatif
 
 
@@ -79,6 +83,35 @@ class WhatIfRequest(GapRequest):
     )
 
 
+class PlanRequest(GapRequest):
+    """Budget-aware learning plan (M09): which skills to learn within ``budget_hours``."""
+
+    budget_hours: int | None = Field(
+        default=24,
+        ge=0,
+        le=MAX_BUDGET_HOURS,
+        title="Learning budget in hours (null → coverage_only ranking)",
+        examples=[24],
+    )
+    costs: dict[str, int] = Field(
+        default_factory=dict,
+        title="Per-skill hour overrides",
+        description="Optional user assumptions, e.g. {\"Docker\": 10}. Must be ≥ 1 hour.",
+        examples=[{"Docker": 10}],
+    )
+
+
+class LabelRecord(BaseModel):
+    """One annotator's blind label for one JD (gold set for H1 / M03)."""
+
+    jd_id: str
+    annotator: str = Field(min_length=1, max_length=40)
+    skills: list[str] = Field(default_factory=list)
+    other_skills: list[str] = Field(default_factory=list, description="Skills not in the dictionary (free text).")
+    role: str = "unknown"
+    note: str = ""
+
+
 # --------------------------------------------------------------------------- #
 # Settings (env-overridable) and shared lifespan
 # --------------------------------------------------------------------------- #
@@ -94,6 +127,10 @@ def _env_int(name: str, default: int) -> int:
         return default
 
 
+# Learning-cost assumptions (M09); env-overridable like the other inputs.
+_COSTS = load_cost_assumptions(_env_path("SKILLGAP_COSTS", DEFAULT_COSTS))
+
+
 def build_default_context() -> SkillGapContext:
     return load_context(
         input_csv=_env_path("SKILLGAP_DATASET", DEFAULT_DATASET),
@@ -105,12 +142,22 @@ def build_default_context() -> SkillGapContext:
 
 @asynccontextmanager
 async def _lifespan(app: FastAPI):
+    # Load the corpus in a background thread so the server (and the pages) answer at
+    # once; data endpoints return 503 "loading" until the context is ready.
     if app.state.skillgap_ctx is None:
-        app.state.skillgap_ctx = build_default_context()
+        import threading
+
+        def _load() -> None:
+            try:
+                app.state.skillgap_ctx = build_default_context()
+            except Exception as exc:  # surfaced via /api/health
+                app.state.load_error = repr(exc)
+
+        threading.Thread(target=_load, name="skillgap-load", daemon=True).start()
     yield
 
 
-def create_app(context: SkillGapContext | None = None) -> FastAPI:
+def create_app(context: SkillGapContext | None = None, label_dir: Path | None = None) -> FastAPI:
     """Application factory.
 
     Passing an explicit ``context`` lets tests inject a toy corpus; otherwise the
@@ -123,6 +170,9 @@ def create_app(context: SkillGapContext | None = None) -> FastAPI:
         lifespan=_lifespan,
     )
     app.state.skillgap_ctx = context
+    app.state.load_error = None
+    _labels_dir = label_dir or _env_path("SKILLGAP_LABEL_DIR", labeling.LABEL_DIR)
+    batch_path, labels_path = _labels_dir / "batch.json", _labels_dir / "gold_labels.jsonl"
 
     app.add_middleware(
         CORSMiddleware,
@@ -134,12 +184,18 @@ def create_app(context: SkillGapContext | None = None) -> FastAPI:
     def get_context(request: Request) -> SkillGapContext:
         ctx: SkillGapContext | None = request.app.state.skillgap_ctx
         if ctx is None:
-            raise HTTPException(status_code=503, detail="Analysis context not loaded.")
+            err = request.app.state.load_error
+            raise HTTPException(status_code=503, detail=f"load_failed: {err}" if err else "loading")
         return ctx
 
     # ------------------------------- routes ------------------------------- #
     @app.get("/api/health")
-    def health(ctx: SkillGapContext = Depends(get_context)) -> dict[str, Any]:
+    def health(request: Request) -> dict[str, Any]:
+        """Always answers: ``loading`` while the corpus loads, ``ok`` once ready."""
+        ctx = request.app.state.skillgap_ctx
+        if ctx is None:
+            err = request.app.state.load_error
+            return {"status": "error" if err else "loading", "error": err}
         return {"status": "ok", "context": ctx.summary()}
 
     @app.get("/api/meta")
@@ -147,11 +203,18 @@ def create_app(context: SkillGapContext | None = None) -> FastAPI:
         """Dataset / taxonomy metadata and the canonical skill list (for autocomplete)."""
         summary = ctx.summary()
         catalog = ctx.taxonomy
+        pos = ctx.df[ctx.df["extracted_skill_count"] > 0]
+        role_n = pos["primary_role"].value_counts()
+        role_avg = pos.groupby("primary_role")["extracted_skill_count"].mean()
         return {
             **summary,
             "families": sorted(catalog["families"].values()),
             "roles": sorted(catalog["roles_by_name"].keys()),
+            "role_counts": {r: int(role_n.get(r, 0)) for r in catalog["roles_by_name"]},
+            # average recognised skills per JD: low values inflate coverage (see /story)
+            "role_avg_skills": {r: round(float(role_avg.get(r, 0.0)), 2) for r in catalog["roles_by_name"]},
             "skills": sorted(ctx.meta["skill_meta"].keys()),
+            "aliases": ctx.alias_lookup,
         }
 
     @app.post("/api/coverage")
@@ -164,10 +227,14 @@ def create_app(context: SkillGapContext | None = None) -> FastAPI:
     @app.post("/api/gap")
     def gap(req: GapRequest, ctx: SkillGapContext = Depends(get_context)) -> dict[str, Any]:
         """Matched vs. missing skills for a target role/family (Task 2)."""
-        return compute_skill_gap(
+        result = compute_skill_gap(
             req.skills, req.target, ctx.df, ctx.profiles, ctx.alias_lookup, ctx.taxonomy,
             target_kind=req.target_kind, min_jds=ctx.min_jds,
         )
+        # readable evidence (title / company / link / snippet) for the gaps shown in the UI
+        for item in result.get("missing_skills", [])[:12]:
+            item["evidence"] = ctx.jd_briefs(item.get("evidence_jd_ids", []), skill=item["skill"])
+        return result
 
     @app.post("/api/whatif")
     def whatif(req: WhatIfRequest, ctx: SkillGapContext = Depends(get_context)) -> dict[str, Any]:
@@ -176,6 +243,91 @@ def create_app(context: SkillGapContext | None = None) -> FastAPI:
             req.skills, req.add, req.target, ctx.df, ctx.alias_lookup, ctx.taxonomy,
             target_kind=req.target_kind, min_jds=ctx.min_jds,
         )
+
+    @app.post("/api/plan")
+    def plan(req: PlanRequest, ctx: SkillGapContext = Depends(get_context)) -> dict[str, Any]:
+        """Budget-aware learning set (M09): exact knapsack + frequency/greedy baselines,
+        validated on held-out JDs split by duplicate cluster."""
+        bad = {k: v for k, v in req.costs.items() if v < 1}
+        if bad:
+            raise HTTPException(status_code=422, detail=f"costs must be >= 1 hour: {bad}")
+        result = plan_learning(
+            req.skills, req.target, ctx.df, ctx.alias_lookup, ctx.taxonomy, ctx.meta["skill_meta"],
+            budget_hours=req.budget_hours, target_kind=req.target_kind,
+            cost_overrides=req.costs, assumptions=_COSTS, min_jds=ctx.min_jds,
+        )
+        for item in (result.get("plan") or {}).get("skills", []):
+            item["evidence"] = ctx.jd_briefs(item.get("evidence_jd_ids", []), skill=item["skill"])
+        return result
+
+    @app.get("/api/story")
+    def story(request: Request, ctx: SkillGapContext = Depends(get_context)) -> dict[str, Any]:
+        """Data story: seven findings about the corpus, each with its numbers, n and a
+        takeaway computed from those numbers. Cached per process (read-only corpus)."""
+        cache = getattr(request.app.state, "story_cache", None)
+        if cache is None:
+            cache = build_story(ctx)
+            request.app.state.story_cache = cache
+        return cache
+
+    # ------------------------- gold labeling (H1 / M03) ------------------------- #
+    def _batch() -> dict[str, Any]:
+        b = labeling.load_batch(batch_path)
+        if not b:
+            raise HTTPException(status_code=404, detail="Chưa có batch. Chạy: python -m src.skillgap.labeling sample")
+        return b
+
+    @app.get("/api/label/task")
+    def label_task(annotator: str, ctx: SkillGapContext = Depends(get_context)) -> dict[str, Any]:
+        """The annotator's queue with done flags, plus the vocabularies for the form."""
+        b = _batch()
+        if annotator not in b["assignments"]:
+            raise HTTPException(status_code=404, detail=f"annotator không có trong batch: {b['annotators']}")
+        done = {j for (j, a) in labeling.load_labels(labels_path) if a == annotator}
+        ids = b["assignments"][annotator]
+        return {
+            "annotator": annotator,
+            "items": [{"jd_id": j, "done": j in done, "shared": j in b["shared"]} for j in ids],
+            "skills": sorted(ctx.meta["skill_meta"].keys()),
+            "roles": sorted(ctx.taxonomy["roles_by_name"].keys()) + list(labeling.NON_ROLES),
+        }
+
+    @app.get("/api/label/jd/{jd_id}")
+    def label_jd(jd_id: str, annotator: str | None = None, ctx: SkillGapContext = Depends(get_context)) -> dict[str, Any]:
+        """Blind view: the extractor's input text and title only — never the system's
+        skills or role. Returns this annotator's previous label if any (to edit)."""
+        if jd_id not in _batch()["split"]:
+            raise HTTPException(status_code=404, detail="JD không thuộc batch.")
+        row = ctx.df[ctx.df["jd_id"].astype(str) == jd_id]
+        if row.empty:
+            raise HTTPException(status_code=404, detail="Không tìm thấy JD.")
+        r = row.iloc[0]
+        prev = labeling.load_labels(labels_path).get((jd_id, annotator)) if annotator else None
+        title = r.get("title")
+        return {"jd_id": jd_id, "title": None if pd.isna(title) else str(title),
+                "text": labeling.jd_text(r), "previous": prev}
+
+    @app.post("/api/label")
+    def label_save(rec: LabelRecord, ctx: SkillGapContext = Depends(get_context)) -> dict[str, Any]:
+        b = _batch()
+        if rec.annotator not in b["assignments"] or rec.jd_id not in b["assignments"][rec.annotator]:
+            raise HTTPException(status_code=422, detail="JD không được giao cho annotator này.")
+        bad = [x for x in rec.skills if x not in ctx.meta["skill_meta"]]
+        roles = set(ctx.taxonomy["roles_by_name"]) | set(labeling.NON_ROLES)
+        if bad or rec.role not in roles:
+            raise HTTPException(status_code=422, detail={"unknown_skills": bad, "role_ok": rec.role in roles})
+        return labeling.append_label(rec.model_dump(), labels_path)
+
+    @app.get("/api/label/progress")
+    def label_progress(ctx: SkillGapContext = Depends(get_context)) -> dict[str, Any]:
+        """Progress per annotator and the live H1 / M03 / kappa evaluation."""
+        b = _batch()
+        labels = labeling.load_labels(labels_path)
+        progress = {a: {"done": sum((j, a) in labels for j in ids), "total": len(ids)}
+                    for a, ids in b["assignments"].items()}
+        ev = labeling.evaluate(ctx.df, labels, batch=b, n_boot=500)
+        ev.pop("_role_rows", None)
+        return {"progress": progress, "evaluation": ev}
 
     @app.get("/api/research/facets")
     def research_facets(ctx: SkillGapContext = Depends(get_context)) -> dict[str, Any]:
@@ -241,6 +393,22 @@ def create_app(context: SkillGapContext | None = None) -> FastAPI:
         if page.is_file():
             return FileResponse(str(page))
         raise HTTPException(status_code=404, detail="research.html not found")
+
+    @app.get("/label")
+    def label_page():
+        """Blind annotation page for the gold set."""
+        page = _static / "label.html"
+        if page.is_file():
+            return FileResponse(str(page))
+        raise HTTPException(status_code=404, detail="label.html not found")
+
+    @app.get("/story")
+    def story_page():
+        """Data story page (what the data says, and what it cannot say)."""
+        page = _static / "story.html"
+        if page.is_file():
+            return FileResponse(str(page))
+        raise HTTPException(status_code=404, detail="story.html not found")
 
     if _static.is_dir():
         app.mount("/", StaticFiles(directory=str(_static), html=True), name="dashboard")

@@ -116,12 +116,13 @@
     <div class="brand">
       <p class="eyebrow">Skillgap · Market Intelligence for Tech Hiring</p>
       <h1>Đọc vị nhu cầu nhân sự IT bằng dữ liệu tuyển dụng thật</h1>
-      <p>Hơn 4.400 tin tuyển dụng đã chuẩn hóa, sẵn sàng để khoan theo nhóm nghề, địa điểm và cấp độ —
+      <p><span id="xTotal">4.400</span> tin tuyển dụng đã chuẩn hóa, sẵn sàng để khoan theo nhóm nghề, địa điểm và cấp độ —
         thấy rõ kỹ năng nào đang lên ngôi, vai trò nào đang thiếu gì, và bằng chứng nghiên cứu H1–H3
         khi các module bàn giao.</p>
     </div>
     <div class="controls">
       <a class="btn" href="/">← Giao diện sinh viên</a>
+      <a class="btn" href="/story">Câu chuyện dữ liệu</a>
       <button class="btn" id="themeToggle" title="Đổi sáng/tối">◐</button>
     </div>
   </header>
@@ -275,7 +276,7 @@
     // ---- explorer ----
     explorer:function(){
       get("/api/research/facets").then(function(f){
-        document.getElementById("xTotal").textContent=num(f.family_counts?Object.values(f.family_counts).reduce(function(a,b){return a+b;},0):0);
+        var xt=document.getElementById("xTotal"); if(xt) xt.textContent=num(f.family_counts?Object.values(f.family_counts).reduce(function(a,b){return a+b;},0):0);
         fillSelect("fFamily",f.family,"— nhóm nghề —");
         fillSelect("fRole",f.role,"— vai trò —");
         fillSelect("fLocation",f.location,"— địa điểm —");
@@ -299,7 +300,7 @@
         var roles=Object.keys(prof).filter(function(r){ return prof[r] && prof[r].data_status==="sufficient"; });
         fillSelect("pRole",roles,"");
         var sel=document.getElementById("pRole");
-        sel.addEventListener("change",renderProfile);
+        sel.addEventListener("change",function(){ renderProfile(prof); });
         if(roles.length) sel.value=roles[0];
         renderProfile(prof);
       }).catch(function(e){ dumpErr("pTable",e); });
@@ -441,7 +442,7 @@
         var st = s.available
           ? '<span class="status ok">Đã sẵn sàng</span>'
           : '<span class="status pending">sắp ra mắt</span>';
-        var body = s.available
+        var body = (s.available && key==="h3" && s.data && s.data.by_budget) ? renderH3(s.data) : s.available
           ? '<pre class="tiny" style="white-space:pre-wrap;margin:10px 0 0;max-height:220px;overflow:auto">'+esc(JSON.stringify(s.data,null,2).slice(0,1800))+'</pre>'
           : '<div class="muted">Nội dung phân tích đang được xử lý và sẽ xuất hiện tại đây khi hoàn tất.</div>';
         return '<div class="card"><h2>'+esc(s.title)+' '+st+'</h2>'+body+'</div>';
@@ -450,6 +451,18 @@
     }).catch(function(e){ c.innerHTML='<div class="err">'+esc(e.message)+'</div>'; });
   }
 
+  function renderH3(d){
+    function pp(x){ return (x>=0?"+":"")+(x*100).toFixed(2); }
+    var VERD={supported:'<span class="status ok">ủng hộ</span>',not_supported:'<span class="status pending">không ủng hộ</span>',inconclusive:'<span class="status pending">chưa kết luận</span>'};
+    var h='<p class="sub">'+esc(d.n_roles+" role · "+d.n_profiles+" hồ sơ mô phỏng · tách held-out theo duplicate cluster · "+d.total_violations+" vi phạm ngân sách. Giờ học là giả định ("+(d.design&&d.design.cost_version||"")+").")+'</p>';
+    h+='<table><thead><tr><th>Ngân sách</th><th class="num">Frequency</th><th class="num">Greedy</th><th class="num">Exact</th><th>Exact − Frequency (CI 95%)</th><th>H3</th></tr></thead><tbody>';
+    d.by_budget.forEach(function(r){
+      var m=r.methods, x=r.vs_frequency.exact;
+      h+='<tr><td>'+r.budget+'h</td><td class="num">'+pp(m.frequency.mean_heldout_gain)+'</td><td class="num">'+pp(m.greedy.mean_heldout_gain)+'</td><td class="num"><b>'+pp(m.exact.mean_heldout_gain)+'</b></td><td>'+pp(x.mean_diff)+' ['+pp(x.ci95[0])+', '+pp(x.ci95[1])+']</td><td>'+(VERD[r.h3_verdict]||esc(r.h3_verdict))+'</td></tr>';
+    });
+    h+='</tbody></table><p class="sub" style="margin-top:10px">Đơn vị: điểm % coverage tăng trên JD held-out. Báo cáo đầy đủ + ablation chi phí đồng đều: <code>reports/evaluation/H3_REPORT.md</code>.</p>';
+    return h;
+  }
   function dumpErr(id,e){ document.getElementById(id).innerHTML='<tr><td colspan="5" class="err">'+esc(e.message)+'</td></tr>'; }
   // start: default tab already explorer-open
   document.querySelectorAll("section.pane[aria-current='true']").forEach(function(p){ if(!p.dataset.loaded){ p.dataset.loaded="1"; LOAD[p.id.replace("pane-","")](); } });

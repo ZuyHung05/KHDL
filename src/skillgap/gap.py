@@ -107,8 +107,12 @@ def compute_skill_gap(
     # Split demanded skills.
     matched = []       # in demand and user
     missing = []       # in demand, not in user  (the gaps, sorted by demand)
+    jd_counts: Counter[str] = Counter()
+    for xs in cohort["skill_list"]:
+        jd_counts.update(set(xs))
     for skill, cov in sorted(demand.items(), key=lambda kv: kv[1], reverse=True):
-        item = {"skill": skill, "demand": cov}
+        # jd_count = JDs in the cohort |J+| that mention the skill (not the evidence sample size)
+        item = {"skill": skill, "demand": cov, "jd_count": int(jd_counts.get(skill, 0))}
         if skill in user_set:
             matched.append(item)
         else:

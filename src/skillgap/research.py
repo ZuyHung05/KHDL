@@ -38,7 +38,7 @@ PENDING_SLOTS: dict[str, Any] = {
         "owner": "Người 1",
         "file": "h1_results.json",
         "dir": "mining",
-        "title": "H1 · Chuẩn hóa dữ liệu ảnh hưởng đến thứ hạng kỹ năng?",
+        "title": "H1 · Context + chuẩn hoá có trích xuất kỹ năng tốt hơn keyword baseline? (F1)",
     },
     "association": {
         "owner": "Người 2",
@@ -53,10 +53,10 @@ PENDING_SLOTS: dict[str, Any] = {
         "title": "Skill co-occurrence graph · communities / PageRank",
     },
     "h3": {
-        "owner": "Người 3",
+        "owner": "Người 3 / Người 4",
         "file": "h3_results.json",
         "dir": "evaluation",
-        "title": "H3 · Khác biệt kỹ năng theo cấp độ & cơ cấu vị trí theo địa điểm",
+        "title": "H3 · Chọn kỹ năng theo ngân sách giờ có hơn chọn theo tần suất? (held-out coverage gain)",
     },
 }
 
