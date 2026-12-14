@@ -2,9 +2,9 @@
   "total_jds": 4467,
   "known_role_jds": 3310,
   "unknown_role_jds": 1157,
-  "jds_with_skills": 2873,
-  "missing_skill_rate_pct": 35.68,
-  "avg_skills_per_jd": 3.87,
+  "jds_with_skills": 2893,
+  "missing_skill_rate_pct": 35.24,
+  "avg_skills_per_jd": 4.19,
   "min_jds_for_comparison": 30,
   "sufficient_roles": [
     "AI/ML Engineer",
@@ -65,9 +65,9 @@
   },
   "normalization_impact": {
     "raw_csv_jds_with_skills": 2641,
-    "normalized_jds_with_skills": 2873,
+    "normalized_jds_with_skills": 2893,
     "raw_unique_skills": 78,
-    "normalized_unique_skills": 159,
+    "normalized_unique_skills": 164,
     "raw_top15": [
       {
         "skill": "SQL",
@@ -140,6 +140,10 @@
         "jd_count": 836
       },
       {
+        "skill": "Java",
+        "jd_count": 766
+      },
+      {
         "skill": "Agile",
         "jd_count": 735
       },
@@ -172,6 +176,10 @@
         "jd_count": 456
       },
       {
+        "skill": "REST API",
+        "jd_count": 451
+      },
+      {
         "skill": "Scrum",
         "jd_count": 419
       },
@@ -182,14 +190,6 @@
       {
         "skill": "Kubernetes",
         "jd_count": 397
-      },
-      {
-        "skill": "Microsoft Azure",
-        "jd_count": 364
-      },
-      {
-        "skill": "TypeScript",
-        "jd_count": 356
       }
     ],
     "dedup_raw_records_represented": 4903,
@@ -198,7 +198,7 @@
   "insights": [
     {
       "id": "insight_overall_top_skills",
-      "statement": "Trên toàn bộ corpus có trích xuất được kỹ năng (|J+|=2,873/4,467), 3 kỹ năng dẫn đầu là: Python (29.97%, n=861/2873), SQL (29.1%, n=836/2873), Agile (25.58%, n=735/2873).",
+      "statement": "Trên toàn bộ corpus có trích xuất được kỹ năng (|J+|=2,893/4,467), 3 kỹ năng dẫn đầu là: Python (29.76%, n=861/2893), SQL (28.9%, n=836/2893), Java (26.48%, n=766/2893).",
       "evidence_jd_ids": [
         "002287b5d9101faa6cd4a3ca240a18e505d8c6008fcc4ce987ba6eff66fd2b74",
         "004ef560083872a72311d43d66bf45795fc7c2a72eb79aa8326c6655380d0cf3",
@@ -210,7 +210,7 @@
     },
     {
       "id": "insight_missingness_and_unknowns",
-      "statement": "Tỷ lệ thiếu dữ liệu đáng kể: 1157/4467 JD (25.9%) chưa xác định primary_role (`unknown`), 3293/4467 JD (73.7%) không ghi rõ cấp độ (`seniority_norm`), và 1594/4467 JD không trích xuất được kỹ năng nào.",
+      "statement": "Tỷ lệ thiếu dữ liệu đáng kể: 1157/4467 JD (25.9%) chưa xác định primary_role (`unknown`), 3293/4467 JD (73.7%) không ghi rõ cấp độ (`seniority_norm`), và 1574/4467 JD không trích xuất được kỹ năng nào.",
       "evidence_jd_ids": [
         "004ef560083872a72311d43d66bf45795fc7c2a72eb79aa8326c6655380d0cf3",
         "007b4766454e66089933ce6caeb4ca994a509a146ea2a5ba08af771b1ee429ce",
@@ -222,7 +222,7 @@
     },
     {
       "id": "insight_role_differentiation",
-      "statement": "Nhu cầu kỹ năng phân hóa rõ theo từng nghề đủ mẫu: AI/ML Engineer (n+=98): Python (88.78%) & PyTorch (50.0%); Backend (n+=325): Docker (44.92%) & PostgreSQL (41.54%); Business Analyst (n+=83): Agile (45.78%) & Jira (31.33%); Cybersecurity (n+=42): Python (52.38%) & Amazon Web Services (40.48%).",
+      "statement": "Nhu cầu kỹ năng phân hóa rõ theo từng nghề đủ mẫu: AI/ML Engineer (n+=98): Python (88.78%) & PyTorch (50.0%); Backend (n+=326): Java (49.69%) & Docker (44.79%); Business Analyst (n+=84): Agile (45.24%) & Jira (30.95%); Cybersecurity (n+=43): Python (51.16%) & Amazon Web Services (39.53%).",
       "evidence_jd_ids": [
         "096315cf4510f0c0671b9239295ef403e402631de0353b3c0d5f9909c800a3be",
         "0ab717269ac0883509eb59763cb063ac255dc30258444230736f5c2c654847c9",
