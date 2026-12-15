@@ -92,3 +92,34 @@ for base in ("role_frequency", "cooccurrence"):
     "\\begin{tabularx}{\\linewidth}{@{}L rr@{}}\\toprule\n\\thead{Đại lượng (điểm \\%)} & \\thead{Khử trùng gốc} & \\thead{Gộp JD gần trùng} \\\\ \\midrule\n"
     + "\n".join(rob) + "\n\\bottomrule\\end{tabularx}\n")
 print(json.dumps(M, ensure_ascii=False))
+
+# ---- extra: cost sensitivity + error analysis (gen/extra.json from extra.py) ----
+X = json.loads((G / "extra.json").read_text())
+if "sensitivity" in X:
+    sv = X["sensitivity"]; rows = []
+    for r in sv["summary"]:
+        rows.append(f"{r['budget']} & {sg(r['ref'])} & {sg(r['median'])} & {ci([r['q05'], r['q95']])} & "
+                    f"{f(r['share_pos'] * 100, 0)}\\% & {f(r['share_sig'] * 100, 0)}\\% & {ci([r['oat_min'], r['oat_max']])} \\\\")
+    (G / "tab_sens.tex").write_text(
+        "\\begin{tabular}{r r r c r r c}\\toprule\n"
+        "& \\multicolumn{1}{c}{Bảng gốc} & \\multicolumn{4}{c}{Nhiễu ngẫu nhiên từng kỹ năng ($\\times$0,5--2, " + str(sv["n_draws"]) + " lần)} & Từng nhóm $\\times$0,5 / $\\times$2\\\\\n"
+        "\\cmidrule(lr){2-2}\\cmidrule(lr){3-6}\\cmidrule(lr){7-7}\n"
+        "\\thead{$B$ (giờ)} & \\thead{$\\bar d$} & \\thead{Trung vị} & \\thead{P5--P95} & \\thead{$\\bar d>0$} & \\thead{$p_\\text{Holm}<0{,}05$} & \\thead{Khoảng}\\\\\\midrule\n"
+        + "\n".join(rows) + "\n\\bottomrule\\end{tabular}\n")
+E = X["errors"]
+CN = {"short": "Văn bản bị cắt ngắn ($<$400 ký tự)", "out_of_scope": "Việc ngoài phần mềm (theo tiêu đề)",
+      "missing_tool": "Có tên công cụ nhưng thiếu trong từ điển", "generic_it": "Việc IT mô tả chung, không nêu công cụ",
+      "no_tool": "Chỉ có yêu cầu chung (bằng cấp, kỹ năng mềm)"}
+mc = (E.get("manual_check") or {}).get("manual_counts", {}); nm = (E.get("manual_check") or {}).get("n", 0)
+rows = [f"{CN[c]} & {n(v)} & {f(v / E['n_zero'] * 100)}\\% & {(n(mc.get(c, 0)) if nm else '--')} \\\\" for c, v in E["causes"].items()]
+(G / "tab_err.tex").write_text(
+    "\\begin{tabular}{l r r r}\\toprule\n\\thead{Nguyên nhân (luật, theo thứ tự ưu tiên)} & \\thead{Số JD} & \\thead{\\%} & \\thead{Mẫu đọc tay ($n=" + str(nm) + "$)}\\\\\\midrule\n"
+    + "\n".join(rows) + f"\n\\midrule Tổng & {n(E['n_zero'])} & 100\\% & {nm}\\\\\\bottomrule\\end{{tabular}}\n")
+mk = E.get("manual_check") or {}
+with open(G / "numbers.tex", "a") as fh:
+    for k, v in {"Nzero": n(E["n_zero"]), "ErrAgree": f(mk.get("agree", 0) / max(1, mk.get("n", 1)) * 100, 0) + "\\%",
+                 "ErrAgreeN": f"{mk.get('agree', 0)}/{mk.get('n', 0)}", "Rescued": n(E["rescued_top5"]),
+                 "PctRescued": f(E["rescued_top5"] / E["n_zero"] * 100, 0) + "\\%",
+                 "LenZero": n(E["len_median"]["zero"]), "LenOther": n(E["len_median"]["other"]),
+                 "NDraws": str(X.get("sensitivity", {}).get("n_draws", 0))}.items():
+        fh.write(f"\\newcommand{{\\{k}}}{{{v}}}\n")

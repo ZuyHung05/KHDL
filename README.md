@@ -1,146 +1,121 @@
-# KHDL — Thu thập và chuẩn bị JD IT
+# Skill Gap — khoảng trống kỹ năng trên thị trường tuyển dụng IT Việt Nam
 
-Một luồng hiện hành: **crawl TopCV/ITviec → lấy JD chi tiết → preparation → báo cáo và biểu đồ**. Nhãn nghề và trạng thái phù hợp là nhãn quy tắc, cần kiểm toán mẫu trước khi dùng làm ground truth.
+[![Offline tests](https://github.com/ZuyHung05/KHDL/actions/workflows/tests.yml/badge.svg)](https://github.com/ZuyHung05/KHDL/actions/workflows/tests.yml)
+![Python 3.11](https://img.shields.io/badge/python-3.11-1d6ac4)
+![Dữ liệu: 14.999 JD](https://img.shields.io/badge/d%E1%BB%AF%20li%E1%BB%87u-14.999%20JD-1d6ac4)
+[![Code: MIT](https://img.shields.io/badge/code-MIT-5e5e5e)](LICENSE)
 
-## Cấu trúc
+Đồ án môn **IT4930 — Khoa học dữ liệu**. Hệ thống đọc 14.999 tin tuyển dụng (JD) IT tại Việt Nam và trả lời ba câu hỏi
+của một sinh viên: *kỹ năng của mình khớp với nghề nào*, *còn thiếu gì cho nghề mục tiêu*, và *với số giờ học có hạn
+thì nên học gì trước*. Mọi con số đều truy về JD gốc và được kiểm chứng trên tập JD không dùng để xây mô hình.
 
-| Thư mục | Vai trò |
-|---|---|
-| `crawlers/` | Trình duyệt chung và crawler trang danh sách TopCV |
-| `src/collection/` | Crawl theo nghề, lịch crawl tháng và tách JD chi tiết |
-| `src/preparation/` | Pipeline duy nhất: chuẩn hoá đầu vào, đánh giá phạm vi, gộp URL, gán nhóm/nghề/kỹ năng, xuất báo cáo |
-| `src/pipeline.py` | CLI để chạy preparation trên tệp đầu vào khai báo rõ |
-| `configs/crawlers.yaml` | Cấu hình trình duyệt và trang TopCV |
-| `.github/workflows/` | Kiểm thử offline và crawl theo lịch tháng |
-| `tests/` | Chỉ kiểm thử các chức năng còn duy trì |
-| `data/` | Dữ liệu chạy pipeline tại máy, không đưa lên Git |
-| `datasets/eligible_jds.csv` | Bản JD phù hợp được công bố cho thành viên phân tích |
+<p align="center"><img src="docs/assets/demo.gif" width="860" alt="Demo: chọn hồ sơ mẫu Java, SQL, Git hướng Backend; hệ thống hiện mức đáp ứng theo nhóm nghề, kỹ năng còn thiếu kèm JD minh chứng, kế hoạch học 24 giờ và gợi ý học tiếp."></p>
 
-Kiến trúc và hợp đồng dữ liệu: [ARCHITECTURE.md](docs/ARCHITECTURE.md), [DATA_PIPELINE.md](docs/DATA_PIPELINE.md), [CURATED_DATA_CONTRACT.md](docs/CURATED_DATA_CONTRACT.md). Các phần đã xoá và số liệu đối chiếu: [CLEANUP_20261127.md](docs/CLEANUP_20261127.md).
+📄 **Báo cáo đầy đủ:** [reports/final/BaoCao_KHDL.pdf](reports/final/BaoCao_KHDL.pdf) (32 trang, LaTeX) ·
+📋 **Đặc tả:** [docs/reference/IT4930_Proposed_Project_Specification.md](docs/reference/IT4930_Proposed_Project_Specification.md)
 
-## Cài đặt
+## Chạy thử trong 2 phút
 
 ```bash
-python3.11 -m venv .venv
-.venv/bin/pip install -r requirements.txt
-.venv/bin/python -m playwright install chrome
-.venv/bin/python -m pytest -q
+python3.11 -m venv .venv && .venv/bin/pip install -r requirements.txt
+.venv/bin/uvicorn src.skillgap.api:app --port 8000
 ```
 
-## Crawl và preparation
+Lần đầu server cần 1–2 phút để nạp dữ liệu. Sau đó mở:
 
-```bash
-# Chạy một snapshot mới bằng Chrome ẩn (mỗi website được giới hạn trang/JD).
-.venv/bin/python -m src.collection.monthly_crawl \
-  --out-dir data/monthly_crawl/2026-12
+| Địa chỉ | Dành cho | Nội dung |
+|---|---|---|
+| <http://127.0.0.1:8000/> | Sinh viên | Nhập kỹ năng → mức đáp ứng, kỹ năng thiếu kèm JD minh chứng, kế hoạch học theo ngân sách giờ, mô phỏng what-if |
+| <http://127.0.0.1:8000/story> | Người đọc | 13 phát hiện về thị trường, kèm giới hạn của dữ liệu |
+| <http://127.0.0.1:8000/research> | Giảng viên, analyst | Lọc theo nghề/địa điểm/cấp độ, hồ sơ nghề, mạng kỹ năng, kết quả H1–H3 |
+| <http://127.0.0.1:8000/docs> | Lập trình viên | API (FastAPI, chỉ đọc) |
 
-# Chạy lại toàn bộ corpus: bản nhập lịch sử và một hay nhiều batch crawl mới.
-.venv/bin/python -m src.pipeline prepare \
-  --input data/inputs/legacy_import_20261127.parquet \
-  --input data/monthly_crawl/2026-12/jobs.jsonl \
-  --run-id all_2026_12 --execute
-
-# Liệt kê các bản kết quả đã tạo.
-.venv/bin/python -m src.pipeline status
-```
-
-Mỗi lần `prepare` tạo thư mục bất biến `data/curated/preparation/<run-id>/`, gồm ba CSV chia sẻ: `jds_all.csv`, `jds_eligible.csv`, `jds_eligible_labeled.csv`. Nếu thêm tháng tiếp theo, khai báo **toàn bộ** batch JSONL cần tính cùng bản nhập lịch sử. Không tự nối dữ liệu giữa các runner GitHub. Đầu vào local cũ đã được giữ ở `data/inputs/legacy_import_20261127.parquet`; đây là **văn bản đã biến đổi**, không phải HTML gốc. JSONL crawl lịch sử được lưu ở `data/raw/crawled_history/`.
-
-Release tổng hợp hiện có cho nhóm: `data/curated/preparation/share_20261128/` (10.125 JD; 4.467 phù hợp; 3.279 phù hợp và đã có nghề chính). Xem `manifest.json` cùng thư mục khi trao đổi tệp để kiểm tra phiên bản và checksum.
-
-## Dataset chia sẻ cho nhóm
-[**datasets/eligible_jds.csv**](datasets/eligible_jds.csv) là một tệp CSV UTF-8 có BOM, **14.999 JD duy nhất**: 4.467 JD từ release `share_20261128` (28/11/2026) và 10.532 JD IT nhập ngày 15/12/2026 từ hai bộ dữ liệu công khai (release `public_it_20261215`). Mỗi dòng có `jd_id`, nguồn và URL gốc (nếu có), title, công ty, địa điểm, trạng thái Việt Nam/IT, nhóm nghề, nghề chính, mức chứng cứ gán nghề, kỹ năng và nội dung nhiệm vụ/yêu cầu/quyền lợi trong `jd_text`. Tất cả dòng đều có `eligibility_status=eligible`; **7.249 dòng có `primary_role=unknown`** nên chưa dùng làm nhãn nghề. Có 11.775 dòng `full_jd`, 1.757 `transformed_text` và 1.467 `partial_jd`; các trạng thái này đánh dấu chất lượng văn bản, không chứng minh HTML gốc đầy đủ.
-
-Nguồn theo `source_id`: `tinix` 8.999, `it_job_posting` 2.076, `data_job_analysis` 1.757, `vietjobs` 1.533, `dpl_evaluation` 262, TopCV 262, ITviec 110. Email và số điện thoại trong nội dung được thay bằng nhãn giữ chỗ (`[email]`, `[số điện thoại]`) trước khi công bố — kể cả 194 email và 65 số điện thoại còn sót trong các dòng cũ, đã che ngày 15/12/2026. Đây là nhãn tự động phục vụ nghiên cứu, chưa phải ground truth; kiểm toán mẫu trước khi huấn luyện hoặc kết luận thị trường. Nội dung đến từ bên thứ ba; thành viên cần kiểm tra điều kiện sử dụng của từng nguồn trước khi tái phát hành ở nơi khác.
-
-**Bộ dữ liệu công khai đã nhập** (tải tay vào `data/inputs/public/`, không commit):
-
-| `source_id` | Nguồn | Giấy phép | Ghi chú |
+| Trang chính | Câu chuyện dữ liệu | Bảng nghiên cứu | Điện thoại |
 |---|---|---|---|
-| `tinix` | [tinixai/vietnamese-job-descriptions](https://huggingface.co/datasets/tinixai/vietnamese-job-descriptions) | CC BY-NC 4.0 — chỉ dùng phi thương mại, phải ghi nguồn | Lọc theo ngành IT; có năm đăng 2022–2026 và lương |
-| `vietjobs` | [VinNLP/VietJobs](https://github.com/VinNLP/VietJobs) (LREC 2026), dữ liệu trên [Hugging Face](https://huggingface.co/datasets/dinhieufam/VietJobs) | MIT (theo repo GitHub) | Nhóm `công_nghệ_thông_tin_kỹ_thuật_số`; tin 07–10/2025; không dùng cột kỹ năng đã trích sẵn |
+| <img src="docs/assets/home.png" alt="Trang chính: nhập kỹ năng và xem mức đáp ứng"> | <img src="docs/assets/story.png" alt="Trang câu chuyện dữ liệu: nguồn dữ liệu quyết định nghề nào hot"> | <img src="docs/assets/research.png" alt="Trang nghiên cứu: bảng kỹ năng theo lát cắt"> | <img src="docs/assets/mobile.png" width="150" alt="Giao diện trên điện thoại"> |
 
-Hai nguồn này không có URL tin gốc. **Năm đăng và lương** nằm ở bảng phụ [datasets/enrichment/market_fields.csv](datasets/enrichment/market_fields.csv) (khoá `jd_id`, chỉ có cho `tinix`/`vietjobs`) để không đổi schema CSV chung khi nhóm chưa thống nhất. Lương tính bằng triệu VND/tháng hoặc USD, không quy đổi tỷ giá; `salary_status` = `parsed` / `not_disclosed` / `unparsed` / `outlier` (> 200 triệu/tháng, giữ để kiểm toán, loại khỏi thống kê). Chạy lại:
+Giao diện có chế độ sáng/tối, dùng được bằng bàn phím, và chữ đạt chuẩn tương phản WCAG 2.2 AA.
+
+## Kết quả chính
+
+Đánh giá trên JD giữ lại (held-out), tách train/test theo cụm JD gần trùng (MinHash) để tránh rò rỉ. Khoảng tin cậy
+95% bằng bootstrap; H3 dùng thêm kiểm định hoán vị trên 16 nghề, hiệu chỉnh Holm cho 5 mức ngân sách.
+
+| Câu hỏi | Kết quả | Kết luận |
+|---|---|---|
+| **H1** — Trích xuất có ngữ cảnh tốt hơn khớp từ khóa? | Đã có công cụ gán nhãn mù và 52 JD, chưa đủ nhãn tay | ⏳ Chưa kiểm định |
+| **H2** — Ghép nghề có cấu trúc tốt hơn đếm kỹ năng trùng? | Recall@1 0,35 → 0,40 (+5,0 điểm, CI [2,5; 7,5]); NDCG@5 +4,6 điểm | 🔎 Thăm dò: có tín hiệu, nhãn nghề còn do luật |
+| **H3** — Chọn kỹ năng theo lợi ích/chi phí tốt hơn chọn theo tần suất? | +1,46 điểm độ phủ ở 80 giờ (p<sub>Holm</sub> = 0,041); dương nhưng chưa có ý nghĩa ở 24–40 giờ | ✅ Ở ngân sách lớn. Hướng bền khi nhiễu chi phí ×0,5–2 |
+| **Q4** — PageRank cá nhân hoá gợi ý kỹ năng tiếp theo tốt hơn? | Hit@5 0,429 so với 0,428; MRR 0,310 so với 0,311 | ❌ Không hơn cách đếm đơn giản |
+| **Q5** — Thị trường nói gì? | CI/CD, Docker tăng 1,9–2,7 lần (2022→2026); lương lệch phải mạnh; JD gom theo bộ công nghệ hơn là theo nghề | Xem trang `/story` |
+
+Báo cáo ghi rõ cả các kết quả âm và hạn chế: 36% JD không trích được kỹ năng nào, phần lớn do từ điển còn thiếu công
+cụ của nghề dữ liệu (Excel, Power BI, Tableau…). Phân tích lỗi đầy đủ ở mục 12.8 của báo cáo.
+
+## Kiến trúc
+
+```mermaid
+flowchart LR
+  subgraph data [Dữ liệu]
+    A[TopCV, ITviec<br/>crawl hằng tháng] --> P[preparation<br/>chuẩn hoá, khử trùng, gán nghề]
+    B[Bộ JD công khai<br/>Tinix, VietJobs…] --> P
+    P --> D[(datasets/eligible_jds.csv<br/>14.999 JD)]
+  end
+  subgraph analysis [Phân tích]
+    D --> E[Trích xuất kỹ năng<br/>từ điển 169 mục]
+    E --> M[Khai phá<br/>EDA, luật kết hợp, mạng kỹ năng]
+    E --> G[Khoảng trống kỹ năng<br/>độ phủ, minh chứng JD]
+    G --> O[Tối ưu học tập<br/>knapsack 0/1 theo giờ]
+  end
+  subgraph product [Sản phẩm]
+    M --> API[FastAPI chỉ đọc]
+    G --> API
+    O --> API
+    API --> W[Web: /, /story, /research, /label]
+  end
+```
+
+## Cấu trúc thư mục
+
+| Thư mục | Nội dung |
+|---|---|
+| `crawlers/`, `src/collection/` | Thu thập TopCV, ITviec; lịch crawl tháng |
+| `src/preparation/` | Chuẩn hoá, khử trùng, gán nghề, xuất bộ dữ liệu chung |
+| `src/mining/` | Trích xuất kỹ năng, EDA, luật kết hợp, mạng kỹ năng, H2 |
+| `src/skillgap/` | Khoảng trống kỹ năng, tối ưu học tập (H3), phân tích thị trường, API và web (`static/`) |
+| `configs/` | Từ điển kỹ năng, phân loại nghề, bảng chi phí học (giả định) |
+| `datasets/` | Bộ JD dùng chung và bảng phụ lương/năm đăng |
+| `reports/` | Kết quả thực nghiệm (`evaluation/`, `mining/`) và báo cáo cuối (`final/`) |
+| `tests/` | 136 kiểm thử offline, chạy trên GitHub Actions |
+| `docs/` | Kiến trúc, hợp đồng dữ liệu, [sổ tay vận hành](docs/RUNBOOK.md) |
+
+## Tái lập kết quả
 
 ```bash
-python -m src.preparation.import_public_jd build --tinix data/inputs/public/tinix/data.parquet \
-    --vietjobs data/inputs/public/vietjobs/VietJobs.csv --out data/inputs/public/public_it_<ngày>.parquet
-python -m src.pipeline prepare --input data/inputs/public/public_it_<ngày>.parquet --run-id public_it_<ngày> --execute
-python -m src.preparation.public_export --input data/curated/preparation/public_it_<ngày>/jds_eligible.csv --out <tạm>.csv
-python -m src.preparation.merge_public_dataset --base datasets/eligible_jds.csv --incoming <tạm>.csv --out datasets/eligible_jds.csv
-python -m src.preparation.import_public_jd finalize
+make test                                   # 136 kiểm thử
+make h3                                     # thực nghiệm H3 -> reports/evaluation/
+python -m src.skillgap.insights             # Q4, Q5 -> reports/evaluation/next_skill_results.json
+python reports/final/analysis.py            # thống kê của báo cáo (bootstrap, hoán vị, Holm)
+python reports/final/extra.py               # độ nhạy chi phí, phân tích lỗi
+python reports/final/tables.py && python reports/final/figures.py
+cd reports/final && xelatex BaoCao_KHDL.tex # biên dịch báo cáo (chạy 2 lần)
 ```
 
-Ví dụ đọc bằng Python:
+Thu thập dữ liệu, cập nhật bộ JD, API và công cụ gán nhãn: xem [docs/RUNBOOK.md](docs/RUNBOOK.md).
+Ảnh trong README được chụp lại bằng `python scripts/readme_screens.py` khi server đang chạy.
 
-```python
-import pandas as pd
-jobs = pd.read_csv('datasets/eligible_jds.csv', encoding='utf-8-sig')
-known_roles = jobs[jobs['primary_role'] != 'unknown']
-```
+## Nhóm
 
-CSV này bắt đầu từ release `share_20261128`. Mỗi tháng, workflow chạy preparation cho batch mới, che thông tin liên hệ, gộp JD phù hợp vào tệp này theo URL/ID TopCV và commit nếu nội dung đổi. Khi URL trùng, bản có nội dung đầy đủ hơn được giữ lại. Vì GitHub runner không có toàn bộ đầu vào lịch sử, đây là **tập JD phù hợp tích lũy theo các lần chạy**, không phải bản chạy lại toàn corpus theo quy tắc mới. Tin cũ có thể đã hết hạn; kiểm tra `source_url` trước khi xem là vị trí đang tuyển. Nếu quy tắc preparation thay đổi, cần chạy lại toàn bộ input trên máy và thay thế bản công bố sau khi kiểm toán.
+| Phần việc | Module (theo đặc tả) |
+|---|---|
+| Thu thập và chuẩn bị dữ liệu | M01 Thu thập · M02 Chuẩn bị, khử trùng |
+| Khai phá dữ liệu | M03 Phân loại nghề · M05 EDA · M06 Mạng kỹ năng · M07 Ghép nghề (H2) |
+| Trích xuất kỹ năng và đánh giá | M04 Trích xuất kỹ năng · M13 Đánh giá, tái lập |
+| Khoảng trống kỹ năng và sản phẩm | M08 Khoảng trống · M09 Tối ưu học tập (H3) · M10 What-if · M12 Web, API |
 
-## Dashboard & API (Person 4)
+## Giấy phép và dữ liệu
 
-Ngoài báo cáo tĩnh (`reports/skillgap/P4_DASHBOARD.html`, dùng artifact có sẵn), module
-`src/skillgap/api.py` là một API nhẹ, chỉ đọc, bọc đúng các hàm phân tích offline
-(`family_fit` / `gap` / `whatif`) — số liệu trả về luôn khớp báo cáo. Khi khởi chạy, nó
-còn phục vụ luôn dashboard tương tác (FE) tại cùng origin, nên **FE + BE chỉ cần một
-lệnh**:
-
-```bash
-# Nạp corpus ~4.4k JD lần đầu (~30s), rồi mở:
-#   http://127.0.0.1:8000/   -> dashboard tương tác (gõ kỹ năng của bạn)
-#   http://127.0.0.1:8000/story -> câu chuyện dữ liệu: 7 phát hiện về corpus (nguồn lệch, phễu JD cho
-#                                   người mới, trường còn thiếu, kỹ năng nền/đặc trưng, lợi ích biên theo giờ,
-#                                   bẫy của chỉ số coverage, cặp kỹ năng) — kết luận sinh từ số liệu
-#   http://127.0.0.1:8000/docs -> API docs, thử được từng endpoint
-.venv/bin/uvicorn src.skillgap.api:app --reload --port 8000
-```
-
-Endpoints: `GET /api/health` (trạng thái + thống kê nguồn), `GET /api/meta` (nhóm nghề,
-role, từ điển kỹ năng cho autocomplete), `POST /api/coverage` `{skills}` (multi-role fit),
-`POST /api/gap` `{skills,target,target_kind}` (gap + minh chứng JD), `POST /api/whatif`
-`{skills,add,target,target_kind}` (mô phỏng bổ sung kỹ năng), `GET /api/story` (số liệu trang câu chuyện dữ liệu), `POST /api/plan`
-`{skills,target,target_kind,budget_hours,costs}` (chọn **tập** kỹ năng nên học trong ngân sách giờ — M09).
-
-### Bộ nhãn tay cho H1 / M03 (gold set)
-
-`datasets/labels/batch.json` giao **120 JD** (phân tầng theo nghề × nguồn) cho 4 người; **30 JD chung** được cả
-4 người gán để đo Cohen's kappa. ~30% JD thuộc `dev` (được dùng khi chỉnh quy tắc), phần còn lại là `test`
-(đóng băng, dùng để báo cáo). Gán nhãn **mù** tại `http://127.0.0.1:8000/label`: trang chỉ hiện tiêu đề và đúng
-đoạn văn bản mà bộ trích xuất đọc, không hiện kỹ năng/nghề do hệ thống gán. Nhãn được ghi nối tiếp vào
-`datasets/labels/gold_labels.jsonl` — commit file này để cả nhóm dùng chung.
-
-```bash
-python -m src.skillgap.labeling sample             # chỉ chạy lại khi muốn đổi batch (--force)
-python -m src.skillgap.labeling evaluate           # H1 (keyword / alias / proposed, CI bootstrap),
-                                                   # M03 macro F1, kappa -> reports/mining/h1_results.json
-python -m src.mining.run --gold-roles datasets/labels/gold_roles.csv   # đưa nhãn nghề vào báo cáo M03 của Người 2
-```
-
-### Lập kế hoạch học theo ngân sách (M09 · H3)
-
-`src/skillgap/optimizer.py` giải bài toán chọn tập kỹ năng làm coverage tăng nhiều nhất mà tổng giờ học
-không vượt ngân sách. Vì coverage `C(S,J+)` cộng tính theo kỹ năng, đây là bài toán knapsack 0/1 và được giải
-**chính xác** bằng quy hoạch động; hai baseline cùng ngân sách là chọn theo tần suất và greedy lợi ích/giờ. Mỗi
-kế hoạch được kiểm chứng trên JD held-out (tách theo `duplicate_cluster_id`). Số giờ mỗi kỹ năng lấy từ
-[`configs/skills/learning_cost_assumptions.v1.json`](configs/skills/learning_cost_assumptions.v1.json) — **giả định của
-nhóm, chưa kiểm chứng**; người dùng ghi đè được từng kỹ năng. Kỹ năng không có ước lượng không bao giờ được coi là 0 giờ.
-Chưa có quan hệ tiên quyết được kiểm chứng nên kết quả là một tập, không phải thứ tự học.
-
-```bash
-# Thực nghiệm H3 (~30s): ghi reports/evaluation/{h3_results.json,H3_REPORT.md,h3_budget_curve.png}
-make h3
-```
-
-Cấu hình qua biến môi trường: `SKILLGAP_DATASET`, `SKILLGAP_DICTIONARY`,
-`SKILLGAP_TAXONOMY`, `SKILLGAP_MIN_JDS`, `SKILLGAP_COSTS`. API không ghi dữ liệu, không cần đăng nhập;
-để public chỉ an toàn cho demo — khoá CORS/auth nếu đưa ra khỏi máy local.
-
-## Lịch GitHub Actions
-
-Workflow [monthly-job-crawl.yml](.github/workflows/monthly-job-crawl.yml) chạy **09:17 ngày 1 hằng tháng giờ Việt Nam**, hoặc chạy thủ công bằng `workflow_dispatch`. Nó dùng một phiên Chrome ẩn, dừng nguồn khi gặp Cloudflare, chạy cùng pipeline preparation trên snapshot tháng và lưu `summary.json`. Nếu có JD phù hợp mới, workflow cập nhật `datasets/eligible_jds.csv` và push bằng `GITHUB_TOKEN` (cần quyền ghi nhánh trong cấu hình repository). Artifact JD đầy đủ của tháng chỉ được tải lên khi repository private; GitHub artifact hết hạn tối đa sau 90 ngày. Lịch chỉ hoạt động khi workflow nằm trên default branch. Nếu toàn bộ nguồn bị chặn hoặc không tải được JD, run báo lỗi và không cập nhật CSV.
-
-Chưa bật LLM tự động. Code phân loại Gemini cũ và checkpoint gắn với pipeline đã bỏ không còn trong luồng hiện hành. Muốn gán nhãn `unknown` bằng LLM về sau cần kho lưu riêng, khóa API, hạn mức token và kiểm toán nhãn.
+Mã nguồn theo giấy phép [MIT](LICENSE). Dữ liệu JD đến từ bên thứ ba và **không** thuộc giấy phép MIT: phần từ
+[Tinix](https://huggingface.co/datasets/tinixai/vietnamese-job-descriptions) theo CC BY-NC 4.0 (chỉ phi thương mại, phải
+ghi nguồn), phần từ [VietJobs](https://github.com/VinNLP/VietJobs) theo MIT. Email và số điện thoại trong JD đã được che.
+Nguồn và điều kiện chi tiết: [docs/RUNBOOK.md](docs/RUNBOOK.md#dataset-chia-sẻ-cho-nhóm).

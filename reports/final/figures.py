@@ -199,3 +199,47 @@ for k, (key, lab, dy) in enumerate((("h2", "Khử trùng gốc", -0.13), ("h2_st
 ax.axvline(0, color=INK2, lw=0.6); ax.set_yticks(range(4), list(lbl.values())); ax.invert_yaxis(); ax.tick_params(axis="y", length=0)
 ax.set_xlabel("Có cấu trúc − Đếm trùng (điểm %)"); ax.legend(loc="lower right", fontsize=7.8); ax.xaxis.grid(True); ax.set_axisbelow(True)
 save(fig, "h2")
+
+# 11. Cost sensitivity (H3) and 12. error analysis ------------------------------------------------
+X = json.loads((D / "gen/extra.json").read_text())
+if "sensitivity" in X:
+    sv = X["sensitivity"]; bs = [r["budget"] for r in sv["summary"]]
+    fig, ax = plt.subplots(figsize=(W2, 2.6))
+    data = [np.array(sv["draws"][str(b)]) * 100 for b in bs]
+    bp = ax.boxplot(data, positions=range(len(bs)), widths=0.42, whis=(5, 95), showfliers=False, patch_artist=True,
+                    medianprops=dict(color=INK, lw=1.1), boxprops=dict(facecolor=C[0] + "40", edgecolor=C[0], lw=0.8),
+                    whiskerprops=dict(color=C[0], lw=0.8), capprops=dict(color=C[0], lw=0.8))
+    rng = np.random.default_rng(0)
+    for i, d in enumerate(data):
+        ax.scatter(i + rng.uniform(-0.17, 0.17, len(d)), d, s=3, color=C[0], alpha=0.25, lw=0, zorder=1)
+    ax.scatter(range(len(bs)), [r["ref"] * 100 for r in sv["summary"]], marker="D", s=26, color=C[1], zorder=4,
+               edgecolor="white", lw=0.8, label="Bảng chi phí gốc")
+    for i, r in enumerate(sv["summary"]):
+        ax.plot([i + 0.3, i + 0.3], [r["oat_min"] * 100, r["oat_max"] * 100], color=C[2], lw=2.2, solid_capstyle="round",
+                label="Đổi từng nhóm ×0,5 / ×2" if i == 0 else None)
+    ax.axhline(0, color=INK2, lw=0.6, ls=(0, (3, 2)))
+    ax.set_xticks(range(len(bs)), [f"{b} giờ" for b in bs]); ax.set_ylabel("Exact − Frequency (điểm %)")
+    ax.yaxis.grid(True); ax.set_axisbelow(True)
+    ax.legend(loc="upper left", handletextpad=0.4)
+    save(fig, "sens")
+
+E = X["errors"]
+fig, (a1, a2) = plt.subplots(1, 2, figsize=(W2, 2.5), gridspec_kw={"width_ratios": [1.25, 1], "wspace": 0.75})
+CL = {"short": "Bị cắt ngắn", "out_of_scope": "Ngoài phần mềm", "missing_tool": "Thiếu trong từ điển",
+      "generic_it": "IT mô tả chung", "no_tool": "Chỉ yêu cầu chung"}
+srcs = sorted(E["by_source"], key=lambda s: -sum(E["by_source"][s].values()))
+left = np.zeros(len(srcs))
+for j, c in enumerate(CL):
+    v = np.array([E["by_source"][s][c] for s in srcs])
+    a1.barh(range(len(srcs)), v, left=left, color=C[j], height=0.62, edgecolor="white", lw=0.6, label=CL[c]); left += v
+a1.set_yticks(range(len(srcs)), [SRC[s] for s in srcs]); a1.invert_yaxis()
+a1.set_xlabel("Số JD không có kỹ năng"); a1.set_title("(a) Nguyên nhân theo nguồn")
+a1.legend(loc="lower right", fontsize=7.6, handlelength=1, handletextpad=0.4, labelspacing=0.3)
+a1.xaxis.set_major_formatter(mpl.ticker.FuncFormatter(lambda x, _: vn(x, 0)))
+tl = E["tools"][:10]
+a2.barh(range(len(tl)), [t["zero"] for t in tl], color=C[6], height=0.62)
+for i, t in enumerate(tl): a2.text(t["zero"] + 8, i, vn(t["zero"], 0), va="center", fontsize=7.6, color=INK2)
+a2.set_yticks(range(len(tl)), [t["tool"] for t in tl]); a2.invert_yaxis()
+a2.set_xlabel("Số JD rỗng có nêu công cụ"); a2.set_title("(b) Công cụ chưa có trong từ điển")
+a2.set_xlim(0, max(t["zero"] for t in tl) * 1.2)
+save(fig, "errors")

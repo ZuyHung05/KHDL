@@ -3,10 +3,21 @@
 .env
 .env.*
 !.env.example
-# Generated datasets, releases, cache, checkpoints and reports stay local
+# Generated datasets, releases, cache and checkpoints stay local
 /data/
 /logs/
-/reports/
+# Reports: the published results are tracked; scratch and rebuilt artefacts are not
+/reports/skillgap/
+/reports/person4/*.pdf
+/reports/person4/img/
+/reports/final/shots/*
+!/reports/final/shots/ui_*.png
+/reports/final/gen/cache_*.json
+/reports/final/build.out
+/reports/final/*.aux
+/reports/final/*.log
+/reports/final/*.out
+/reports/final/*.toc
 __pycache__/
 *.py[cod]
 .pytest_cache/
@@ -18,4 +29,7 @@ htmlcov/
 *.db
 # External archives kept locally under docs/reference/
 *.zip
-/docs/
+/docs/reference/*.pdf
+/reports/final/*.fdb_latexmk
+/reports/final/*.fls
+/reports/final/BaoCao_KHDL_latex/

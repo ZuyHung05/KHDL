@@ -21,7 +21,7 @@ Usability & chưa thử với người dùng & \no & \\
 \end{table}
 
 \subsection{H1: trích xuất kỹ năng}\label{sec:h1}
-H1 \textbf{chưa được kiểm định}. Đặc tả cấm dùng đầu ra của chính hệ thống hay của mô hình ngôn ngữ làm ground truth, nên chúng tôi đã xây công cụ \code{/label} và chọn 52 JD phân tầng theo nguồn và nghề, nhưng chưa có nhãn nào. Vì mọi số liệu phía sau đều dựa trên kỹ năng trích xuất, đây là hạn chế lớn nhất của báo cáo (§\ref{sec:threats}).
+H1 \textbf{chưa được kiểm định}. Đặc tả cấm dùng đầu ra của chính hệ thống hay của mô hình ngôn ngữ làm ground truth, nên chúng tôi đã xây công cụ \code{/label} và chọn 52 JD phân tầng theo nguồn và nghề, nhưng chưa có nhãn nào. Vì mọi số liệu phía sau đều dựa trên kỹ năng trích xuất, đây là hạn chế lớn nhất của báo cáo (§\ref{sec:threats}). Phân tích lỗi ở §\ref{sec:errors} cho một góc nhìn gián tiếp về độ phủ (recall): từ điển bỏ sót có hệ thống các công cụ của nghề dữ liệu và hỗ trợ IT.
 
 \subsection{H2: so khớp nghề (thăm dò)}\label{sec:h2}
 \NhTwo{} JD giữ lại (chia theo cụm trùng, 20\%) thuộc \NhTwoRoles{} nghề đủ mẫu được dùng làm truy vấn. ``Đáp án'' là nghề mà bộ quy tắc gán cho chính JD đó, chủ yếu dựa vào \emph{tiêu đề}, trong khi bộ so khớp chỉ nhìn \emph{kỹ năng}; hai nguồn tín hiệu khác nhau nên phép thử không vòng tròn, nhưng nhãn vẫn có nhiễu.
@@ -54,6 +54,18 @@ Phương án có cấu trúc tốt hơn ở cả bốn chỉ số, CI không ch�
 Với 16 cụm, bootstrap phân vị có xu hướng cho CI hẹp hơn thực tế~\cite{cameron2008}, nên chúng tôi lấy kết luận theo kiểm định hoán vị: \textbf{H3 được ủng hộ ở ngân sách lớn (80 giờ), có xu hướng dương nhưng chưa đủ bằng chứng ở 24--40 giờ, và không được ủng hộ ở 8--16 giờ}. Độ lớn hiệu ứng nhỏ: $+1{,}5$ điểm \% trên nền 35\%. Lý do: ngân sách nhỏ chỉ chứa vài kỹ năng, và kỹ năng phổ biến nhất thường cũng là lựa chọn tốt; khác biệt chỉ lộ ra khi phải cân nhiều kỹ năng có chi phí khác nhau.
 
 \paragraph{Ablation chi phí.} Khi đặt mọi kỹ năng cùng chi phí, Exact không còn lợi thế mà còn \emph{kém} Frequency một chút ($-0{,}36$ điểm ở 40 giờ, CI [$-0{,}52$;\,$-0{,}21$]), do chọn theo lợi ích trên train bị khớp quá mức. Như vậy \textbf{toàn bộ lợi ích của H3 đến từ thông tin chi phí học}, mà chi phí hiện chỉ là giả định của nhóm (\code{assumption\_unverified}). Giá trị thực tế của bộ tối ưu phụ thuộc trực tiếp vào việc kiểm chứng giả định này.
+
+\paragraph{Độ nhạy với bảng chi phí.} Vì kết luận dựa vào một bảng chi phí giả định, chúng tôi chạy lại H3 trên \emph{cùng} hồ sơ và cùng cách chia, chỉ thay chi phí: (i)~\NDraws{} lần nhân chi phí \emph{mỗi} kỹ năng với một hệ số riêng rút ngẫu nhiên log-đều trong $[0{,}5;\,2]$; (ii)~nhân đôi hoặc chia đôi chi phí của \emph{từng} nhóm kỹ năng một (20 nhóm $\times$ 2). Nhân mọi chi phí với cùng một hệ số không cần thử, vì tương đương đổi nhãn ngân sách. Kết quả ở Bảng~\ref{tab:sens} và Hình~\ref{fig:sens}.
+\begin{table}[H]\centering\small
+\caption{Độ nhạy của H3 với bảng chi phí. $\bar d$: Exact $-$ Frequency (điểm \%, trung bình theo nghề). Cột ``$p_\text{Holm}<0{,}05$'': tỷ lệ lần nhiễu mà kiểm định hoán vị (có hiệu chỉnh Holm) còn có ý nghĩa.}\label{tab:sens}
+\input{gen/tab_sens.tex}
+\end{table}
+\begin{figure}[!htbp]\centering
+\includegraphics[width=\linewidth]{fig/sens.pdf}
+\caption{Phân bố $\bar d$ qua \NDraws{} lần nhiễu chi phí (hộp: Q1--Q3, râu: P5--P95, chấm: từng lần). Thoi cam: bảng gốc. Vạch xanh: khoảng khi đổi chi phí từng nhóm $\times$0,5 hoặc $\times$2.}\label{fig:sens}
+\end{figure}
+
+Hai kết luận tách bạch. \textbf{Hướng} của hiệu ứng bền: từ 24 giờ trở lên, Exact hơn Frequency ở 98--100\% số lần nhiễu, và không phép đổi nhóm nào làm đổi dấu; giá trị gốc nằm gần trung vị, tức bảng của nhóm không phải trường hợp ``may mắn''. Ngược lại, \textbf{mức ý nghĩa} thì mong manh: ở 80 giờ chỉ 57\% số lần nhiễu còn $p_\text{Holm}<0{,}05$. Kết hợp với ablation chi phí đồng đều, lợi thế đến từ việc chi phí \emph{khác nhau} giữa các kỹ năng (kỹ năng rẻ, phổ biến được ưu tiên), không phụ thuộc vào con số chính xác của từng kỹ năng. Vì vậy chúng tôi giữ kết luận ``H3 được ủng hộ về hướng ở 24--80 giờ, có ý nghĩa thống kê ở 80 giờ trong điều kiện chi phí của nhóm'', và coi việc thay bảng bằng thời lượng khóa học thật là bước tiếp theo.
 
 \subsection{Q4: gợi ý kỹ năng kế tiếp}\label{sec:q4}
 Mỗi JD giữ lại có ít nhất 3 kỹ năng; giấu ngẫu nhiên một kỹ năng và xếp hạng các kỹ năng còn lại của đồ thị (\Nq{} truy vấn, đồ thị dựng từ train). Đây là bài toán dự đoán liên kết~\cite{libennowell2007}.
@@ -105,11 +117,30 @@ Toàn bộ thí nghiệm được chạy lại với cụm gần trùng (MinHash
 \end{table}
 
 \FloatBarrier
-\subsection{Phân tích lỗi và mối đe dọa tính hợp lệ}\label{sec:threats}
+\subsection{Phân tích lỗi: vì sao \Nzero{} JD không trích được kỹ năng}\label{sec:errors}
+\Pctzero{} JD không có kỹ năng nào là con số lớn nhất ảnh hưởng tới mọi phân tích phía sau, nên chúng tôi tìm nguyên nhân. Mỗi JD rỗng được xếp vào nguyên nhân \emph{đầu tiên} khớp theo bộ luật cố định trước khi đếm (Bảng~\ref{tab:err}); để kiểm tra bộ luật, chúng tôi đọc tay 60 JD rút ngẫu nhiên. Bộ luật khớp nhãn tay ở \ErrAgreeN{} JD (\ErrAgree{}); sai lệch chủ yếu là luật theo tiêu đề \emph{bỏ sót} việc ngoài phần mềm (trợ lý giám đốc, chăm sóc khách hàng nhà mạng, quản lý chất lượng ISO\ldots), nên tỷ lệ ``ngoài phần mềm'' thực tế cao hơn nhiều so với 8\% của luật (19/60 trong mẫu).
+\begin{table}[H]\centering\small
+\caption{Nguyên nhân JD rỗng kỹ năng. Cột cuối: phân bố nhãn đọc tay trên mẫu 60 JD.}\label{tab:err}
+\input{gen/tab_err.tex}
+\end{table}
+\begin{figure}[!htbp]\centering
+\includegraphics[width=\linewidth]{fig/errors.pdf}
+\caption{(a) Nguyên nhân JD rỗng theo nguồn. (b) Mười công cụ được nêu nhiều nhất trong JD rỗng mà từ điển đã duyệt chưa có mục.}\label{fig:errors}
+\end{figure}
+Bốn phát hiện:
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+\item \textbf{Văn bản bị cắt.} Toàn bộ JD rỗng của Data Job Analysis chỉ còn một câu yêu cầu (trung vị độ dài JD rỗng \LenZero{} ký tự so với \LenOther{} ở JD có kỹ năng). Đây là lỗi của nguồn, không sửa được bằng từ điển; nguồn này nên bị loại khỏi phân tích kỹ năng.
+\item \textbf{Kho ``IT'' lẫn việc ngoài phần mềm.} Giám sát camera, thiết kế đồ họa, telesales, kỹ sư kết cấu dùng Revit\ldots{} lọt vào vì tiêu đề hay mô tả có từ khóa CNTT. Chúng làm phình nhóm \code{unknown} và mẫu số của mọi tỷ lệ; bộ lọc đủ điều kiện cần chặt hơn.
+\item \textbf{Từ điển thiếu công cụ phổ biến.} Từ điển 169 mục hướng về phát triển phần mềm nên thiếu hẳn Excel, Power BI, Tableau, ETL, Machine learning, HTML/CSS, Photoshop, Cisco, ERP/SAP (Hình~\ref{fig:errors}b). Đây là lý do nhóm dữ liệu có tỷ lệ JD rỗng cao nhất (Data Scientist 61\%, Data Analyst/BI 60\%, Data Engineer 55\%) và là \textbf{thiên lệch có hệ thống}: hồ sơ nghề dữ liệu bị thiếu đúng những công cụ đặc trưng. Thêm năm công cụ hay gặp nhất sẽ cho kỹ năng tới \Rescued{} JD rỗng (\PctRescued{}); chúng tôi chưa tự thêm vì từ điển là tài sản chung cần cả nhóm duyệt.
+\item \textbf{Việc IT mô tả bằng lời.} Hỗ trợ kỹ thuật, quản trị mạng, an toàn thông tin thường viết ``bảo trì máy tính, cấu hình thiết bị mạng'' mà không nêu công cụ. Phương pháp theo từ điển không thể trích các năng lực dạng mô tả này; cần trích xuất theo cụm từ hoặc mô hình (ví dụ ESCOXLM-R~\cite{zhang2023escoxlmr}).
+\end{enumerate}
+
+\FloatBarrier
+\subsection{Mối đe dọa tính hợp lệ}\label{sec:threats}
 \paragraph{Hợp lệ cấu trúc (construct).}
 (1) Chưa có nhãn tay, nên độ đúng của kỹ năng và nghề, nền của mọi chỉ số, chưa được đo.
 (2) Độ phủ coi mọi kỹ năng trong một JD như nhau, chưa phân biệt \emph{bắt buộc} và \emph{ưu tiên}.
-(3) Trích xuất theo từ điển không xử lý phủ định (``không yêu cầu X'') và bỏ sót kỹ năng ngoài 169 mục.
+(3) Trích xuất theo từ điển không xử lý phủ định (``không yêu cầu X'') và bỏ sót kỹ năng ngoài 169 mục; §\ref{sec:errors} cho thấy phần bỏ sót tập trung ở nghề dữ liệu và hỗ trợ IT.
 \paragraph{Hợp lệ nội tại (internal).}
 (4) Thiếu dữ liệu MNAR: \Pctzero{} JD không có kỹ năng và tỷ lệ này dao động 6--76\% theo nguồn (Hình~\ref{fig:density}); hồ sơ nghề lệch về nguồn có văn bản tiếng Anh.
 (5) Gần trùng: đã đo tác động (§\ref{sec:robust}); khóa khử trùng trong pipeline nên được thay bằng MinHash.
@@ -148,4 +179,4 @@ Hai điểm đáng chú ý. Thứ nhất, kế hoạch và gợi ý theo đồ t
 
 %================================================================ Kết luận
 \section*{Kết luận}\addcontentsline{toc}{section}{Kết luận}
-Đề tài cho thấy có thể biến \Ncorpus{} JD thành một công cụ quyết định học tập minh bạch: mọi con số trỏ về JD gốc, mọi kế hoạch nằm trong ngân sách, và mọi kết luận đi kèm khoảng tin cậy. Về khoa học, kết quả rõ nhất là \emph{mức độ thận trọng cần có}: H3 chỉ đứng vững ở ngân sách lớn và phụ thuộc hoàn toàn vào giả định chi phí; PageRank không hơn baseline đếm; gom cụm cho thấy kỹ năng phản ánh bộ công nghệ hơn là nghề. Ba việc ưu tiên tiếp theo, theo thứ tự tác động: (1) gán nhãn 52 JD bởi hai người độc lập, báo cáo Cohen's $\kappa$ và F1 để kiểm định H1; (2) thu nhãn hồ sơ--nghề độc lập cho H2; (3) kiểm chứng số giờ học bằng khảo sát người học, vì đây là biến quyết định giá trị của bộ tối ưu.
+Đề tài cho thấy có thể biến \Ncorpus{} JD thành một công cụ quyết định học tập minh bạch: mọi con số trỏ về JD gốc, mọi kế hoạch nằm trong ngân sách, và mọi kết luận đi kèm khoảng tin cậy. Về khoa học, kết quả rõ nhất là \emph{mức độ thận trọng cần có}: H3 chỉ có ý nghĩa thống kê ở ngân sách lớn; hướng của nó bền khi chi phí từng kỹ năng lệch tới 2 lần, nhưng cần chi phí \emph{khác nhau} giữa các kỹ năng mới có lợi thế; PageRank không hơn baseline đếm; gom cụm cho thấy kỹ năng phản ánh bộ công nghệ hơn là nghề. Ba việc ưu tiên tiếp theo, theo thứ tự tác động: (1) gán nhãn 52 JD bởi hai người độc lập, báo cáo Cohen's $\kappa$ và F1 để kiểm định H1; (2) thu nhãn hồ sơ--nghề độc lập cho H2; (3) kiểm chứng số giờ học bằng khảo sát người học, vì đây là biến quyết định giá trị của bộ tối ưu; (4) bổ sung vào từ điển các công cụ nghề dữ liệu và hỗ trợ IT đang thiếu (§\ref{sec:errors}) và loại nguồn có văn bản bị cắt.
