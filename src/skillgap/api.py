@@ -32,6 +32,7 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
 from ..mining.loader import (
+    canonicalize_user_skills,
     DEFAULT_DATASET,
     DEFAULT_DICTIONARY,
     DEFAULT_TAXONOMY,
@@ -48,7 +49,8 @@ from .research import (
 )
 from .optimizer import DEFAULT_COSTS, MAX_BUDGET_HOURS, load_cost_assumptions, plan_learning
 from . import labeling
-from .story import build_story
+from .story import SOURCE_LABELS, build_story
+from . import insights
 from .whatif import simulate_whatif
 
 
@@ -270,6 +272,38 @@ def create_app(context: SkillGapContext | None = None, label_dir: Path | None = 
             request.app.state.story_cache = cache
         return cache
 
+    def _graph(request: Request, ctx: SkillGapContext) -> "insights.SkillGraph":
+        g = getattr(request.app.state, "skill_graph", None)
+        if g is None or getattr(request.app.state, "skill_graph_ctx", None) is not ctx:
+            g = insights.build_graph(ctx.df)
+            request.app.state.skill_graph, request.app.state.skill_graph_ctx = g, ctx
+        return g
+
+    @app.get("/api/insights")
+    def market_insights(request: Request, ctx: SkillGapContext = Depends(get_context)) -> dict[str, Any]:
+        """Salary by role, normalised skill trend, skills/JD by source, role×skill heatmap, JD clusters,
+        bridge skills and the next-skill experiment summary. Cached per process."""
+        cache = getattr(request.app.state, "insights_cache", None)
+        if cache is None:
+            cache = insights.build_insights(ctx.df, labels=SOURCE_LABELS, graph=_graph(request, ctx), min_jds=ctx.min_jds)
+            request.app.state.insights_cache = cache
+        return cache
+
+    @app.post("/api/next-skills")
+    def next_skills(req: GapRequest, request: Request, ctx: SkillGapContext = Depends(get_context)) -> dict[str, Any]:
+        """Skills close to the user's own set on the co-occurrence graph (personalised PageRank),
+        weighted by the target role's demand. Explains each pick by the user skill it co-occurs with."""
+        have, unknown = canonicalize_user_skills(req.skills, ctx.alias_lookup)
+        demand = insights.role_demand(ctx.df, req.target) if req.target_kind == "role" else None
+        if demand is not None and not demand:
+            demand = None
+        recs = insights.recommend_next(_graph(request, ctx), have, demand=demand)
+        ev = insights.load_next_skill()
+        return {"target": req.target, "user_skills": sorted(have), "unrecognized": unknown, "skills": recs,
+                "method": "personalised PageRank × role demand" if demand is not None else "personalised PageRank",
+                "evaluation": {k: ev[k] for k in ("methods", "best_baseline", "best_graph", "diff_hit5", "diff_mrr") if k in ev}
+                if ev else None}
+
     # ------------------------- gold labeling (H1 / M03) ------------------------- #
     def _batch() -> dict[str, Any]:
         b = labeling.load_batch(batch_path)
@@ -381,6 +415,15 @@ def create_app(context: SkillGapContext | None = None, label_dir: Path | None = 
     def research_mining() -> dict[str, Any]:
         """Người-2 artifacts (EDA / role profiles / H2) + pending research slots."""
         return load_mining()
+
+    @app.middleware("http")
+    async def _no_stale_pages(request: Request, call_next):
+        # Pages are plain HTML with inline JS: make browsers revalidate them so an
+        # old cached copy never runs against a newer API / markup.
+        response = await call_next(request)
+        if response.headers.get("content-type", "").startswith("text/html"):
+            response.headers["Cache-Control"] = "no-cache"
+        return response
 
     # Live dashboard served from the same origin as the API (no CORS needed).
     # Mounted last so it never shadows the /api/* routes above.

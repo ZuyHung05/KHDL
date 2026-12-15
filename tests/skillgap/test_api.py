@@ -144,3 +144,20 @@ def test_health_reports_loading_before_context_is_ready() -> None:
 def test_meta_has_avg_skills_per_role(client: TestClient) -> None:
     meta = client.get("/api/meta").json()
     assert meta["role_avg_skills"]["Backend"] == pytest.approx(3.0)
+
+
+def test_html_pages_are_not_served_stale(client: TestClient) -> None:
+    for path in ("/", "/research", "/story", "/label"):
+        r = client.get(path)
+        if r.status_code == 200:
+            assert r.headers["cache-control"] == "no-cache"
+    assert "cache-control" not in client.get("/api/health").headers
+
+
+def test_insights_and_next_skills_endpoints(client: TestClient) -> None:
+    body = client.get("/api/insights").json()
+    assert {"salary", "trend", "source_density", "heatmap", "clusters", "bridges"} <= set(body)
+    r = client.post("/api/next-skills", json={"skills": ["SQL"], "target": "Backend"})
+    assert r.status_code == 200
+    out = r.json()
+    assert out["user_skills"] == ["SQL"] and isinstance(out["skills"], list)

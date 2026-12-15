@@ -217,6 +217,12 @@
   @media (max-width:720px) { .why { grid-template-columns:1fr; } }
   .why-col { border:1px solid var(--border); border-radius:10px; padding:12px 14px; background:var(--surface-2); }
   .why-col h3 { font-size:13px; margin:0 0 8px; letter-spacing:.02em; }
+  .next { margin-top:16px; border:1px solid var(--border); border-radius:10px; padding:12px 14px; }
+  .next h3 { font-size:13px; margin:0 0 4px; letter-spacing:.02em; }
+  .next ol { margin:8px 0 0; padding-left:20px; columns:2; column-gap:28px; }
+  @media (max-width:720px) { .next ol { columns:1; } }
+  .next li { margin:0 0 6px; break-inside:avoid; }
+  .next .via { color:var(--ink-2); font-size:13px; }
   .why-col ul { margin:0; padding-left:18px; font-size:13.5px; }
   .why-col li { margin:3px 0; }
   .why-col .ex { font-size:12.5px; color:var(--ink-2); margin-top:8px; }
@@ -316,6 +322,7 @@
         </div>
       </div>
       <div id="whyBox"></div>
+      <div id="nextBox"></div>
       <div class="table-wrap" id="gapTableWrap"></div>
       <div class="err" id="gapNotice" style="margin-top:12px"></div>
     </div>
@@ -523,6 +530,7 @@
       renderGap(res[1]);
       renderWhatIf(res[2]);
       runPlan();
+      loadNext();
     }).catch(function (e) { flash("Lỗi: " + e.message); })
       .finally(function () { analyzing = false; btn.disabled = false; btn.textContent = "Xem kết quả phân tích"; });
   }
@@ -916,6 +924,48 @@
         " kỹ năng mà từ điển nhận ra được (nhiều nghề khác có 6–10), nên mức đáp ứng ở nghề này dễ cao hơn thực tế. " +
         "Đừng so trực tiếp với nghề khác.")]));
     }
+  }
+
+  // ---------- next skills: personalised PageRank on the skill graph ----------
+  function loadNext() {
+    var box = document.getElementById("nextBox");
+    box.textContent = "";
+    post("/api/next-skills", { skills: userSkills.slice(), target: targetRole, target_kind: "role" })
+      .then(renderNext).catch(function () { box.textContent = ""; });
+  }
+  var VERDICT = { supported: "tốt hơn rõ", inconclusive: "chưa phân biệt được", not_supported: "kém hơn" };
+  var BASELINE = { frequency: "xếp theo tần suất chung", role_frequency: "xếp theo tần suất trong nghề",
+                   cooccurrence: "đếm số lần đi cùng" };
+  function renderNext(r) {
+    var box = document.getElementById("nextBox");
+    box.textContent = "";
+    if (!r || !r.skills || !r.skills.length) return;
+    var wrap = el("div", { class: "next" }, [
+      el("h3", {}, [document.createTextNode("➜ Gợi ý học tiếp, sát với kỹ năng bạn đang có")]),
+      el("div", { class: "hint" }, [document.createTextNode(
+        "Xếp theo mức gần trên đồ thị kỹ năng cùng xuất hiện (PageRank cá nhân hoá) nhân với mức " +
+        heroName(r.target) + " yêu cầu. Khác danh sách \"đang kéo bạn xuống\": ưu tiên kỹ năng hay đi cùng thứ bạn đã biết.")])]);
+    var ol = el("ol");
+    r.skills.forEach(function (x) {
+      var via = (x.via || []).length ? "đi cùng " + x.via.join(", ") + " trong " + x.co_jds.toLocaleString("vi-VN") + " tin" : "";
+      ol.appendChild(el("li", {}, [el("b", {}, [document.createTextNode(x.skill)]),
+        document.createTextNode(x.demand != null ? " — " + pct(x.demand) + " tin yêu cầu" : ""),
+        via ? el("div", { class: "via" }, [document.createTextNode(via)]) : document.createTextNode("")]));
+    });
+    wrap.appendChild(ol);
+    var ev = r.evaluation;
+    if (ev && ev.diff_mrr && ev.diff_hit5) {
+      var g = ev.methods[ev.best_graph], dh = ev.diff_hit5, dm = ev.diff_mrr;
+      var bh = dh.baseline || ev.best_baseline, bm = dm.baseline || ev.best_baseline;
+      var num = function (x) { return x.toFixed(3).replace(".", ","); };
+      var txt = "Kiểm tra trên tin chưa dùng (giấu 1 kỹ năng rồi đoán lại): kỹ năng đúng nằm trong top 5 ở " + pct(g.hit5) +
+        " truy vấn, so với " + pct(ev.methods[bh].hit5) + " nếu " + BASELINE[bh] + " (" + VERDICT[dh.verdict] + "); thứ hạng (MRR) " +
+        num(g.mrr) + " so với " + num(ev.methods[bm].mrr) + " nếu " + BASELINE[bm] + " (" + VERDICT[dm.verdict] + ").";
+      if (dh.verdict !== "supported" && dm.verdict !== "supported")
+        txt += " Danh sách này giúp giải thích vì sao nên học kỹ năng, chưa chính xác hơn cách đếm đơn giản.";
+      wrap.appendChild(el("div", { class: "hint", style: "margin-top:6px" }, [document.createTextNode(txt)]));
+    }
+    box.appendChild(wrap);
   }
 
   // ---------- sample profiles ----------

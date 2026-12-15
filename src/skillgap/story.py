@@ -43,6 +43,8 @@ SOURCE_LABELS = {
     "dpl_evaluation": "DPL evaluation",
     "topcv": "TopCV (crawl)",
     "itviec": "ITviec (crawl)",
+    "tinix": "Tinix · Hugging Face",
+    "vietjobs": "VietJobs · VinUni",
 }
 ENTRY = {"intern", "fresher", "junior"}
 

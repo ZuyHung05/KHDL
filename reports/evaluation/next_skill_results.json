@@ -1,0 +1,61 @@
+{
+  "question": "Personalised PageRank on the skill co-occurrence graph recovers a hidden skill of a held-out JD better than frequency baselines.",
+  "design": {
+    "split_by": "duplicate_cluster_id",
+    "test_frac": 0.3,
+    "seed": 4930,
+    "min_skills": 3,
+    "n_train_jds": 6695,
+    "n_queries": 1994,
+    "graph_nodes": 129,
+    "metric": "Hit@5 / Hit@10 / MRR of the hidden skill among skills the query lacks"
+  },
+  "methods": {
+    "frequency": {
+      "hit5": 0.2859,
+      "hit10": 0.4383,
+      "mrr": 0.1776
+    },
+    "role_frequency": {
+      "hit5": 0.4283,
+      "hit10": 0.5822,
+      "mrr": 0.2954
+    },
+    "cooccurrence": {
+      "hit5": 0.4223,
+      "hit10": 0.5592,
+      "mrr": 0.3111
+    },
+    "ppr": {
+      "hit5": 0.3355,
+      "hit10": 0.5181,
+      "mrr": 0.2317
+    },
+    "ppr_role": {
+      "hit5": 0.4293,
+      "hit10": 0.5843,
+      "mrr": 0.3099
+    }
+  },
+  "best_baseline": "role_frequency",
+  "best_graph": "ppr_role",
+  "diff_hit5": {
+    "baseline": "role_frequency",
+    "mean": 0.001,
+    "ci95": [
+      -0.0125,
+      0.0145
+    ],
+    "verdict": "inconclusive"
+  },
+  "diff_mrr": {
+    "baseline": "cooccurrence",
+    "mean": -0.0012,
+    "ci95": [
+      -0.0157,
+      0.0138
+    ],
+    "verdict": "inconclusive"
+  },
+  "dictionary_version": "0.1.0"
+}

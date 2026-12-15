@@ -1,15 +1,16 @@
 {
-  "total_jds": 4467,
-  "known_role_jds": 3310,
-  "unknown_role_jds": 1157,
-  "jds_with_skills": 2893,
-  "missing_skill_rate_pct": 35.24,
-  "avg_skills_per_jd": 4.19,
+  "total_jds": 14999,
+  "known_role_jds": 7750,
+  "unknown_role_jds": 7249,
+  "jds_with_skills": 9564,
+  "missing_skill_rate_pct": 36.24,
+  "avg_skills_per_jd": 3.76,
   "min_jds_for_comparison": 30,
   "sufficient_roles": [
     "AI/ML Engineer",
     "Backend",
     "Business Analyst",
+    "Cloud",
     "Cybersecurity",
     "Data Analyst/BI",
     "Data Engineer",
@@ -24,181 +25,180 @@
     "UI/UX"
   ],
   "insufficient_roles": [
-    "Cloud",
     "ERP/SAP"
   ],
   "role_counts": {
-    "unknown": 1157,
-    "Data Engineer": 626,
-    "Data Analyst/BI": 561,
-    "Backend": 331,
-    "Fullstack": 298,
-    "AI/ML Engineer": 235,
-    "Frontend": 218,
-    "Data Scientist": 184,
-    "QA/Testing": 181,
-    "Mobile": 158,
-    "Business Analyst": 137,
-    "DevOps/SRE": 82,
-    "System/Network/IT Support": 78,
-    "Embedded": 77,
-    "Cybersecurity": 65,
-    "UI/UX": 56,
-    "Cloud": 18,
-    "ERP/SAP": 5
+    "unknown": 7249,
+    "Backend": 834,
+    "Data Analyst/BI": 815,
+    "Data Engineer": 770,
+    "Fullstack": 731,
+    "QA/Testing": 695,
+    "System/Network/IT Support": 618,
+    "Frontend": 601,
+    "Mobile": 559,
+    "Business Analyst": 530,
+    "AI/ML Engineer": 446,
+    "DevOps/SRE": 331,
+    "Data Scientist": 268,
+    "UI/UX": 195,
+    "Embedded": 148,
+    "Cybersecurity": 139,
+    "Cloud": 56,
+    "ERP/SAP": 14
   },
   "seniority_counts": {
-    "unknown": 3293,
-    "senior": 650,
-    "intern": 141,
-    "junior": 139,
-    "mid": 76,
-    "lead": 66,
-    "fresher": 53,
-    "manager": 49
+    "unknown": 11714,
+    "senior": 1232,
+    "intern": 790,
+    "junior": 418,
+    "manager": 257,
+    "fresher": 241,
+    "mid": 221,
+    "lead": 126
   },
   "location_counts": {
-    "ha_noi": 2041,
-    "ho_chi_minh": 2012,
-    "unknown": 356,
-    "da_nang": 138
+    "ha_noi": 7620,
+    "ho_chi_minh": 6127,
+    "unknown": 1228,
+    "da_nang": 435
   },
   "normalization_impact": {
-    "raw_csv_jds_with_skills": 2641,
-    "normalized_jds_with_skills": 2893,
-    "raw_unique_skills": 78,
-    "normalized_unique_skills": 164,
+    "raw_csv_jds_with_skills": 8423,
+    "normalized_jds_with_skills": 9564,
+    "raw_unique_skills": 91,
+    "normalized_unique_skills": 165,
     "raw_top15": [
       {
         "skill": "SQL",
-        "jd_count": 945
+        "jd_count": 3153
       },
       {
         "skill": "Python",
-        "jd_count": 828
+        "jd_count": 2370
       },
       {
         "skill": "Java",
-        "jd_count": 726
-      },
-      {
-        "skill": "CI/CD",
-        "jd_count": 619
-      },
-      {
-        "skill": "AWS",
-        "jd_count": 610
+        "jd_count": 2048
       },
       {
         "skill": "Git",
-        "jd_count": 572
-      },
-      {
-        "skill": "Docker",
-        "jd_count": 513
-      },
-      {
-        "skill": "JavaScript",
-        "jd_count": 503
-      },
-      {
-        "skill": "React",
-        "jd_count": 458
+        "jd_count": 1964
       },
       {
         "skill": "MySQL",
-        "jd_count": 428
+        "jd_count": 1721
       },
       {
-        "skill": "PostgreSQL",
-        "jd_count": 402
+        "skill": "CI/CD",
+        "jd_count": 1618
       },
       {
         "skill": "CSS",
-        "jd_count": 370
+        "jd_count": 1599
       },
       {
-        "skill": "Azure",
-        "jd_count": 363
+        "skill": "AWS",
+        "jd_count": 1578
       },
       {
-        "skill": "Kubernetes",
-        "jd_count": 341
+        "skill": "Docker",
+        "jd_count": 1542
+      },
+      {
+        "skill": "HTML",
+        "jd_count": 1520
+      },
+      {
+        "skill": "JavaScript",
+        "jd_count": 1491
+      },
+      {
+        "skill": "React",
+        "jd_count": 1255
       },
       {
         "skill": "Linux",
-        "jd_count": 334
+        "jd_count": 1254
+      },
+      {
+        "skill": "PostgreSQL",
+        "jd_count": 1230
+      },
+      {
+        "skill": "Azure",
+        "jd_count": 1002
       }
     ],
     "normalized_top15": [
       {
-        "skill": "Python",
-        "jd_count": 861
-      },
-      {
         "skill": "SQL",
-        "jd_count": 836
+        "jd_count": 2583
       },
       {
-        "skill": "Java",
-        "jd_count": 766
-      },
-      {
-        "skill": "Agile",
-        "jd_count": 735
-      },
-      {
-        "skill": "CI/CD",
-        "jd_count": 663
+        "skill": "Python",
+        "jd_count": 2455
       },
       {
         "skill": "Git",
-        "jd_count": 661
+        "jd_count": 2259
       },
       {
         "skill": "JavaScript",
-        "jd_count": 636
+        "jd_count": 2253
       },
       {
-        "skill": "Amazon Web Services",
-        "jd_count": 619
+        "skill": "Java",
+        "jd_count": 2142
       },
       {
-        "skill": "Docker",
-        "jd_count": 536
-      },
-      {
-        "skill": "PostgreSQL",
-        "jd_count": 478
+        "skill": "Agile",
+        "jd_count": 1817
       },
       {
         "skill": "MySQL",
-        "jd_count": 456
+        "jd_count": 1796
+      },
+      {
+        "skill": "CI/CD",
+        "jd_count": 1685
+      },
+      {
+        "skill": "Docker",
+        "jd_count": 1631
+      },
+      {
+        "skill": "Amazon Web Services",
+        "jd_count": 1600
       },
       {
         "skill": "REST API",
-        "jd_count": 451
+        "jd_count": 1508
+      },
+      {
+        "skill": "PostgreSQL",
+        "jd_count": 1453
+      },
+      {
+        "skill": "Linux",
+        "jd_count": 1317
       },
       {
         "skill": "Scrum",
-        "jd_count": 419
-      },
-      {
-        "skill": "React",
-        "jd_count": 405
+        "jd_count": 1157
       },
       {
         "skill": "Kubernetes",
-        "jd_count": 397
+        "jd_count": 1083
       }
     ],
-    "dedup_raw_records_represented": 4903,
-    "dedup_curated_groups": 4467
+    "dedup_raw_records_represented": 15435,
+    "dedup_curated_groups": 14999
   },
   "insights": [
     {
       "id": "insight_overall_top_skills",
-      "statement": "Trên toàn bộ corpus có trích xuất được kỹ năng (|J+|=2,893/4,467), 3 kỹ năng dẫn đầu là: Python (29.76%, n=861/2893), SQL (28.9%, n=836/2893), Java (26.48%, n=766/2893).",
+      "statement": "Trên toàn bộ corpus có trích xuất được kỹ năng (|J+|=9,564/14,999), 3 kỹ năng dẫn đầu là: SQL (27.01%, n=2583/9564), Python (25.67%, n=2455/9564), Git (23.62%, n=2259/9564).",
       "evidence_jd_ids": [
         "002287b5d9101faa6cd4a3ca240a18e505d8c6008fcc4ce987ba6eff66fd2b74",
         "004ef560083872a72311d43d66bf45795fc7c2a72eb79aa8326c6655380d0cf3",
@@ -210,7 +210,7 @@
     },
     {
       "id": "insight_missingness_and_unknowns",
-      "statement": "Tỷ lệ thiếu dữ liệu đáng kể: 1157/4467 JD (25.9%) chưa xác định primary_role (`unknown`), 3293/4467 JD (73.7%) không ghi rõ cấp độ (`seniority_norm`), và 1574/4467 JD không trích xuất được kỹ năng nào.",
+      "statement": "Tỷ lệ thiếu dữ liệu đáng kể: 7249/14999 JD (48.3%) chưa xác định primary_role (`unknown`), 11714/14999 JD (78.1%) không ghi rõ cấp độ (`seniority_norm`), và 5435/14999 JD không trích xuất được kỹ năng nào.",
       "evidence_jd_ids": [
         "004ef560083872a72311d43d66bf45795fc7c2a72eb79aa8326c6655380d0cf3",
         "007b4766454e66089933ce6caeb4ca994a509a146ea2a5ba08af771b1ee429ce",
@@ -222,7 +222,7 @@
     },
     {
       "id": "insight_role_differentiation",
-      "statement": "Nhu cầu kỹ năng phân hóa rõ theo từng nghề đủ mẫu: AI/ML Engineer (n+=98): Python (88.78%) & PyTorch (50.0%); Backend (n+=326): Java (49.69%) & Docker (44.79%); Business Analyst (n+=84): Agile (45.24%) & Jira (30.95%); Cybersecurity (n+=43): Python (51.16%) & Amazon Web Services (39.53%).",
+      "statement": "Nhu cầu kỹ năng phân hóa rõ theo từng nghề đủ mẫu: AI/ML Engineer (n+=300): Python (91.33%) & PyTorch (62.33%); Backend (n+=824): Docker (47.09%) & PostgreSQL (43.57%); Business Analyst (n+=302): Agile (44.7%) & Scrum (30.13%); Cloud (n+=55): Amazon Web Services (74.55%) & Microsoft Azure (60.0%).",
       "evidence_jd_ids": [
         "096315cf4510f0c0671b9239295ef403e402631de0353b3c0d5f9909c800a3be",
         "0ab717269ac0883509eb59763cb063ac255dc30258444230736f5c2c654847c9",

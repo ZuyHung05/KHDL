@@ -49,9 +49,27 @@ Mỗi lần `prepare` tạo thư mục bất biến `data/curated/preparation/<r
 Release tổng hợp hiện có cho nhóm: `data/curated/preparation/share_20261128/` (10.125 JD; 4.467 phù hợp; 3.279 phù hợp và đã có nghề chính). Xem `manifest.json` cùng thư mục khi trao đổi tệp để kiểm tra phiên bản và checksum.
 
 ## Dataset chia sẻ cho nhóm
-[**datasets/eligible_jds.csv**](datasets/eligible_jds.csv) là một tệp CSV UTF-8 có BOM, **4.467 JD duy nhất** từ release `share_20261128` (28/11/2026). Mỗi dòng có `jd_id`, nguồn và URL gốc, title, công ty, địa điểm, trạng thái Việt Nam/IT, nhóm nghề, nghề chính, mức chứng cứ gán nghề, kỹ năng và nội dung nhiệm vụ/yêu cầu/quyền lợi trong `jd_text`. Tất cả dòng đều có `eligibility_status=eligible` theo quy tắc hiện tại; **1.188 dòng có `primary_role=unknown`** nên chưa dùng làm nhãn nghề. Có 1.757 dòng `transformed_text`, 1.048 `partial_jd` và 1.662 `full_jd`; các trạng thái này đánh dấu chất lượng văn bản, không chứng minh HTML gốc đầy đủ.
+[**datasets/eligible_jds.csv**](datasets/eligible_jds.csv) là một tệp CSV UTF-8 có BOM, **14.999 JD duy nhất**: 4.467 JD từ release `share_20261128` (28/11/2026) và 10.532 JD IT nhập ngày 15/12/2026 từ hai bộ dữ liệu công khai (release `public_it_20261215`). Mỗi dòng có `jd_id`, nguồn và URL gốc (nếu có), title, công ty, địa điểm, trạng thái Việt Nam/IT, nhóm nghề, nghề chính, mức chứng cứ gán nghề, kỹ năng và nội dung nhiệm vụ/yêu cầu/quyền lợi trong `jd_text`. Tất cả dòng đều có `eligibility_status=eligible`; **7.249 dòng có `primary_role=unknown`** nên chưa dùng làm nhãn nghề. Có 11.775 dòng `full_jd`, 1.757 `transformed_text` và 1.467 `partial_jd`; các trạng thái này đánh dấu chất lượng văn bản, không chứng minh HTML gốc đầy đủ.
 
-Nguồn theo `source_id`: `it_job_posting` 2.076, `data_job_analysis` 1.757, `dpl_evaluation` 262, TopCV 262, ITviec 110. `source_url` giúp truy xuất bài gốc khi còn tồn tại. Bản công bố đã thay **194 email và 65 số điện thoại** trong nội dung bằng nhãn giữ chỗ; bản gốc vẫn ở `data/` local. Đây là nhãn tự động phục vụ nghiên cứu, chưa phải ground truth; kiểm toán mẫu trước khi huấn luyện hoặc kết luận thị trường. Nội dung đến từ bên thứ ba; thành viên cần kiểm tra điều kiện sử dụng của từng nguồn trước khi tái phát hành ở nơi khác.
+Nguồn theo `source_id`: `tinix` 8.999, `it_job_posting` 2.076, `data_job_analysis` 1.757, `vietjobs` 1.533, `dpl_evaluation` 262, TopCV 262, ITviec 110. Email và số điện thoại trong nội dung được thay bằng nhãn giữ chỗ (`[email]`, `[số điện thoại]`) trước khi công bố — kể cả 194 email và 65 số điện thoại còn sót trong các dòng cũ, đã che ngày 15/12/2026. Đây là nhãn tự động phục vụ nghiên cứu, chưa phải ground truth; kiểm toán mẫu trước khi huấn luyện hoặc kết luận thị trường. Nội dung đến từ bên thứ ba; thành viên cần kiểm tra điều kiện sử dụng của từng nguồn trước khi tái phát hành ở nơi khác.
+
+**Bộ dữ liệu công khai đã nhập** (tải tay vào `data/inputs/public/`, không commit):
+
+| `source_id` | Nguồn | Giấy phép | Ghi chú |
+|---|---|---|---|
+| `tinix` | [tinixai/vietnamese-job-descriptions](https://huggingface.co/datasets/tinixai/vietnamese-job-descriptions) | CC BY-NC 4.0 — chỉ dùng phi thương mại, phải ghi nguồn | Lọc theo ngành IT; có năm đăng 2022–2026 và lương |
+| `vietjobs` | [VinNLP/VietJobs](https://github.com/VinNLP/VietJobs) (LREC 2026), dữ liệu trên [Hugging Face](https://huggingface.co/datasets/dinhieufam/VietJobs) | MIT (theo repo GitHub) | Nhóm `công_nghệ_thông_tin_kỹ_thuật_số`; tin 07–10/2025; không dùng cột kỹ năng đã trích sẵn |
+
+Hai nguồn này không có URL tin gốc. **Năm đăng và lương** nằm ở bảng phụ [datasets/enrichment/market_fields.csv](datasets/enrichment/market_fields.csv) (khoá `jd_id`, chỉ có cho `tinix`/`vietjobs`) để không đổi schema CSV chung khi nhóm chưa thống nhất. Lương tính bằng triệu VND/tháng hoặc USD, không quy đổi tỷ giá; `salary_status` = `parsed` / `not_disclosed` / `unparsed` / `outlier` (> 200 triệu/tháng, giữ để kiểm toán, loại khỏi thống kê). Chạy lại:
+
+```bash
+python -m src.preparation.import_public_jd build --tinix data/inputs/public/tinix/data.parquet \
+    --vietjobs data/inputs/public/vietjobs/VietJobs.csv --out data/inputs/public/public_it_<ngày>.parquet
+python -m src.pipeline prepare --input data/inputs/public/public_it_<ngày>.parquet --run-id public_it_<ngày> --execute
+python -m src.preparation.public_export --input data/curated/preparation/public_it_<ngày>/jds_eligible.csv --out <tạm>.csv
+python -m src.preparation.merge_public_dataset --base datasets/eligible_jds.csv --incoming <tạm>.csv --out datasets/eligible_jds.csv
+python -m src.preparation.import_public_jd finalize
+```
 
 Ví dụ đọc bằng Python:
 

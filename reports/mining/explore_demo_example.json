@@ -17,25 +17,26 @@
       "role_id": "data_analyst_bi",
       "role_name": "Data Analyst/BI",
       "role_family": "Data & AI",
-      "n_total": 561,
-      "n_with_skills": 144,
-      "score": 0.9158,
-      "baseline_coverage": 0.826,
-      "weighted_structural_score": 0.9158,
+      "n_total": 815,
+      "n_with_skills": 324,
+      "score": 0.907,
+      "baseline_coverage": 0.7084,
+      "weighted_structural_score": 0.907,
       "interest_match": false,
       "matched_skills": [
         "SQL",
-        "Python"
+        "Python",
+        "Git"
       ],
       "missing_top_skills": [
         "Microsoft SQL Server",
-        "Java",
+        "MySQL",
+        "Pandas",
+        "PostgreSQL",
+        "BigQuery",
         "Make",
-        "NoSQL",
-        "Microsoft Azure",
-        "C#",
-        "JavaScript",
-        "Pandas"
+        "Java",
+        "Agile"
       ],
       "evidence_jd_ids": [
         "009ac6818557a7d6d6d30ee1a0fbce4f2e0f549e691b5e02eb6ef989e4ddc416",
@@ -49,25 +50,26 @@
       "role_id": "data_scientist",
       "role_name": "Data Scientist",
       "role_family": "Data & AI",
-      "n_total": 184,
-      "n_with_skills": 37,
-      "score": 0.7233,
-      "baseline_coverage": 0.5777,
-      "weighted_structural_score": 0.7233,
+      "n_total": 268,
+      "n_with_skills": 104,
+      "score": 0.7323,
+      "baseline_coverage": 0.4754,
+      "weighted_structural_score": 0.7323,
       "interest_match": false,
       "matched_skills": [
         "Python",
-        "SQL"
+        "SQL",
+        "Git"
       ],
       "missing_top_skills": [
-        "PyTorch",
         "TensorFlow",
-        "Scala",
-        "Java",
-        "Keras",
-        "C++",
+        "PyTorch",
+        "Pandas",
+        "NumPy",
+        "Amazon Web Services",
+        "Docker",
         "Google Cloud Platform",
-        "Scikit-learn"
+        "Microsoft Azure"
       ],
       "evidence_jd_ids": [
         "07ef517d7161e1f1fd136f87d4e5cdfe4ab333e27890d471e067b4255bde2bef",
@@ -81,11 +83,11 @@
       "role_id": "data_engineer",
       "role_name": "Data Engineer",
       "role_family": "Data & AI",
-      "n_total": 626,
-      "n_with_skills": 209,
-      "score": 0.601,
-      "baseline_coverage": 0.4041,
-      "weighted_structural_score": 0.601,
+      "n_total": 770,
+      "n_with_skills": 349,
+      "score": 0.5875,
+      "baseline_coverage": 0.361,
+      "weighted_structural_score": 0.5875,
       "interest_match": false,
       "matched_skills": [
         "Python",
@@ -93,14 +95,14 @@
         "Git"
       ],
       "missing_top_skills": [
-        "Java",
         "Amazon Web Services",
-        "Scala",
-        "Hadoop",
+        "Java",
         "Microsoft Azure",
-        "PostgreSQL",
+        "Hadoop",
+        "Google Cloud Platform",
+        "Scala",
         "NoSQL",
-        "Google Cloud Platform"
+        "PostgreSQL"
       ],
       "evidence_jd_ids": [
         "006baeab497f6e7ba29507a04314b5e89d4de9e7609f930d43ff1fe37a4d2961",
@@ -114,26 +116,26 @@
       "role_id": "ai_ml_engineer",
       "role_name": "AI/ML Engineer",
       "role_family": "Data & AI",
-      "n_total": 235,
-      "n_with_skills": 98,
-      "score": 0.4853,
-      "baseline_coverage": 0.3317,
-      "weighted_structural_score": 0.4853,
+      "n_total": 446,
+      "n_with_skills": 300,
+      "score": 0.4731,
+      "baseline_coverage": 0.2772,
+      "weighted_structural_score": 0.4731,
       "interest_match": false,
       "matched_skills": [
         "Python",
-        "SQL",
-        "Git"
+        "Git",
+        "SQL"
       ],
       "missing_top_skills": [
         "PyTorch",
         "TensorFlow",
+        "Docker",
         "C++",
         "Amazon Web Services",
-        "Docker",
         "Microsoft Azure",
         "Google Cloud Platform",
-        "Scikit-learn"
+        "LangChain"
       ],
       "evidence_jd_ids": [
         "096315cf4510f0c0671b9239295ef403e402631de0353b3c0d5f9909c800a3be",
@@ -147,11 +149,11 @@
       "role_id": "cybersecurity",
       "role_name": "Cybersecurity",
       "role_family": "Infrastructure & Security",
-      "n_total": 65,
-      "n_with_skills": 43,
-      "score": 0.3482,
-      "baseline_coverage": 0.1608,
-      "weighted_structural_score": 0.3482,
+      "n_total": 139,
+      "n_with_skills": 82,
+      "score": 0.3117,
+      "baseline_coverage": 0.1353,
+      "weighted_structural_score": 0.3117,
       "interest_match": false,
       "matched_skills": [
         "Python",
@@ -159,14 +161,14 @@
         "SQL"
       ],
       "missing_top_skills": [
-        "Amazon Web Services",
         "Linux",
+        "Amazon Web Services",
         "Microsoft Azure",
         "Java",
         "Google Cloud Platform",
-        "C#",
+        "PowerShell",
         "Kubernetes",
-        "PowerShell"
+        "C#"
       ],
       "evidence_jd_ids": [
         "026cccfcdf1232e0b0e7f9dca2af5524a19a6b0f7171a507486221942d34c688",
@@ -179,17 +181,10 @@
   ],
   "insufficient_roles": [
     {
-      "role_id": "cloud",
-      "role_name": "Cloud",
-      "n_total": 18,
-      "n_with_skills": 17,
-      "status": "insufficient_data"
-    },
-    {
       "role_id": "erp_sap",
       "role_name": "ERP/SAP",
-      "n_total": 5,
-      "n_with_skills": 3,
+      "n_total": 14,
+      "n_with_skills": 10,
       "status": "insufficient_data"
     }
   ],

@@ -10,7 +10,7 @@
     --surface-1:#ffffff; --surface-2:#f9f9f9;
     --ink-1:#191919; --ink-2:#666666; --ink-3:#9c9c9c;
     --line:#e7e7e7; --axis:#c2c2c2; --border:rgba(11,11,11,0.10);
-    --s1:#257de0; --s2:#f47230; --s3:#00b894; --s4:#f2a600; --s5:#ee7fac;
+    --s1:#257de0; --s2:#f47230; --s3:#00b894; --s4:#f2a600; --s5:#ee7fac; --s6:#008a17; --s7:#6a4ce2;
     --muted-bar:#c2c2c2;
     --warn:#f18a59; --good:#006c10;
     --shadow:0 1px 2px rgba(11,11,11,.06),0 10px 28px -22px rgba(11,11,11,.22);
@@ -23,7 +23,7 @@
       --surface-1:#191919; --surface-2:#0b0b0b;
       --ink-1:#efefef; --ink-2:#9c9c9c; --ink-3:#6a6a6a;
       --line:#303030; --axis:#474747; --border:rgba(255,255,255,0.10);
-      --s1:#338ced; --s2:#e76624; --s3:#00a888; --s4:#d28e05; --s5:#e24d8b;
+      --s1:#338ced; --s2:#e76624; --s3:#00a888; --s4:#d28e05; --s5:#e24d8b; --s6:#0aac23; --s7:#9887ef;
       --muted-bar:#474747; --warn:#f47d4e; --good:#53c556;
       --shadow:0 1px 2px rgba(0,0,0,.4),0 12px 32px -24px rgba(0,0,0,.8);
     }
@@ -33,7 +33,7 @@
     --surface-1:#191919; --surface-2:#0b0b0b;
     --ink-1:#efefef; --ink-2:#9c9c9c; --ink-3:#6a6a6a;
     --line:#303030; --axis:#474747; --border:rgba(255,255,255,0.10);
-    --s1:#338ced; --s2:#e76624; --s3:#00a888; --s4:#d28e05; --s5:#e24d8b;
+    --s1:#338ced; --s2:#e76624; --s3:#00a888; --s4:#d28e05; --s5:#e24d8b; --s6:#0aac23; --s7:#9887ef;
     --muted-bar:#474747; --warn:#f47d4e; --good:#53c556;
     --shadow:0 1px 2px rgba(0,0,0,.4),0 12px 32px -24px rgba(0,0,0,.8);
   }
@@ -136,6 +136,20 @@
   #tip .tv { font-weight:700; font-size:14px; }
   #tip .tk { display:inline-block; width:12px; height:3px; border-radius:2px; vertical-align:middle; margin-right:6px; }
   #tip .tl { color:var(--ink-2); }
+  /* range (box) rows: p10–p90 whisker, q1–q3 box, median tick */
+  .rng { position:relative; height:20px; }
+  .rng .wh { position:absolute; top:9px; height:2px; background:var(--axis); }
+  .rng .bx { position:absolute; top:3px; height:14px; background:var(--s1); border-radius:4px; opacity:.85; outline:none; }
+  .rng .md { position:absolute; top:0; width:3px; height:20px; background:var(--ink-1); border-radius:2px; }
+  .scale { display:flex; justify-content:space-between; font-size:11px; color:var(--ink-2); margin:4px 0 0; }
+  /* heatmap */
+  .hm { display:grid; gap:2px; font-size:11.5px; overflow-x:auto; }
+  .hm .c { height:26px; border-radius:3px; display:grid; place-items:center; font-variant-numeric:tabular-nums; outline:none; }
+  .hm .rl { font-weight:600; font-size:12.5px; white-space:nowrap; padding-right:8px; display:flex; align-items:center; justify-content:flex-end; }
+  .hm .cl { writing-mode:vertical-rl; transform:rotate(180deg); font-size:11.5px; color:var(--ink-2); height:110px; text-align:left; }
+  .spark { vertical-align:middle; }
+  .spark path { fill:none; stroke:var(--s1); stroke-width:2; }
+  .spark.down path { stroke:var(--s2); }
   .loading { color:var(--ink-2); padding:40px 0; }
   .err { color:#dc3c3d; }
   .foot { margin-top:34px; color:var(--ink-3); font-size:12.5px; text-align:center; }
@@ -146,7 +160,7 @@
   <header>
     <div>
       <p class="eyebrow">Câu chuyện dữ liệu · tuyển dụng IT Việt Nam</p>
-      <h1>7 điều dữ liệu nói — và không nói</h1>
+      <h1 id="h1">Dữ liệu nói gì — và không nói gì</h1>
     </div>
     <nav>
       <a class="btn" href="/">Phân tích kỹ năng</a>
@@ -174,7 +188,7 @@
   });
 
   // ---------- helpers ----------
-  var SRC_COLORS = ["var(--s1)", "var(--s2)", "var(--s3)", "var(--s4)", "var(--s5)"];
+  var SRC_COLORS = ["var(--s1)", "var(--s2)", "var(--s3)", "var(--s4)", "var(--s5)", "var(--s6)", "var(--s7)"];
   function el(tag, attrs, kids) {
     var n = document.createElement(tag);
     if (attrs) Object.keys(attrs).forEach(function (k) {
@@ -254,7 +268,7 @@
   function chSource(d) {
     var srcIndex = {}; d.sources.forEach(function (s, i) { srcIndex[s.source_id] = i; });
     var legend = el("div", { class: "legend" }, d.sources.map(function (s, i) {
-      return el("span", { class: "lkey" }, [el("span", { class: "sw", style: "background:" + SRC_COLORS[i % 5] }), s.label + " · " + num(s.n)]);
+      return el("span", { class: "lkey" }, [el("span", { class: "sw", style: "background:" + SRC_COLORS[i % SRC_COLORS.length] }), s.label + " · " + num(s.n)]);
     }));
     var bars = el("div", { class: "hbars" });
     d.roles.forEach(function (r) {
@@ -262,8 +276,8 @@
       d.sources.forEach(function (s, i) {
         var v = r.by_source[s.source_id] || 0;
         if (!v) return;
-        var seg = el("div", { class: "seg", style: "width:" + (v / r.total * 100) + "%;background:" + SRC_COLORS[i % 5] });
-        bindTip(seg, [{ v: pct(v / r.total) + " · " + num(v) + " JD", c: SRC_COLORS[i % 5] }, { v: r.role + " ← " + s.label }]);
+        var seg = el("div", { class: "seg", style: "width:" + (v / r.total * 100) + "%;background:" + SRC_COLORS[i % SRC_COLORS.length] });
+        bindTip(seg, [{ v: pct(v / r.total) + " · " + num(v) + " JD", c: SRC_COLORS[i % SRC_COLORS.length] }, { v: r.role + " ← " + s.label }]);
         track.appendChild(seg);
       });
       bars.appendChild(el("div", { class: "hrow" }, [el("div", { class: "lab" }, [r.role]), track,
@@ -437,20 +451,157 @@
       "<b>Cách đọc:</b> confidence 75% = trong các JD nhắc kỹ năng đầu, 75% cũng nhắc kỹ năng sau. Lift càng lớn càng khó là trùng hợp. Đồng xuất hiện <b>không</b> có nghĩa phải học cái này trước cái kia.");
   }
 
+  // ---------- 8. salary by role ----------
+  function rangeRows(rows, max, fmt, tipFn) {
+    var wrap = el("div", { class: "hbars" });
+    rows.forEach(function (r) {
+      var x = function (v) { return Math.max(0, Math.min(100, v / max * 100)); };
+      var box = el("div", { class: "bx mark", style: "left:" + x(r.q1) + "%;width:" + Math.max(0.6, x(r.q3) - x(r.q1)) + "%" });
+      bindTip(box, tipFn(r));
+      var track = el("div", { class: "rng" }, [
+        el("div", { class: "wh", style: "left:" + x(r.p10) + "%;width:" + Math.max(0.3, x(r.p90) - x(r.p10)) + "%" }), box,
+        el("div", { class: "md", style: "left:calc(" + x(r.median) + "% - 1px)" })]);
+      wrap.appendChild(el("div", { class: "hrow" }, [el("div", { class: "lab", title: r.label || r.role }, [r.label || r.role]), track,
+        el("div", { class: "val" }, [el("b", {}, [fmt(r.median)]), " · " + num(r.n)])]));
+    });
+    var sc = el("div", { class: "hrow" }, [el("div"), el("div", { class: "scale" }, [el("span", {}, ["0"]), el("span", {}, [fmt(max / 2)]), el("span", {}, [fmt(max)])]), el("div")]);
+    wrap.appendChild(sc);
+    return wrap;
+  }
+  function chSalary(d) {
+    if (!d || !d.available) return null;
+    var max = Math.ceil(Math.max.apply(null, d.roles.map(function (r) { return r.p90; })) / 10) * 10;
+    var tr = function (v) { return v.toLocaleString("vi-VN") + " tr"; };
+    var rows = d.roles.slice().reverse();
+    return chapter("luong", "Nghề nào được trả cao hơn?", d.takeaway, [
+      el("div", { class: "legend" }, [el("span", {}, ["Thanh đậm: 50% tin ở giữa (Q1–Q3) · vạch đen: trung vị · đường mảnh: 10%–90% · số bên phải: trung vị · số tin"])]),
+      rangeRows(rows, max, tr, function (r) { return [{ v: "Trung vị " + tr(r.median) }, { v: "Q1–Q3: " + tr(r.q1) + " – " + tr(r.q3) }, { v: "10%–90%: " + tr(r.p10) + " – " + tr(r.p90) }, { v: r.role + " · " + num(r.n) + " tin có lương" }]; }),
+      details("Xem bảng số liệu", table(["Nghề", "Số tin", "P10", "Q1", "Trung vị", "Q3", "P90"],
+        rows.map(function (r) { return [r.role, num(r.n), r.p10, r.q1, r.median, r.q3, r.p90]; })))],
+      "n = " + num(d.n) + " tin có lương đọc được · nguồn: " + d.sources.join(", ") + " · " + d.unit + " · chỉ nghề ≥ " + d.min_n + " tin",
+      "<b>Vì sao dùng trung vị:</b> vài tin lương rất cao kéo trung bình lên; trung vị cho biết mức của tin “ở giữa”. Đây là lương <i>ghi trong tin</i>, chưa phân theo cấp độ, nên nghề có nhiều vị trí senior sẽ cao hơn.");
+  }
+
+  // ---------- 9. skill trend ----------
+  function spark(vals, down) {
+    var W = 110, H = 28, mx = Math.max.apply(null, vals) || 1;
+    var svg = svgEl("svg", { width: W, height: H, viewBox: "0 0 " + W + " " + H, class: "spark" + (down ? " down" : "") });
+    var dpath = vals.map(function (v, i) { return (i ? "L" : "M") + (4 + i * (W - 8) / (vals.length - 1)).toFixed(1) + " " + (H - 4 - v / mx * (H - 8)).toFixed(1); }).join(" ");
+    svg.appendChild(svgEl("path", { d: dpath }));
+    return svg;
+  }
+  function chTrend(d) {
+    if (!d || !d.available) return null;
+    function rows(list, down) {
+      return list.map(function (x) {
+        var sp = spark(x.share, down);
+        bindTip(sp, [{ v: x.skill }].concat(d.years.map(function (y, i) { return { v: pct(x.share[i], 1), l: y + " · tỷ trọng trong mọi lần nhắc" }; })));
+        return [x.skill, sp, pct(x.share[0], 1) + " → " + pct(x.share[x.share.length - 1], 1), "×" + x.ratio.toLocaleString("vi-VN"),
+          pct(x.raw[0]) + " → " + pct(x.raw[x.raw.length - 1])];
+      });
+    }
+    var hd = ["Kỹ năng", d.years[0] + "–" + d.years[d.years.length - 1], "Tỷ trọng", "Đổi", "% tin nhắc (chưa chuẩn hoá)"];
+    var spj = el("div", { class: "legend" }, [el("span", {}, ["Số kỹ năng mỗi tin: " + d.years.map(function (y, i) { return y + ": " + d.skills_per_jd[i].toLocaleString("vi-VN"); }).join(" · ")])]);
+    var body = [spj, el("div", { class: "sub-h" }, ["Tăng đều"]), table(hd, rows(d.rising, false), [0, 1]),
+      el("div", { class: "sub-h", style: "margin-top:16px" }, ["Giảm đều"]), table(hd, rows(d.falling, true), [0, 1])];
+    if (d.emerging && d.emerging.length) body.push(el("p", { class: "why" }, ["Mới xuất hiện (gần như không có ở " + d.years[0] + "): " +
+      d.emerging.map(function (e) { return e.skill + " (" + e.counts.join("→") + " tin)"; }).join(", ") + "."]));
+    if (d.unstable && d.unstable.length) body.push(details("Kỹ năng đổi mạnh nhưng không đều (không kết luận)", table(hd, rows(d.unstable, false), [0, 1])));
+    return chapter("xuhuong", "Kỹ năng nào đang lên, kỹ năng nào đang xuống?", d.takeaway, body,
+      "n = " + num(d.n) + " tin có kỹ năng của nguồn " + d.source + " · theo năm: " + d.years.map(function (y, i) { return y + " " + num(d.jds[i]); }).join(", ") + " · so cặp năm đầu với cặp năm cuối",
+      "<b>Vì sao phải chuẩn hoá:</b> tin năm sau dài hơn và liệt kê nhiều công nghệ hơn, nên “% tin nhắc” của gần như mọi kỹ năng đều tăng. Tỷ trọng trong mọi lần nhắc so các kỹ năng với nhau trong cùng năm.");
+  }
+
+  // ---------- 10. skills per JD by source ----------
+  function chDensity(d) {
+    if (!d || d.available === false) return null;
+    var max = Math.max.apply(null, d.sources.map(function (r) { return r.p90; })) || 1;
+    var rows = d.sources.map(function (r) { return Object.assign({ p10: 0 }, r); });
+    return chapter("doday", "Từ điển đọc được bao nhiêu từ mỗi nguồn?", d.takeaway, [
+      el("div", { class: "legend" }, [el("span", {}, ["Thanh đậm: Q1–Q3 số kỹ năng/tin · vạch đen: trung vị · đường mảnh tới P90"])]),
+      rangeRows(rows, max, function (v) { return v.toLocaleString("vi-VN"); }, function (r) { return [{ v: "Trung vị " + r.median + " kỹ năng/tin" }, { v: pct(r.zero_share) + " tin không có kỹ năng nào" }, { v: r.label + " · " + num(r.n) + " tin" }]; }),
+      details("Xem bảng số liệu", table(["Nguồn", "Số tin", "0 kỹ năng", "Q1", "Trung vị", "Q3", "P90", "Max"],
+        d.sources.map(function (r) { return [r.label, num(r.n), pct(r.zero_share), r.q1, r.median, r.q3, r.p90, r.max]; })))],
+      "n = " + num(d.n) + " tin · độ lệch (skewness) " + d.skew.toLocaleString("vi-VN") + " · " + d.over_30 + " tin có trên 30 kỹ năng (nghi nhồi từ khoá)",
+      "<b>Hệ quả:</b> nghề lấy nhiều tin từ nguồn bị đọc thiếu sẽ có hồ sơ kỹ năng mỏng và mức đáp ứng cao giả tạo (Điều 6). Việc cần làm: thêm alias tiếng Việt cho từ điển, ưu tiên các nguồn đứng đầu bảng.");
+  }
+
+  // ---------- 11. heatmap ----------
+  function chHeatmap(d) {
+    if (!d || d.available === false || !d.roles.length) return null;
+    var cols = d.skills.length;
+    var g = el("div", { class: "hm", style: "grid-template-columns:minmax(150px,auto) repeat(" + cols + ",minmax(30px,1fr))" });
+    g.appendChild(el("div"));
+    d.skills.forEach(function (s) { g.appendChild(el("div", { class: "cl" }, [s])); });
+    d.roles.forEach(function (r, i) {
+      g.appendChild(el("div", { class: "rl" }, [r]));
+      d.matrix[i].forEach(function (v, j) {
+        var a = Math.min(1, v / 0.6);
+        var c = el("div", { class: "c mark", style: "background:color-mix(in srgb, var(--s1) " + Math.round(a * 100) + "%, var(--surface-2));color:" + (a > 0.55 ? "#fff" : "var(--ink-2)") }, [v >= 0.3 ? Math.round(v * 100) + "" : ""]);
+        bindTip(c, [{ v: pct(v) + " tin " + r }, { v: "nhắc " + d.skills[j] }]);
+        g.appendChild(c);
+      });
+    });
+    return chapter("nhiet", "Bản đồ nhiệt nghề × kỹ năng", d.takeaway, [
+      el("div", { class: "legend" }, [el("span", {}, ["Màu càng đậm, càng nhiều tin của nghề nhắc kỹ năng đó · số trong ô khi ≥ 30% · thang tô bão hoà ở 60%"])]), g],
+      "n = " + num(d.n) + " tin có nghề và kỹ năng · " + d.roles.length + " nghề × " + cols + " kỹ năng quan trọng nhất với ít nhất một nghề", null);
+  }
+
+  // ---------- 12. clusters ----------
+  function chClusters(d) {
+    if (!d || d.available === false) return null;
+    var rows = d.clusters.map(function (c) {
+      return [String(c.cluster + 1), num(c.n), c.top_skills.join(", "), c.dominant_role, pct(c.purity), num(c.n_unknown)];
+    });
+    return chapter("cum", "Gom cụm tin theo kỹ năng: ra stack, không ra nghề", d.takeaway, [
+      table(["Cụm", "Số tin", "Kỹ năng nổi bật", "Nghề chiếm nhiều nhất", "Tỷ lệ nghề đó", "Tin 'unknown'"], rows, [2, 3])],
+      "n = " + num(d.n) + " tin có ≥ 2 kỹ năng · biểu diễn TF-IDF, khoảng cách cosine, SVD " + d.dims + " chiều (giữ " + pct(d.explained) + " phương sai), k-means k = " + d.k + " · NMI = " + d.nmi.toLocaleString("vi-VN"),
+      "<b>Cách dùng:</b> cụm cho thấy các “stack” thật trên thị trường (Java/Spring, PHP/Laravel, .NET…) — hữu ích để gợi ý lộ trình theo stack. Nhưng NMI thấp nghĩa là kỹ năng một mình không đủ để đoán nghề; nhãn nghề vẫn cần tiêu đề và mô tả.");
+  }
+
+  // ---------- 13. bridge skills ----------
+  function chBridges(d) {
+    if (!d || d.available === false || !d.skills.length) return null;
+    var max = d.skills[0].betweenness || 1;
+    var rows = d.skills.map(function (s) {
+      var bar = el("span", { class: "liftbar mark", style: "width:" + Math.max(4, s.betweenness / max * 90) + "px" });
+      bindTip(bar, [{ v: "Betweenness " + s.betweenness.toLocaleString("vi-VN") }, { v: s.skill + " · " + num(s.jd_count) + " tin" }]);
+      return [s.skill, el("span", {}, [bar]), "#" + s.freq_rank, s.roles.join(", ") || "—"];
+    });
+    return chapter("caunoi", "Kỹ năng cầu nối giữa các nghề", d.takeaway, [
+      table(["Kỹ năng", "Mức cầu nối", "Hạng tần suất", "Nghề có ≥ 10% tin yêu cầu"], rows, [0, 1, 3])],
+      "Đồ thị " + d.n_nodes + " kỹ năng, " + num(d.n_edges) + " cạnh đồng xuất hiện (trọng số cosine) · betweenness centrality, độ dài cạnh = 1/trọng số",
+      "<b>Cách đọc:</b> một kỹ năng là “cầu nối” khi nhiều đường ngắn nhất giữa hai kỹ năng khác phải đi qua nó. Khác với độ phổ biến: kỹ năng xếp hạng tần suất thấp nhưng cầu nối cao là chìa khoá chuyển giữa hai cụm nghề.");
+  }
+
   // ---------- boot ----------
   function load() { return fetch("/api/story").then(function (r) {
     if (r.status === 503) return new Promise(function (res) { setTimeout(res, 1500); }).then(load);  // corpus still loading
     if (!r.ok) throw new Error("HTTP " + r.status);
     return r.json();
   }); }
+  function loadInsights() { return fetch("/api/insights").then(function (r) {
+    if (r.status === 503) return new Promise(function (res) { setTimeout(res, 1500); }).then(loadInsights);
+    if (!r.ok) throw new Error("HTTP " + r.status);
+    return r.json();
+  }); }
+  function renderToc() {
+    var toc = document.getElementById("toc"); toc.textContent = "";
+    chapters.forEach(function (c, i) { toc.appendChild(el("li", {}, [el("a", { href: "#" + c.id }, [(i + 1) + ". " + c.title])])); });
+    document.getElementById("h1").textContent = chapters.length + " điều dữ liệu nói — và không nói";
+  }
   load().then(function (s) {
     document.getElementById("intro").appendChild(document.createTextNode(" Bộ dữ liệu: " + num(s.corpus.n_eligible) + " JD hợp lệ · từ điển " +
       (s.corpus.dictionary_version || "") + " · taxonomy " + (s.corpus.taxonomy_version || "") + "."));
     var root = document.getElementById("story"); root.textContent = "";
     [chSource(s.source_bias), chFunnel(s.funnel), chCompleteness(s.completeness), chCore(s.core_vs_niche),
       chDiminishing(s.diminishing), chCaveat(s.metric_caveat), chPairs(s.skill_pairs)].forEach(function (c) { root.appendChild(c); });
-    var toc = document.getElementById("toc");
-    chapters.forEach(function (c, i) { toc.appendChild(el("li", {}, [el("a", { href: "#" + c.id }, [(i + 1) + ". " + c.title])])); });
+    renderToc();
+    loadInsights().then(function (ins) {
+      [chSalary(ins.salary), chTrend(ins.trend), chDensity(ins.source_density), chHeatmap(ins.heatmap),
+        chClusters(ins.clusters), chBridges(ins.bridges)].forEach(function (c) { if (c) root.appendChild(c); });
+      renderToc();
+    }).catch(function (e) { root.appendChild(el("div", { class: "err" }, ["Không tải được phần phân tích thị trường: " + e.message])); });
   }).catch(function (e) {
     var root = document.getElementById("story"); root.textContent = "";
     root.appendChild(el("div", { class: "err" }, ["Không tải được câu chuyện dữ liệu: " + e.message]));

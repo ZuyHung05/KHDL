@@ -7,89 +7,75 @@
   "metrics": {
     "baseline_overlap": {
       "ndcg_3": {
-        "mean": 0.565,
+        "mean": 0.5092,
         "ci_95": [
-          0.5097,
-          0.6187
+          0.4546,
+          0.5692
         ]
       },
       "ndcg_5": {
-        "mean": 0.6242,
+        "mean": 0.5787,
         "ci_95": [
-          0.5773,
-          0.6704
+          0.5378,
+          0.6316
         ]
       },
       "recall_3": {
-        "mean": 0.705,
+        "mean": 0.635,
         "ci_95": [
-          0.635,
-          0.7726
+          0.575,
+          0.7076
         ]
       },
       "recall_5": {
-        "mean": 0.85,
+        "mean": 0.8,
         "ci_95": [
-          0.8,
-          0.9
+          0.76,
+          0.8626
         ]
       }
     },
     "weighted_structural": {
       "ndcg_3": {
-        "mean": 0.6408,
+        "mean": 0.589,
         "ci_95": [
-          0.5869,
-          0.69
+          0.5446,
+          0.6439
         ]
       },
       "ndcg_5": {
-        "mean": 0.6922,
+        "mean": 0.6323,
         "ci_95": [
-          0.6498,
-          0.7303
+          0.5951,
+          0.6787
         ]
       },
       "recall_3": {
-        "mean": 0.775,
+        "mean": 0.76,
         "ci_95": [
-          0.7174,
-          0.8276
+          0.7074,
+          0.815
         ]
       },
       "recall_5": {
-        "mean": 0.9,
+        "mean": 0.865,
         "ci_95": [
-          0.8574,
-          0.94
+          0.8147,
+          0.905
         ]
       }
     }
   },
   "error_cases_sample": [
     {
-      "query_id": "cb557400c9519f1193dab8e130fb0dbdaf0248b3fd839f201c892a301533d1fd",
+      "query_id": "cb98ae92824c372343498dc0089e7c41e70348a4728e9182ea0be885688bfff7",
       "skills": [
         "Python",
-        "Java",
-        "C++",
-        "Go",
         "SQL",
-        "MySQL",
-        "Microsoft SQL Server",
-        "NoSQL",
-        "MongoDB",
-        "Cassandra",
-        "Hadoop",
-        "REST API",
-        "gRPC",
-        "WebSocket",
-        "JavaScript",
-        "jQuery",
-        "Bootstrap"
+        "Linux"
       ],
       "expected_roles": [
-        "backend"
+        "data_engineer"
       ],
       "predicted_top3_baseline": [
         "data_analyst_bi",
@@ -98,336 +84,235 @@
       ],
       "predicted_top3_structural": [
         "data_analyst_bi",
-        "data_engineer",
-        "data_scientist"
+        "data_scientist",
+        "system_network_it_support"
       ]
     },
     {
-      "query_id": "3cecfab082af4f66394f9193cde64b6d2f118060cdb299dc94b45b8c88236a63",
+      "query_id": "tinix:605712",
       "skills": [
-        "Entity Framework",
-        "REST API",
+        "CI/CD",
+        "Jenkins",
+        "Selenium",
+        "Java",
         "JavaScript",
-        "jQuery",
-        "React",
-        "Angular",
+        "TypeScript",
+        "SQL",
+        "MySQL",
         "Microsoft SQL Server",
-        "PostgreSQL",
-        "Docker"
+        "Git",
+        "C#"
+      ],
+      "expected_roles": [
+        "qa_testing"
+      ],
+      "predicted_top3_baseline": [
+        "data_analyst_bi",
+        "frontend",
+        "qa_testing"
+      ],
+      "predicted_top3_structural": [
+        "data_analyst_bi",
+        "frontend",
+        "fullstack"
+      ]
+    },
+    {
+      "query_id": "vietjobs:9f91e03d5bfcbfb1",
+      "skills": [
+        "Google Cloud Platform",
+        "Amazon Web Services",
+        "Snowflake",
+        "Unity",
+        "Docker",
+        "Linux",
+        "Agile",
+        "CI/CD",
+        "Jira",
+        "Confluence"
+      ],
+      "expected_roles": [
+        "fullstack"
+      ],
+      "predicted_top3_baseline": [
+        "cloud",
+        "system_network_it_support",
+        "business_analyst"
+      ],
+      "predicted_top3_structural": [
+        "system_network_it_support",
+        "business_analyst",
+        "cloud"
+      ]
+    },
+    {
+      "query_id": "2dcf5533d81e04b5bbfb7baf1e23a67b5f1ff93e264b961dfaf7a2519b1b6757",
+      "skills": [
+        "Java",
+        "Spring Framework",
+        "JavaScript",
+        "SQL",
+        "Linux",
+        "Make"
       ],
       "expected_roles": [
         "mobile"
       ],
       "predicted_top3_baseline": [
-        "frontend",
-        "fullstack",
-        "backend"
-      ],
-      "predicted_top3_structural": [
-        "frontend",
-        "fullstack",
-        "backend"
-      ]
-    },
-    {
-      "query_id": "306615052ecaf07aa7757862184c2b952d6576c614915eede2e6b6091b3f1600",
-      "skills": [
-        "Agile",
-        "Vue.js",
-        "Nuxt.js",
-        "Node.js",
-        "MySQL",
-        "Amazon Web Services",
-        "Docker",
-        "JavaScript",
-        "TypeScript",
-        "SQL",
-        "CI/CD",
-        "Terraform",
-        "Python"
-      ],
-      "expected_roles": [
-        "fullstack"
-      ],
-      "predicted_top3_baseline": [
         "data_analyst_bi",
-        "data_scientist",
+        "system_network_it_support",
         "data_engineer"
       ],
       "predicted_top3_structural": [
         "data_analyst_bi",
-        "data_scientist",
-        "data_engineer"
+        "system_network_it_support",
+        "frontend"
       ]
     },
     {
-      "query_id": "cacd9adc519f0983ea4a3358d87df0f069e2d6dcad18419ffb9ce3b9e90ea853",
+      "query_id": "tinix:1332",
       "skills": [
         "Python",
         "Linux",
-        "Git",
         "Docker",
-        "CI/CD",
-        "Scrum",
+        "Kubernetes",
+        "MySQL",
+        "PostgreSQL",
+        "MongoDB",
+        "JavaScript",
+        "Ruby",
+        "Java",
+        "Git",
+        "Amazon Web Services",
+        "Microsoft Azure",
+        "Google Cloud Platform",
         "Agile"
       ],
       "expected_roles": [
-        "fullstack"
-      ],
-      "predicted_top3_baseline": [
-        "embedded",
-        "qa_testing",
-        "data_scientist"
-      ],
-      "predicted_top3_structural": [
-        "system_network_it_support",
-        "embedded",
-        "qa_testing"
-      ]
-    },
-    {
-      "query_id": "2014619444f0af3b24568428c73d1aefbd15cc742abb7eb0926fbd0c32aa1a72",
-      "skills": [
-        "Kubernetes",
-        "Agile",
-        "Scrum",
-        "GraphQL",
-        "CI/CD"
-      ],
-      "expected_roles": [
-        "fullstack"
-      ],
-      "predicted_top3_baseline": [
-        "qa_testing",
-        "business_analyst",
-        "devops_sre"
-      ],
-      "predicted_top3_structural": [
-        "qa_testing",
-        "business_analyst",
-        "devops_sre"
-      ]
-    },
-    {
-      "query_id": "50143c7f23e9caa28451053bda66b9801ac7bd3323d8830aad63a1efaef65135",
-      "skills": [
-        "Python",
-        "C++",
-        "Docker"
-      ],
-      "expected_roles": [
         "backend"
       ],
       "predicted_top3_baseline": [
-        "data_scientist",
-        "data_analyst_bi",
-        "embedded"
-      ],
-      "predicted_top3_structural": [
-        "data_scientist",
-        "embedded",
-        "data_engineer"
-      ]
-    },
-    {
-      "query_id": "itviec:3b81fec810271f9f0e0b9988126499442c97840876985ec87c4694e7ca3bf599",
-      "skills": [
-        "CI/CD",
-        "Kubernetes",
-        "Google Cloud Platform",
-        "Python",
-        "Bash"
-      ],
-      "expected_roles": [
-        "devops_sre"
-      ],
-      "predicted_top3_baseline": [
-        "data_scientist",
-        "data_analyst_bi",
-        "cybersecurity"
-      ],
-      "predicted_top3_structural": [
-        "data_scientist",
+        "system_network_it_support",
         "cybersecurity",
-        "data_engineer"
-      ]
-    },
-    {
-      "query_id": "67f2cb6640a735b6f3a310b1ce0afa6e76f836dd54c170dd0d44df7d99bd08e8",
-      "skills": [
-        "JavaScript",
-        "React",
-        "Python"
-      ],
-      "expected_roles": [
-        "fullstack"
-      ],
-      "predicted_top3_baseline": [
-        "data_scientist",
-        "data_analyst_bi",
-        "data_engineer"
+        "cloud"
       ],
       "predicted_top3_structural": [
-        "data_scientist",
-        "frontend",
-        "data_analyst_bi"
+        "system_network_it_support",
+        "cybersecurity",
+        "cloud"
       ]
     },
     {
-      "query_id": "5436a15eefd9272a32bcb3c81d8521dfc9f3b8bfcd1dfdfe7fe8c76d44f05961",
+      "query_id": "ed92571a3372db32ba98c1214b4c0fa89aeaad095b13f125c29356b62047bd40",
       "skills": [
-        "Python",
-        "Flask",
-        "Django",
-        "SQL",
-        "MySQL",
-        "PostgreSQL",
-        "NoSQL",
-        "Bootstrap",
         "Java",
-        "jQuery",
-        "Agile",
-        "Scrum"
+        "PHP",
+        "C++"
       ],
       "expected_roles": [
-        "fullstack"
+        "business_analyst"
       ],
       "predicted_top3_baseline": [
-        "data_analyst_bi",
-        "data_scientist",
-        "data_engineer"
+        "embedded",
+        "cybersecurity",
+        "ai_ml_engineer"
       ],
       "predicted_top3_structural": [
-        "data_analyst_bi",
-        "data_engineer",
-        "data_scientist"
+        "embedded",
+        "backend",
+        "mobile"
       ]
     },
     {
-      "query_id": "c0704702ae23912d7e9c233ca01db116583a04561ed87278baff5fa24ddf58c8",
+      "query_id": "topcv:cfcaab4a231d6da650c44d536269fe7a5ef37c0bf80f26095af316dcd5841628",
       "skills": [
-        "Python",
-        "Java",
-        "React",
-        "TypeScript",
-        "Next.js",
         "CI/CD",
-        "Kubernetes",
-        "Kotlin",
-        "Scala",
-        "PostgreSQL",
-        "MongoDB",
-        "DynamoDB",
-        "Elasticsearch",
-        "Redis",
-        "Amazon Web Services",
-        "Google Cloud Platform",
-        "Microsoft Azure",
-        "Jenkins",
-        "GitHub Actions",
-        "Datadog",
-        "Prometheus",
-        "Grafana"
-      ],
-      "expected_roles": [
-        "backend"
-      ],
-      "predicted_top3_baseline": [
-        "data_engineer",
-        "devops_sre",
-        "cybersecurity"
-      ],
-      "predicted_top3_structural": [
-        "devops_sre",
-        "data_engineer",
-        "cybersecurity"
-      ]
-    },
-    {
-      "query_id": "b21d26a63b373d09cb67583cc2fff571c4761268a8c5ce9c35e35420d1a63b46",
-      "skills": [
-        "Linux",
-        "Docker"
-      ],
-      "expected_roles": [
-        "cybersecurity"
-      ],
-      "predicted_top3_baseline": [
-        "system_network_it_support",
-        "embedded",
-        "devops_sre"
-      ],
-      "predicted_top3_structural": [
-        "system_network_it_support",
-        "embedded",
-        "devops_sre"
-      ]
-    },
-    {
-      "query_id": "itviec:cc682467ee8e9cd40eb1ab8be0f0625ab97bd11bffe86acc0703f701df153f14",
-      "skills": [
-        "Android SDK",
-        "SQL"
-      ],
-      "expected_roles": [
-        "cybersecurity"
-      ],
-      "predicted_top3_baseline": [
-        "data_analyst_bi",
-        "data_scientist",
-        "data_engineer"
-      ],
-      "predicted_top3_structural": [
-        "data_analyst_bi",
-        "data_engineer",
-        "data_scientist"
-      ]
-    },
-    {
-      "query_id": "a7bc50a5374551512689eadee0e308821cffbdf1b355d9b8385aaf04243b072e",
-      "skills": [
-        "Java",
         "Agile",
         "Scrum",
-        "Hibernate",
-        "Maven",
-        "Gradle",
-        "Kotlin",
+        "Go",
+        "Python",
+        "Java",
+        "Microservices",
         "SQL",
-        "Git",
-        "Kanban",
-        "CI/CD"
+        "NoSQL",
+        "Redis",
+        "Docker",
+        "Kubernetes",
+        "TypeScript",
+        "NestJS",
+        "Elasticsearch"
       ],
       "expected_roles": [
         "backend"
       ],
       "predicted_top3_baseline": [
-        "qa_testing",
         "data_analyst_bi",
+        "data_scientist",
         "business_analyst"
       ],
       "predicted_top3_structural": [
         "data_analyst_bi",
-        "business_analyst",
-        "qa_testing"
+        "data_scientist",
+        "data_engineer"
       ]
     },
     {
-      "query_id": "ac6c45381932b1d4fe648c90fc58a4b8f0e21bcf80f5fde96d1fe53ac58cbd92",
+      "query_id": "512af58551d73b7834bf638f04e50b50f5a29b5a8a654806963172177ab04ee5",
       "skills": [
-        "Vue.js",
-        "React",
-        "Bootstrap",
-        "Node.js",
         "Python",
-        "PHP",
-        "REST API",
-        "Microservices",
+        "Java",
+        "Go",
+        "Node.js",
+        "C#",
+        "jQuery",
+        "React",
         "SQL",
+        "Make"
+      ],
+      "expected_roles": [
+        "backend"
+      ],
+      "predicted_top3_baseline": [
+        "data_analyst_bi",
+        "data_scientist",
+        "data_engineer"
+      ],
+      "predicted_top3_structural": [
+        "data_analyst_bi",
+        "data_scientist",
+        "data_engineer"
+      ]
+    },
+    {
+      "query_id": "vietjobs:1c21755e2daba971",
+      "skills": [
+        "C#",
+        "Xamarin",
+        "Microsoft SQL Server",
         "Git"
       ],
       "expected_roles": [
-        "fullstack"
+        "qa_testing"
+      ],
+      "predicted_top3_baseline": [
+        "mobile",
+        "frontend",
+        "embedded"
+      ],
+      "predicted_top3_structural": [
+        "mobile",
+        "frontend",
+        "backend"
+      ]
+    },
+    {
+      "query_id": "topcv:bea47b74e43992641285350a13f6425b5320d919c7252898f4781ca248e9aa52",
+      "skills": [
+        "SQL",
+        "Amazon Web Services"
+      ],
+      "expected_roles": [
+        "business_analyst"
       ],
       "predicted_top3_baseline": [
         "data_analyst_bi",
@@ -436,34 +321,126 @@
       ],
       "predicted_top3_structural": [
         "data_analyst_bi",
+        "data_engineer",
+        "data_scientist"
+      ]
+    },
+    {
+      "query_id": "tinix:4741",
+      "skills": [
+        "CI/CD",
+        "LangChain",
+        "React",
+        "Amazon Web Services",
+        "Google Cloud Platform",
+        "Microsoft Azure",
+        "Agile",
+        "Scrum",
+        "Python"
+      ],
+      "expected_roles": [
+        "ai_ml_engineer"
+      ],
+      "predicted_top3_baseline": [
+        "cloud",
+        "business_analyst",
+        "cybersecurity"
+      ],
+      "predicted_top3_structural": [
+        "cloud",
+        "cybersecurity",
+        "data_scientist"
+      ]
+    },
+    {
+      "query_id": "tinix:1333",
+      "skills": [
+        "Redux",
+        "Python",
+        "MariaDB",
+        "Flask",
+        "Django",
+        "React",
+        "Vue.js",
+        "Git",
+        "PostgreSQL"
+      ],
+      "expected_roles": [
+        "backend"
+      ],
+      "predicted_top3_baseline": [
+        "data_analyst_bi",
         "data_scientist",
+        "ai_ml_engineer"
+      ],
+      "predicted_top3_structural": [
+        "data_scientist",
+        "frontend",
+        "ai_ml_engineer"
+      ]
+    },
+    {
+      "query_id": "0a04f0e831f827a58ca8c25f3ba2cfc2599022814c7e097e22b8d6ae60884a37",
+      "skills": [
+        "Selenium",
+        "Python"
+      ],
+      "expected_roles": [
+        "qa_testing"
+      ],
+      "predicted_top3_baseline": [
+        "data_analyst_bi",
+        "data_scientist",
+        "data_engineer"
+      ],
+      "predicted_top3_structural": [
+        "data_scientist",
+        "data_analyst_bi",
         "data_engineer"
       ]
     },
     {
-      "query_id": "69fa2bfc69a30fbef3048120c8578ccefdb0b6bae1ab5725dbeaa57e05b13722",
+      "query_id": "aad0ce86b403c9c87a0fd249b3e5b1249cb3fdbbc9eabb88d58e1b2ba3a9ad53",
       "skills": [
-        "PHP",
-        "Laravel",
-        "Symfony",
-        "MySQL",
-        "MongoDB",
-        "Docker",
-        "Linux",
-        "Go"
+        "Java",
+        "Kotlin",
+        "JavaScript",
+        "NoSQL",
+        "React"
       ],
       "expected_roles": [
-        "fullstack"
-      ],
-      "predicted_top3_baseline": [
-        "system_network_it_support",
-        "embedded",
         "backend"
       ],
+      "predicted_top3_baseline": [
+        "frontend",
+        "mobile",
+        "fullstack"
+      ],
       "predicted_top3_structural": [
-        "system_network_it_support",
-        "backend",
-        "embedded"
+        "frontend",
+        "fullstack",
+        "mobile"
+      ]
+    },
+    {
+      "query_id": "tinix:102361",
+      "skills": [
+        "JavaScript",
+        "C#",
+        "Bootstrap"
+      ],
+      "expected_roles": [
+        "business_analyst"
+      ],
+      "predicted_top3_baseline": [
+        "frontend",
+        "ui_ux",
+        "fullstack"
+      ],
+      "predicted_top3_structural": [
+        "frontend",
+        "fullstack",
+        "ui_ux"
       ]
     }
   ]
