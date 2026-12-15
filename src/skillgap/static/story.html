@@ -3,41 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="13 phát hiện về thị trường tuyển dụng IT Việt Nam, kèm giới hạn của dữ liệu: nguồn lệch, lương, xu hướng kỹ năng, cụm công nghệ.">
+<meta name="theme-color" content="#1d6ac4">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Câu chuyện dữ liệu — tuyển dụng IT Việt Nam">
+<meta property="og:description" content="13 phát hiện về thị trường tuyển dụng IT Việt Nam, kèm giới hạn của dữ liệu: nguồn lệch, lương, xu hướng kỹ năng, cụm công nghệ.">
+<meta property="og:image" content="/og-image.png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/base.css">
 <title>Câu chuyện dữ liệu — tuyển dụng IT Việt Nam</title>
 <style>
-  :root {
-    color-scheme: light;
-    --surface-1:#ffffff; --surface-2:#f9f9f9;
-    --ink-1:#191919; --ink-2:#666666; --ink-3:#9c9c9c;
-    --line:#e7e7e7; --axis:#c2c2c2; --border:rgba(11,11,11,0.10);
-    --s1:#257de0; --s2:#f47230; --s3:#00b894; --s4:#f2a600; --s5:#ee7fac; --s6:#008a17; --s7:#6a4ce2;
-    --muted-bar:#c2c2c2;
-    --warn:#f18a59; --good:#006c10;
-    --shadow:0 1px 2px rgba(11,11,11,.06),0 10px 28px -22px rgba(11,11,11,.22);
-    --radius:14px;
-    --font:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root:where(:not([data-theme="light"])) {
-      color-scheme: dark;
-      --surface-1:#191919; --surface-2:#0b0b0b;
-      --ink-1:#efefef; --ink-2:#9c9c9c; --ink-3:#6a6a6a;
-      --line:#303030; --axis:#474747; --border:rgba(255,255,255,0.10);
-      --s1:#338ced; --s2:#e76624; --s3:#00a888; --s4:#d28e05; --s5:#e24d8b; --s6:#0aac23; --s7:#9887ef;
-      --muted-bar:#474747; --warn:#f47d4e; --good:#53c556;
-      --shadow:0 1px 2px rgba(0,0,0,.4),0 12px 32px -24px rgba(0,0,0,.8);
-    }
-  }
-  :root[data-theme="dark"] {
-    color-scheme: dark;
-    --surface-1:#191919; --surface-2:#0b0b0b;
-    --ink-1:#efefef; --ink-2:#9c9c9c; --ink-3:#6a6a6a;
-    --line:#303030; --axis:#474747; --border:rgba(255,255,255,0.10);
-    --s1:#338ced; --s2:#e76624; --s3:#00a888; --s4:#d28e05; --s5:#e24d8b; --s6:#0aac23; --s7:#9887ef;
-    --muted-bar:#474747; --warn:#f47d4e; --good:#53c556;
-    --shadow:0 1px 2px rgba(0,0,0,.4),0 12px 32px -24px rgba(0,0,0,.8);
-  }
-  * { box-sizing:border-box; }
+    * { box-sizing:border-box; }
   html,body { margin:0; }
   body { background:var(--surface-2); color:var(--ink-1); font-family:var(--font); line-height:1.55;
     font-size:15px; padding:0 18px 56px; }
@@ -115,7 +91,7 @@
 
   /* rank shift */
   .shift td .up { color:var(--good); font-weight:700; }
-  .shift td .down { color:var(--warn); font-weight:700; }
+  .shift td .down { color:var(--warn-ink); font-weight:700; }
 
   /* scatter */
   svg text { font-family:var(--font); }
@@ -127,7 +103,7 @@
 
   /* pairs */
   .liftbar { display:inline-block; height:8px; background:var(--s1); border-radius:0 4px 4px 0; vertical-align:middle; }
-  a { color:var(--s1); }
+  a { color:var(--link); }
 
   #tip { position:fixed; z-index:20; pointer-events:none; background:var(--surface-1); color:var(--ink-1);
     border:1px solid var(--border); border-radius:8px; padding:8px 10px; font-size:12.5px; box-shadow:var(--shadow);
@@ -156,6 +132,7 @@
 </style>
 </head>
 <body>
+<a class="skip-link" href="#main">Bỏ qua tới nội dung chính</a>
 <div class="wrap">
   <header>
     <div>
@@ -168,11 +145,13 @@
       <button class="btn icon" id="themeToggle" title="Đổi sáng/tối" aria-label="Đổi sáng/tối">◐</button>
     </nav>
   </header>
+  <main id="main">
   <p class="intro" id="intro">Trước khi tin một con số trên dashboard, hãy biết nó đến từ đâu. Mọi số liệu dưới đây được
     tính trực tiếp từ bộ JD dùng chung, và mỗi kết luận được sinh ra từ chính các con số đó.</p>
   <ul class="toc" id="toc"></ul>
-  <div id="story"><div class="loading">Đang tính số liệu… (lần đầu mở server cần ~30 giây để nạp dữ liệu)</div></div>
-  <div class="foot">Person 4 · Data story · số liệu từ <code>/api/story</code></div>
+  <div id="story"><div class="loading">Đang tính số liệu… (lần đầu mở server cần 1–2 phút để nạp dữ liệu)</div></div>
+  </main>
+  <footer class="foot">IT4930 · Khoa học dữ liệu · số liệu tính trực tiếp từ <code>/api/story</code></footer>
 </div>
 <div id="tip" role="tooltip"></div>
 
@@ -536,8 +515,9 @@
     d.roles.forEach(function (r, i) {
       g.appendChild(el("div", { class: "rl" }, [r]));
       d.matrix[i].forEach(function (v, j) {
-        var a = Math.min(1, v / 0.6);
-        var c = el("div", { class: "c mark", style: "background:color-mix(in srgb, var(--s1) " + Math.round(a * 100) + "%, var(--surface-2));color:" + (a > 0.55 ? "#fff" : "var(--ink-2)") }, [v >= 0.3 ? Math.round(v * 100) + "" : ""]);
+        // fill capped at 60% so the number in the cell (ink-1) keeps >= 4.5:1 contrast in both themes
+        var a = Math.min(1, v / 0.6) * 0.6;
+        var c = el("div", { class: "c mark", style: "background:color-mix(in srgb, var(--s1) " + Math.round(a * 100) + "%, var(--surface-2));color:var(--ink-1)" }, [v >= 0.3 ? Math.round(v * 100) + "" : ""]);
         bindTip(c, [{ v: pct(v) + " tin " + r }, { v: "nhắc " + d.skills[j] }]);
         g.appendChild(c);
       });

@@ -1,0 +1,65 @@
+/* Shared design tokens and base rules for every page (/, /story, /research, /label).
+   Pages keep only their own component styles; colours, type and focus live here.
+   Text tokens meet WCAG 2.2 AA (>= 4.5:1) on both surfaces in light and dark mode. */
+:root {
+  color-scheme: light;
+  --surface-1:#ffffff;            /* card / chart surface */
+  --surface-2:#f9f9f9;            /* page plane + wells */
+  --ink-1:#191919;                /* primary text            16.8:1 */
+  --ink-2:#5e5e5e;                /* secondary text           6.4:1 */
+  --ink-3:#707070;                /* tertiary text / captions 4.7:1 */
+  --line:#e7e7e7; --axis:#c2c2c2; --border:rgba(11,11,11,0.10);
+  /* categorical series, fixed order (charts only - never text) */
+  --s1:#257de0; --s2:#f47230; --s3:#00b894; --s4:#f2a600; --s5:#ee7fac; --s6:#008a17; --s7:#6a4ce2;
+  --muted-bar:#c2c2c2;
+  --action:#1d6ac4;               /* filled buttons, white text 5.4:1 */
+  --link:#1d6ac4;                 /* link / accent text       5.1:1 */
+  --good:#006c10; --good-bg:#0aac23; --good-soft:#e7f8ec;
+  --warn:#f18a59; --warn-ink:#b54a14;  /* --warn for marks, --warn-ink for text */
+  --serious:#c93031; --serious-soft:#fbe9e9;
+  --hero:36px; --radius:14px;
+  --shadow:0 1px 2px rgba(11,11,11,.06),0 10px 28px -22px rgba(11,11,11,.22);
+  --font:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) {
+    color-scheme: dark;
+    --surface-1:#191919; --surface-2:#0b0b0b;
+    --ink-1:#efefef; --ink-2:#a8a8a8; --ink-3:#8a8a8a;
+    --line:#303030; --axis:#474747; --border:rgba(255,255,255,0.10);
+    --s1:#338ced; --s2:#e76624; --s3:#00a888; --s4:#d28e05; --s5:#e24d8b; --s6:#0aac23; --s7:#9887ef;
+    --muted-bar:#474747; --action:#1d6ac4; --link:#5aa0f0;
+    --good:#53c556; --good-soft:#12301a; --warn:#f47d4e; --warn-ink:#f89a6e;
+    --serious:#eb6263; --serious-soft:#3a1414;
+    --shadow:0 1px 2px rgba(0,0,0,.4),0 12px 32px -24px rgba(0,0,0,.8);
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --surface-1:#191919; --surface-2:#0b0b0b;
+  --ink-1:#efefef; --ink-2:#a8a8a8; --ink-3:#8a8a8a;
+  --line:#303030; --axis:#474747; --border:rgba(255,255,255,0.10);
+  --s1:#338ced; --s2:#e76624; --s3:#00a888; --s4:#d28e05; --s5:#e24d8b; --s6:#0aac23; --s7:#9887ef;
+  --muted-bar:#474747; --action:#1d6ac4; --link:#5aa0f0;
+  --good:#53c556; --good-soft:#12301a; --warn:#f47d4e; --warn-ink:#f89a6e;
+  --serious:#eb6263; --serious-soft:#3a1414;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 12px 32px -24px rgba(0,0,0,.8);
+}
+
+/* keyboard focus: visible on every interactive element (pages may refine it) */
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline:2px solid var(--action); outline-offset:2px;
+}
+:where(input, select, textarea)::placeholder { color:var(--ink-3); opacity:1; }
+
+/* visually hidden but read by screen readers */
+.sr-only { position:absolute !important; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden;
+  clip:rect(0 0 0 0); white-space:nowrap; border:0; }
+.skip-link { position:absolute; left:12px; top:-48px; z-index:100; background:var(--action); color:#fff;
+  padding:8px 14px; border-radius:8px; font-weight:600; text-decoration:none; }
+.skip-link:focus { top:12px; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration:.01ms !important; animation-iteration-count:1 !important;
+    transition-duration:.01ms !important; scroll-behavior:auto !important; }
+}

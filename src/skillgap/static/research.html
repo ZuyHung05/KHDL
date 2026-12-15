@@ -3,27 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Bảng dữ liệu cho giảng viên và analyst: khám phá nhu cầu theo nghề, hồ sơ vai trò, mạng kỹ năng, kết quả H1–H3 và chất lượng dữ liệu.">
+<meta name="theme-color" content="#1d6ac4">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Nghiên cứu — tuyển dụng IT Việt Nam">
+<meta property="og:description" content="Bảng dữ liệu cho giảng viên và analyst: khám phá nhu cầu theo nghề, hồ sơ vai trò, mạng kỹ năng, kết quả H1–H3 và chất lượng dữ liệu.">
+<meta property="og:image" content="/og-image.png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/base.css">
 <title>Nghiên cứu — tuyển dụng IT Việt Nam</title>
 <style>
-  :root { color-scheme: light;
-    --surface-1:#ffffff; --surface-2:#f9f9f9; --ink-1:#191919; --ink-2:#666666; --ink-3:#9c9c9c;
-    --line:#e7e7e7; --axis:#c2c2c2; --border:rgba(11,11,11,0.10);
-    --s1:#257de0; --s2:#f47230; --s3:#00b894; --s4:#f2a600;
-    --good:#006c10; --serious:#dc3c3d; --good-soft:#e7f8ec; --serious-soft:#fbe9e9;
-    --shadow:0 1px 2px rgba(11,11,11,.06),0 10px 28px -22px rgba(11,11,11,.22);
-    --radius:14px; --font:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; }
-  @media (prefers-color-scheme: dark) {
-    :root:where(:not([data-theme="light"])) { color-scheme: dark;
-      --surface-1:#191919; --surface-2:#0b0b0b; --ink-1:#efefef; --ink-2:#9c9c9c; --ink-3:#6a6a6a;
-      --line:#303030; --axis:#474747; --border:rgba(255,255,255,0.10);
-      --s1:#338ced; --s2:#e76624; --s3:#00a888; --s4:#d28e05;
-      --good:#53c556; --serious:#eb6263; --good-soft:#12301a; --serious-soft:#3a1414; } }
-  :root[data-theme="dark"] { color-scheme: dark;
-    --surface-1:#191919; --surface-2:#0b0b0b; --ink-1:#efefef; --ink-2:#9c9c9c; --ink-3:#6a6a6a;
-    --line:#303030; --axis:#474747; --border:rgba(255,255,255,0.10);
-    --s1:#338ced; --s2:#e76624; --s3:#00a888; --s4:#d28e05;
-    --good:#53c556; --serious:#eb6263; --good-soft:#12301a; --serious-soft:#3a1414; }
-  * { box-sizing:border-box; }
+    * { box-sizing:border-box; }
   html,body { margin:0; }
   body { background:var(--surface-2); color:var(--ink-1); font-family:var(--font);
     line-height:1.55; font-size:15px; padding:0 max(18px,env(safe-area-inset-left,0px)) 48px; }
@@ -37,14 +27,14 @@
     padding:8px 14px; border-radius:999px; font-size:13px; font-weight:600; cursor:pointer;
     transition:background .15s,border-color .15s; text-decoration:none; }
   .btn:hover { border-color:var(--ink-3); }
-  .btn.primary { background:var(--s1); color:#fff; border-color:transparent; }
+  .btn.primary { background:var(--action); color:#fff; border-color:transparent; }
   .btn.primary:hover { filter:brightness(1.06); }
 
   /* ---- tabs ---- */
   .tabs { display:flex; gap:6px; flex-wrap:wrap; margin-top:18px; }
   .tab { appearance:none; border:1px solid var(--border); background:var(--surface-1); color:var(--ink-2);
     padding:8px 15px; border-radius:999px; font-size:13.5px; font-weight:600; cursor:pointer; }
-  .tab[aria-current="true"] { background:var(--s1); color:#fff; border-color:transparent; }
+  .tab[aria-current="true"] { background:var(--action); color:#fff; border-color:transparent; }
 
   section.pane { display:none; }
   section.pane[aria-current="true"] { display:block; }
@@ -111,32 +101,34 @@
 </style>
 </head>
 <body>
+<a class="skip-link" href="#main">Bỏ qua tới nội dung chính</a>
 <div class="wrap">
   <header>
     <div class="brand">
-      <p class="eyebrow">Skillgap · Market Intelligence for Tech Hiring</p>
+      <p class="eyebrow">Skillgap · Phân tích nhu cầu tuyển dụng IT</p>
       <h1>Đọc vị nhu cầu nhân sự IT bằng dữ liệu tuyển dụng thật</h1>
-      <p><span id="xTotal">4.400</span> tin tuyển dụng đã chuẩn hóa, sẵn sàng để khoan theo nhóm nghề, địa điểm và cấp độ —
+      <p><span id="xTotal">…</span> tin tuyển dụng đã chuẩn hóa, sẵn sàng để khoan theo nhóm nghề, địa điểm và cấp độ —
         thấy rõ kỹ năng nào đang lên ngôi, vai trò nào đang thiếu gì, và bằng chứng nghiên cứu H1–H3
         khi các module bàn giao.</p>
     </div>
     <div class="controls">
       <a class="btn" href="/">← Giao diện sinh viên</a>
       <a class="btn" href="/story">Câu chuyện dữ liệu</a>
-      <button class="btn" id="themeToggle" title="Đổi sáng/tối">◐</button>
+      <button class="btn" id="themeToggle" title="Đổi sáng/tối" aria-label="Đổi sáng/tối">◐</button>
     </div>
   </header>
+  <main id="main">
 
   <div class="tabs" role="tablist">
-    <button class="tab" data-pane="explorer" aria-current="true">Khám phá thị trường</button>
-    <button class="tab" data-pane="profiles">Hồ sơ vai trò</button>
-    <button class="tab" data-pane="graph">Skill graph</button>
-    <button class="tab" data-pane="h2">H2 · Role matching</button>
-    <button class="tab" data-pane="audit">Chất lượng dữ liệu</button>
-    <button class="tab" data-pane="research">Nghiên cứu pending</button>
+    <button class="tab" role="tab" data-pane="explorer" aria-current="true" aria-selected="true">Khám phá thị trường</button>
+    <button class="tab" role="tab" aria-selected="false" data-pane="profiles">Hồ sơ vai trò</button>
+    <button class="tab" role="tab" aria-selected="false" data-pane="graph">Mạng kỹ năng</button>
+    <button class="tab" role="tab" aria-selected="false" data-pane="h2">H2 · Ghép nghề</button>
+    <button class="tab" role="tab" aria-selected="false" data-pane="audit">Chất lượng dữ liệu</button>
+    <button class="tab" role="tab" aria-selected="false" data-pane="research">Kết quả đang chờ nhãn</button>
   </div>
 
-  <section class="pane" id="pane-explorer" aria-current="true">
+  <section class="pane" role="tabpanel" id="pane-explorer" aria-current="true">
     <div class="card">
       <h2>Khám phá nhu cầu theo lát cắt</h2>
       <p class="sub">Chọn một tổ hợp nhóm nghề / vai trò / địa điểm / cấp độ để xem kỹ năng nào được tuyển dụng
@@ -157,7 +149,7 @@
     </div>
   </section>
 
-  <section class="pane" id="pane-profiles">
+  <section class="pane" role="tabpanel" id="pane-profiles">
     <div class="card">
       <h2>Hồ sơ vai trò trực tuyến</h2>
       <p class="sub">Chọn một vai trò để xem kỹ năng lõi của nó theo dữ liệu tuyển dụng — độ phủ và độ đặc trưng
@@ -171,30 +163,31 @@
     </div>
   </section>
 
-  <section class="pane" id="pane-graph">
-    <div class="card" id="graphCard"><h2>Skill graph · mạng lưới kỹ năng</h2>
+  <section class="pane" role="tabpanel" id="pane-graph">
+    <div class="card" id="graphCard"><h2>Mạng kỹ năng</h2>
       <p class="sub">Xem kỹ năng nào hay đi cùng nhau và cộng đồng kỹ năng hình thành như thế nào. Sắp ra mắt.</p></div>
   </section>
 
-  <section class="pane" id="pane-h2">
+  <section class="pane" role="tabpanel" id="pane-h2">
     <div class="card" id="h2Card"><h2>H2 · Độ tin cậy khi gợi ý vai trò</h2>
       <p class="sub">Đang tải…</p></div>
   </section>
 
-  <section class="pane" id="pane-audit">
+  <section class="pane" role="tabpanel" id="pane-audit">
     <div class="card" id="auditCard"><h2>Chất lượng dữ liệu & phân loại vai trò</h2>
       <p class="sub">Đang tải…</p></div>
   </section>
 
-  <section class="pane" id="pane-research">
-    <div class="card" id="researchCard"><h2>Kết quả nghiên cứu H1 · association · skill graph · H3</h2>
+  <section class="pane" role="tabpanel" id="pane-research">
+    <div class="card" id="researchCard"><h2>Kết quả nghiên cứu H1 · luật kết hợp · mạng kỹ năng · H3</h2>
       <p class="sub">Mỗi mục dưới đây mở ra khi module tương ứng bàn giao file dữ liệu — số liệu luôn là kết quả
         thật, không phải mẫu dựng sẵn.</p>
       <div id="researchBody">Đang tải…</div></div>
   </section>
 
-  <p class="note">Skillgap · Market Intelligence — dữ liệu tuyển dụng IT Việt Nam. Nguồn: bộ JD hợp lệ dùng chung;
-    kết quả nghiên cứu H1–H3 thuộc về các module chuyên trách và được hiển thị nguyên bản.</p>
+  </main>
+  <footer class="note">Skillgap — dữ liệu tuyển dụng IT Việt Nam. Nguồn: bộ JD hợp lệ dùng chung;
+    kết quả nghiên cứu H1–H3 thuộc về các module chuyên trách và được hiển thị nguyên bản.</footer>
 </div>
 
 <script>
@@ -211,18 +204,22 @@
 
   // ---- tabs ----
   var tabs=document.querySelectorAll(".tab");
+  // WAI-ARIA tabs: one tab stop, arrow keys move between tabs
+  tabs.forEach(function(t,i){ if(i) t.tabIndex=-1; t.addEventListener("keydown",function(e){
+    var d=e.key==="ArrowRight"?1:e.key==="ArrowLeft"?-1:0; if(!d) return;
+    var n=tabs[(i+d+tabs.length)%tabs.length]; n.focus(); n.click(); e.preventDefault(); }); });
   tabs.forEach(function(t){ t.addEventListener("click",function(){
-    tabs.forEach(function(x){ x.setAttribute("aria-current","false") });
+    tabs.forEach(function(x){ x.setAttribute("aria-current","false"); x.setAttribute("aria-selected","false"); x.tabIndex=-1; });
     document.querySelectorAll("section.pane").forEach(function(p){ p.setAttribute("aria-current","false"); });
-    t.setAttribute("aria-current","true");
+    t.setAttribute("aria-current","true"); t.setAttribute("aria-selected","true"); t.tabIndex=0;
     var pan=document.getElementById("pane-"+t.dataset.pane);
     if (pan) pan.setAttribute("aria-current","true");
     if (pan && !pan.dataset.loaded) { pan.dataset.loaded="1"; LOAD[t.dataset.pane](); }
   });});
 
-  var pct=function(x){ return (Math.round((x||0)*1000)/10)+"%"; };
+  var pct=function(x){ return (Math.round((x||0)*1000)/10).toLocaleString("vi-VN")+"%"; };
   function esc(s){ var d=document.createElement("div"); d.textContent=(s==null?"":s); return d.innerHTML; }
-  function num(x){ return (x==null?"—":Number(x).toLocaleString()); }
+  function num(x){ return (x==null?"—":Number(x).toLocaleString("vi-VN")); }
   function barCell(frac,maxPct){
     var w=Math.min(100, Math.round((frac/maxPct)*100))+"%";
     return '<div class="bar-cell"><div class="bar-track"><div class="bar-fill" style="width:'+w+'"></div></div></div>';
@@ -244,17 +241,17 @@
     document.head.appendChild(s);
   }
   function renderGraphInto(container, data, subtitle){
-    if(!data){ container.innerHTML='<h2>Skill graph</h2><div class="slot muted">Chưa có dữ liệu để vẽ mạng lưới kỹ năng.</div>'; return; }
+    if(!data){ container.innerHTML='<h2>Mạng kỹ năng</h2><div class="slot muted">Chưa có dữ liệu để vẽ mạng lưới kỹ năng.</div>'; return; }
     try {
-      container.innerHTML='<h2>Skill graph · mạng lưới kỹ năng</h2><p class="sub">'+(subtitle||'Bấm vào nút hoặc cạnh để xem chi tiết · bảng bên dưới là góc nhìn đầy đủ.')+'</p>';
+      container.innerHTML='<h2>Mạng kỹ năng</h2><p class="sub">'+(subtitle||'Bấm vào nút hoặc cạnh để xem chi tiết · bảng bên dưới là góc nhìn đầy đủ.')+'</p>';
       var host=document.createElement("div"); container.appendChild(host);
       window.SkillGraph.render(host, data);
-    } catch(ex){ container.innerHTML='<h2>Skill graph</h2><div class="err">'+esc(ex.message)+'</div>'; }
+    } catch(ex){ container.innerHTML='<h2>Mạng kỹ năng</h2><div class="err">'+esc(ex.message)+'</div>'; }
   }
 
   // live preview: co-occurrence drawn from the shared corpus, clearly labeled demo
   function buildGraphPreview(container){
-    container.innerHTML='<h2>Skill graph · mạng lưới kỹ năng</h2><p class="sub">Đang tải bản xem trước…</p>';
+    container.innerHTML='<h2>Mạng kỹ năng</h2><p class="sub">Đang tải bản xem trước…</p>';
     get("/api/research/graph-preview").then(function(g){
       if(typeof window.SkillGraph === "undefined"){
         loadScript("skillgraph.js", function(){ doGraphPreview(container, g); }); return;
@@ -264,7 +261,7 @@
   }
   function doGraphPreview(container, g){
     if(!g || !g.nodes || !g.nodes.length){
-      container.innerHTML='<h2>Skill graph</h2><div class="slot muted">Chưa đủ dữ liệu để vẽ mạng lưới kỹ năng.</div>';
+      container.innerHTML='<h2>Mạng kỹ năng</h2><div class="slot muted">Chưa đủ dữ liệu để vẽ mạng lưới kỹ năng.</div>';
       return;
     }
     var subtitle='Bản xem trước: kỹ năng thường xuất hiện chung trong một tin tuyển dụng — màu theo nhóm nghề. '+
@@ -369,7 +366,7 @@
     top.forEach(function(s,i){
       var tr=document.createElement("tr");
       tr.innerHTML='<td>'+(i+1)+'</td><td>'+esc(s.skill)+'</td><td class="num">'+num(s.jd_count)+
-        '</td><td class="num">'+pct(s.coverage)+'</td><td class="num">'+(s.tfidf!==undefined?Number(s.tfidf).toFixed(3):"—")+'</td>';
+        '</td><td class="num">'+pct(s.coverage)+'</td><td class="num">'+(s.tfidf!==undefined?Number(s.tfidf).toFixed(3).replace(".",","):"—")+'</td>';
       tb.appendChild(tr);
     });
   }
@@ -389,7 +386,7 @@
       return;
     }
     var h=m.h2.data;
-    c.innerHTML='<h2>H2 · Role matching</h2><p class="sub">'+esc((h.hypothesis||""))+' · '+esc((h.h2_status||""))+' – '+esc((h.note||""))+'</p>';
+    c.innerHTML='<h2>H2 · Ghép nghề</h2><p class="sub">'+esc((h.hypothesis||""))+' · '+esc((h.h2_status||""))+' – '+esc((h.note||""))+'</p>';
     var metrics=[];
     function rows(name,obj){
       var tr='<tr><td>'+esc(name)+'</td>';
@@ -452,7 +449,7 @@
   }
 
   function renderH3(d){
-    function pp(x){ return (x>=0?"+":"")+(x*100).toFixed(2); }
+    function pp(x){ return (x>=0?"+":"")+(x*100).toFixed(2).replace(".",","); }
     var VERD={supported:'<span class="status ok">ủng hộ</span>',not_supported:'<span class="status pending">không ủng hộ</span>',inconclusive:'<span class="status pending">chưa kết luận</span>'};
     var h='<p class="sub">'+esc(d.n_roles+" role · "+d.n_profiles+" hồ sơ mô phỏng · tách held-out theo duplicate cluster · "+d.total_violations+" vi phạm ngân sách. Giờ học là giả định ("+(d.design&&d.design.cost_version||"")+").")+'</p>';
     h+='<table><thead><tr><th>Ngân sách</th><th class="num">Frequency</th><th class="num">Greedy</th><th class="num">Exact</th><th>Exact − Frequency (CI 95%)</th><th>H3</th></tr></thead><tbody>';
