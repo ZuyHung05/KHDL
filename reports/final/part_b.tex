@@ -1,0 +1,124 @@
+%================================================================ 8
+\FloatBarrier
+\section{Dữ liệu input đầu vào}\label{sec:data}
+\subsection{Phân loại nguồn dữ liệu}
+Có bốn nhóm: (1) kỹ năng, nghề và số giờ do người dùng nhập; (2) kho JD dùng chung; (3) cấu hình tĩnh (từ điển, taxonomy, giả định chi phí); (4) dữ liệu trung gian sinh trong pipeline (kỹ năng trích xuất, hồ sơ nghề, đồ thị).
+
+\subsection{Dữ liệu do người dùng đưa vào}
+\begin{table}[H]\centering\small
+\caption{Các trường input lúc chạy.}\label{tab:userinput}
+\begin{tabularx}{\linewidth}{@{}P{2.7cm}P{3.1cm}L@{}}
+\toprule
+\thead{Trường} & \thead{Ví dụ} & \thead{Xử lý} \\ \midrule
+\code{skills} & Java, SQL, Git & alias $\to$ tên chuẩn; tên lạ được báo lại \\
+\code{target} & Backend & một nghề hoặc một nhóm nghề \\
+\code{add} & Docker & kỹ năng giả định sẽ học (what-if) \\
+\code{budget\_hours} & 24 & tổng giờ; 0 cho kế hoạch rỗng; bỏ trống $\to$ chế độ \code{coverage\_only} \\
+\code{costs} & \{Docker: 12\} & ghi đè giả định chi phí \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Kho JD}
+\begin{table}[H]\centering\small
+\caption{Nguồn dữ liệu sau khử trùng. Tỷ lệ ``rỗng'' là phần JD không trích được kỹ năng nào.}\label{tab:sources}
+\input{gen/tab_sources.tex}
+\end{table}
+Kho có \Ncorpus{} JD duy nhất (từ \Nraw{} bản ghi). Lương và năm đăng chỉ có ở hai nguồn công khai và được lưu ở bảng phụ \code{market\_fields.csv} (10.532 dòng). Hình~\ref{fig:corpus} cho thấy cơ cấu nghề phụ thuộc mạnh vào nguồn: Data Analyst/BI gần như chỉ đến từ một bộ dữ liệu chuyên ngành dữ liệu.
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=\linewidth]{fig/corpus_roles.pdf}
+\caption{Số JD theo nghề, tô màu theo nguồn (chỉ \Nknown{} JD đã gán nghề; \Nunknown{} JD \code{unknown} không hiển thị). Cơ cấu nguồn khác nhau rõ giữa các nghề, nên mọi so sánh giữa nghề đều mang theo độ lệch nguồn.}\label{fig:corpus}
+\end{figure}
+
+\subsection{Cấu hình tĩnh}
+\begin{table}[H]\centering\small
+\caption{Cấu hình có phiên bản.}\label{tab:config}
+\begin{tabularx}{\linewidth}{@{}P{6.4cm}L@{}}
+\toprule
+\thead{Tệp} & \thead{Vai trò} \\ \midrule
+\code{skill\_dictionary.v1.json} & 169 kỹ năng đã duyệt, 197 alias, luật ngữ cảnh \\
+\code{learning\_cost\_assumptions.v1.json} & giờ học theo 20 loại kỹ năng; \textbf{giả định chưa kiểm chứng} \\
+Taxonomy nghề v1.0.0 & 17 nghề, 5 nhóm nghề, biểu thức nhận diện có phiên bản \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Chất lượng dữ liệu}\label{sec:quality}
+\begin{figure}[!htbp]\centering
+\includegraphics[width=\linewidth]{fig/density.pdf}
+\caption{Số kỹ năng trích được mỗi JD theo nguồn (hộp: Q1--Q3; râu: P5--P95; hình thoi: trung bình). Độ chênh đến từ văn bản (tiếng Việt, đã biến đổi) và độ phủ của từ điển, không phải từ thị trường. Đây là nguồn sai lệch lớn nhất của chỉ số độ phủ.}\label{fig:density}
+\end{figure}
+\begin{itemize}
+\item \textbf{Thiếu nghề}: \Pctunknown{} JD là \code{unknown}; mọi phân tích theo nghề chỉ dùng phần còn lại.
+\item \textbf{Thiếu kỹ năng}: \Pctzero{} JD không có kỹ năng nào. Tỷ lệ này \emph{không ngẫu nhiên} theo nguồn (Hình~\ref{fig:density}b), nên là thiếu dữ liệu kiểu MNAR.
+\item \textbf{Gần trùng}: MinHash phát hiện thêm \Nneardup{} dòng (\Pctneardup) gần trùng mà khóa băm nội dung chưa gộp; tác động lên kết quả được đo ở §\ref{sec:robust}.
+\end{itemize}
+
+%================================================================ 9
+\FloatBarrier
+\section{Dự kiến kết quả}\label{sec:expected}
+Ngưỡng được chốt \emph{trước} khi chạy thí nghiệm, lấy từ đặc tả đề tài (Bảng~\ref{tab:targets}). Một kết quả không đạt vẫn được công bố cùng phân tích lỗi; đặc tả quy định rõ H3 ``không bắt buộc cải thiện để đạt yêu cầu báo cáo trung thực''.
+\begin{table}[H]\centering\small
+\caption{Tiêu chí nghiệm thu đăng ký trước.}\label{tab:targets}
+\begin{tabularx}{\linewidth}{@{}LP{6.2cm}@{}}
+\toprule
+\thead{Tiêu chí} & \thead{Ngưỡng} \\ \midrule
+F1 trích xuất kỹ năng (H1) & $\ge0{,}80$ trên nhãn tay và hơn baseline từ khóa \\
+Macro-F1 gán nghề, nhóm đủ mẫu & $\ge0{,}80$ \\
+H2 & hơn baseline trên nhãn hồ sơ--nghề \emph{độc lập} \\
+H3 & cận dưới CI 95\% của (Exact $-$ Frequency) $>0$ \\
+Truy vết nguồn & 100\% dòng có \code{jd\_id} và \code{source\_id} \\
+Kế hoạch vượt ngân sách & 0 \\
+Công thức độ phủ & 100\% unit test tình huống biên \\
+Usability & 2 luồng E2E; tối thiểu 5 người thử \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+%================================================================ 10
+\section{Cách đánh giá}\label{sec:evaldesign}
+\paragraph{a) Unit test.} 136 test pytest (76 phân tích kỹ năng, 48 chuẩn bị dữ liệu, 8 thu thập, 4 mining), gồm các tình huống biên của đặc tả: ngân sách bằng 0, kỹ năng đắt hơn ngân sách, chi phí không xác định, nhóm thiếu mẫu, và đối chiếu DP với vét cạn trên bài toán nhỏ.
+
+\paragraph{b) Thí nghiệm held-out.} Bảng~\ref{tab:design} tóm tắt thiết kế. Các hồ sơ H3 được sinh bằng cách lấy ngẫu nhiên một phần kỹ năng của một JD train (30 hồ sơ/nghề), mô phỏng người đã có một phần yêu cầu.
+\begin{table}[H]\centering\small
+\caption{Thiết kế thí nghiệm. Đơn vị suy diễn là đơn vị độc lập nhỏ nhất của dữ liệu.}\label{tab:design}
+\begin{tabularx}{\linewidth}{@{}P{1.0cm}P{3.0cm}P{2.6cm}P{2.1cm}L@{}}
+\toprule
+\thead{} & \thead{Dữ liệu} & \thead{Baseline} & \thead{Metric} & \thead{Suy diễn} \\ \midrule
+H1 & 52 JD gán nhãn tay & khớp từ khóa, alias & P, R, F1 & bootstrap theo JD \\
+H2 & JD giữ lại (proxy) & đếm trùng~\eqref{eq:cov} & Recall@$k$, NDCG@5 & bootstrap ghép cặp theo truy vấn \\
+H3 & \NprofH{} hồ sơ $\times$ 5 ngân sách $\times$ 4 phương án & \code{frequency} & $\Delta C$ trên JD test & bootstrap gom theo nghề~\cite{cameron2008}; hoán vị dấu chính xác; Holm~\cite{holm1979} \\
+Q4 & \Nq{} truy vấn giấu 1 kỹ năng & 3 baseline đếm & Hit@5, MRR & bootstrap ghép cặp \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{c) Vì sao gom theo nghề?} Các hồ sơ cùng nghề dùng chung một tập JD test, nên sai số của chúng tương quan. Bootstrap theo hồ sơ coi \NprofH{} quan sát là độc lập và cho khoảng tin cậy quá hẹp. Chúng tôi lấy \emph{trung bình theo nghề} rồi bootstrap trên 16 nghề, và bổ sung kiểm định hoán vị dấu chính xác ($2^{16}$ hoán vị) trên 16 chênh lệch đó. Năm ngân sách là năm phép thử nên $p$ được hiệu chỉnh Holm. Mọi bootstrap dùng $B=10.000$ lần lặp~\cite{efron1993}.
+
+%================================================================ 11
+\section{Các công thức đánh giá}\label{sec:metrics}
+\paragraph{Precision, Recall, F1} cho trích xuất kỹ năng trên nhãn tay:
+\begin{equation}
+P=\frac{TP}{TP+FP},\qquad R=\frac{TP}{TP+FN},\qquad F_1=\frac{2PR}{P+R}.
+\end{equation}
+\paragraph{Recall@$k$ và NDCG@$k$}~\cite{jarvelin2002} cho xếp hạng nghề; với một nghề đúng duy nhất ở hạng $\rho$:
+\begin{equation}
+\mathrm{Recall@}k=\mathbf 1[\rho\le k],\qquad \mathrm{NDCG@}k=\frac{\mathbf 1[\rho\le k]}{\log_2(\rho+1)}.
+\end{equation}
+\paragraph{Hit@$k$ và MRR} cho gợi ý kỹ năng kế tiếp với $N$ truy vấn:
+\begin{equation}
+\mathrm{Hit@}k=\frac1N\sum_{i=1}^{N}\mathbf 1[\rho_i\le k],\qquad \mathrm{MRR}=\frac1N\sum_{i=1}^{N}\frac{1}{\rho_i}.
+\end{equation}
+\paragraph{Mức tăng độ phủ held-out} của tập $A$ chọn trên train:
+\begin{equation}\label{eq:gain}
+\Delta C(A)=C(S\cup A,J_{\text{test}})-C(S,J_{\text{test}}).
+\end{equation}
+\paragraph{Bootstrap gom cụm.} Với $\bar d_g$ là chênh lệch trung bình của nghề $g\in\{1..G\}$, lấy mẫu có hoàn lại $G$ nghề, tính $\bar d^{*(b)}$, và lấy phân vị 2,5\%/97,5\% của $\{\bar d^{*(b)}\}_{b=1}^{B}$.
+\paragraph{Kiểm định hoán vị dấu.} Dưới $H_0$ (không có khác biệt), dấu của mỗi $\bar d_g$ là đối xứng:
+\begin{equation}
+p=\frac{1}{2^{G}}\sum_{\boldsymbol\epsilon\in\{\pm1\}^{G}}\mathbf 1\Big[\big|\tfrac1G\textstyle\sum_g\epsilon_g\bar d_g\big|\ge\big|\tfrac1G\sum_g\bar d_g\big|\Big].
+\end{equation}
+\paragraph{NMI}~\cite{strehl2002} giữa cụm $U$ và nhãn nghề $V$: $\mathrm{NMI}=\dfrac{2I(U;V)}{H(U)+H(V)}$.
+\paragraph{Betweenness}~\cite{brandes2001}: $b(v)=\sum_{s\ne v\ne t}\sigma_{st}(v)/\sigma_{st}$, với $\sigma_{st}$ là số đường ngắn nhất từ $s$ tới $t$.
+\paragraph{Skewness} (mẫu) của lương: $\gamma_1=\frac{1}{n}\sum_i\big(\frac{x_i-\bar x}{s}\big)^3$; dùng để chọn trung vị thay vì trung bình khi $|\gamma_1|>1$.

@@ -1,0 +1,182 @@
+%================================================================ 1
+\section{Vấn đề nghiên cứu}\label{sec:problem}
+Người học công nghệ thông tin thường phải tự trả lời ba câu hỏi: \emph{mình đang đáp ứng bao nhiêu yêu cầu của nghề mục tiêu}, \emph{còn thiếu gì}, và \emph{với quỹ thời gian có hạn thì nên học gì trước}. Tin tuyển dụng (JD) chứa câu trả lời nhưng ở dạng văn bản tự do, trộn tiếng Việt và tiếng Anh, một kỹ năng có nhiều cách viết (\textit{k8s}, \textit{Kubernetes}), và phân tán ở nhiều nguồn có phân phối rất khác nhau. Các công cụ hiện có hoặc so khớp toàn văn CV với JD như một hộp đen, hoặc đếm tần suất kỹ năng mà không gắn với một người cụ thể và một ngân sách thời gian cụ thể.
+
+Đề tài xây dựng một hệ thống học tri thức từ \Ncorpus{} JD IT tại Việt Nam và dùng tri thức đó cho \emph{quyết định học tập}. Đại lượng trung tâm là \textbf{độ phủ kỹ năng} $C(S,J)$ (Định nghĩa~\ref{def:cov}): tỷ lệ kỹ năng được nêu trong JD của nghề $J$ mà người dùng đã khai báo. Chúng tôi nhấn mạnh từ đầu rằng $C$ \emph{không} phải xác suất trúng tuyển và \emph{không} phải năng lực đã kiểm chứng; nó là một thước đo mức khớp với \emph{yêu cầu được viết ra}.
+
+\paragraph{Câu hỏi nghiên cứu.} Đề tài kiểm định ba giả thuyết đã đăng ký trong đặc tả và hai câu hỏi bổ sung:
+\begin{itemize}
+\item \textbf{H1} --- Trích xuất có chuẩn hóa và kiểm tra ngữ cảnh tốt hơn so khớp từ khóa (F1 trên nhãn tay).
+\item \textbf{H2} --- So khớp nghề dùng đặc trưng cấu trúc (TF-IDF theo nghề, cosine) xếp đúng nghề tốt hơn đếm kỹ năng trùng.
+\item \textbf{H3} --- Với cùng ngân sách giờ, chọn kỹ năng theo lợi ích/chi phí cho độ phủ trên JD \emph{chưa thấy} cao hơn chọn theo tần suất.
+\item \textbf{Q4} --- Personalized PageRank trên đồ thị đồng xuất hiện có dự đoán kỹ năng kế tiếp tốt hơn các baseline đếm không?
+\item \textbf{Q5} --- Dữ liệu cho biết gì về lương, xu hướng 2022--2026 và cấu trúc kỹ năng giữa các nghề, và độ tin cậy của các kết luận đó đến đâu?
+\end{itemize}
+
+\paragraph{Đóng góp.}
+(i) Một kho \Ncorpus{} JD từ 7 nguồn, có truy vết, che thông tin cá nhân, kèm phân tích độ lệch giữa các nguồn;
+(ii) chứng minh rằng với độ phủ trung bình, bài toán chọn kỹ năng theo ngân sách quy về knapsack 0/1 và giải đúng tối ưu bằng quy hoạch động (Mệnh đề~\ref{prop:knap});
+(iii) một giao thức đánh giá held-out chống rò rỉ, gồm khử trùng gần đúng bằng MinHash, bootstrap gom cụm theo nghề, kiểm định hoán vị chính xác và hiệu chỉnh Holm;
+(iv) báo cáo cả các kết quả âm tính: PageRank \emph{không} vượt baseline mạnh nhất, và lợi thế của H3 biến mất khi bỏ giả định chi phí;
+(v) một ứng dụng web chạy được, mọi con số đều kèm trích dẫn JD gốc.
+
+%================================================================ 2
+\section{Các nghiên cứu tương tự}\label{sec:related}
+\begin{table}[H]\centering\small
+\caption{Các hướng nghiên cứu liên quan và điểm khác biệt của đề tài.}\label{tab:related}
+\begin{tabularx}{\linewidth}{@{}P{2.5cm}P{3.6cm}LL@{}}
+\toprule
+\thead{Hướng} & \thead{Công trình} & \thead{Đóng góp chính} & \thead{Đề tài khác ở đâu} \\ \midrule
+Trích xuất kỹ năng & SkillSpan~\cite{zhang2022skillspan} & Bộ nhãn đoạn kỹ năng cho JD tiếng Anh & JD song ngữ Việt--Anh; giữ vị trí ký tự làm bằng chứng \\
+Chuẩn hóa kỹ năng & ESCO~\cite{esco}, ESCOXLM-R~\cite{zhang2023escoxlmr} & Taxonomy và mô hình đa ngôn ngữ & Từ điển 169 kỹ năng IT duyệt tay, tất định, không cần GPU \\
+Dữ liệu JD Việt Nam & VietJobs~\cite{vietjobs}, Tinix~\cite{tinix} & Công bố JD tiếng Việt & Ghép 7 nguồn và đo độ lệch nguồn thay vì coi là một mẫu \\
+Xếp hạng trên đồ thị & PageRank~\cite{page1999}, Topic-sensitive PR~\cite{haveliwala2002} & Độ quan trọng cá nhân hóa của nút & Áp dụng cho đồ thị kỹ năng; đánh giá như bài toán dự đoán liên kết~\cite{libennowell2007} \\
+Tối ưu có ràng buộc & Knapsack~\cite{martello1990} & Lời giải chính xác bằng DP & Gắn với độ phủ JD và kiểm chứng trên JD giữ lại \\
+\bottomrule
+\end{tabularx}
+\end{table}
+Khác với các công trình trích xuất kỹ năng, mục tiêu của đề tài không phải một mô hình gán nhãn tốt hơn mà là một \emph{chuỗi quyết định} có thể kiểm chứng: từ văn bản JD đến một tập kỹ năng nên học trong $B$ giờ, mỗi bước có baseline và được đo trên dữ liệu chưa dùng khi thiết kế.
+
+%================================================================ 3
+\section{Mục tiêu}\label{sec:goals}
+\begin{enumerate}[label=\textbf{M\arabic*.}]
+\item \textbf{Dữ liệu}: kho JD IT Việt Nam có \code{jd\_id}, nguồn, trạng thái chất lượng; khử trùng; che email và số điện thoại.
+\item \textbf{Tri thức}: trích xuất và chuẩn hóa kỹ năng kèm bằng chứng; gán nghề theo quy tắc có mức tin cậy; lập hồ sơ nhu cầu từng nghề.
+\item \textbf{Chẩn đoán}: với một hồ sơ, trả về kỹ năng đã có, kỹ năng thiếu, mức nhu cầu và trích dẫn từ JD thật.
+\item \textbf{Quyết định}: đề xuất tập kỹ năng tối ưu trong ngân sách $B$ giờ, kiểm chứng trên JD giữ lại.
+\item \textbf{Trung thực}: mọi kết luận có khoảng tin cậy; nhóm dưới 30 JD trả về \code{insufficient\_data}; không suy diễn khi thiếu dữ liệu.
+\end{enumerate}
+
+%================================================================ 4
+\section{Mô hình kiến trúc hệ thống}\label{sec:arch}
+\begin{figure}[!htbp]\centering
+\begin{tikzpicture}[font=\sffamily\scriptsize, node distance=5mm and 6mm,
+  box/.style={draw=#1!70!black,fill=#1!9,rounded corners=2pt,align=center,minimum height=11mm,text width=25mm,line width=.5pt},
+  box/.default=accent, ar/.style={-{Stealth[length=2.2mm]},line width=.6pt,draw=ink2},
+  lay/.style={draw=ink2!40,dashed,rounded corners=3pt,inner sep=4pt}]
+\node[box=gray] (src) {\textbf{Nguồn JD}\\7 nguồn, 15.435 bản ghi};
+\node[box=accent,right=of src] (prep) {\textbf{Chuẩn bị}\\lọc IT, khử trùng, che PII};
+\node[box=accent,right=of prep] (ext) {\textbf{Trích xuất}\\kỹ năng + bằng chứng, gán nghề};
+\node[box=teal,below=8mm of ext] (know) {\textbf{Tri thức}\\hồ sơ nghề, nhu cầu, đồ thị};
+\node[box=orange,left=of know] (dec) {\textbf{Quyết định}\\gap · what-if · knapsack · PPR};
+\node[box=violet,left=of dec] (app) {\textbf{FastAPI + Web}\\3 trang, 8 endpoint};
+\node[box=gray,below=7mm of app] (user) {\textbf{Người dùng}\\kỹ năng, nghề, số giờ};
+\node[box=red,below=7mm of know] (eval) {\textbf{Đánh giá}\\H1--H3, held-out, bootstrap};
+\draw[ar] (src)--(prep); \draw[ar] (prep)--(ext); \draw[ar] (ext)--(know);
+\draw[ar] (know)--(dec); \draw[ar] (dec)--(app); \draw[ar] (user)--(app);
+\draw[ar] (know)--(eval); \draw[ar,dashed] (dec.south)|-(eval.west);
+\begin{scope}[on background layer]
+\node[lay,fit=(src)(prep)(ext),label={[font=\sffamily\scriptsize\color{ink2}]above:Offline: L1 dữ liệu}] {};
+\node[lay,fit=(dec)(know),label={[font=\sffamily\scriptsize\color{ink2}]above right:L2--L4 tri thức \& quyết định}] {};
+\end{scope}
+\end{tikzpicture}
+\caption{Kiến trúc tổng thể. Phần khoa học dữ liệu nằm ở bốn lớp tri thức (L1 dữ liệu chuẩn hóa, L2 quan hệ đồng xuất hiện, L3 hồ sơ nghề, L4 quyết định) và ở khối đánh giá; giao diện chỉ hiển thị kết quả.}\label{fig:arch}
+\end{figure}
+Toàn bộ pipeline \textbf{tất định}: không gọi mô hình ngôn ngữ lớn lúc chạy, cùng dữ liệu và cùng seed cho cùng kết quả đến từng chữ số. Lựa chọn này đánh đổi độ bao phủ ngữ nghĩa lấy khả năng tái lập và kiểm toán: mỗi kỹ năng trả về đều trỏ được tới một đoạn văn bản cụ thể.
+
+%================================================================ 5
+\FloatBarrier
+\section{Thuật toán}\label{sec:algo}
+\subsection{Ký hiệu và độ phủ}
+Gọi $\mathcal K$ là tập kỹ năng chuẩn, $S\subseteq\mathcal K$ là kỹ năng người dùng khai báo, $J$ là tập JD của một nghề có ít nhất một kỹ năng, $R_j\subseteq\mathcal K$ là kỹ năng trích được từ JD $j$.
+\begin{definition}[Độ phủ]\label{def:cov}
+\begin{equation}\label{eq:cov}
+C(S,J)\;=\;\frac{1}{|J|}\sum_{j\in J}\frac{|S\cap R_j|}{|R_j|}\in[0,1].
+\end{equation}
+\end{definition}
+Lấy trung bình \emph{theo JD} thay vì gộp mọi kỹ năng giúp mỗi tin có trọng số như nhau, nên một JD liệt kê 30 công nghệ không lấn át 10 JD ngắn.
+
+\subsection{Trích xuất kỹ năng}
+\begin{algo}{Trích xuất kỹ năng có bằng chứng (tất định)}
+\item Chuẩn hóa Unicode NFC; với mỗi alias $a$ của kỹ năng $k$ trong từ điển (169 kỹ năng, 197 alias), tìm mọi lần xuất hiện có biên từ.
+\item Sắp các đoạn khớp theo (vị trí đầu, $-$độ dài); duyệt và bỏ đoạn chồng lấn với đoạn đã giữ \hfill $\triangleright$ ưu tiên đoạn dài nhất
+\item \textbf{if} $a$ là alias mơ hồ (\textit{Java}, \textit{C}, \textit{Go}) \textbf{and} cửa sổ ngữ cảnh không thỏa luật của $k$ \textbf{then} bỏ
+\item Trả về $\{(k,\text{trường},\text{vị trí},\text{trích dẫn})\}$
+\end{algo}
+
+\subsection{So khớp nghề (H2)}
+Baseline dùng trực tiếp~\eqref{eq:cov}. Phương án có cấu trúc gán trọng số TF-IDF theo nghề, $w_r(s)=\hat p_r(s)\,\big(\ln\frac{1+N_r}{1+n_s}+1\big)$, trong đó $\hat p_r(s)$ là tỷ lệ JD của nghề $r$ nhắc $s$, $N_r$ là số nghề, $n_s$ là số nghề có $s$:
+\begin{equation}\label{eq:struct}
+\mathrm{score}_r(S)=0{,}6\,C_{w}(S,J_r)+0{,}4\,\cos\!\big(\mathbf w_r\odot\mathbf 1_S,\ \mathbf w_r\big).
+\end{equation}
+
+\subsection{Chọn kỹ năng theo ngân sách (H3)}
+Với chi phí học $c(s)\in\mathbb N$ giờ và ngân sách $B$:
+\begin{equation}\label{eq:opt}
+\max_{A\subseteq\mathcal K\setminus S}\ C(S\cup A,J)-C(S,J)\quad\text{s.t.}\quad\sum_{s\in A}c(s)\le B .
+\end{equation}
+\begin{proposition}\label{prop:knap}
+Với độ phủ~\eqref{eq:cov}, mục tiêu~\eqref{eq:opt} cộng tính: $C(S\cup A,J)-C(S,J)=\sum_{s\in A}g(s)$ với $g(s)=\frac{1}{|J|}\sum_{j:\,s\in R_j}\frac{1}{|R_j|}$. Do đó~\eqref{eq:opt} là bài toán knapsack 0/1 và lời giải tối ưu tìm được trong $O(|\mathcal K|\,B)$ bằng quy hoạch động.
+\end{proposition}
+\begin{proof}
+Vì $A\cap S=\varnothing$, $|(S\cup A)\cap R_j|=|S\cap R_j|+\sum_{s\in A}\mathbf 1[s\in R_j]$. Thay vào~\eqref{eq:cov} và đổi thứ tự tổng. Mỗi $g(s)$ không phụ thuộc phần còn lại của $A$, nên bài toán có dạng $\max\sum g(s)x_s$ với $\sum c(s)x_s\le B$, $x_s\in\{0,1\}$~\cite{martello1990}.
+\end{proof}
+Hệ quả thực tiễn: greedy theo $g/c$ \emph{không} tối ưu, và tần suất (sắp theo $\hat p(s)$, bỏ qua cả $|R_j|$ lẫn $c$) có thể sai xa. Bốn phương án được so sánh cùng ngân sách: \code{frequency}, \code{gain\_only} (sắp theo $g$), \code{greedy} (sắp theo $g/c$), \code{exact} (DP). Kỹ năng chưa có ước lượng giờ bị loại và liệt kê riêng, \emph{không bao giờ} coi là 0 giờ.
+
+\subsection{Gợi ý kỹ năng kế tiếp (Q4)}
+Đồ thị vô hướng có trọng số cosine $w_{ab}=n_{ab}/\sqrt{n_a n_b}$ ($n_{ab}$: số JD chứa cả hai) để kỹ năng phổ biến không hút mọi bước đi ngẫu nhiên. Với ma trận chuyển chuẩn hóa cột $P$ và véc-tơ khởi động $\mathbf e_S$ dồn đều trên $S$~\cite{haveliwala2002}:
+\begin{equation}\label{eq:ppr}
+\mathbf r^{(t+1)}=\alpha P\,\mathbf r^{(t)}+(1-\alpha)\,\mathbf e_S,\qquad \alpha=0{,}85,
+\end{equation}
+lặp đến khi $\lVert\mathbf r^{(t+1)}-\mathbf r^{(t)}\rVert_1<10^{-9}$. Bản kết hợp xếp theo $r_s\,(\hat p_J(s)+0{,}01)$. Kỹ năng cầu nối được đo bằng betweenness~\cite{brandes2001} với độ dài cạnh $1/w_{ab}$.
+
+%================================================================ 6
+\FloatBarrier
+\section{Method}\label{sec:method}
+\subsection*{Giai đoạn 1: Học tri thức (offline)}
+Thu thập và nhập dữ liệu $\to$ lọc JD thuộc IT tại Việt Nam $\to$ khử trùng theo băm nội dung (\code{content\_hash}) $\to$ che email/số điện thoại $\to$ trích xuất kỹ năng (Thuật toán~1) $\to$ gán nghề theo quy tắc: tiêu đề là neo chính, nội dung dùng để xác nhận hoặc giải quyết tiêu đề chung chung. JD không đủ bằng chứng được gán \code{unknown} thay vì đoán. Lương và năm đăng được tách vào bảng phụ, không đổi schema dùng chung.
+
+\subsection*{Giai đoạn 2: Quyết định (online)}
+Chuẩn hóa kỹ năng người dùng (alias, báo lại tên không nhận ra) $\to$ chọn nhóm JD $J$ $\to$ tính~\eqref{eq:cov}, kỹ năng thiếu kèm nhu cầu và trích dẫn $\to$ what-if $\to$ giải~\eqref{eq:opt} $\to$ xếp hạng~\eqref{eq:ppr}. Mọi đầu ra mang \code{data\_status}, \code{warnings} và một dòng diễn giải bắt buộc.
+
+\subsection*{Giao thức chống rò rỉ}
+Rò rỉ là rủi ro lớn nhất của đánh giá held-out trên dữ liệu web~\cite{kaufman2012}: cùng một tin được đăng lại ở nhiều trang sẽ nằm ở cả train và test. Chúng tôi áp dụng ba lớp:
+\begin{enumerate}
+\item \textbf{Chia theo cụm trùng}, không theo dòng: mọi bản ghi cùng \code{duplicate\_cluster\_id} rơi vào cùng một phía (70/30, seed 4930).
+\item \textbf{Kiểm tra gần trùng}: MinHash 64 hoán vị trên 5-gram từ, LSH 16 dải $\times$ 4 hàng, gộp cặp có Jaccard ước lượng $\ge0{,}8$~\cite{broder1997}. Mọi thí nghiệm được \emph{chạy lại} với cụm gần trùng làm khóa chia (§\ref{sec:robust}).
+\item \textbf{Mọi thống kê} (hồ sơ nghề, đồ thị, tần suất) chỉ tính trên phần train.
+\end{enumerate}
+
+%================================================================ 7
+\FloatBarrier
+\section{Mô tả các thành phần từ input, output}\label{sec:components}
+\subsection{Luồng chuẩn end-to-end}
+\begin{figure}[!htbp]\centering
+\begin{tikzpicture}[font=\sffamily\scriptsize,node distance=4.5mm,
+  b/.style={draw=accent!70!black,fill=accent!8,rounded corners=2pt,align=center,minimum height=10mm,text width=21mm},
+  ar/.style={-{Stealth[length=2mm]},line width=.6pt,draw=ink2}]
+\node[b] (a) {Hồ sơ\\\code{skills, target}}; \node[b,right=of a] (b) {Chuẩn hóa\\alias $\to$ kỹ năng};
+\node[b,right=of b] (c) {Coverage, Gap\\Eq.~\eqref{eq:cov}}; \node[b,right=of c] (d) {What-if, Plan\\Eq.~\eqref{eq:opt}};
+\node[b,right=of d] (e) {Next skills\\Eq.~\eqref{eq:ppr}};
+\foreach \x/\y in {a/b,b/c,c/d,d/e} \draw[ar] (\x)--(\y);
+\end{tikzpicture}
+\caption{Luồng xử lý cho một người dùng. Mỗi bước trả về bằng chứng (\code{jd\_id}, tiêu đề, trích đoạn) để người dùng tự kiểm tra.}\label{fig:flow}
+\end{figure}
+
+\subsection{Bảng thành phần}
+\begin{table}[H]\centering\small
+\caption{Các thành phần, input và output chính.}\label{tab:components}
+\rowcolors{2}{rowg}{white}
+\begin{tabularx}{\linewidth}{@{}P{3.1cm}P{3.7cm}L@{}}
+\toprule
+\thead{Thành phần} & \thead{Input} & \thead{Output} \\ \midrule
+Chuẩn bị dữ liệu & JD thô (crawl, parquet, CSV) & \code{eligible\_jds.csv}, manifest, checksum \\
+Trích xuất kỹ năng & \code{jd\_text}, từ điển & kỹ năng chuẩn, trường, vị trí, trích dẫn \\
+Gán nghề & tiêu đề, nhiệm vụ, yêu cầu & \code{primary\_role}, mức tin cậy, lý do \\
+\code{POST /api/gap} & \code{skills}, \code{target} & \code{coverage}, \code{matched/missing\_skills} (nhu cầu, số JD, bằng chứng) \\
+\code{POST /api/whatif} & thêm \code{add} & \code{coverage\_before/after}, \code{marginal\_gain}, \code{per\_skill} \\
+\code{POST /api/plan} & \code{budget\_hours}, \code{costs} tùy chọn & \code{plan}, \code{methods} (train/held-out), \code{unknown\_cost\_skills} \\
+\code{POST /api/next-skills} & \code{skills}, \code{target} & kỹ năng, \code{ppr}, \code{demand}, \code{via}, \code{co\_jds}, kết quả đánh giá \\
+\code{GET /api/insights} & --- & lương, xu hướng, độ dày nguồn, heatmap, cụm, cầu nối \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Chi tiết và ràng buộc}
+\begin{itemize}
+\item \textbf{Nhóm thiếu mẫu}: nghề có dưới 30 JD có kỹ năng trả về \code{insufficient\_data}, không tính độ phủ.
+\item \textbf{Kỹ năng lạ}: tên không có trong từ điển được trả lại trong \code{user\_skills\_unrecognized}, không bị bỏ im lặng.
+\item \textbf{Chi phí}: lấy từ \code{learning\_cost\_assumptions.v1} (trạng thái \code{assumption\_unverified}); người dùng có thể ghi đè từng kỹ năng.
+\item \textbf{Thứ tự học}: không đưa ra, vì chưa có quan hệ tiên quyết được kiểm chứng; kế hoạch là một \emph{tập}.
+\item \textbf{Trang phụ}: \code{/label} để gán nhãn tay (tự tính P/R/F1 khi đủ nhãn), \code{/research} hiển thị trạng thái H1--H3, \code{/story} trình bày 13 phát hiện về thị trường.
+\end{itemize}
