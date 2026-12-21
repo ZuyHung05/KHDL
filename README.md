@@ -44,7 +44,7 @@ gần trùng (MinHash); ở H3 chỉ mức 80 giờ còn ý nghĩa trong lần c
 
 | Câu hỏi | Kết quả | Kết luận |
 |---|---|---|
-| **H1** — Trích xuất có ngữ cảnh tốt hơn khớp từ khóa? | So với nhãn tham chiếu **do LLM tạo** (36 JD test): F1 0,936, từ khóa 0,860. Nhãn người mới có 3/120 JD | ⏳ Chưa kiểm định bằng nhãn người |
+| **H1** — Trích xuất có ngữ cảnh tốt hơn khớp từ khóa? | So với nhãn tham chiếu **do LLM tạo** (36 JD test): F1 0,936, từ khóa 0,860. Nhãn người mới có 3/52 JD | ⏳ Chưa kiểm định bằng nhãn người |
 | **H2** — Ghép nghề có cấu trúc tốt hơn đếm kỹ năng trùng? | Recall@1 0,36 → 0,40 (+3,8 điểm, CI [1,5; 6,2]); NDCG@5 +4,4 điểm | 🔎 Thăm dò: có tín hiệu, nhãn nghề còn do luật |
 | **H3** — Chọn kỹ năng theo lợi ích/chi phí tốt hơn chọn theo tần suất? | +1,48 điểm độ phủ ở 80 giờ (p<sub>Holm</sub> = 0,029), +0,91 ở 40 giờ (0,038); chưa có ý nghĩa ở 24 giờ | 🟡 Một phần: hướng bền khi nhiễu chi phí ×0,5–2, nhưng không còn ý nghĩa thống kê với bảng chi phí thứ hai |
 | **Q4** — PageRank cá nhân hoá gợi ý kỹ năng tiếp theo tốt hơn? | Hit@5 0,448 so với 0,445; MRR 0,319 so với 0,318 | ❌ Không hơn cách đếm đơn giản |

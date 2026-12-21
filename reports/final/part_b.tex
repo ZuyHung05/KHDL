@@ -89,7 +89,7 @@ Usability & 2 luồng E2E; tối thiểu 5 người thử \\
 \begin{tabularx}{\linewidth}{@{}P{2.1cm}P{2.9cm}P{2.3cm}P{2.0cm}L@{}}
 \toprule
 \thead{} & \thead{Dữ liệu} & \thead{Baseline} & \thead{Metric} & \thead{Suy diễn} \\ \midrule
-Trích xuất kỹ năng & 120 JD gán nhãn tay (đang gán); tạm thời 52 JD nhãn LLM & khớp từ khóa, alias & P, R, F1 & bootstrap theo JD \\
+Trích xuất kỹ năng & 52 JD gán nhãn tay (đang gán); tạm thời dùng nhãn LLM của cùng 52 JD & khớp từ khóa, alias & P, R, F1 & bootstrap theo JD \\
 So khớp nghề & JD giữ lại (nhãn thay thế) & đếm trùng~\eqref{eq:cov} & Recall@$k$, NDCG@5 & bootstrap ghép cặp theo truy vấn \\
 Kế hoạch học & \NprofH{} hồ sơ $\times$ 5 ngân sách $\times$ 4 phương án & Tần suất & $\Delta C$ trên JD test & bootstrap gom theo nghề~\cite{cameron2008}; hoán vị dấu chính xác; Holm~\cite{holm1979} \\
 Gợi ý kỹ năng & \Nq{} truy vấn giấu 1 kỹ năng & 3 baseline đếm & Hit@5, MRR & bootstrap ghép cặp \\
