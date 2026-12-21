@@ -15,7 +15,7 @@ from src.skillgap import labeling as L
 from src.skillgap import llm_annotator as A
 from src.skillgap import llm_reference as R
 
-TEXT = "Yêu cầu: thành thạo Python và PostgreSQL (postgres). Biết Docker là lợi thế. Có kinh nghiệm Tableau."
+TEXT = "Yêu cầu: thành thạo Python và PostgreSQL (postgres). Biết Docker là lợi thế. Có kinh nghiệm QlikView."
 
 
 def _resp(payload, stop="end_turn"):
@@ -42,7 +42,7 @@ def good(jd_id, _req=None):
     return _resp({"jd_id": jd_id, "skills": [
         {"canonical_skill": "Python", "evidence_quote": "thành thạo Python"},
         {"canonical_skill": "PostgreSQL", "evidence_quote": "PostgreSQL (postgres)"}],
-        "other_skills": [{"name": "Tableau", "evidence_quote": "kinh nghiệm Tableau"}]})
+        "other_skills": [{"name": "QlikView", "evidence_quote": "kinh nghiệm QlikView"}]})
 
 
 CFG = A.LLMConfig(workers=1)
@@ -173,14 +173,14 @@ def test_clean_answer_grounding_aliases_unknown_duplicates() -> None:
         {"canonical_skill": "postgres", "evidence_quote": "PostgreSQL (postgres)"},  # alias -> canonical
         {"canonical_skill": "PostgreSQL", "evidence_quote": "PostgreSQL"},          # duplicate
         {"canonical_skill": "Kubernetes", "evidence_quote": "triển khai Kubernetes"},  # not in text
-        {"canonical_skill": "Tableau Pro", "evidence_quote": "Tableau"},                # not in dictionary
+        {"canonical_skill": "QlikView Pro", "evidence_quote": "QlikView"},                # not in dictionary
         {"canonical_skill": 3, "evidence_quote": "x"}],                             # malformed
         "other_skills": [{"name": "docker", "evidence_quote": "Biết Docker … lợi thế"}]}  # dictionary skill
     c = R.clean_answer(out, TEXT, _lookup())
     assert c["valid"]
     assert set(c["skills"]) == {"Python", "PostgreSQL", "Docker"}
     assert [r["skill"] for r in c["rejected"]] == ["Kubernetes"]
-    assert list(c["other_skills"]) == ["tableau pro"]
+    assert list(c["other_skills"]) == ["qlikview pro"]
     assert c["problems"] == {"malformed_item": 1, "duplicate": 1, "not_in_dictionary": 1,
                              "moved_to_dictionary": 1, "ungrounded_quote": 1}
 
