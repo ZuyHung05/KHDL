@@ -1,0 +1,35 @@
+{
+  "schema_version": "1.0",
+  "cost_version": "learning_cost_assumptions.v1",
+  "status": "assumption_unverified",
+  "unit": "hours",
+  "note": "Số giờ học ước tính để đạt mức 'dùng được ở mức cơ bản trong dự án', do nhóm đặt theo loại kỹ năng. ĐÂY LÀ GIẢ ĐỊNH để đánh giá thuật toán H3, chưa được kiểm chứng bằng dữ liệu học thật; người dùng có thể ghi đè từng kỹ năng qua API (field `costs`). Kỹ năng không có category trong bảng được coi là unknown_cost và KHÔNG được đưa vào tối ưu (không bao giờ coi là 0 giờ).",
+  "by_category": {
+    "programming_language": 60,
+    "framework_library": 30,
+    "database": 20,
+    "data_platform": 30,
+    "cloud": 40,
+    "containerization": 16,
+    "ci_cd": 16,
+    "infrastructure_as_code": 20,
+    "configuration_management": 16,
+    "observability": 12,
+    "operating_system": 24,
+    "architecture": 24,
+    "api_architecture": 10,
+    "web_server": 8,
+    "methodology": 8,
+    "project_tool": 4,
+    "version_control": 6,
+    "api_testing": 6,
+    "network_tool": 10,
+    "design_tool": 10
+  },
+  "by_skill": {
+    "Kubernetes": 40,
+    "Amazon Web Services": 40,
+    "Microsoft Azure": 40,
+    "Google Cloud Platform": 40
+  }
+}

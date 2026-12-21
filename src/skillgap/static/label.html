@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Công cụ gán nhãn mù kỹ năng và nghề cho bộ đánh giá trích xuất kỹ năng.">
+<meta name="theme-color" content="#1c56c5">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Gán nhãn JD">
+<meta property="og:description" content="Công cụ gán nhãn mù kỹ năng và nghề cho bộ đánh giá trích xuất kỹ năng.">
+<meta property="og:image" content="/og-image.png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="/base.css?v=5">
+<title>Gán nhãn JD</title>
+<style>
+  * { box-sizing:border-box; }
+  body { margin:0; height:100vh; height:100dvh; display:flex; flex-direction:column; background:var(--surface-2); color:var(--ink-1); font:14.5px/1.55 var(--font); }
+  select, input, textarea, button { font:inherit; color:inherit; }
+  select, input[type=text], textarea { border:1px solid var(--border); border-radius:8px; padding:7px 10px; background:var(--surface-1); }
+  .btn { border:1px solid var(--border); background:var(--surface-1); border-radius:10px; padding:7px 14px; font-weight:600; cursor:pointer; white-space:nowrap; }
+  .btn.primary { background:var(--action); color:#fff; border-color:transparent; padding:9px 20px; }
+  .btn:disabled { opacity:.45; cursor:not-allowed; }
+  .muted { color:var(--ink-2); font-size:13px; }
+  header, footer { flex:none; display:flex; gap:10px; align-items:center; padding:9px 16px; background:var(--surface-1); }
+  header { border-bottom:1px solid var(--line); flex-wrap:wrap; }
+  footer { border-top:1px solid var(--line); }
+  header h1 { font-size:15px; margin:0; } header a { color:var(--link); font-size:13px; margin-left:auto; }
+  .bar { height:3px; background:var(--line); flex:none; } .bar i { display:block; height:100%; width:0; background:var(--good-bg); }
+  main { flex:1; min-height:0; display:grid; grid-template-columns:minmax(0,1fr) 340px; }
+  .doc { overflow:auto; padding:16px 20px 40px; background:var(--surface-1); }
+  .side { overflow:auto; padding:14px 16px 24px; border-left:1px solid var(--line); }
+  @media (max-width:760px) {
+    main { grid-template-columns:1fr; grid-template-rows:minmax(0,1.15fr) minmax(0,1fr); }
+    .side { border-left:0; border-top:1px solid var(--line); }
+  }
+  h2 { font-size:18px; line-height:1.35; margin:0 0 2px; }
+  .jd { white-space:pre-wrap; overflow-wrap:anywhere; font-size:15px; line-height:1.75; margin-top:12px; max-width:74ch; }
+  .jd .w { cursor:pointer; border-radius:4px; }
+  .jd .w:hover { background:var(--line); }
+  .jd .on { background:var(--action); color:#fff; }
+  .jd .out { background:var(--good-soft); color:var(--good); box-shadow:inset 0 -2px var(--good); }
+  .lab { font-weight:700; margin:16px 0 6px; } .lab:first-child { margin-top:0; }
+  .lab span { font-weight:400; color:var(--ink-2); font-size:13px; }
+  .chips { display:flex; flex-wrap:wrap; gap:6px; }
+  .chip { border:0; border-radius:999px; padding:4px 11px; font-size:13px; font-weight:600; background:var(--action); color:#fff; cursor:pointer; }
+  .chip.out { background:var(--good-soft); color:var(--good); }
+  .find { position:relative; margin-top:8px; } .find input { width:100%; }
+  .sug { position:absolute; left:0; right:0; top:100%; margin-top:4px; background:var(--surface-1); border:1px solid var(--border); border-radius:10px; box-shadow:var(--shadow); z-index:5; overflow:hidden; }
+  .sug div { padding:7px 11px; cursor:pointer; } .sug div[aria-selected=true] { background:var(--surface-2); font-weight:600; }
+  .roles { display:flex; flex-wrap:wrap; gap:6px; }
+  .roles button { border:1px solid var(--border); background:var(--surface-1); border-radius:8px; padding:5px 10px; font-size:13px; cursor:pointer; }
+  .roles button:hover { border-color:var(--axis); }
+  .roles button[aria-checked=true] { background:var(--action); color:#fff; border-color:transparent; font-weight:600; }
+  .roles.need { outline:2px solid var(--serious); outline-offset:5px; border-radius:6px; }
+  textarea { width:100%; resize:vertical; }
+  details { margin-top:14px; font-size:13px; } summary { cursor:pointer; font-weight:600; color:var(--ink-2); } details ul { padding-left:18px; } details li { margin:4px 0; }
+  kbd { font:600 12px var(--font); border:1px solid var(--border); border-bottom-width:2px; border-radius:5px; padding:0 5px; background:var(--surface-1); }
+  .msg { flex:1; min-width:0; font-size:13px; color:var(--ink-2); } .msg.err { color:var(--serious); font-weight:600; } .msg.ok { color:var(--good); }
+  .pop { position:fixed; z-index:10; max-width:300px; background:var(--surface-1); border:1px solid var(--border); border-radius:12px; box-shadow:var(--shadow); padding:11px; font-size:13px; }
+  .pop p { margin:0 0 8px; overflow-wrap:anywhere; } .pop .row { display:flex; gap:6px; flex-wrap:wrap; } .pop .btn { padding:4px 11px; font-size:13px; }
+  [hidden] { display:none !important; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Gán nhãn JD</h1>
+  <select id="who" aria-label="Người gán"></select>
+  <select id="jump" aria-label="Chuyển tới JD" hidden></select>
+  <span class="muted" id="prog"></span>
+  <a href="/research">Nghiên cứu</a>
+</header>
+<div class="bar" aria-hidden="true"><i id="bar"></i></div>
+<main>
+  <section class="doc" id="doc" aria-label="Nội dung JD">
+    <h2 id="title">Chọn người gán ở góc trên</h2>
+    <div class="muted" id="meta"></div>
+    <div class="jd" id="text"></div>
+  </section>
+  <aside class="side" id="side" aria-label="Nhãn" hidden>
+    <div class="lab">Kỹ năng <span>bấm vào chữ trong JD để chọn</span></div>
+    <div class="chips" id="skills"></div>
+    <div class="find">
+      <input type="text" id="find" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="sug" aria-label="Tìm kỹ năng" placeholder="Hoặc gõ tên kỹ năng, Enter">
+      <div class="sug" id="sug" role="listbox" hidden></div>
+    </div>
+    <div class="lab" id="roleLab">Nghề chính</div>
+    <div class="roles" id="roles" role="radiogroup" aria-labelledby="roleLab"></div>
+    <details id="noteBox"><summary>Ghi chú</summary><textarea id="note" rows="2" aria-label="Ghi chú" style="margin-top:6px"></textarea></details>
+    <details>
+      <summary>Quy tắc và phím tắt</summary>
+      <ul>
+        <li>Chọn kỹ năng JD <b>yêu cầu hoặc ưu tiên</b>. Bỏ qua công nghệ chỉ nằm trong phần giới thiệu công ty.</li>
+        <li>Không suy luận: JD ghi React thì không tự thêm JavaScript. Không chắc thì bỏ qua.</li>
+        <li>Mỗi kỹ năng chỉ cần bấm một lần, dù JD nhắc nhiều lần.</li>
+        <li>Cụm nhiều từ ngoài từ điển: bôi đen cả cụm.</li>
+        <li>Nghề: xét theo nội dung công việc. Lẫn hai nghề chọn “Lẫn nhiều nghề”.</li>
+        <li>Làm độc lập, không xem nhãn của người khác.</li>
+        <li><kbd>Enter</kbd> lưu và sang JD tiếp · <kbd>/</kbd> tìm kỹ năng · <kbd>Z</kbd> hoàn tác · <kbd>←</kbd> <kbd>→</kbd> chuyển JD</li>
+      </ul>
+    </details>
+  </aside>
+</main>
+<footer id="foot" hidden>
+  <button class="btn" id="prev" aria-label="JD trước">←</button>
+  <button class="btn" id="next" aria-label="JD sau">→</button>
+  <div class="msg" id="msg" role="status"></div>
+  <button class="btn primary" id="save">Lưu, sang JD tiếp</button>
+</footer>
+<div class="pop" id="pop" role="dialog" aria-label="Chữ chưa có trong từ điển" hidden></div>
+<script>
+(function () {
+  "use strict";
+  var $ = function (id) { return document.getElementById(id); };
+  var ROLE_TEXT = { ambiguous: "Lẫn nhiều nghề", unknown: "Không đủ thông tin" };
+  var task = null, idx = 0, text = "", st = null, history = [], ready = false, saving = false, emptyOk = false, seq = 0, active = 0;
+
+  function el(t, a, kids) { var n = document.createElement(t); if (a) for (var k in a) n.setAttribute(k, a[k]);
+    (kids || []).forEach(function (c) { n.appendChild(typeof c === "string" ? document.createTextNode(c) : c); }); return n; }
+  function msg(t, cls) { $("msg").textContent = t || ""; $("msg").className = "msg " + (cls || ""); }
+  function api(u, opt) { return fetch(u, opt).then(function (r) { return r.json().catch(function () { return {}; }).then(function (d) {
+    if (!r.ok) throw new Error(typeof d.detail === "string" ? d.detail : JSON.stringify(d.detail || r.status)); return d; }); }).catch(function (e) {
+    if (e.message !== "loading") throw e;
+    $("title").textContent = "Đang nạp dữ liệu, chờ khoảng 1 phút…";   /* the server answers 503 "loading" while it starts */
+    return new Promise(function (ok) { setTimeout(ok, 2000); }).then(function () { return api(u, opt); }); }); }
+  function norm(s) { return s.normalize("NFC").toLowerCase().replace(/\s+/g, " ").trim(); }
+  function lookup(s) { var k = norm(s); return Object.prototype.hasOwnProperty.call(task.aliases, k) ? task.aliases[k] : null; }
+  function word(c) { return !!c && /[\p{L}\p{N}_]/u.test(c); }
+
+  /* ---------- drafts: unfinished work survives a reload ---------- */
+  function draftKey() { return "skg.draft." + task.annotator + "." + task.items[idx].jd_id; }
+  function draft(v) { try { if (v === undefined) return JSON.parse(localStorage.getItem(draftKey()));
+    if (v === null) localStorage.removeItem(draftKey()); else localStorage.setItem(draftKey(), JSON.stringify(v)); } catch (e) {} return null; }
+
+  /* ---------- state ---------- */
+  function change(fn) {
+    if (!ready) return;
+    history.push(JSON.stringify(st)); fn(); emptyOk = false; draft(st); render();
+  }
+  function toggleSkill(s) {
+    var had = st.skills.indexOf(s) >= 0;
+    change(function () { if (had) st.skills = st.skills.filter(function (x) { return x !== s; }); else st.skills.push(s); });
+    msg(had ? "Đã bỏ " + s : "Đã chọn " + s);
+  }
+  function toggleOther(s) {
+    var k = norm(s), had = st.others.some(function (x) { return norm(x) === k; });
+    change(function () { if (had) st.others = st.others.filter(function (x) { return norm(x) !== k; }); else st.others.push(s); });
+    msg(had ? "Đã bỏ " + s : "Đã thêm " + s + " (ngoài từ điển)");
+  }
+  function undo() { if (!ready || !history.length) return; st = JSON.parse(history.pop()); emptyOk = false; draft(st); $("note").value = st.note; render(); msg("Đã hoàn tác"); }
+
+  /* ---------- JD text: every word looks the same until the annotator picks it ---------- */
+  function drawText() {
+    var box = $("text"), re = /[\p{L}\p{N}_]+[+#]*/gu, last = 0, m; box.textContent = "";
+    while ((m = re.exec(text))) {
+      if (m.index > last) box.appendChild(document.createTextNode(text.slice(last, m.index)));
+      box.appendChild(el("span", { class: "w", "data-o": m.index }, [m[0]]));
+      last = m.index + m[0].length;
+    }
+    box.appendChild(document.createTextNode(text.slice(last)));
+  }
+  /* longest dictionary name or alias around [a,b), on word boundaries */
+  function resolve(a, b) {
+    var best = null;
+    for (var i = a; i >= Math.max(0, a - 40); i--) {
+      if (word(text[i]) && word(text[i - 1])) continue;
+      for (var j = b; j <= Math.min(text.length, b + 40); j++) {
+        if ((word(text[j - 1]) && word(text[j])) || /[+#]/.test(text[j] || "")) continue;
+        if (best && j - i <= best.len) continue;
+        var part = text.slice(i, j); if (/^\s|\s$|\n/.test(part)) continue;
+        var s = lookup(part); if (s) best = { skill: s, len: j - i };
+      }
+    }
+    return best && best.skill;
+  }
+  function paint() {
+    var spans = $("text").querySelectorAll(".w"), outs = st.others.map(norm), low = text.toLowerCase();
+    var hits = [];
+    outs.forEach(function (o) { var p = -1; while (o && (p = low.indexOf(o, p + 1)) >= 0) if (!word(low[p - 1]) && !word(low[p + o.length])) hits.push([p, p + o.length]); });
+    spans.forEach(function (n) {
+      var o = +n.dataset.o, e = o + n.textContent.length;
+      var s = st.skills.length ? resolve(o, e) : null;
+      n.classList.toggle("on", !!s && st.skills.indexOf(s) >= 0);
+      n.classList.toggle("out", hits.some(function (h) { return o >= h[0] && e <= h[1]; }));
+    });
+  }
+  function closePop() { $("pop").hidden = true; }
+  function askOther(phrase, x, y) {
+    var p = $("pop"), has = st.others.some(function (s) { return norm(s) === norm(phrase); }); p.textContent = "";
+    p.appendChild(el("p", {}, [has ? "Đã thêm “" + phrase + "” ngoài từ điển." : "“" + phrase + "” chưa có trong từ điển."]));
+    var add = el("button", { class: "btn" }, [has ? "Bỏ" : "Thêm ngoài từ điển"]), find = el("button", { class: "btn" }, ["Tìm tên khác"]);
+    add.onclick = function () { closePop(); toggleOther(phrase); };
+    find.onclick = function () { closePop(); $("find").value = phrase; suggest(); $("find").focus(); };
+    p.appendChild(el("div", { class: "row" }, [add, find])); p.hidden = false;
+    p.style.left = Math.max(8, Math.min(x, innerWidth - p.offsetWidth - 8)) + "px";
+    p.style.top = (y + 16 + p.offsetHeight > innerHeight ? y - p.offsetHeight - 12 : y + 16) + "px";
+  }
+  $("text").addEventListener("mouseup", function (e) {
+    if (!ready || e.button) return;
+    var sel = getSelection(), picked = sel.isCollapsed ? "" : sel.toString().replace(/\s+/g, " ").trim();
+    if (picked) {
+      if (picked.length > 60) { msg("Cụm bôi đen quá dài. Chỉ chọn tên kỹ năng.", "err"); return; }
+      var s = lookup(picked); sel.removeAllRanges();
+      if (s) { closePop(); toggleSkill(s); } else askOther(picked, e.clientX, e.clientY);
+      return;
+    }
+    var n = e.target.closest(".w"); if (!n) { closePop(); return; }
+    var o = +n.dataset.o, hit = resolve(o, o + n.textContent.length);
+    if (hit) { closePop(); toggleSkill(hit); } else askOther(n.textContent, e.clientX, e.clientY);
+  });
+  document.addEventListener("mousedown", function (e) { if (!e.target.closest("#pop")) closePop(); });
+  $("doc").addEventListener("scroll", closePop);
+
+  /* ---------- search ---------- */
+  function matches() {
+    var q = norm($("find").value); if (!q) return [];
+    var exact = lookup(q), out = exact ? [exact] : [];
+    [0, 1].forEach(function (pass) { task.skills.forEach(function (s) {
+      var p = norm(s).indexOf(q); if ((pass ? p > 0 : p === 0) && out.indexOf(s) < 0) out.push(s); }); });
+    return out.slice(0, 6);
+  }
+  function suggest(keep) {
+    var q = $("find").value.trim(), box = $("sug"), list = matches().map(function (s) { return { s: s }; });
+    if (q && !lookup(q)) list.push({ s: q, out: true });
+    if (!keep) active = 0;
+    active = Math.max(0, Math.min(active, list.length - 1)); box.textContent = ""; box.hidden = !list.length;
+    $("find").setAttribute("aria-expanded", String(!!list.length));
+    if (list.length) $("find").setAttribute("aria-activedescendant", "opt" + active); else $("find").removeAttribute("aria-activedescendant");
+    list.forEach(function (it, i) {
+      var d = el("div", { role: "option", id: "opt" + i, "aria-selected": String(i === active) }, [it.out ? "Thêm “" + it.s + "” ngoài từ điển" : it.s + (st.skills.indexOf(it.s) >= 0 ? " (đã chọn)" : "")]);
+      d.onmousedown = function (e) { e.preventDefault(); choose(it); }; box.appendChild(d);
+    });
+    return list;
+  }
+  function choose(it) {
+    $("find").value = ""; suggest();
+    var on = it.out ? st.others.some(function (x) { return norm(x) === norm(it.s); }) : st.skills.indexOf(it.s) >= 0;
+    if (on) msg(it.s + " đã được chọn"); else if (it.out) toggleOther(it.s); else toggleSkill(it.s);
+  }
+  $("find").addEventListener("input", function () { suggest(); });
+  $("find").addEventListener("blur", function () { $("sug").hidden = true; this.setAttribute("aria-expanded", "false"); });
+  $("find").addEventListener("keydown", function (e) {
+    if (e.isComposing) return;
+    if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); active += e.key === "ArrowDown" ? 1 : -1; suggest(true); }
+    else if (e.key === "Enter" && !e.ctrlKey && !e.metaKey) { e.preventDefault(); var l = suggest(true); if (ready && l.length) choose(l[active]); }
+    else if (e.key === "Escape") { this.value = ""; suggest(); this.blur(); }
+  });
+
+  /* ---------- panel ---------- */
+  function render() {
+    [["skills", toggleSkill, ""], ["others", toggleOther, " out"]].forEach(function (g, i) {
+      if (!i) $("skills").textContent = "";
+      st[g[0]].forEach(function (s) {
+        var b = el("button", { class: "chip" + g[2], title: "Bấm để bỏ", "aria-label": "Bỏ " + s }, [s + " ×"]);
+        b.onclick = function () { g[1](s); }; $("skills").appendChild(b);
+      });
+    });
+    if (!st.skills.length && !st.others.length) $("skills").appendChild(el("span", { class: "muted" }, ["Chưa chọn kỹ năng nào"]));
+    $("roles").querySelectorAll("button").forEach(function (b, i) {
+      var on = b.dataset.r === st.role; b.setAttribute("aria-checked", String(on)); b.tabIndex = on || (!st.role && !i) ? 0 : -1; });
+    if (st.role) $("roles").classList.remove("need");
+    paint();
+  }
+  function setRole(r) { change(function () { st.role = r; }); msg(""); }
+  $("roles").addEventListener("keydown", function (e) {
+    var d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]; if (!d) return;
+    e.preventDefault(); e.stopPropagation();
+    var bs = [].slice.call(this.querySelectorAll("button")), n = bs[(bs.indexOf(document.activeElement) + d + bs.length) % bs.length];
+    setRole(n.dataset.r); n.focus();
+  });
+  $("note").addEventListener("input", function () { if (!ready) return; st.note = this.value; draft(st); });
+
+  /* ---------- queue ---------- */
+  function progress() {
+    var done = task.items.filter(function (x) { return x.done; }).length, sh = task.items.filter(function (x) { return x.shared; });
+    var shDone = sh.filter(function (x) { return x.done; }).length;
+    $("prog").textContent = "Đã gán " + done + "/" + task.items.length + (shDone < sh.length ? ", JD chung " + shDone + "/" + sh.length : "");
+    $("bar").style.width = 100 * done / task.items.length + "%";
+    var j = $("jump"); j.textContent = "";
+    task.items.forEach(function (it, i) { j.appendChild(el("option", { value: i }, ["JD " + (i + 1) + (it.shared ? " (chung)" : "") + (it.done ? " ✓" : "")])); });
+    j.value = idx; j.hidden = false;
+    $("prev").disabled = idx === 0; $("next").disabled = idx === task.items.length - 1;
+  }
+  function open(i, note) {
+    if (i < 0 || i >= task.items.length) return;
+    idx = i; ready = false; closePop(); progress();
+    var it = task.items[idx], me = ++seq;
+    api("/api/label/jd/" + encodeURIComponent(it.jd_id) + "?annotator=" + encodeURIComponent(task.annotator)).then(function (d) {
+      if (me !== seq) return;
+      var p = d.previous, dr = draft();
+      text = d.text || ""; history = []; emptyOk = false;
+      st = dr && dr.skills && dr.others ? dr : { skills: p ? p.skills.slice() : [], others: p ? p.other_skills.slice() : [], role: p ? p.role : null, note: p ? p.note : "" };
+      $("title").textContent = d.title || "(không có tiêu đề)";
+      $("meta").textContent = "JD " + (idx + 1) + "/" + task.items.length + (it.shared ? ", JD chung cả nhóm cùng gán" : "");
+      $("note").value = st.note || ""; $("noteBox").open = !!st.note; $("find").value = ""; suggest();
+      drawText(); ready = true; render(); $("doc").scrollTop = 0; $("side").scrollTop = 0;
+      msg(note || (dr ? "Đã khôi phục phần đang làm dở" : p ? "JD này đã gán. Sửa rồi lưu để ghi đè." : ""), note ? "ok" : "");
+    }).catch(function (e) { if (me === seq) { text = ""; $("text").textContent = ""; $("title").textContent = "Không mở được JD"; msg(e.message, "err"); } });
+  }
+  function save() {
+    if (!ready || saving) return;
+    if (!st.role) { $("roles").classList.add("need"); $("roles").scrollIntoView({ block: "nearest" }); msg("Chọn nghề chính trước khi lưu", "err"); return; }
+    if (!st.skills.length && !st.others.length && !emptyOk) { emptyOk = true; msg("Chưa có kỹ năng nào. Nhấn lưu lần nữa nếu JD thật sự không yêu cầu.", "err"); return; }
+    var it = task.items[idx], key = draftKey(); saving = true; $("save").disabled = true;
+    api("/api/label", { method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ jd_id: it.jd_id, annotator: task.annotator, skills: st.skills, other_skills: st.others, role: st.role, note: st.note || "" }) })
+      .then(function () {
+        it.done = true; try { localStorage.removeItem(key); } catch (e) {}
+        if (task.items[idx] !== it) { progress(); return; }
+        var n = task.items.findIndex(function (x, j) { return j > idx && !x.done; });
+        if (n < 0) n = task.items.findIndex(function (x) { return !x.done; });
+        if (n >= 0) open(n, "Đã lưu JD " + (idx + 1)); else { progress(); msg("Bạn đã gán xong toàn bộ JD được giao", "ok"); }
+      }).catch(function (e) { msg("Chưa lưu được: " + e.message, "err"); })
+      .then(function () { saving = false; $("save").disabled = false; });
+  }
+  $("save").onclick = save;
+  $("prev").onclick = function () { open(idx - 1); };
+  $("next").onclick = function () { open(idx + 1); };
+  $("jump").onchange = function () { open(+this.value); this.blur(); };
+  /* a mouse click must not leave focus on a button, or Enter would press it again instead of saving */
+  document.addEventListener("click", function (e) { var b = e.target.closest("button, summary"); if (b && e.detail > 0) b.blur(); });
+  document.addEventListener("keydown", function (e) {
+    if (!task || e.isComposing || e.repeat) return;
+    if (e.key === "Escape") { closePop(); return; }
+    if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) { e.preventDefault(); save(); return; }
+    if (e.ctrlKey || e.metaKey || e.altKey || (document.activeElement && document.activeElement !== document.body)) return;
+    if (e.key === "Enter") { e.preventDefault(); save(); }
+    else if (e.key === "/") { e.preventDefault(); $("find").focus(); }
+    else if (e.key === "z" || e.key === "Z") undo();
+    else if (e.key === "ArrowLeft") open(idx - 1);
+    else if (e.key === "ArrowRight") open(idx + 1);
+  });
+
+  function load(who) {
+    try { localStorage.setItem("skg.annotator", who); } catch (e) {}
+    api("/api/label/task?annotator=" + encodeURIComponent(who)).then(function (t) {
+      task = t;
+      var r = $("roles"); r.textContent = "";
+      t.roles.forEach(function (x) { var b = el("button", { role: "radio", "data-r": x }, [ROLE_TEXT[x] || x]); b.onclick = function () { setRole(x); }; r.appendChild(b); });
+      $("side").hidden = $("foot").hidden = false;
+      var first = t.items.findIndex(function (x) { return !x.done; });
+      open(first < 0 ? 0 : first);
+    }).catch(function (e) { $("title").textContent = e.message; });
+  }
+  api("/api/label/annotators").then(function (p) {
+    var sel = $("who"); sel.appendChild(el("option", { value: "" }, ["Chọn người gán"]));
+    p.annotators.forEach(function (a) { sel.appendChild(el("option", { value: a }, [a.replace(/^nguoi(\d+)$/, "Người $1")])); });
+    var saved = new URLSearchParams(location.search).get("annotator");
+    try { saved = saved || localStorage.getItem("skg.annotator"); } catch (e) {}
+    sel.onchange = function () { if (sel.value) load(sel.value); sel.blur(); };
+    if (p.annotators.indexOf(saved) >= 0) { sel.value = saved; load(saved); }
+  }).catch(function (e) { $("title").textContent = e.message; });
+})();
+</script>
+</body>
+</html>

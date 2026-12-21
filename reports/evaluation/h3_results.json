@@ -1,0 +1,988 @@
+{
+  "hypothesis": "H3: budget-aware selection (greedy / exact knapsack) gives a larger held-out coverage gain than frequency top-k at the same hour budget.",
+  "design": {
+    "budgets": [
+      8,
+      16,
+      24,
+      40,
+      80
+    ],
+    "methods": [
+      "frequency",
+      "gain_only",
+      "greedy",
+      "exact"
+    ],
+    "split_by": "duplicate_cluster_id",
+    "test_frac": 0.3,
+    "seed": 4930,
+    "profiles_per_role": 30,
+    "cost_version": "learning_hours.v2",
+    "cost_status": "sourced_course_durations_pending_team_review",
+    "dictionary_version": "0.3.0",
+    "taxonomy_version": "1.0.0"
+  },
+  "n_roles": 16,
+  "n_profiles": 480,
+  "n_records": 9600,
+  "total_violations": 0,
+  "roles": {
+    "AI/ML Engineer": {
+      "n_with_skills": 300,
+      "n_train": 211,
+      "n_heldout": 89
+    },
+    "Backend": {
+      "n_with_skills": 824,
+      "n_train": 593,
+      "n_heldout": 231
+    },
+    "Business Analyst": {
+      "n_with_skills": 377,
+      "n_train": 271,
+      "n_heldout": 106
+    },
+    "Cloud": {
+      "n_with_skills": 55,
+      "n_train": 37,
+      "n_heldout": 18
+    },
+    "Cybersecurity": {
+      "n_with_skills": 98,
+      "n_train": 67,
+      "n_heldout": 31
+    },
+    "Data Analyst/BI": {
+      "n_with_skills": 398,
+      "n_train": 284,
+      "n_heldout": 114
+    },
+    "Data Engineer": {
+      "n_with_skills": 354,
+      "n_train": 247,
+      "n_heldout": 107
+    },
+    "Data Scientist": {
+      "n_with_skills": 104,
+      "n_train": 73,
+      "n_heldout": 31
+    },
+    "DevOps/SRE": {
+      "n_with_skills": 330,
+      "n_train": 225,
+      "n_heldout": 105
+    },
+    "Embedded": {
+      "n_with_skills": 134,
+      "n_train": 91,
+      "n_heldout": 43
+    },
+    "Frontend": {
+      "n_with_skills": 592,
+      "n_train": 412,
+      "n_heldout": 180
+    },
+    "Fullstack": {
+      "n_with_skills": 725,
+      "n_train": 499,
+      "n_heldout": 226
+    },
+    "Mobile": {
+      "n_with_skills": 529,
+      "n_train": 383,
+      "n_heldout": 146
+    },
+    "QA/Testing": {
+      "n_with_skills": 501,
+      "n_train": 347,
+      "n_heldout": 154
+    },
+    "System/Network/IT Support": {
+      "n_with_skills": 430,
+      "n_train": 294,
+      "n_heldout": 136
+    },
+    "UI/UX": {
+      "n_with_skills": 181,
+      "n_train": 116,
+      "n_heldout": 65
+    }
+  },
+  "by_budget": [
+    {
+      "budget": 8,
+      "methods": {
+        "frequency": {
+          "mean_heldout_gain": 0.05102,
+          "ci95": [
+            0.0469,
+            0.0553
+          ],
+          "mean_skills": 1.01,
+          "violations": 0
+        },
+        "gain_only": {
+          "mean_heldout_gain": 0.051,
+          "ci95": [
+            0.04693,
+            0.05529
+          ],
+          "mean_skills": 1.01,
+          "violations": 0
+        },
+        "greedy": {
+          "mean_heldout_gain": 0.05028,
+          "ci95": [
+            0.04623,
+            0.05445
+          ],
+          "mean_skills": 1.07,
+          "violations": 0
+        },
+        "exact": {
+          "mean_heldout_gain": 0.05106,
+          "ci95": [
+            0.04697,
+            0.05516
+          ],
+          "mean_skills": 1.1,
+          "violations": 0
+        }
+      },
+      "vs_frequency": {
+        "gain_only": {
+          "mean_diff": -2e-05,
+          "ci95": [
+            -8e-05,
+            4e-05
+          ],
+          "win": 3,
+          "tie": 468,
+          "loss": 9
+        },
+        "greedy": {
+          "mean_diff": -0.00074,
+          "ci95": [
+            -0.00123,
+            -0.00025
+          ],
+          "win": 17,
+          "tie": 417,
+          "loss": 46
+        },
+        "exact": {
+          "mean_diff": 4e-05,
+          "ci95": [
+            -0.00029,
+            0.0004
+          ],
+          "win": 17,
+          "tie": 432,
+          "loss": 31
+        }
+      },
+      "h3_verdict": "inconclusive"
+    },
+    {
+      "budget": 16,
+      "methods": {
+        "frequency": {
+          "mean_heldout_gain": 0.14821,
+          "ci95": [
+            0.14175,
+            0.15482
+          ],
+          "mean_skills": 1.65,
+          "violations": 0
+        },
+        "gain_only": {
+          "mean_heldout_gain": 0.14166,
+          "ci95": [
+            0.13484,
+            0.14886
+          ],
+          "mean_skills": 1.61,
+          "violations": 0
+        },
+        "greedy": {
+          "mean_heldout_gain": 0.14417,
+          "ci95": [
+            0.13772,
+            0.15042
+          ],
+          "mean_skills": 1.85,
+          "violations": 0
+        },
+        "exact": {
+          "mean_heldout_gain": 0.14708,
+          "ci95": [
+            0.14072,
+            0.15391
+          ],
+          "mean_skills": 1.79,
+          "violations": 0
+        }
+      },
+      "vs_frequency": {
+        "gain_only": {
+          "mean_diff": -0.00655,
+          "ci95": [
+            -0.00835,
+            -0.00486
+          ],
+          "win": 28,
+          "tie": 347,
+          "loss": 105
+        },
+        "greedy": {
+          "mean_diff": -0.00405,
+          "ci95": [
+            -0.00562,
+            -0.00258
+          ],
+          "win": 71,
+          "tie": 287,
+          "loss": 122
+        },
+        "exact": {
+          "mean_diff": -0.00114,
+          "ci95": [
+            -0.00204,
+            -0.0002
+          ],
+          "win": 93,
+          "tie": 332,
+          "loss": 55
+        }
+      },
+      "h3_verdict": "not_supported"
+    },
+    {
+      "budget": 24,
+      "methods": {
+        "frequency": {
+          "mean_heldout_gain": 0.20434,
+          "ci95": [
+            0.19708,
+            0.21146
+          ],
+          "mean_skills": 2.31,
+          "violations": 0
+        },
+        "gain_only": {
+          "mean_heldout_gain": 0.20293,
+          "ci95": [
+            0.19551,
+            0.21035
+          ],
+          "mean_skills": 2.24,
+          "violations": 0
+        },
+        "greedy": {
+          "mean_heldout_gain": 0.20086,
+          "ci95": [
+            0.19375,
+            0.2079
+          ],
+          "mean_skills": 2.64,
+          "violations": 0
+        },
+        "exact": {
+          "mean_heldout_gain": 0.20577,
+          "ci95": [
+            0.19853,
+            0.21302
+          ],
+          "mean_skills": 2.53,
+          "violations": 0
+        }
+      },
+      "vs_frequency": {
+        "gain_only": {
+          "mean_diff": -0.00141,
+          "ci95": [
+            -0.00272,
+            -8e-05
+          ],
+          "win": 68,
+          "tie": 323,
+          "loss": 89
+        },
+        "greedy": {
+          "mean_diff": -0.00348,
+          "ci95": [
+            -0.00566,
+            -0.0013
+          ],
+          "win": 96,
+          "tie": 260,
+          "loss": 124
+        },
+        "exact": {
+          "mean_diff": 0.00143,
+          "ci95": [
+            -0.0001,
+            0.0029
+          ],
+          "win": 95,
+          "tie": 319,
+          "loss": 66
+        }
+      },
+      "h3_verdict": "inconclusive"
+    },
+    {
+      "budget": 40,
+      "methods": {
+        "frequency": {
+          "mean_heldout_gain": 0.2965,
+          "ci95": [
+            0.28811,
+            0.30523
+          ],
+          "mean_skills": 3.75,
+          "violations": 0
+        },
+        "gain_only": {
+          "mean_heldout_gain": 0.29228,
+          "ci95": [
+            0.28296,
+            0.30149
+          ],
+          "mean_skills": 3.69,
+          "violations": 0
+        },
+        "greedy": {
+          "mean_heldout_gain": 0.29265,
+          "ci95": [
+            0.28468,
+            0.30097
+          ],
+          "mean_skills": 4.33,
+          "violations": 0
+        },
+        "exact": {
+          "mean_heldout_gain": 0.29866,
+          "ci95": [
+            0.29049,
+            0.30682
+          ],
+          "mean_skills": 4.12,
+          "violations": 0
+        }
+      },
+      "vs_frequency": {
+        "gain_only": {
+          "mean_diff": -0.00422,
+          "ci95": [
+            -0.00659,
+            -0.00191
+          ],
+          "win": 112,
+          "tie": 251,
+          "loss": 117
+        },
+        "greedy": {
+          "mean_diff": -0.00385,
+          "ci95": [
+            -0.00726,
+            -0.00021
+          ],
+          "win": 173,
+          "tie": 159,
+          "loss": 148
+        },
+        "exact": {
+          "mean_diff": 0.00216,
+          "ci95": [
+            -0.00069,
+            0.00495
+          ],
+          "win": 197,
+          "tie": 189,
+          "loss": 94
+        }
+      },
+      "h3_verdict": "inconclusive"
+    },
+    {
+      "budget": 80,
+      "methods": {
+        "frequency": {
+          "mean_heldout_gain": 0.44512,
+          "ci95": [
+            0.43458,
+            0.45543
+          ],
+          "mean_skills": 7.23,
+          "violations": 0
+        },
+        "gain_only": {
+          "mean_heldout_gain": 0.44386,
+          "ci95": [
+            0.43407,
+            0.45407
+          ],
+          "mean_skills": 7.06,
+          "violations": 0
+        },
+        "greedy": {
+          "mean_heldout_gain": 0.45158,
+          "ci95": [
+            0.44139,
+            0.46169
+          ],
+          "mean_skills": 8.33,
+          "violations": 0
+        },
+        "exact": {
+          "mean_heldout_gain": 0.45578,
+          "ci95": [
+            0.44606,
+            0.46554
+          ],
+          "mean_skills": 8.1,
+          "violations": 0
+        }
+      },
+      "vs_frequency": {
+        "gain_only": {
+          "mean_diff": -0.00126,
+          "ci95": [
+            -0.00293,
+            0.00049
+          ],
+          "win": 122,
+          "tie": 218,
+          "loss": 140
+        },
+        "greedy": {
+          "mean_diff": 0.00646,
+          "ci95": [
+            0.00364,
+            0.00909
+          ],
+          "win": 225,
+          "tie": 133,
+          "loss": 122
+        },
+        "exact": {
+          "mean_diff": 0.01066,
+          "ci95": [
+            0.00864,
+            0.01275
+          ],
+          "win": 234,
+          "tie": 146,
+          "loss": 100
+        }
+      },
+      "h3_verdict": "supported"
+    }
+  ],
+  "per_role_budget_24": [
+    {
+      "role": "Business Analyst",
+      "frequency": 0.16217,
+      "gain_only": 0.15493,
+      "greedy": 0.17305,
+      "exact": 0.17484,
+      "exact_minus_frequency": 0.01267
+    },
+    {
+      "role": "Fullstack",
+      "frequency": 0.09594,
+      "gain_only": 0.10414,
+      "greedy": 0.10296,
+      "exact": 0.10532,
+      "exact_minus_frequency": 0.00938
+    },
+    {
+      "role": "Data Scientist",
+      "frequency": 0.22835,
+      "gain_only": 0.23197,
+      "greedy": 0.24343,
+      "exact": 0.23675,
+      "exact_minus_frequency": 0.0084
+    },
+    {
+      "role": "System/Network/IT Support",
+      "frequency": 0.27436,
+      "gain_only": 0.28616,
+      "greedy": 0.28051,
+      "exact": 0.2812,
+      "exact_minus_frequency": 0.00684
+    },
+    {
+      "role": "Backend",
+      "frequency": 0.11971,
+      "gain_only": 0.09358,
+      "greedy": 0.1237,
+      "exact": 0.1242,
+      "exact_minus_frequency": 0.00449
+    },
+    {
+      "role": "DevOps/SRE",
+      "frequency": 0.19398,
+      "gain_only": 0.1908,
+      "greedy": 0.18709,
+      "exact": 0.1968,
+      "exact_minus_frequency": 0.00282
+    },
+    {
+      "role": "Embedded",
+      "frequency": 0.29681,
+      "gain_only": 0.29681,
+      "greedy": 0.28826,
+      "exact": 0.29924,
+      "exact_minus_frequency": 0.00243
+    },
+    {
+      "role": "Cloud",
+      "frequency": 0.21478,
+      "gain_only": 0.21478,
+      "greedy": 0.20426,
+      "exact": 0.21655,
+      "exact_minus_frequency": 0.00178
+    },
+    {
+      "role": "UI/UX",
+      "frequency": 0.27733,
+      "gain_only": 0.27814,
+      "greedy": 0.27814,
+      "exact": 0.27814,
+      "exact_minus_frequency": 0.00081
+    },
+    {
+      "role": "AI/ML Engineer",
+      "frequency": 0.22044,
+      "gain_only": 0.2211,
+      "greedy": 0.21611,
+      "exact": 0.2211,
+      "exact_minus_frequency": 0.00066
+    },
+    {
+      "role": "Mobile",
+      "frequency": 0.16057,
+      "gain_only": 0.1609,
+      "greedy": 0.1538,
+      "exact": 0.1609,
+      "exact_minus_frequency": 0.00033
+    },
+    {
+      "role": "Data Analyst/BI",
+      "frequency": 0.19994,
+      "gain_only": 0.19862,
+      "greedy": 0.16709,
+      "exact": 0.19994,
+      "exact_minus_frequency": 0.0
+    },
+    {
+      "role": "Frontend",
+      "frequency": 0.17417,
+      "gain_only": 0.17417,
+      "greedy": 0.17471,
+      "exact": 0.17417,
+      "exact_minus_frequency": 0.0
+    },
+    {
+      "role": "QA/Testing",
+      "frequency": 0.20727,
+      "gain_only": 0.20727,
+      "greedy": 0.20381,
+      "exact": 0.20569,
+      "exact_minus_frequency": -0.00158
+    },
+    {
+      "role": "Cybersecurity",
+      "frequency": 0.21896,
+      "gain_only": 0.20887,
+      "greedy": 0.20887,
+      "exact": 0.20887,
+      "exact_minus_frequency": -0.01009
+    },
+    {
+      "role": "Data Engineer",
+      "frequency": 0.22466,
+      "gain_only": 0.22467,
+      "greedy": 0.20797,
+      "exact": 0.20859,
+      "exact_minus_frequency": -0.01606
+    }
+  ],
+  "uniform_cost_ablation": {
+    "by_budget": [
+      {
+        "budget": 8,
+        "methods": {
+          "frequency": {
+            "mean_heldout_gain": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "mean_skills": 0.0,
+            "violations": 0
+          },
+          "gain_only": {
+            "mean_heldout_gain": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "mean_skills": 0.0,
+            "violations": 0
+          },
+          "greedy": {
+            "mean_heldout_gain": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "mean_skills": 0.0,
+            "violations": 0
+          },
+          "exact": {
+            "mean_heldout_gain": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "mean_skills": 0.0,
+            "violations": 0
+          }
+        },
+        "vs_frequency": {
+          "gain_only": {
+            "mean_diff": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "win": 0,
+            "tie": 480,
+            "loss": 0
+          },
+          "greedy": {
+            "mean_diff": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "win": 0,
+            "tie": 480,
+            "loss": 0
+          },
+          "exact": {
+            "mean_diff": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "win": 0,
+            "tie": 480,
+            "loss": 0
+          }
+        },
+        "h3_verdict": "inconclusive"
+      },
+      {
+        "budget": 16,
+        "methods": {
+          "frequency": {
+            "mean_heldout_gain": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "mean_skills": 0.0,
+            "violations": 0
+          },
+          "gain_only": {
+            "mean_heldout_gain": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "mean_skills": 0.0,
+            "violations": 0
+          },
+          "greedy": {
+            "mean_heldout_gain": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "mean_skills": 0.0,
+            "violations": 0
+          },
+          "exact": {
+            "mean_heldout_gain": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "mean_skills": 0.0,
+            "violations": 0
+          }
+        },
+        "vs_frequency": {
+          "gain_only": {
+            "mean_diff": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "win": 0,
+            "tie": 480,
+            "loss": 0
+          },
+          "greedy": {
+            "mean_diff": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "win": 0,
+            "tie": 480,
+            "loss": 0
+          },
+          "exact": {
+            "mean_diff": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "win": 0,
+            "tie": 480,
+            "loss": 0
+          }
+        },
+        "h3_verdict": "inconclusive"
+      },
+      {
+        "budget": 24,
+        "methods": {
+          "frequency": {
+            "mean_heldout_gain": 0.13281,
+            "ci95": [
+              0.12632,
+              0.1391
+            ],
+            "mean_skills": 1.0,
+            "violations": 0
+          },
+          "gain_only": {
+            "mean_heldout_gain": 0.13207,
+            "ci95": [
+              0.12574,
+              0.13873
+            ],
+            "mean_skills": 1.0,
+            "violations": 0
+          },
+          "greedy": {
+            "mean_heldout_gain": 0.13207,
+            "ci95": [
+              0.12599,
+              0.13886
+            ],
+            "mean_skills": 1.0,
+            "violations": 0
+          },
+          "exact": {
+            "mean_heldout_gain": 0.13207,
+            "ci95": [
+              0.12535,
+              0.13857
+            ],
+            "mean_skills": 1.0,
+            "violations": 0
+          }
+        },
+        "vs_frequency": {
+          "gain_only": {
+            "mean_diff": -0.00074,
+            "ci95": [
+              -0.00138,
+              -0.00015
+            ],
+            "win": 16,
+            "tie": 412,
+            "loss": 52
+          },
+          "greedy": {
+            "mean_diff": -0.00074,
+            "ci95": [
+              -0.00135,
+              -0.00016
+            ],
+            "win": 16,
+            "tie": 412,
+            "loss": 52
+          },
+          "exact": {
+            "mean_diff": -0.00074,
+            "ci95": [
+              -0.0014,
+              -0.00015
+            ],
+            "win": 16,
+            "tie": 412,
+            "loss": 52
+          }
+        },
+        "h3_verdict": "not_supported"
+      },
+      {
+        "budget": 40,
+        "methods": {
+          "frequency": {
+            "mean_heldout_gain": 0.22009,
+            "ci95": [
+              0.21143,
+              0.22854
+            ],
+            "mean_skills": 2.0,
+            "violations": 0
+          },
+          "gain_only": {
+            "mean_heldout_gain": 0.22084,
+            "ci95": [
+              0.21204,
+              0.22944
+            ],
+            "mean_skills": 2.0,
+            "violations": 0
+          },
+          "greedy": {
+            "mean_heldout_gain": 0.22084,
+            "ci95": [
+              0.21268,
+              0.22966
+            ],
+            "mean_skills": 2.0,
+            "violations": 0
+          },
+          "exact": {
+            "mean_heldout_gain": 0.22084,
+            "ci95": [
+              0.212,
+              0.22991
+            ],
+            "mean_skills": 2.0,
+            "violations": 0
+          }
+        },
+        "vs_frequency": {
+          "gain_only": {
+            "mean_diff": 0.00075,
+            "ci95": [
+              -0.0009,
+              0.00251
+            ],
+            "win": 65,
+            "tie": 345,
+            "loss": 70
+          },
+          "greedy": {
+            "mean_diff": 0.00075,
+            "ci95": [
+              -0.00088,
+              0.00249
+            ],
+            "win": 65,
+            "tie": 345,
+            "loss": 70
+          },
+          "exact": {
+            "mean_diff": 0.00075,
+            "ci95": [
+              -0.00102,
+              0.0024
+            ],
+            "win": 65,
+            "tie": 345,
+            "loss": 70
+          }
+        },
+        "h3_verdict": "inconclusive"
+      },
+      {
+        "budget": 80,
+        "methods": {
+          "frequency": {
+            "mean_heldout_gain": 0.34091,
+            "ci95": [
+              0.33049,
+              0.35157
+            ],
+            "mean_skills": 4.0,
+            "violations": 0
+          },
+          "gain_only": {
+            "mean_heldout_gain": 0.34167,
+            "ci95": [
+              0.33091,
+              0.35267
+            ],
+            "mean_skills": 4.0,
+            "violations": 0
+          },
+          "greedy": {
+            "mean_heldout_gain": 0.34167,
+            "ci95": [
+              0.33099,
+              0.35275
+            ],
+            "mean_skills": 4.0,
+            "violations": 0
+          },
+          "exact": {
+            "mean_heldout_gain": 0.34167,
+            "ci95": [
+              0.33124,
+              0.35272
+            ],
+            "mean_skills": 4.0,
+            "violations": 0
+          }
+        },
+        "vs_frequency": {
+          "gain_only": {
+            "mean_diff": 0.00076,
+            "ci95": [
+              -0.00191,
+              0.00372
+            ],
+            "win": 111,
+            "tie": 251,
+            "loss": 118
+          },
+          "greedy": {
+            "mean_diff": 0.00076,
+            "ci95": [
+              -0.00202,
+              0.00351
+            ],
+            "win": 111,
+            "tie": 251,
+            "loss": 118
+          },
+          "exact": {
+            "mean_diff": 0.00076,
+            "ci95": [
+              -0.00196,
+              0.00352
+            ],
+            "win": 111,
+            "tie": 251,
+            "loss": 118
+          }
+        },
+        "h3_verdict": "inconclusive"
+      }
+    ]
+  }
+}

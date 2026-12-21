@@ -1,0 +1,27 @@
+{
+  "label_name": "Gold-LLM Reference (nhãn tham chiếu do LLM tạo)",
+  "annotation_origin": "llm",
+  "caveat": "Nhãn do mô hình ngôn ngữ tạo, không phải nhãn chuyên gia hay ground truth. F1 tính trên tập này là độ khớp với tham chiếu LLM, không phải độ chính xác đã được kiểm chứng.",
+  "created_at": "2026-12-21T08:26:44+00:00",
+  "model": "claude-opus-5-5",
+  "prompt_version": "in-session-v1",
+  "passes": 1,
+  "method": "Claude read each JD in a Claude Code session (not through llm_annotator) and labelled it with the rules of the /label page. Single pass.",
+  "limitations": [
+    "The same assistant worked on the extractor and its dictionary earlier in the project, so the labels are not blind to the system design.",
+    "Extractor output for these JDs and the human labels were not consulted while labelling.",
+    "Covers the 52 JDs assigned to nguoi4, not the full batch of 120.",
+    "No second pass, so no pass agreement."
+  ],
+  "reference_rule": "skills marked in the single pass; ambiguous mentions are uncertain and excluded from scoring",
+  "dataset_sha256": "63854f4db5360f6f16546fc8fed62bde58290bfb0f4950356823b156a3549789",
+  "dictionary_version": "0.1.0",
+  "dictionary_sha256": "7b31f787ef6ae4c2f454353baf149a9a25b1974cbd1d6868305875e0e598ff47",
+  "n_jds_requested": 52,
+  "n_jds_complete": 52,
+  "n_jds_missing": 0,
+  "n_positive_labels": 331,
+  "n_uncertain_labels": 26,
+  "pass_agreement": null,
+  "validation_counts": {}
+}

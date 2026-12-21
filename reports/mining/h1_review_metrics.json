@@ -1,0 +1,208 @@
+{
+  "status": "evaluated",
+  "reviewed_jds": 36,
+  "pool_jds": 36,
+  "stale_jds_skipped": [],
+  "annotator": "nguoi4",
+  "pool_sources": [
+    "keyword",
+    "alias",
+    "proposed",
+    "llm",
+    "human_first_pass"
+  ],
+  "decisions": {
+    "accepted": 249,
+    "rejected": 7,
+    "unsure": 4,
+    "added": 0
+  },
+  "median_seconds_per_jd": 4.5,
+  "caveat": "One annotator judged a candidate pool that includes the evaluated extractors and an LLM; recall is relative to that pool.",
+  "primary_metric": "micro F1, in-dictionary skills, vs. pooled human review",
+  "seed": 4930,
+  "n_boot": 2000,
+  "test": {
+    "n_jds": 36,
+    "methods": {
+      "keyword": {
+        "precision": 0.9851,
+        "recall": 0.7952,
+        "f1": 0.88,
+        "tp": 198,
+        "fp": 3,
+        "fn": 51,
+        "macro_f1": 0.7826,
+        "top_errors": [
+          {
+            "skill": "Amazon Web Services",
+            "fp": 0,
+            "fn": 8
+          },
+          {
+            "skill": "REST API",
+            "fp": 0,
+            "fn": 5
+          },
+          {
+            "skill": "Google Cloud Platform",
+            "fp": 0,
+            "fn": 4
+          },
+          {
+            "skill": "Oracle Database",
+            "fp": 0,
+            "fn": 3
+          },
+          {
+            "skill": "CI/CD",
+            "fp": 0,
+            "fn": 3
+          },
+          {
+            "skill": "Microsoft Azure",
+            "fp": 0,
+            "fn": 3
+          },
+          {
+            "skill": "Make",
+            "fp": 3,
+            "fn": 0
+          },
+          {
+            "skill": ".NET Framework",
+            "fp": 0,
+            "fn": 3
+          }
+        ]
+      },
+      "alias": {
+        "precision": 0.9819,
+        "recall": 0.8715,
+        "f1": 0.9234,
+        "tp": 217,
+        "fp": 4,
+        "fn": 32,
+        "macro_f1": 0.8139,
+        "top_errors": [
+          {
+            "skill": "Oracle Database",
+            "fp": 0,
+            "fn": 3
+          },
+          {
+            "skill": "Make",
+            "fp": 3,
+            "fn": 0
+          },
+          {
+            "skill": ".NET Framework",
+            "fp": 0,
+            "fn": 3
+          },
+          {
+            "skill": "C",
+            "fp": 0,
+            "fn": 3
+          },
+          {
+            "skill": "Apache Kafka",
+            "fp": 0,
+            "fn": 3
+          },
+          {
+            "skill": "Microsoft SQL Server",
+            "fp": 1,
+            "fn": 1
+          },
+          {
+            "skill": "REST API",
+            "fp": 0,
+            "fn": 2
+          },
+          {
+            "skill": "Amazon Web Services",
+            "fp": 0,
+            "fn": 2
+          }
+        ]
+      },
+      "proposed": {
+        "precision": 0.9812,
+        "recall": 0.8394,
+        "f1": 0.9048,
+        "tp": 209,
+        "fp": 4,
+        "fn": 40,
+        "macro_f1": 0.7981,
+        "top_errors": [
+          {
+            "skill": "C",
+            "fp": 0,
+            "fn": 5
+          },
+          {
+            "skill": "Oracle Database",
+            "fp": 0,
+            "fn": 3
+          },
+          {
+            "skill": "Go",
+            "fp": 0,
+            "fn": 3
+          },
+          {
+            "skill": "Make",
+            "fp": 3,
+            "fn": 0
+          },
+          {
+            "skill": ".NET Framework",
+            "fp": 0,
+            "fn": 3
+          },
+          {
+            "skill": "Apache Kafka",
+            "fp": 0,
+            "fn": 3
+          },
+          {
+            "skill": "Microsoft SQL Server",
+            "fp": 1,
+            "fn": 1
+          },
+          {
+            "skill": "REST API",
+            "fp": 0,
+            "fn": 2
+          }
+        ]
+      }
+    }
+  },
+  "bootstrap_ci95_f1": {
+    "keyword": [
+      0.8533,
+      0.908
+    ],
+    "alias": [
+      0.896,
+      0.9499
+    ],
+    "proposed": [
+      0.8712,
+      0.9357
+    ]
+  },
+  "bootstrap_ci95_f1_diff": {
+    "proposed_minus_keyword": [
+      -0.0077,
+      0.053
+    ],
+    "proposed_minus_alias": [
+      -0.0327,
+      -0.008
+    ]
+  },
+  "verdict": "inconclusive"
+}

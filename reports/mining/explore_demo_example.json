@@ -14,60 +14,29 @@
   "user_skills_unrecognized": [],
   "role_candidates": [
     {
-      "role_id": "data_analyst_bi",
-      "role_name": "Data Analyst/BI",
-      "role_family": "Data & AI",
-      "n_total": 561,
-      "n_with_skills": 144,
-      "score": 0.8842,
-      "baseline_coverage": 0.7779,
-      "weighted_structural_score": 0.8842,
-      "interest_match": false,
-      "matched_skills": [
-        "SQL",
-        "Python"
-      ],
-      "missing_top_skills": [
-        "R",
-        "Microsoft SQL Server",
-        "Java",
-        "Make",
-        "NoSQL",
-        "Microsoft Azure",
-        "C#",
-        "JavaScript"
-      ],
-      "evidence_jd_ids": [
-        "009ac6818557a7d6d6d30ee1a0fbce4f2e0f549e691b5e02eb6ef989e4ddc416",
-        "02be1ec4d59dfe77c04eb00685b55307aa4c1261596b61bab7059002f2cb4bf1",
-        "04ad7aec526685db8c8644cd23151338d8a3939c12cf0f93154fe180efe59a4e",
-        "05a381ebbd80b0a9ae33e0be9014d86a15dd8aac268da95a8b1619f01c4830e3",
-        "072b9d0b8eab553babeea516be6c0f394b12ceeb16522887a92c453c352b783a"
-      ]
-    },
-    {
       "role_id": "data_scientist",
       "role_name": "Data Scientist",
       "role_family": "Data & AI",
-      "n_total": 184,
-      "n_with_skills": 37,
-      "score": 0.6947,
-      "baseline_coverage": 0.5372,
-      "weighted_structural_score": 0.6947,
+      "n_total": 268,
+      "n_with_skills": 104,
+      "score": 0.6479,
+      "baseline_coverage": 0.3838,
+      "weighted_structural_score": 0.6479,
       "interest_match": false,
       "matched_skills": [
         "Python",
-        "SQL"
+        "SQL",
+        "Git"
       ],
       "missing_top_skills": [
-        "PyTorch",
         "TensorFlow",
+        "PyTorch",
+        "Pandas",
+        "Apache Spark",
         "R",
-        "Scala",
-        "Java",
-        "Keras",
-        "C++",
-        "Google Cloud Platform"
+        "NumPy",
+        "Tableau",
+        "Amazon Web Services"
       ],
       "evidence_jd_ids": [
         "07ef517d7161e1f1fd136f87d4e5cdfe4ab333e27890d471e067b4255bde2bef",
@@ -78,14 +47,47 @@
       ]
     },
     {
+      "role_id": "data_analyst_bi",
+      "role_name": "Data Analyst/BI",
+      "role_family": "Data & AI",
+      "n_total": 815,
+      "n_with_skills": 398,
+      "score": 0.5162,
+      "baseline_coverage": 0.3263,
+      "weighted_structural_score": 0.5162,
+      "interest_match": false,
+      "matched_skills": [
+        "SQL",
+        "Python",
+        "Git"
+      ],
+      "missing_top_skills": [
+        "Power BI",
+        "Excel",
+        "Tableau",
+        "Looker Studio",
+        "Oracle Database",
+        "R",
+        "Microsoft Office",
+        "Microsoft SQL Server"
+      ],
+      "evidence_jd_ids": [
+        "009ac6818557a7d6d6d30ee1a0fbce4f2e0f549e691b5e02eb6ef989e4ddc416",
+        "02be1ec4d59dfe77c04eb00685b55307aa4c1261596b61bab7059002f2cb4bf1",
+        "04ad7aec526685db8c8644cd23151338d8a3939c12cf0f93154fe180efe59a4e",
+        "05a381ebbd80b0a9ae33e0be9014d86a15dd8aac268da95a8b1619f01c4830e3",
+        "06eff3b209ed60f3469a86339dd4efb3f2ffbd2fb844f395a44a13be3d8c4ef9"
+      ]
+    },
+    {
       "role_id": "data_engineer",
       "role_name": "Data Engineer",
       "role_family": "Data & AI",
-      "n_total": 626,
-      "n_with_skills": 209,
-      "score": 0.5964,
-      "baseline_coverage": 0.3954,
-      "weighted_structural_score": 0.5964,
+      "n_total": 770,
+      "n_with_skills": 354,
+      "score": 0.4929,
+      "baseline_coverage": 0.3087,
+      "weighted_structural_score": 0.4929,
       "interest_match": false,
       "matched_skills": [
         "Python",
@@ -93,13 +95,13 @@
         "Git"
       ],
       "missing_top_skills": [
-        "Java",
+        "Apache Spark",
         "Amazon Web Services",
-        "Scala",
-        "Hadoop",
+        "Java",
         "Microsoft Azure",
-        "PostgreSQL",
-        "NoSQL",
+        "Hadoop",
+        "Apache Airflow",
+        "Apache Kafka",
         "Google Cloud Platform"
       ],
       "evidence_jd_ids": [
@@ -114,26 +116,26 @@
       "role_id": "ai_ml_engineer",
       "role_name": "AI/ML Engineer",
       "role_family": "Data & AI",
-      "n_total": 235,
-      "n_with_skills": 98,
-      "score": 0.4817,
-      "baseline_coverage": 0.3271,
-      "weighted_structural_score": 0.4817,
+      "n_total": 446,
+      "n_with_skills": 300,
+      "score": 0.4691,
+      "baseline_coverage": 0.2691,
+      "weighted_structural_score": 0.4691,
       "interest_match": false,
       "matched_skills": [
         "Python",
-        "SQL",
-        "Git"
+        "Git",
+        "SQL"
       ],
       "missing_top_skills": [
         "PyTorch",
         "TensorFlow",
+        "Docker",
         "C++",
         "Amazon Web Services",
-        "Docker",
         "Microsoft Azure",
         "Google Cloud Platform",
-        "Scikit-learn"
+        "LangChain"
       ],
       "evidence_jd_ids": [
         "096315cf4510f0c0671b9239295ef403e402631de0353b3c0d5f9909c800a3be",
@@ -144,52 +146,45 @@
       ]
     },
     {
-      "role_id": "cybersecurity",
-      "role_name": "Cybersecurity",
-      "role_family": "Infrastructure & Security",
-      "n_total": 65,
-      "n_with_skills": 43,
-      "score": 0.3288,
-      "baseline_coverage": 0.144,
-      "weighted_structural_score": 0.3288,
+      "role_id": "qa_testing",
+      "role_name": "QA/Testing",
+      "role_family": "QA & Business",
+      "n_total": 695,
+      "n_with_skills": 501,
+      "score": 0.2481,
+      "baseline_coverage": 0.1754,
+      "weighted_structural_score": 0.2481,
       "interest_match": false,
       "matched_skills": [
+        "SQL",
         "Python",
-        "Git",
-        "SQL"
+        "Git"
       ],
       "missing_top_skills": [
-        "Amazon Web Services",
-        "Linux",
-        "Microsoft Azure",
+        "Agile",
+        "Jira",
+        "Scrum",
+        "Selenium",
+        "Postman",
         "Java",
-        "Google Cloud Platform",
-        "Go",
-        "C#",
-        "Kubernetes"
+        "JMeter",
+        "JavaScript"
       ],
       "evidence_jd_ids": [
-        "026cccfcdf1232e0b0e7f9dca2af5524a19a6b0f7171a507486221942d34c688",
-        "03496a9b0a0c4edb12e3b1b6da266bf7d432555c5123132c5b364c9142a6d4d9",
-        "0fd6fef4b8df235eb90e31a9d770836897ccf4f8c988aaca4087af85624678d4",
-        "40d1939ea38d0784cce4936a1f3a60e5500871b95f15b6b2be4dfaaa26bb8030",
-        "535defb224902b220217d976b514ca8ef8e8a5ef91775f8a02fbc9f5148e3f5c"
+        "01326542f4f09167982db610d57238ff0ab619c7b45f50dbca553e9cd90e23d1",
+        "019c1c3ec037334525b6639a2519bb49a9a1de20e9ecf66e0879da511b810f91",
+        "052d9552913b90c9cd8be806b0c0f0d7ad89750891dc8e29586d690120f3c4df",
+        "0833c7561a4f162c2cbd1e06ff28e9b6955690c5c841a8693f1eadf5de01a8d8",
+        "0a04f0e831f827a58ca8c25f3ba2cfc2599022814c7e097e22b8d6ae60884a37"
       ]
     }
   ],
   "insufficient_roles": [
     {
-      "role_id": "cloud",
-      "role_name": "Cloud",
-      "n_total": 18,
-      "n_with_skills": 17,
-      "status": "insufficient_data"
-    },
-    {
       "role_id": "erp_sap",
       "role_name": "ERP/SAP",
-      "n_total": 5,
-      "n_with_skills": 3,
+      "n_total": 14,
+      "n_with_skills": 14,
       "status": "insufficient_data"
     }
   ],

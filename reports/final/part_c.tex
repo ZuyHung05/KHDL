@@ -1,0 +1,211 @@
+%================================================================ 12
+\section{Thực nghiệm}\label{sec:results}
+\subsection{Tổng hợp theo tiêu chí}
+Bảng~\ref{tab:summary} đối chiếu kết quả với các tiêu chí đã đăng ký trước (Bảng~\ref{tab:targets}). Ba tiêu chí kỹ thuật đạt; so khớp nghề ở mức thăm dò, kế hoạch học theo ngân sách đạt một phần, gợi ý kỹ năng bằng PageRank âm tính; độ chính xác trích xuất mới có độ khớp với nhãn tham chiếu do LLM tạo, chưa có nhãn người đạt chất lượng; gán nghề và usability chưa đo được. Các mục con dưới đây trình bày từng phần.
+\begin{table}[t]\centering\small
+\caption{Kết quả so với tiêu chí đăng ký trước (Bảng~\ref{tab:targets}). ``Thăm dò'': chạy được nhưng chưa có loại nhãn mà đặc tả yêu cầu để kết luận.}\label{tab:summary}
+\rowcolors{2}{rowg}{white}
+\begin{tabularx}{\linewidth}{@{}P{3.3cm}P{4.4cm}P{1.75cm}L@{}}
+\toprule
+\thead{Tiêu chí} & \thead{Kết quả} & \thead{Trạng thái} & \thead{Ghi chú} \\ \midrule
+F1 trích xuất kỹ năng & 0,936 so với nhãn tham chiếu do LLM tạo (36 JD test, từ điển 0.2.0); nhãn người không đạt chất lượng & \pend & độ khớp, chưa phải độ chính xác (§\ref{sec:h1}) \\
+Macro-F1 gán nghề & chưa đo (0 nhãn) & \pend & \Pctunknown{} JD là \code{unknown} \\
+So khớp nghề & Recall@1 $+6{,}3$ điểm, CI [4,0;\,9,0] & \expl & nhãn là nghề do quy tắc gán, không độc lập \\
+Kế hoạch học theo ngân sách & CI gom nghề $>0$ chỉ ở $B=80$; $p_\text{Holm}=0{,}154$ & \partl & không qua hiệu chỉnh đa so sánh ở cách chia chính \\
+Gợi ý kỹ năng bằng PageRank & không hơn baseline mạnh nhất & \no & kết quả âm tính, giữ lại vì giải thích được \\
+Vượt ngân sách & \Nviol/\NrecH{} lần chọn & \ok & \\
+Unit test & 204/204 & \ok & gồm đối chiếu DP với vét cạn \\
+Truy vết nguồn & 100\% dòng có \code{jd\_id}, \code{source\_id} & \ok & \\
+Usability & chưa thử với người dùng & \no & \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Độ chính xác trích xuất kỹ năng}\label{sec:h1}
+Giả thuyết về trích xuất kỹ năng \textbf{chưa được kiểm định bằng nhãn người}. Đặc tả cấm dùng đầu ra của chính hệ thống hay của mô hình ngôn ngữ làm ground truth, nên chúng tôi đã xây công cụ \code{/label} và chọn 52 JD từ một mẫu phân tầng theo nguồn và nghề (36 JD test). Kết quả gán tay không đạt yêu cầu chất lượng; chúng tôi trình bày ở cuối mục này.
+
+Vì vậy phép đo chính ở đây là một phép đo yếu hơn: \emph{độ khớp với nhãn tham chiếu do LLM tạo}. Mô hình Claude Opus 5.5 đọc cùng 52 JD này và ghi kỹ năng kèm trích dẫn nguyên văn; mọi trích dẫn được kiểm tra tự động là có trong JD, và 26 trường hợp mơ hồ bị loại khỏi phép tính. Bảng~\ref{tab:h1} cho kết quả trên 36 JD thuộc tập test.
+\begin{table}[t]\centering\small
+\caption{Trích xuất kỹ năng: độ khớp với nhãn tham chiếu do LLM tạo (36 JD test, micro P/R/F1, bootstrap theo JD). Đây \emph{không} phải độ chính xác so với nhãn người.}\label{tab:h1}
+\input{gen/tab_h1.tex}
+\end{table}
+Phương pháp đề xuất hơn so khớp từ khóa (chênh F1 có CI 95\% [0{,}045;\,0{,}105]) nhưng chưa phân biệt được với phương án chỉ thêm alias ([$-$0{,}005;\,0{,}018]): phần lớn cải thiện đến từ việc nhận ra tên gọi khác, không phải từ luật ngữ cảnh. Lỗi nhận nhầm hay gặp nhất là động từ tiếng Anh ``make'' bị hiểu thành công cụ Make.
+
+Các số trong Bảng~\ref{tab:h1} đo trên từ điển 0.2.0. Sau đó từ điển được mở rộng lên 0.3.0, sửa đúng những lỗi vừa nêu. Trên cả 52 JD, chỉ tính 169 kỹ năng cũ, độ khớp tăng từ 0,938 lên 0,980. Con số sau \emph{lạc quan} vì luật mới được viết khi đã thấy lỗi của chính 52 JD này, nên chúng tôi không dùng nó để kết luận. Phép đo này có ba hạn chế: nhãn chỉ được gán một lượt; mô hình gán nhãn cũng đã hỗ trợ viết mã của hệ thống nên không hoàn toàn độc lập; và cỡ mẫu nhỏ. 
+
+\paragraph{Các lần gán nhãn người.} Một thành viên nhóm thực hiện cả ba lần, nên không đo được độ đồng thuận giữa người gán. \emph{Lần 1}: tự tìm kỹ năng trong 52 JD; chỉ chọn 93/265 kỹ năng (35\%) được viết nguyên tên trong JD và cũng có trong nhãn LLM. \emph{Lần 2}: chọn Đúng/Sai cho 260 ứng viên của 36 JD test, gộp từ ba bộ trích xuất, nhãn LLM và lần 1, không ghi nguồn; người duyệt chọn Đúng cho cả 260, nên kết quả bị loại. \emph{Lần 3}: duyệt lại cùng danh sách, sau khi đã được chỉ ra vài ví dụ sai của lần 2; kết quả là 249 Đúng, 7 Sai, 4 Không chắc.
+
+Theo lần 3, F1 là 0,880 (từ khóa), 0,923 (alias) và 0,905 (đề xuất). Chênh lệch giữa đề xuất và từ khóa chưa có ý nghĩa (CI 95\% [$-$0{,}008;\,0{,}053]), còn đề xuất \emph{kém} alias ([$-$0{,}033;\,$-$0{,}008]). Chúng tôi không dựa vào các số này để kết luận theo hướng nào, vì khi đối chiếu câu trích thấy ít nhất 10 lựa chọn sai rõ ràng: ``go-kart'' và ``go public'' được nhận là ngôn ngữ Go, ``ReAct'' là React, ``C\#'' là C, và ``Sql server'' bị loại khỏi Microsoft SQL Server. Phần lớn các lỗi này rơi vào những trường hợp mà luật ngữ cảnh và bí danh tạo ra khác biệt giữa các phương pháp. Recall cũng chỉ tính trong phạm vi danh sách ứng viên. Chúng tôi giữ nguyên các lựa chọn, không tự sửa.
+
+Vì vậy trạng thái của giả thuyết vẫn là ``chưa kiểm định''. Vì mọi số liệu phía sau đều dựa trên kỹ năng trích xuất, đây là hạn chế lớn nhất của báo cáo (§\ref{sec:threats}). Phân tích lỗi ở §\ref{sec:errors} cho một góc nhìn gián tiếp về độ phủ (recall): phần bỏ sót còn lại chủ yếu là văn bản bị cắt và các việc IT được mô tả bằng lời.
+
+\subsection{So khớp nghề (thăm dò)}\label{sec:h2}
+\NhTwo{} JD giữ lại (chia theo cụm trùng, 20\%) thuộc \NhTwoRoles{} nghề đủ mẫu được dùng làm truy vấn. ``Đáp án'' là nghề mà bộ quy tắc gán cho chính JD đó, chủ yếu dựa vào \emph{tiêu đề}, trong khi bộ so khớp chỉ nhìn \emph{kỹ năng}; hai nguồn tín hiệu khác nhau nên phép thử không vòng tròn, nhưng nhãn vẫn có nhiễu.
+\begin{table}[t]\centering\small
+\caption{So khớp nghề trên nhãn thay thế. Chênh lệch và CI 95\% tính ghép cặp theo truy vấn ($B=10.000$).}\label{tab:h2}
+\input{gen/tab_h2.tex}
+\end{table}
+\sidefig{0.58}{fig/h2.pdf}{\caption{Chênh lệch ghép cặp (có cấu trúc $-$ đếm trùng) với CI 95\% cho bốn chỉ số. Hai màu là hai cách chia train/test; cả hai đều cho chênh lệch dương ở mọi chỉ số. Mức tăng lớn nhất ở Recall@1 với cách chia gốc ($+6{,}3$ điểm), nhưng còn $+3{,}2$ điểm khi gộp JD gần trùng, tức một phần mức tăng đến từ JD đăng lại.}\label{fig:h2}}
+Phương án có cấu trúc tốt hơn ở cả bốn chỉ số, CI không chứa 0, và vẫn dương khi đổi khóa chia (Hình~\ref{fig:h2}). Cơ chế dễ thấy từ công thức~\eqref{eq:struct}: trọng số IDF giảm vai trò của kỹ năng nền (SQL, Git) vốn xuất hiện ở hầu hết nghề, nên hai hồ sơ chỉ khác nhau ở một vài kỹ năng đặc trưng (Figma, C++) được tách ra tốt hơn. Phép đếm trùng thì ưu tiên nghề có hồ sơ dài, bất kể kỹ năng trùng có đặc trưng hay không. Mức tăng ở Recall@5 nhỏ hơn ($+1{,}7$ điểm) vì cả hai phương án đã đưa nghề đúng vào top 5 ở hơn 93\% truy vấn. Việc bổ sung từ điển giúp cả hai phương án: Recall@1 của phép đếm trùng tăng từ 0,36 (từ điển 0.2.0) lên 0,52, lớn hơn nhiều so với phần do đổi thuật toán. Hai lần đo dùng tập truy vấn khác nhau vì số JD đủ kỹ năng đã thay đổi, nên đây là so sánh gần đúng. Tuy nhiên đặc tả yêu cầu \emph{nhãn hồ sơ--nghề do người đánh giá độc lập}; vì vậy chúng tôi xếp kết quả so khớp nghề là \textbf{thăm dò, có tín hiệu ủng hộ}, chưa phải ``được chứng minh''.
+
+\subsection{Lập kế hoạch học theo ngân sách}\label{sec:h3}
+\NprofH{} hồ sơ $\times$ 5 ngân sách $\times$ 4 phương án $=$ \NrecH{} lần chọn; không lần nào vượt ngân sách.
+\begin{table}[t]\centering\footnotesize\setlength{\tabcolsep}{3.6pt}
+\caption{Kế hoạch học theo ngân sách. Bốn cột đầu: mức tăng độ phủ trên JD giữ lại (điểm \%, trung bình \NprofH{} hồ sơ). $p_{\text{Holm}}$: kiểm định hoán vị dấu chính xác trên 16 chênh lệch theo nghề, hiệu chỉnh Holm cho 5 ngân sách. $+/-$: số nghề Tối ưu thắng/thua. In đậm: CI gom nghề $>0$ \emph{và} $p_{\text{Holm}}<0{,}05$.}\label{tab:h3}
+\input{gen/tab_h3.tex}
+\end{table}
+\begin{figure}[t]\centering
+\includegraphics[width=\linewidth]{fig/h3.pdf}
+\caption{(a) Mức tăng độ phủ held-out theo ngân sách. (b) Chênh lệch Tối ưu $-$ Tần suất với CI 95\% gom theo nghề, cho hai cách chia train/test.}\label{fig:h3}
+\end{figure}
+\paragraph{Diễn giải.} Ba mức độ chặt cho ba câu trả lời khác nhau, và chúng tôi báo cáo cả ba:
+\begin{enumerate}
+\item \emph{CI theo hồ sơ} (coi \NprofH{} hồ sơ độc lập) ủng hộ giả thuyết ở 80 giờ và \emph{bác bỏ} ở 16 giờ. Cách tính này \textbf{sai}, vì hồ sơ cùng nghề dùng chung JD test.
+\item \emph{CI gom theo nghề} (quy tắc đã đăng ký) chỉ ủng hộ giả thuyết ở 80 giờ: $+1{,}07$ điểm, CI [0{,}24;\,2{,}05].
+\item \emph{Kiểm định hoán vị + Holm}, chặt nhất, không ủng hộ ở mức nào với cách chia chính (80 giờ: $p_{\text{Holm}}=0{,}154$). Với cách chia gộp gần trùng, mức 80 giờ có ý nghĩa ($0{,}005$).
+\end{enumerate}
+Với 16 cụm, bootstrap phân vị có xu hướng cho CI hẹp hơn thực tế~\cite{cameron2008}, nên chúng tôi không dựa riêng vào CI: \textbf{giả thuyết chỉ có bằng chứng ở ngân sách lớn (80 giờ), bằng chứng đó chưa chắc chắn vì phụ thuộc cách chia dữ liệu, và không được ủng hộ ở 8--40 giờ}. Độ lớn hiệu ứng nhỏ: $+1{,}1$ điểm \% trên nền 44,5\%. Lý do: khi giờ học giữa các kỹ năng gần bằng nhau, kỹ năng phổ biến nhất thường cũng là lựa chọn tốt nhất cho mỗi giờ.
+
+\paragraph{Hình dạng đường cong.} Hình~\ref{fig:h3}a cho thấy mỗi giờ học thêm đem lại ít hơn khi ngân sách vượt 24 giờ. Với phương án Tối ưu, 24 giờ đầu đem lại 20,6 điểm \% độ phủ (khoảng 0,86 điểm mỗi giờ); 56 giờ tiếp theo thêm 25,0 điểm (0,45 điểm mỗi giờ). Bảng~\ref{tab:h3} cũng cho thấy hai điều về các phương án trung gian. \emph{Lợi ích} (bỏ qua chi phí) \emph{kém} Tần suất ở mọi mức từ 16 giờ. \emph{Tham lam} theo $g/c$ kém Tối ưu 0,3--0,6 điểm, và ở 16--40 giờ còn kém cả Tần suất. Như vậy lời giải chính xác bằng quy hoạch động là cần thiết ở bài toán này: cách tham lam đơn giản dễ để thừa giờ khi ngân sách chỉ chứa vài kỹ năng.
+
+\paragraph{Bỏ thông tin chi phí.} Khi đặt mọi kỹ năng cùng chi phí, Tối ưu không hơn Tần suất ở ngân sách nào, và ở 24 giờ còn \emph{kém} một chút ($-0{,}07$ điểm, CI theo hồ sơ [$-0{,}14$;\,$-0{,}02$]). Như vậy \textbf{toàn bộ lợi thế của kế hoạch tối ưu đến từ sự khác nhau về giờ học giữa các kỹ năng}.
+
+\paragraph{So ba bảng giờ học.} Để biết kết luận phụ thuộc bao nhiêu vào bảng giờ, chúng tôi chạy lại trên \emph{cùng} hồ sơ và cùng cách chia với hai bảng do nhóm tự ước lượng (Bảng~\ref{tab:alt}): bảng theo loại kỹ năng (từng là bảng chính, ví dụ ngôn ngữ lập trình 60 giờ, công cụ quản lý dự án 4 giờ) và bảng theo từng kỹ năng do một thành viên khác lập.
+\begin{table}[t]\centering\small
+\caption{Kế hoạch học với ba bảng giờ. $\bar d$: Tối ưu $-$ Tần suất (điểm \%, trung bình theo nghề).}\label{tab:alt}
+\input{gen/tab_alt.tex}
+\end{table}
+Chỉ bảng ước lượng theo loại cho kết quả có ý nghĩa ở 40 và 80 giờ. Bảng đó có khoảng cách giờ giữa các loại rất rộng (4--60), trong khi thời lượng khóa học thật phần lớn nằm trong 4--22 giờ. Nói cách khác, \textbf{lợi thế có ý nghĩa thống kê ở bản trước của báo cáo phần lớn là hệ quả của giả định về giờ học, không phải của dữ liệu}. Đây là lý do chúng tôi thay bảng, dù kết quả yếu đi.
+
+\paragraph{Độ nhạy với từng con số.} Chúng tôi cũng nhiễu bảng giờ chính theo hai cách: (i)~\NDraws{} lần nhân giờ của \emph{mỗi} kỹ năng với một hệ số riêng rút ngẫu nhiên log-đều trong $[0{,}5;\,2]$; (ii)~nhân đôi hoặc chia đôi giờ của \emph{từng} nhóm kỹ năng một (21 nhóm $\times$ 2). Nhân mọi số giờ với cùng một hệ số không cần thử, vì tương đương đổi nhãn ngân sách. Kết quả ở Bảng~\ref{tab:sens} và Hình~\ref{fig:sens}.
+\begin{table}[t]\centering\small
+\caption{Độ nhạy của kết quả kế hoạch học với bảng giờ học. $\bar d$: Tối ưu $-$ Tần suất (điểm \%, trung bình theo nghề). Cột ``$p_\text{Holm}<0{,}05$'': tỷ lệ lần nhiễu mà kiểm định hoán vị (có hiệu chỉnh Holm) có ý nghĩa.}\label{tab:sens}
+\input{gen/tab_sens.tex}
+\end{table}
+\begin{figure}[t]\centering
+\includegraphics[width=\linewidth]{fig/sens.pdf}
+\caption{Phân bố $\bar d$ qua \NDraws{} lần nhiễu giờ học (hộp: Q1--Q3, râu: P5--P95, chấm: từng lần). Thoi cam: bảng gốc. Vạch xanh: khoảng khi đổi giờ từng nhóm $\times$0,5 hoặc $\times$2.}\label{fig:sens}
+\end{figure}
+Ở 80 giờ, $\bar d$ dương trong mọi lần nhiễu và mọi phép đổi nhóm. Từ 16 giờ trở lên, bảng gốc cho giá trị \emph{thấp hơn} khoảng P5--P95: nhiễu ngẫu nhiên làm giờ của các kỹ năng khác nhau nhiều hơn, và chính sự khác nhau đó tạo ra lợi thế. Điều này khớp với hai phép thử ở trên. Vì hiện chỉ 35 kỹ năng có giờ riêng, bảng gốc có thể đang đánh giá \emph{thấp} lợi thế thật; muốn biết chắc cần số giờ riêng cho nhiều kỹ năng hơn.
+
+\subsection{Gợi ý kỹ năng tiếp theo}\label{sec:q4}
+Mỗi JD giữ lại có ít nhất 3 kỹ năng; giấu ngẫu nhiên một kỹ năng và xếp hạng các kỹ năng còn lại của đồ thị (\Nq{} truy vấn, đồ thị dựng từ train). Đây là bài toán dự đoán liên kết~\cite{libennowell2007}.
+\begin{table}[t]\centering\small
+\caption{Gợi ý kỹ năng tiếp theo. CI 95\% bootstrap theo truy vấn. In đậm: giá trị cao nhất mỗi cột.}\label{tab:next}
+\input{gen/tab_next.tex}
+\end{table}
+\begin{figure}[t]\centering
+\includegraphics[width=\linewidth]{fig/next_skill.pdf}
+\caption{Hit@5 và MRR với CI 95\% cho hai cách chia. PageRank thuần hơn tần suất theo nghề nhưng vẫn đứng sau tổng đồng xuất hiện.}\label{fig:next}
+\end{figure}
+PageRank thuần hơn tần suất theo nghề ($0{,}418$ so với $0{,}369$ Hit@5) nhưng kém tổng đồng xuất hiện ($0{,}434$), một baseline \emph{không cần} lặp. Nhân thêm nhu cầu nghề thì bản kết hợp ngang bằng tổng đồng xuất hiện ở Hit@5 ($+0{,}3$ điểm, CI [$-1{,}3$;\,$2{,}0$]) và \emph{kém} ở MRR ($-2{,}1$ điểm, CI [$-3{,}4$;\,$-0{,}8$]). Khi gộp JD gần trùng, cả hai chênh lệch đều có CI chứa 0. \textbf{Kết luận: ở mỗi chỉ số, PageRank không vượt baseline đơn giản mạnh nhất.} Chúng tôi vẫn giữ nó trong ứng dụng vì nó cho lời giải thích dạng ``đi cùng Git, Java trong 832 tin'', nhưng không quảng bá nó như một cải tiến về độ chính xác.
+
+\subsection{Phân tích thị trường}\label{sec:market}
+\paragraph{Lương.} 7.623 tin có lương (hai nguồn công khai). Phân phối lệch phải mạnh (trung bình 18,6 triệu, trung vị 15,0, $\gamma_1=2{,}18$), nên mọi so sánh dùng trung vị và tứ phân vị~\cite{tukey1977} (Hình~\ref{fig:salary}). Khoảng cách giữa nghề lớn: trung vị AI/ML Engineer gấp 2,4 lần System/Network/IT Support. Các nghề xếp thành ba bậc khá rõ: hỗ trợ và kiểm thử (trung vị 12,5--13 triệu), nhóm phát triển phần mềm (19--22,5 triệu), và nhóm hạ tầng--AI (DevOps/SRE 27,5, AI/ML 30 triệu). Trong cùng lĩnh vực dữ liệu, Data Engineer (25 triệu) cao hơn Data Analyst/BI (17,5 triệu), tức kỹ năng xây hệ thống được trả cao hơn kỹ năng phân tích. Đây là lương \emph{quảng cáo}, chưa chuẩn hóa theo cấp bậc, nên khác biệt giữa nghề có thể một phần do cơ cấu cấp bậc. Một số nghề có cỡ mẫu nhỏ (Embedded 33, Cybersecurity 41 tin), nên thứ hạng của chúng kém tin cậy.
+\begin{figure}[t]\centering
+\includegraphics[width=\linewidth]{fig/salary.pdf}
+\caption{Lương theo nghề (nghề có $\ge$30 tin có lương). Hộp: Q1--Q3; vạch trắng: trung vị; đường mảnh: P10--P90. Số bên phải: trung vị và cỡ mẫu.}\label{fig:salary}
+\end{figure}
+
+\paragraph{Xu hướng 2022--2026.} Chỉ dùng một nguồn (Tinix) để không lẫn hiệu ứng trộn nguồn. Số kỹ năng mỗi tin tăng từ 4,9 lên 8,0 (Hình~\ref{fig:trend}c), nên tỷ lệ tin nhắc kỹ năng nào cũng ``tăng''. Vì vậy chúng tôi đo \emph{tỷ trọng} trong mọi lần nhắc kỹ năng, so cặp năm đầu với cặp năm cuối, và chỉ giữ kỹ năng đổi cùng chiều ở ít nhất 3/4 bước năm. Năm kỹ năng đổi mạnh nhưng không đều được tách riêng, vì có thể phản ánh thay đổi cách thu thập. Ngay cả C\#, giảm đều qua các năm, cũng cần đọc thận trọng: 260 tin (2025) xuống 21 tin (2026) trong cùng một nguồn là mức giảm khó giải thích chỉ bằng thị trường.
+\begin{figure}[t]\centering
+\includegraphics[width=\linewidth]{fig/trend.pdf}
+\caption{(a, b) Tỷ trọng của kỹ năng trong mọi lần nhắc kỹ năng, theo năm; nhãn là tỷ số giữa 2025--26 và 2022--23. (c) Số kỹ năng trung bình mỗi JD. Nguồn: Tinix, 7.005 JD.}\label{fig:trend}
+\end{figure}
+
+\paragraph{Cấu trúc kỹ năng giữa các nghề.} Bản đồ nhiệt (Hình~\ref{fig:heatmap}) tách hai loại kỹ năng: \emph{nền} (đậm trên nhiều hàng: SQL, Git, Python) và \emph{đặc trưng} (đậm ở một hàng: Figma cho UI/UX, C++ cho Embedded). Gom cụm JD chỉ dựa trên kỹ năng (TF-IDF nhị phân, SVD 24 chiều giữ 44,3\% phương sai, k-means++~\cite{arthur2007}, $k=16$) cho NMI chỉ $0{,}42$ với nhãn nghề (Hình~\ref{fig:clusters}). Cụm tách theo \emph{bộ công nghệ} chứ không theo nghề: cụm Java+Spring Boot và cụm C\#+SQL Server cùng có nghề đa số là Backend, còn PHP+HTML và React+Vue.js cùng là Fullstack. Một cụm (869 JD) trộn Microsoft Office, Excel với Flutter, Kotlin, cho thấy cách gom cụm này chưa tách hết các nhóm nhỏ. Hệ quả cho bài toán gán nghề: kỹ năng đơn thuần không đủ để thay nhãn nghề; cụm chỉ gợi ý được nghề cho 1.312/4.396 JD \code{unknown}.
+\begin{figure}[t]\centering
+\includegraphics[width=\linewidth]{fig/heatmap.pdf}
+\caption{Tỷ lệ JD của mỗi nghề nhắc từng kỹ năng (18 kỹ năng phổ biến nhất, 16 nghề đủ mẫu, 5.946 JD); chỉ ghi số khi $\ge30\%$.}\label{fig:heatmap}
+\end{figure}
+\begin{figure}[t]\centering
+\includegraphics[width=\linewidth]{fig/clusters.pdf}
+\caption{(a) 1.500 JD chiếu lên hai thành phần SVD đầu, tô theo 7 cụm lớn nhất. (b) Tỷ lệ JD của nghề đa số trong mỗi cụm; chỉ 5/16 cụm vượt ngưỡng 60\%.}\label{fig:clusters}
+\end{figure}
+
+\paragraph{Kỹ năng cầu nối.} Betweenness trên đồ thị 199 kỹ năng, 6.764 cạnh (Hình~\ref{fig:bridges}) xác định các kỹ năng nằm trên nhiều đường ngắn nhất giữa các cụm. Python và Git dẫn đầu, như dự đoán từ tần suất. Thông tin mới nằm ở các kỹ năng có thứ hạng cầu nối cao hơn hẳn thứ hạng tần suất: Figma (tần suất \#38) và Linux (\#16). Figma nối nhóm công cụ thiết kế với phần còn lại của đồ thị; Linux xuất hiện ở bảy nghề, từ DevOps tới Embedded. Danh sách này nhạy với từ điển: C\# và Kotlin, từng nằm trong mười kỹ năng đầu khi dùng từ điển 0.2.0, nay không còn. Vì vậy đây chỉ là gợi ý từ cấu trúc đồ thị, chưa được kiểm chứng bằng dữ liệu chuyển nghề thật.
+\sidefig{0.6}{fig/bridges.pdf}{\caption{Mười kỹ năng có betweenness cao nhất (độ dài cạnh $1/w$, thuật toán Brandes). Nhãn ghi thứ hạng theo tần suất; màu cam: ngoài top 15, tức vai trò nối cụm lớn hơn mức phổ biến.}\label{fig:bridges}}
+
+\subsection{Độ bền với JD gần trùng}\label{sec:robust}
+Toàn bộ thí nghiệm được chạy lại với cụm gần trùng (MinHash) làm khóa chia train/test (Bảng~\ref{tab:robust}). So khớp nghề vẫn dương nhưng mức tăng Recall@1 giảm một nửa ($+6{,}3$ còn $+3{,}2$ điểm). Kế hoạch học ở 80 giờ gần như không đổi về độ lớn ($+1{,}07$ và $+1{,}02$ điểm), nhưng ít dao động giữa các nghề hơn nên trở nên có ý nghĩa; ở 40 giờ CI gom nghề dương nhưng kiểm định hoán vị không có ý nghĩa ($p_{\text{Holm}}=0{,}142$). Kết luận thống kê đổi theo cách chia cho thấy hiệu ứng này nằm sát ngưỡng phát hiện được với 16 nghề. Ở gợi ý kỹ năng, PageRank kết hợp vẫn hơn tần suất theo nghề và vẫn không hơn tổng đồng xuất hiện.
+\begin{table}[t]\centering\small
+\caption{So sánh hai cách chia train/test. Giá trị: chênh lệch (điểm \%) và CI 95\%.}\label{tab:robust}
+\input{gen/tab_robust.tex}
+\end{table}
+
+\subsection{Phân tích lỗi: vì sao \Nzero{} JD không trích được kỹ năng}\label{sec:errors}
+\Pctzero{} JD không có kỹ năng nào là con số lớn nhất ảnh hưởng tới mọi phân tích phía sau, nên chúng tôi tìm nguyên nhân. Mỗi JD rỗng được xếp vào nguyên nhân \emph{đầu tiên} khớp theo bộ luật cố định trước khi đếm (Bảng~\ref{tab:err}); để kiểm tra bộ luật, chúng tôi đọc tay 60 JD rút ngẫu nhiên ở lần chạy trước; 40 JD trong đó vẫn rỗng sau khi mở rộng từ điển. Bộ luật khớp nhãn tay ở \ErrAgreeN{} JD (\ErrAgree{}); sai lệch chủ yếu là luật theo tiêu đề \emph{bỏ sót} việc ngoài phần mềm (chăm sóc khách hàng nhà mạng, thu mua mẫu vật liệu\ldots), nên tỷ lệ ``ngoài phần mềm'' thực tế cao hơn nhiều so với 4\% của luật (9/40 trong mẫu).
+\begin{table}[t]\centering\small
+\caption{Nguyên nhân JD rỗng kỹ năng. Cột cuối: phân bố nhãn đọc tay trên mẫu 40 JD.}\label{tab:err}
+\input{gen/tab_err.tex}
+\end{table}
+\begin{figure}[t]\centering
+\includegraphics[width=\linewidth]{fig/errors.pdf}
+\caption{(a) Nguyên nhân JD rỗng theo nguồn. (b) Các tên và khái niệm được nêu trong JD rỗng mà từ điển 0.3.0 chưa có mục, hoặc bị loại vì thiếu ngữ cảnh.}\label{fig:errors}
+\end{figure}
+Bốn phát hiện:
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+\item \textbf{Văn bản bị cắt.} Toàn bộ JD rỗng của Data Job Analysis chỉ còn một câu yêu cầu (trung vị độ dài JD rỗng \LenZero{} ký tự so với \LenOther{} ở JD có kỹ năng). Đây là lỗi của nguồn, không sửa được bằng từ điển; nguồn này nên bị loại khỏi phân tích kỹ năng.
+\item \textbf{Kho ``IT'' lẫn việc ngoài phần mềm.} Giám sát camera, thiết kế đồ họa, telesales, kỹ sư kết cấu dùng Revit\ldots{} lọt vào vì tiêu đề hay mô tả có từ khóa CNTT. Chúng làm phình nhóm \code{unknown} và mẫu số của mọi tỷ lệ; bộ lọc đủ điều kiện cần chặt hơn.
+\item \textbf{Từ điển đã bớt thiếu, nhưng nghề dữ liệu vẫn rỗng nhiều.} Từ điển 0.2.0 (169 mục) thiếu hẳn Excel, Power BI, Tableau, HTML/CSS, Photoshop, Cisco. Bản 0.3.0 (233 mục) bổ sung chúng, đưa tỷ lệ JD rỗng của toàn kho từ 36,2\% xuống \Pctzero{}. Nhóm dữ liệu vẫn có tỷ lệ rỗng cao nhất (Data Scientist 61\%, Data Engineer 54\%, Data Analyst/BI 51\%), nhưng nguyên nhân nay là nguồn chứ không phải từ điển: 65--75\% JD của ba nghề này đến từ Data Job Analysis, nơi văn bản bị cắt; ở các nguồn còn lại, tỷ lệ rỗng chỉ 2--18\%. Phần còn thiếu chủ yếu là khái niệm chung (machine learning, ERP, CRM); thêm năm mục hay gặp nhất sẽ cho kỹ năng tới \Rescued{} JD rỗng (\PctRescued{}).
+\item \textbf{Việc IT mô tả bằng lời.} Hỗ trợ kỹ thuật, quản trị mạng, an toàn thông tin thường viết ``bảo trì máy tính, cấu hình thiết bị mạng'' mà không nêu công cụ. Phương pháp theo từ điển không thể trích các năng lực dạng mô tả này; cần trích xuất theo cụm từ hoặc mô hình (ví dụ ESCOXLM-R~\cite{zhang2023escoxlmr}).
+\end{enumerate}
+
+\subsection{Thảo luận}\label{sec:discussion}
+Đặt các kết quả cạnh nhau cho thấy bốn bài học, mỗi bài học có hàm ý khác nhau cho người học, người dạy và người xây dựng hệ thống.
+
+\paragraph{Thông tin tốt quan trọng hơn thuật toán tinh vi.} Ở kế hoạch học, thay bảng giờ học làm đổi kết luận, còn đặt giờ đồng đều làm mất toàn bộ lợi thế. Ở gợi ý kỹ năng, PageRank không hơn phép đếm đơn giản mạnh nhất. Ở so khớp nghề, mở rộng từ điển nâng Recall@1 nhiều hơn đổi thuật toán. Cả ba cùng chỉ ra một điều: với dữ liệu JD hiện có, cải thiện \emph{đầu vào} (giờ học riêng cho nhiều kỹ năng hơn, nhãn nghề độc lập, nguồn văn bản đầy đủ) sẽ có tác động lớn hơn cải thiện mô hình.
+
+\paragraph{Những giờ học đầu tiên có ích nhất.} Mỗi giờ trong 24 giờ đầu đem lại độ phủ gần gấp đôi mỗi giờ sau đó (0,86 so với 0,45 điểm). Kết hợp với bản đồ nhiệt (Hình~\ref{fig:heatmap}), nơi SQL, Git và Python đậm trên nhiều nghề, lời khuyên dựa trên dữ liệu cho người mới là: học trước các kỹ năng nền rẻ và phổ biến, rồi mới đầu tư sâu vào kỹ năng đặc trưng khi đã chọn nghề. Hệ thống đưa ra đúng thứ tự ưu tiên đó mà không cần quy tắc viết tay.
+
+\paragraph{Chất lượng dữ liệu là giới hạn chính.} Sai số lớn nhất của báo cáo không nằm ở thống kê mà ở dữ liệu: 25\% JD rỗng, 48\% JD chưa có nghề, và một nguồn chiếm 60\% kho. Phân tích lỗi (§\ref{sec:errors}) cho thấy các sai số này có hệ thống chứ không ngẫu nhiên, nên tăng cỡ mẫu không tự sửa được. Cách sửa đúng là thay đổi quy trình: lọc đủ điều kiện chặt hơn và loại nguồn có văn bản bị cắt.
+
+\paragraph{Báo cáo kết quả âm có giá trị.} Gợi ý bằng PageRank âm tính, và lợi thế của kế hoạch học yếu đi khi thay giờ ước lượng bằng giờ có nguồn. Chúng tôi giữ các kết quả này trong báo cáo để người đọc biết giới hạn của từng thành phần. Ứng dụng cũng không mô tả PageRank là ``chính xác hơn'' mà chỉ dùng nó để giải thích vì sao một kỹ năng được gợi ý.
+
+\subsection{Mối đe dọa tính hợp lệ}\label{sec:threats}
+\paragraph{Hợp lệ cấu trúc (construct).}
+(1) Nhãn người không đạt kiểm tra chất lượng (§\ref{sec:h1}), nên độ đúng của kỹ năng và nghề, nền của mọi chỉ số, chưa được đo; độ khớp với nhãn LLM (Bảng~\ref{tab:h1}) không thay được nhãn người. Từ điển 0.3.0 đã sửa lỗi nhận nhầm động từ ``make'' thành công cụ Make (còn 15 JD có kỹ năng này), nhưng 64 kỹ năng mới và các luật ngữ cảnh mới chưa được người độc lập kiểm tra.
+(2) Độ phủ coi mọi kỹ năng trong một JD như nhau, chưa phân biệt \emph{bắt buộc} và \emph{ưu tiên}.
+(3) Trích xuất theo từ điển không xử lý phủ định (``không yêu cầu X'') và bỏ sót kỹ năng ngoài 233 mục, nhất là năng lực mô tả bằng lời (§\ref{sec:errors}). (4) Số giờ học là độ dài khóa nhập môn, và phần lớn kỹ năng dùng chung số của nhóm (§\ref{sec:hours}).
+\paragraph{Hợp lệ nội tại (internal).}
+(5) Thiếu dữ liệu MNAR: \Pctzero{} JD không có kỹ năng và tỷ lệ này dao động 4--72\% theo nguồn (Hình~\ref{fig:density}); hồ sơ nghề lệch về nguồn có văn bản tiếng Anh.
+(6) Gần trùng: đã đo tác động (§\ref{sec:robust}); khóa khử trùng trong pipeline nên được thay bằng MinHash.
+(7) Hồ sơ dùng đánh giá kế hoạch học là mô phỏng, lấy từ chính JD, nên có thể đồng nhất hơn hồ sơ người thật.
+\paragraph{Hợp lệ ngoại tại (external).}
+(8) 60\% JD đến từ một bộ dữ liệu; thứ hạng nghề đổi khi bỏ nguồn này, nên kho không đại diện cho toàn thị trường Việt Nam.
+(9) Lương là lương quảng cáo, chỉ từ hai nguồn.
+\paragraph{Hợp lệ kết luận thống kê.}
+(10) Đơn vị độc lập của thí nghiệm kế hoạch học là nghề ($G=16$), không phải hồ sơ; kết luận đã dựa trên kiểm định hoán vị có hiệu chỉnh đa so sánh. Gợi ý kỹ năng và so khớp nghề dùng bootstrap theo truy vấn: các truy vấn cùng nghề không hoàn toàn độc lập, nên CI có thể hơi hẹp.
+
+%================================================================ 13
+\section{DEMO test study}\label{sec:demo}
+\paragraph{Kịch bản.} Sinh viên năm 3 biết \textbf{Java, SQL, Git}, nhắm \textbf{Backend}, có \textbf{6 giờ/tuần trong 4 tuần} (24 giờ). Mọi số dưới đây là đầu ra thật của API trên kho hiện tại.
+\begin{table}[t]\centering\small
+\caption{Kết quả cho hồ sơ demo.}\label{tab:demo}
+\begin{tabularx}{\linewidth}{@{}P{3.3cm}L@{}}
+\toprule
+\thead{Bước} & \thead{Kết quả} \\ \midrule
+Độ phủ hiện tại & \textbf{11,7\%} trên 824 JD Backend có kỹ năng (3 kỹ năng khớp, 180 kỹ năng còn thiếu) \\
+Thiếu nhiều nhất & REST API 51,5\% (424 JD) · Docker 47,1\% · PostgreSQL 43,6\% · MySQL 42,5\% \\
+What-if + Docker & 11,7\% $\to$ 15,7\% (+4,0 điểm) \\
+Kế hoạch 24 giờ (Tối ưu) & REST API 9 giờ, Docker 9, Amazon Web Services 6 (24 giờ); độ phủ 11,7\% $\to$ \textbf{23,1\%} \\
+Kiểm tra held-out & chọn trên 586 JD, đo trên 238 JD: cả ba phương án chọn cùng một tập, $+11{,}0$ điểm \\
+Gợi ý theo đồ thị & REST API (đi cùng Git, Java trong 1.172 tin), Docker, PostgreSQL, MySQL \\
+\bottomrule
+\end{tabularx}
+\end{table}
+\begin{figure}[t]\centering
+\begin{minipage}[t]{0.493\linewidth}\centering\ui{\linewidth}{shots/p_coverage.png}\\[1pt]{\small (a) Độ phủ theo nhóm nghề}\end{minipage}\hfill
+\begin{minipage}[t]{0.493\linewidth}\centering\ui{\linewidth}{shots/p_evidence.png}\\[1pt]{\small (b) Minh chứng từ JD thật}\end{minipage}\\[6pt]
+\begin{minipage}[t]{0.70\linewidth}\centering\ui{\linewidth}{shots/p_next.png}\\[1pt]{\small (c) Gợi ý học tiếp kèm lời giải thích}\end{minipage}
+\caption{Các màn hình còn lại của luồng chính cho cùng hồ sơ demo. Mọi số liệu có cỡ mẫu (a), mọi kỹ năng thiếu có trích dẫn nguồn (b), và mỗi gợi ý có lý do (c).}\label{fig:ui}
+\end{figure}
+Hai điểm đáng chú ý. Thứ nhất, kế hoạch và gợi ý theo đồ thị trả lời hai câu hỏi khác nhau: kế hoạch xét cả giờ nên chọn Amazon Web Services (6 giờ), còn gợi ý theo đồ thị xếp theo độ gần và nhu cầu nên ưu tiên PostgreSQL. Thứ hai, với hồ sơ này ba phương án chọn giống hệt nhau. Điều đó khớp với kết quả chung ở §\ref{sec:h3}: ở 24 giờ, Tối ưu chỉ hơn Tần suất 0,14 điểm trung bình trên \NprofH{} hồ sơ và chênh lệch này không có ý nghĩa thống kê.
+
+\paragraph{Luồng sử dụng.} Hình~\ref{fig:teaser} và Hình~\ref{fig:ui} đi theo đúng thứ tự người dùng gặp trên trang phân tích. Sau khi người dùng kể về mình và hệ thống tóm tắt lại những gì đã hiểu, phần đầu tiên là \emph{độ phủ theo nhóm nghề} (Hình~\ref{fig:ui}a): hồ sơ Java, SQL, Git khớp nhóm Data \& AI tốt nhất (17,8\%) chứ không phải nhóm phát triển phần mềm (9,6\%). Kết quả này không có nghĩa người dùng nên đổi hướng: SQL phổ biến trong JD dữ liệu (Hình~\ref{fig:heatmap}), và vì độ phủ chia cho số kỹ năng của từng JD, nhóm có JD ngắn hơn dễ được điểm cao hơn. Mỗi thẻ ghi cỡ mẫu để người dùng tự cân nhắc. Tiếp theo là \emph{khoảng trống} so với nghề đã chọn (Hình~\ref{fig:teaser}a). Mỗi kỹ năng thiếu kèm \emph{minh chứng} là trích đoạn JD thật có tên công ty và liên kết nguồn (Hình~\ref{fig:ui}b), để con số ``47,1\% tin yêu cầu Docker'' có thể kiểm tra được. Sau đó là \emph{kế hoạch} (Hình~\ref{fig:teaser}b): người dùng nhập giờ mỗi tuần và số tuần, hệ thống trả về tập kỹ năng tối ưu, độ phủ sau khi học, và bảng so sánh ba phương án trên JD chưa dùng khi chọn. Cuối cùng là \emph{gợi ý học tiếp} (Hình~\ref{fig:ui}c), mỗi mục có một dòng giải thích dạng ``đi cùng Git, Java trong 832 tin''. Giao diện giới thiệu danh sách này là phần tham khảo thêm, vì đánh giá ở §\ref{sec:q4} cho thấy nó không chính xác hơn cách đếm đơn giản.
+
+
+
+%================================================================ Kết luận
+\section*{Kết luận}\addcontentsline{toc}{section}{Kết luận}
+Đề tài cho thấy có thể biến \Ncorpus{} JD thành một công cụ quyết định học tập minh bạch: mọi con số trỏ về JD gốc, mọi kế hoạch nằm trong ngân sách, và mọi kết luận đi kèm khoảng tin cậy. Về khoa học, kết quả rõ nhất là \emph{mức độ thận trọng cần có}: khi thay giờ học tự ước lượng bằng thời lượng khóa học thật, lợi thế của kế hoạch tối ưu chỉ còn ở 80 giờ và không qua được hiệu chỉnh đa so sánh, vì nó cần giờ học \emph{khác nhau} giữa các kỹ năng; PageRank không hơn baseline đếm; gom cụm cho thấy kỹ năng phản ánh bộ công nghệ hơn là nghề. Bốn việc ưu tiên tiếp theo, theo thứ tự tác động: (1) gán lại nhãn trích xuất với ít nhất hai người độc lập, có hướng dẫn và vòng thử trước, rồi báo cáo F1 và độ đồng thuận; (2) thu nhãn hồ sơ--nghề độc lập cho so khớp nghề; (3) có số giờ học riêng cho nhiều kỹ năng hơn và đối chiếu với thời gian học thật, vì đây là biến quyết định giá trị của bộ tối ưu; (4) loại nguồn có văn bản bị cắt (§\ref{sec:errors}) và nhờ người độc lập kiểm tra từ điển mới.

@@ -4,493 +4,661 @@
   "split_info": {
     "seed": 4930,
     "test_ratio": 0.2,
-    "train_jds": 3574,
-    "test_jds": 893,
+    "train_jds": 11998,
+    "test_jds": 3001,
     "cluster_overlap_leakage": 0
   },
   "role_audit": [
     {
       "role": "AI/ML Engineer",
-      "train_jds_with_skills": 80,
-      "test_jds_with_skills": 18,
-      "status": "excluded_insufficient_split_sample"
+      "train_jds_with_skills": 245,
+      "test_jds_with_skills": 55,
+      "status": "eligible"
     },
     {
       "role": "Backend",
-      "train_jds_with_skills": 261,
-      "test_jds_with_skills": 65,
+      "train_jds_with_skills": 659,
+      "test_jds_with_skills": 165,
       "status": "eligible"
     },
     {
       "role": "Business Analyst",
-      "train_jds_with_skills": 66,
-      "test_jds_with_skills": 18,
-      "status": "excluded_insufficient_split_sample"
+      "train_jds_with_skills": 304,
+      "test_jds_with_skills": 73,
+      "status": "eligible"
     },
     {
       "role": "Cloud",
-      "train_jds_with_skills": 13,
-      "test_jds_with_skills": 4,
+      "train_jds_with_skills": 44,
+      "test_jds_with_skills": 11,
       "status": "excluded_insufficient_split_sample"
     },
     {
       "role": "Cybersecurity",
-      "train_jds_with_skills": 40,
-      "test_jds_with_skills": 3,
-      "status": "excluded_insufficient_split_sample"
+      "train_jds_with_skills": 76,
+      "test_jds_with_skills": 22,
+      "status": "eligible"
     },
     {
       "role": "Data Analyst/BI",
-      "train_jds_with_skills": 114,
-      "test_jds_with_skills": 30,
+      "train_jds_with_skills": 313,
+      "test_jds_with_skills": 85,
       "status": "eligible"
     },
     {
       "role": "Data Engineer",
-      "train_jds_with_skills": 164,
-      "test_jds_with_skills": 45,
+      "train_jds_with_skills": 280,
+      "test_jds_with_skills": 74,
       "status": "eligible"
     },
     {
       "role": "Data Scientist",
-      "train_jds_with_skills": 32,
-      "test_jds_with_skills": 5,
-      "status": "excluded_insufficient_split_sample"
+      "train_jds_with_skills": 80,
+      "test_jds_with_skills": 24,
+      "status": "eligible"
     },
     {
       "role": "DevOps/SRE",
-      "train_jds_with_skills": 66,
-      "test_jds_with_skills": 16,
-      "status": "excluded_insufficient_split_sample"
+      "train_jds_with_skills": 264,
+      "test_jds_with_skills": 66,
+      "status": "eligible"
     },
     {
       "role": "ERP/SAP",
-      "train_jds_with_skills": 3,
-      "test_jds_with_skills": 0,
+      "train_jds_with_skills": 11,
+      "test_jds_with_skills": 3,
       "status": "excluded_insufficient_split_sample"
     },
     {
       "role": "Embedded",
-      "train_jds_with_skills": 55,
-      "test_jds_with_skills": 14,
-      "status": "excluded_insufficient_split_sample"
+      "train_jds_with_skills": 106,
+      "test_jds_with_skills": 28,
+      "status": "eligible"
     },
     {
       "role": "Frontend",
-      "train_jds_with_skills": 169,
-      "test_jds_with_skills": 44,
+      "train_jds_with_skills": 474,
+      "test_jds_with_skills": 118,
       "status": "eligible"
     },
     {
       "role": "Fullstack",
-      "train_jds_with_skills": 237,
-      "test_jds_with_skills": 58,
+      "train_jds_with_skills": 582,
+      "test_jds_with_skills": 143,
       "status": "eligible"
     },
     {
       "role": "Mobile",
-      "train_jds_with_skills": 124,
-      "test_jds_with_skills": 29,
+      "train_jds_with_skills": 426,
+      "test_jds_with_skills": 103,
       "status": "eligible"
     },
     {
       "role": "QA/Testing",
-      "train_jds_with_skills": 127,
-      "test_jds_with_skills": 32,
+      "train_jds_with_skills": 400,
+      "test_jds_with_skills": 101,
       "status": "eligible"
     },
     {
       "role": "System/Network/IT Support",
-      "train_jds_with_skills": 42,
-      "test_jds_with_skills": 6,
-      "status": "excluded_insufficient_split_sample"
+      "train_jds_with_skills": 337,
+      "test_jds_with_skills": 93,
+      "status": "eligible"
     },
     {
       "role": "UI/UX",
-      "train_jds_with_skills": 43,
-      "test_jds_with_skills": 11,
-      "status": "excluded_insufficient_split_sample"
+      "train_jds_with_skills": 146,
+      "test_jds_with_skills": 35,
+      "status": "eligible"
     }
   ],
-  "n_profiles": 35,
+  "n_profiles": 75,
   "budgets": [
     12.0,
     24.0,
     40.0
   ],
   "main_results": {
-    "n_trials": 105,
+    "n_trials": 225,
     "total_constraint_violations": 0,
     "overall_mean_test_gain": {
-      "frequency_baseline": 0.162053,
-      "greedy_gain_per_cost": 0.168063,
-      "exact_knapsack": 0.170158
+      "frequency_baseline": 0.124082,
+      "greedy_gain_per_cost": 0.124506,
+      "exact_knapsack": 0.128482
     },
     "greedy_vs_frequency": {
-      "mean_diff": 0.00601,
+      "mean_diff": 0.000424,
       "ci_95": [
-        0.001517,
-        0.009858
+        -0.003317,
+        0.00408
       ],
-      "wilcoxon_p_value": 0.00374589,
-      "wins": 50,
-      "ties": 38,
-      "losses": 17
+      "wilcoxon_p_value": 0.04540155,
+      "wins": 99,
+      "ties": 70,
+      "losses": 56
     },
     "exact_vs_frequency": {
-      "mean_diff": 0.008105,
+      "mean_diff": 0.0044,
       "ci_95": [
-        0.003994,
-        0.011824
+        0.001385,
+        0.007498
       ],
-      "wilcoxon_p_value": 0.00017042,
-      "wins": 41,
-      "ties": 54,
-      "losses": 10
+      "wilcoxon_p_value": 4.43e-06,
+      "wins": 86,
+      "ties": 108,
+      "losses": 31
     },
     "exact_vs_greedy": {
-      "mean_diff": 0.002095,
+      "mean_diff": 0.003976,
       "ci_95": [
-        -0.00102,
-        0.005252
+        0.0021,
+        0.00641
       ],
-      "wilcoxon_p_value": 0.45084339,
-      "wins": 19,
-      "ties": 70,
-      "losses": 16
+      "wilcoxon_p_value": 3.26e-06,
+      "wins": 60,
+      "ties": 143,
+      "losses": 22
     },
     "by_budget": [
       {
         "budget_hours": 12.0,
-        "n_trials": 35,
-        "frequency_mean_test_gain": 0.070578,
-        "greedy_mean_test_gain": 0.077266,
-        "exact_mean_test_gain": 0.077281,
-        "greedy_vs_freq_diff": 0.006689,
-        "exact_vs_freq_diff": 0.006703
+        "n_trials": 75,
+        "frequency_mean_test_gain": 0.055525,
+        "greedy_mean_test_gain": 0.056297,
+        "exact_mean_test_gain": 0.056798,
+        "greedy_vs_freq_diff": 0.000772,
+        "exact_vs_freq_diff": 0.001273
       },
       {
         "budget_hours": 24.0,
-        "n_trials": 35,
-        "frequency_mean_test_gain": 0.180935,
-        "greedy_mean_test_gain": 0.181894,
-        "exact_mean_test_gain": 0.185098,
-        "greedy_vs_freq_diff": 0.000958,
-        "exact_vs_freq_diff": 0.004162
+        "n_trials": 75,
+        "frequency_mean_test_gain": 0.126524,
+        "greedy_mean_test_gain": 0.129578,
+        "exact_mean_test_gain": 0.132977,
+        "greedy_vs_freq_diff": 0.003055,
+        "exact_vs_freq_diff": 0.006453
       },
       {
         "budget_hours": 40.0,
-        "n_trials": 35,
-        "frequency_mean_test_gain": 0.234647,
-        "greedy_mean_test_gain": 0.24503,
-        "exact_mean_test_gain": 0.248097,
-        "greedy_vs_freq_diff": 0.010383,
-        "exact_vs_freq_diff": 0.013449
+        "n_trials": 75,
+        "frequency_mean_test_gain": 0.190199,
+        "greedy_mean_test_gain": 0.187643,
+        "exact_mean_test_gain": 0.195672,
+        "greedy_vs_freq_diff": -0.002556,
+        "exact_vs_freq_diff": 0.005474
       }
     ],
     "by_role": [
       {
+        "target_role": "AI/ML Engineer",
+        "n_trials": 15,
+        "frequency_mean_test_gain": 0.110769,
+        "greedy_mean_test_gain": 0.1098,
+        "exact_mean_test_gain": 0.113025
+      },
+      {
         "target_role": "Backend",
         "n_trials": 15,
-        "frequency_mean_test_gain": 0.066409,
-        "greedy_mean_test_gain": 0.083567,
-        "exact_mean_test_gain": 0.089186
+        "frequency_mean_test_gain": 0.086507,
+        "greedy_mean_test_gain": 0.098739,
+        "exact_mean_test_gain": 0.102995
+      },
+      {
+        "target_role": "Business Analyst",
+        "n_trials": 15,
+        "frequency_mean_test_gain": 0.191709,
+        "greedy_mean_test_gain": 0.192407,
+        "exact_mean_test_gain": 0.1989
+      },
+      {
+        "target_role": "Cybersecurity",
+        "n_trials": 15,
+        "frequency_mean_test_gain": 0.128611,
+        "greedy_mean_test_gain": 0.083823,
+        "exact_mean_test_gain": 0.093228
       },
       {
         "target_role": "Data Analyst/BI",
         "n_trials": 15,
-        "frequency_mean_test_gain": 0.281482,
-        "greedy_mean_test_gain": 0.286667,
-        "exact_mean_test_gain": 0.281482
+        "frequency_mean_test_gain": 0.129897,
+        "greedy_mean_test_gain": 0.134606,
+        "exact_mean_test_gain": 0.14294
       },
       {
         "target_role": "Data Engineer",
         "n_trials": 15,
-        "frequency_mean_test_gain": 0.137737,
-        "greedy_mean_test_gain": 0.13469,
-        "exact_mean_test_gain": 0.13469
+        "frequency_mean_test_gain": 0.087154,
+        "greedy_mean_test_gain": 0.08206,
+        "exact_mean_test_gain": 0.086567
+      },
+      {
+        "target_role": "Data Scientist",
+        "n_trials": 15,
+        "frequency_mean_test_gain": 0.098193,
+        "greedy_mean_test_gain": 0.086015,
+        "exact_mean_test_gain": 0.086015
+      },
+      {
+        "target_role": "DevOps/SRE",
+        "n_trials": 15,
+        "frequency_mean_test_gain": 0.111966,
+        "greedy_mean_test_gain": 0.127271,
+        "exact_mean_test_gain": 0.12857
+      },
+      {
+        "target_role": "Embedded",
+        "n_trials": 15,
+        "frequency_mean_test_gain": 0.139269,
+        "greedy_mean_test_gain": 0.12032,
+        "exact_mean_test_gain": 0.128753
       },
       {
         "target_role": "Frontend",
         "n_trials": 15,
-        "frequency_mean_test_gain": 0.123051,
-        "greedy_mean_test_gain": 0.140769,
-        "exact_mean_test_gain": 0.135196
+        "frequency_mean_test_gain": 0.114273,
+        "greedy_mean_test_gain": 0.126299,
+        "exact_mean_test_gain": 0.127353
       },
       {
         "target_role": "Fullstack",
         "n_trials": 15,
-        "frequency_mean_test_gain": 0.064582,
-        "greedy_mean_test_gain": 0.090546,
-        "exact_mean_test_gain": 0.094622
+        "frequency_mean_test_gain": 0.073446,
+        "greedy_mean_test_gain": 0.08875,
+        "exact_mean_test_gain": 0.088492
       },
       {
         "target_role": "Mobile",
         "n_trials": 15,
-        "frequency_mean_test_gain": 0.145167,
-        "greedy_mean_test_gain": 0.123587,
-        "exact_mean_test_gain": 0.139982
+        "frequency_mean_test_gain": 0.13401,
+        "greedy_mean_test_gain": 0.136503,
+        "exact_mean_test_gain": 0.137435
       },
       {
         "target_role": "QA/Testing",
         "n_trials": 15,
-        "frequency_mean_test_gain": 0.315946,
-        "greedy_mean_test_gain": 0.316616,
-        "exact_mean_test_gain": 0.315949
+        "frequency_mean_test_gain": 0.255681,
+        "greedy_mean_test_gain": 0.267931,
+        "exact_mean_test_gain": 0.270357
+      },
+      {
+        "target_role": "System/Network/IT Support",
+        "n_trials": 15,
+        "frequency_mean_test_gain": 0.05216,
+        "greedy_mean_test_gain": 0.067783,
+        "exact_mean_test_gain": 0.073829
+      },
+      {
+        "target_role": "UI/UX",
+        "n_trials": 15,
+        "frequency_mean_test_gain": 0.14759,
+        "greedy_mean_test_gain": 0.145283,
+        "exact_mean_test_gain": 0.148775
       }
     ],
-    "greedy_supported": true,
+    "greedy_supported": false,
     "exact_supported": true,
     "supported": true
   },
   "ablations": {
     "technical_skills_only": {
-      "n_trials": 105,
+      "n_trials": 225,
       "total_constraint_violations": 0,
       "overall_mean_test_gain": {
-        "frequency_baseline": 0.129064,
-        "greedy_gain_per_cost": 0.134203,
-        "exact_knapsack": 0.13437
+        "frequency_baseline": 0.103247,
+        "greedy_gain_per_cost": 0.101553,
+        "exact_knapsack": 0.104945
       },
       "greedy_vs_frequency": {
-        "mean_diff": 0.00514,
+        "mean_diff": -0.001693,
         "ci_95": [
-          0.002391,
-          0.007779
+          -0.004417,
+          0.001174
         ],
-        "wilcoxon_p_value": 0.00042349,
-        "wins": 37,
-        "ties": 53,
-        "losses": 15
+        "wilcoxon_p_value": 0.98706288,
+        "wins": 51,
+        "ties": 121,
+        "losses": 53
       },
       "exact_vs_frequency": {
-        "mean_diff": 0.005306,
+        "mean_diff": 0.001698,
         "ci_95": [
-          0.002857,
-          0.00815
+          -0.000475,
+          0.004191
         ],
-        "wilcoxon_p_value": 0.0001957,
-        "wins": 26,
-        "ties": 74,
-        "losses": 5
+        "wilcoxon_p_value": 0.00507554,
+        "wins": 39,
+        "ties": 154,
+        "losses": 32
       },
       "exact_vs_greedy": {
-        "mean_diff": 0.000166,
+        "mean_diff": 0.003391,
         "ci_95": [
-          -0.001465,
-          0.002101
+          0.001757,
+          0.005228
         ],
-        "wilcoxon_p_value": 0.92165623,
-        "wins": 15,
-        "ties": 72,
-        "losses": 18
+        "wilcoxon_p_value": 0.00011801,
+        "wins": 35,
+        "ties": 168,
+        "losses": 22
       },
       "by_budget": [
         {
           "budget_hours": 12.0,
-          "n_trials": 35,
-          "frequency_mean_test_gain": 0.042265,
-          "greedy_mean_test_gain": 0.043543,
-          "exact_mean_test_gain": 0.042225,
-          "greedy_vs_freq_diff": 0.001278,
-          "exact_vs_freq_diff": -4e-05
+          "n_trials": 75,
+          "frequency_mean_test_gain": 0.036052,
+          "greedy_mean_test_gain": 0.032702,
+          "exact_mean_test_gain": 0.034751,
+          "greedy_vs_freq_diff": -0.00335,
+          "exact_vs_freq_diff": -0.001301
         },
         {
           "budget_hours": 24.0,
-          "n_trials": 35,
-          "frequency_mean_test_gain": 0.140549,
-          "greedy_mean_test_gain": 0.147528,
-          "exact_mean_test_gain": 0.148437,
-          "greedy_vs_freq_diff": 0.006979,
-          "exact_vs_freq_diff": 0.007888
+          "n_trials": 75,
+          "frequency_mean_test_gain": 0.109723,
+          "greedy_mean_test_gain": 0.108567,
+          "exact_mean_test_gain": 0.110015,
+          "greedy_vs_freq_diff": -0.001156,
+          "exact_vs_freq_diff": 0.000293
         },
         {
           "budget_hours": 40.0,
-          "n_trials": 35,
-          "frequency_mean_test_gain": 0.204377,
-          "greedy_mean_test_gain": 0.211538,
-          "exact_mean_test_gain": 0.212447,
-          "greedy_vs_freq_diff": 0.007161,
-          "exact_vs_freq_diff": 0.00807
+          "n_trials": 75,
+          "frequency_mean_test_gain": 0.163965,
+          "greedy_mean_test_gain": 0.163391,
+          "exact_mean_test_gain": 0.170068,
+          "greedy_vs_freq_diff": -0.000575,
+          "exact_vs_freq_diff": 0.006102
         }
       ],
       "by_role": [
         {
+          "target_role": "AI/ML Engineer",
+          "n_trials": 15,
+          "frequency_mean_test_gain": 0.109779,
+          "greedy_mean_test_gain": 0.106757,
+          "exact_mean_test_gain": 0.110055
+        },
+        {
           "target_role": "Backend",
           "n_trials": 15,
-          "frequency_mean_test_gain": 0.073192,
-          "greedy_mean_test_gain": 0.076846,
-          "exact_mean_test_gain": 0.086115
+          "frequency_mean_test_gain": 0.082706,
+          "greedy_mean_test_gain": 0.094228,
+          "exact_mean_test_gain": 0.098463
+        },
+        {
+          "target_role": "Business Analyst",
+          "n_trials": 15,
+          "frequency_mean_test_gain": 0.060361,
+          "greedy_mean_test_gain": 0.057439,
+          "exact_mean_test_gain": 0.062537
+        },
+        {
+          "target_role": "Cybersecurity",
+          "n_trials": 15,
+          "frequency_mean_test_gain": 0.128611,
+          "greedy_mean_test_gain": 0.084239,
+          "exact_mean_test_gain": 0.09838
         },
         {
           "target_role": "Data Analyst/BI",
           "n_trials": 15,
-          "frequency_mean_test_gain": 0.277407,
-          "greedy_mean_test_gain": 0.277407,
-          "exact_mean_test_gain": 0.277407
+          "frequency_mean_test_gain": 0.125623,
+          "greedy_mean_test_gain": 0.124852,
+          "exact_mean_test_gain": 0.124852
         },
         {
           "target_role": "Data Engineer",
           "n_trials": 15,
-          "frequency_mean_test_gain": 0.135988,
-          "greedy_mean_test_gain": 0.132358,
-          "exact_mean_test_gain": 0.130285
+          "frequency_mean_test_gain": 0.087103,
+          "greedy_mean_test_gain": 0.080303,
+          "exact_mean_test_gain": 0.086567
+        },
+        {
+          "target_role": "Data Scientist",
+          "n_trials": 15,
+          "frequency_mean_test_gain": 0.098193,
+          "greedy_mean_test_gain": 0.09977,
+          "exact_mean_test_gain": 0.098097
+        },
+        {
+          "target_role": "DevOps/SRE",
+          "n_trials": 15,
+          "frequency_mean_test_gain": 0.112168,
+          "greedy_mean_test_gain": 0.115704,
+          "exact_mean_test_gain": 0.121875
+        },
+        {
+          "target_role": "Embedded",
+          "n_trials": 15,
+          "frequency_mean_test_gain": 0.126173,
+          "greedy_mean_test_gain": 0.116635,
+          "exact_mean_test_gain": 0.126173
         },
         {
           "target_role": "Frontend",
           "n_trials": 15,
-          "frequency_mean_test_gain": 0.126388,
-          "greedy_mean_test_gain": 0.13485,
-          "exact_mean_test_gain": 0.134835
+          "frequency_mean_test_gain": 0.110404,
+          "greedy_mean_test_gain": 0.120369,
+          "exact_mean_test_gain": 0.122199
         },
         {
           "target_role": "Fullstack",
           "n_trials": 15,
-          "frequency_mean_test_gain": 0.056547,
-          "greedy_mean_test_gain": 0.079841,
-          "exact_mean_test_gain": 0.075298
+          "frequency_mean_test_gain": 0.071787,
+          "greedy_mean_test_gain": 0.07754,
+          "exact_mean_test_gain": 0.077524
         },
         {
           "target_role": "Mobile",
           "n_trials": 15,
-          "frequency_mean_test_gain": 0.137796,
-          "greedy_mean_test_gain": 0.141994,
-          "exact_mean_test_gain": 0.140521
+          "frequency_mean_test_gain": 0.123186,
+          "greedy_mean_test_gain": 0.123186,
+          "exact_mean_test_gain": 0.125836
         },
         {
           "target_role": "QA/Testing",
           "n_trials": 15,
-          "frequency_mean_test_gain": 0.096127,
-          "greedy_mean_test_gain": 0.096127,
-          "exact_mean_test_gain": 0.096127
+          "frequency_mean_test_gain": 0.140385,
+          "greedy_mean_test_gain": 0.140789,
+          "exact_mean_test_gain": 0.139489
+        },
+        {
+          "target_role": "System/Network/IT Support",
+          "n_trials": 15,
+          "frequency_mean_test_gain": 0.051265,
+          "greedy_mean_test_gain": 0.061167,
+          "exact_mean_test_gain": 0.061167
+        },
+        {
+          "target_role": "UI/UX",
+          "n_trials": 15,
+          "frequency_mean_test_gain": 0.120956,
+          "greedy_mean_test_gain": 0.120321,
+          "exact_mean_test_gain": 0.120956
         }
       ],
-      "greedy_supported": true,
-      "exact_supported": true,
-      "supported": true
+      "greedy_supported": false,
+      "exact_supported": false,
+      "supported": false
     },
     "cost_perturbation_25pct": {
-      "n_trials": 105,
+      "n_trials": 225,
       "total_constraint_violations": 0,
       "overall_mean_test_gain": {
-        "frequency_baseline": 0.164383,
-        "greedy_gain_per_cost": 0.173228,
-        "exact_knapsack": 0.1765
+        "frequency_baseline": 0.121682,
+        "greedy_gain_per_cost": 0.122039,
+        "exact_knapsack": 0.126234
       },
       "greedy_vs_frequency": {
-        "mean_diff": 0.008845,
+        "mean_diff": 0.000358,
         "ci_95": [
-          0.004522,
-          0.013354
+          -0.003342,
+          0.003798
         ],
-        "wilcoxon_p_value": 0.00028295,
-        "wins": 43,
-        "ties": 49,
-        "losses": 13
+        "wilcoxon_p_value": 0.02441953,
+        "wins": 82,
+        "ties": 89,
+        "losses": 54
       },
       "exact_vs_frequency": {
-        "mean_diff": 0.012117,
+        "mean_diff": 0.004552,
         "ci_95": [
-          0.008354,
-          0.015662
+          0.00202,
+          0.007123
         ],
-        "wilcoxon_p_value": 8e-08,
-        "wins": 38,
-        "ties": 63,
-        "losses": 4
+        "wilcoxon_p_value": 1.32e-06,
+        "wins": 84,
+        "ties": 113,
+        "losses": 28
       },
       "exact_vs_greedy": {
-        "mean_diff": 0.003272,
+        "mean_diff": 0.004195,
         "ci_95": [
-          0.000913,
-          0.006254
+          0.001955,
+          0.006884
         ],
-        "wilcoxon_p_value": 0.05748212,
-        "wins": 11,
-        "ties": 87,
-        "losses": 7
+        "wilcoxon_p_value": 0.00010405,
+        "wins": 53,
+        "ties": 136,
+        "losses": 36
       },
       "by_budget": [
         {
           "budget_hours": 12.0,
-          "n_trials": 35,
-          "frequency_mean_test_gain": 0.076223,
-          "greedy_mean_test_gain": 0.075662,
-          "exact_mean_test_gain": 0.075676,
-          "greedy_vs_freq_diff": -0.000562,
-          "exact_vs_freq_diff": -0.000547
+          "n_trials": 75,
+          "frequency_mean_test_gain": 0.051736,
+          "greedy_mean_test_gain": 0.054906,
+          "exact_mean_test_gain": 0.055843,
+          "greedy_vs_freq_diff": 0.00317,
+          "exact_vs_freq_diff": 0.004107
         },
         {
           "budget_hours": 24.0,
-          "n_trials": 35,
-          "frequency_mean_test_gain": 0.178221,
-          "greedy_mean_test_gain": 0.190733,
-          "exact_mean_test_gain": 0.193439,
-          "greedy_vs_freq_diff": 0.012512,
-          "exact_vs_freq_diff": 0.015218
+          "n_trials": 75,
+          "frequency_mean_test_gain": 0.124959,
+          "greedy_mean_test_gain": 0.1259,
+          "exact_mean_test_gain": 0.130475,
+          "greedy_vs_freq_diff": 0.000941,
+          "exact_vs_freq_diff": 0.005516
         },
         {
           "budget_hours": 40.0,
-          "n_trials": 35,
-          "frequency_mean_test_gain": 0.238705,
-          "greedy_mean_test_gain": 0.253288,
-          "exact_mean_test_gain": 0.260384,
-          "greedy_vs_freq_diff": 0.014584,
-          "exact_vs_freq_diff": 0.021679
+          "n_trials": 75,
+          "frequency_mean_test_gain": 0.18835,
+          "greedy_mean_test_gain": 0.185312,
+          "exact_mean_test_gain": 0.192384,
+          "greedy_vs_freq_diff": -0.003038,
+          "exact_vs_freq_diff": 0.004034
         }
       ],
       "by_role": [
         {
+          "target_role": "AI/ML Engineer",
+          "n_trials": 15,
+          "frequency_mean_test_gain": 0.107853,
+          "greedy_mean_test_gain": 0.106719,
+          "exact_mean_test_gain": 0.108456
+        },
+        {
           "target_role": "Backend",
           "n_trials": 15,
-          "frequency_mean_test_gain": 0.072648,
-          "greedy_mean_test_gain": 0.093214,
-          "exact_mean_test_gain": 0.093214
+          "frequency_mean_test_gain": 0.090026,
+          "greedy_mean_test_gain": 0.097971,
+          "exact_mean_test_gain": 0.09938
+        },
+        {
+          "target_role": "Business Analyst",
+          "n_trials": 15,
+          "frequency_mean_test_gain": 0.192059,
+          "greedy_mean_test_gain": 0.194242,
+          "exact_mean_test_gain": 0.19898
+        },
+        {
+          "target_role": "Cybersecurity",
+          "n_trials": 15,
+          "frequency_mean_test_gain": 0.113846,
+          "greedy_mean_test_gain": 0.08292,
+          "exact_mean_test_gain": 0.089188
         },
         {
           "target_role": "Data Analyst/BI",
           "n_trials": 15,
-          "frequency_mean_test_gain": 0.28037,
-          "greedy_mean_test_gain": 0.283333,
-          "exact_mean_test_gain": 0.28037
+          "frequency_mean_test_gain": 0.131207,
+          "greedy_mean_test_gain": 0.137793,
+          "exact_mean_test_gain": 0.14114
         },
         {
           "target_role": "Data Engineer",
           "n_trials": 15,
-          "frequency_mean_test_gain": 0.13503,
-          "greedy_mean_test_gain": 0.138938,
-          "exact_mean_test_gain": 0.140513
+          "frequency_mean_test_gain": 0.085181,
+          "greedy_mean_test_gain": 0.077885,
+          "exact_mean_test_gain": 0.079945
+        },
+        {
+          "target_role": "Data Scientist",
+          "n_trials": 15,
+          "frequency_mean_test_gain": 0.088012,
+          "greedy_mean_test_gain": 0.086015,
+          "exact_mean_test_gain": 0.088356
+        },
+        {
+          "target_role": "DevOps/SRE",
+          "n_trials": 15,
+          "frequency_mean_test_gain": 0.093695,
+          "greedy_mean_test_gain": 0.112029,
+          "exact_mean_test_gain": 0.110201
+        },
+        {
+          "target_role": "Embedded",
+          "n_trials": 15,
+          "frequency_mean_test_gain": 0.133019,
+          "greedy_mean_test_gain": 0.09674,
+          "exact_mean_test_gain": 0.128157
         },
         {
           "target_role": "Frontend",
           "n_trials": 15,
-          "frequency_mean_test_gain": 0.130562,
-          "greedy_mean_test_gain": 0.151221,
-          "exact_mean_test_gain": 0.150647
+          "frequency_mean_test_gain": 0.119464,
+          "greedy_mean_test_gain": 0.130445,
+          "exact_mean_test_gain": 0.132622
         },
         {
           "target_role": "Fullstack",
           "n_trials": 15,
-          "frequency_mean_test_gain": 0.068271,
-          "greedy_mean_test_gain": 0.094345,
-          "exact_mean_test_gain": 0.094345
+          "frequency_mean_test_gain": 0.077558,
+          "greedy_mean_test_gain": 0.082714,
+          "exact_mean_test_gain": 0.08902
         },
         {
           "target_role": "Mobile",
           "n_trials": 15,
-          "frequency_mean_test_gain": 0.148011,
-          "greedy_mean_test_gain": 0.136124,
-          "exact_mean_test_gain": 0.158055
+          "frequency_mean_test_gain": 0.133465,
+          "greedy_mean_test_gain": 0.13689,
+          "exact_mean_test_gain": 0.142103
         },
         {
           "target_role": "QA/Testing",
           "n_trials": 15,
-          "frequency_mean_test_gain": 0.315788,
-          "greedy_mean_test_gain": 0.315418,
-          "exact_mean_test_gain": 0.318352
+          "frequency_mean_test_gain": 0.257186,
+          "greedy_mean_test_gain": 0.268513,
+          "exact_mean_test_gain": 0.266318
+        },
+        {
+          "target_role": "System/Network/IT Support",
+          "n_trials": 15,
+          "frequency_mean_test_gain": 0.052967,
+          "greedy_mean_test_gain": 0.068841,
+          "exact_mean_test_gain": 0.068773
+        },
+        {
+          "target_role": "UI/UX",
+          "n_trials": 15,
+          "frequency_mean_test_gain": 0.149686,
+          "greedy_mean_test_gain": 0.150871,
+          "exact_mean_test_gain": 0.150871
         }
       ],
-      "greedy_supported": true,
+      "greedy_supported": false,
       "exact_supported": true,
       "supported": true
     }

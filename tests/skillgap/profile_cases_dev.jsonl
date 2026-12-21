@@ -1,0 +1,10 @@
+{"text": "Trước em làm Java 2 năm nhưng bỏ lâu rồi, giờ quên gần hết, chủ yếu dùng Python thôi", "skills": ["Python"], "learn": [], "excluded": [], "role": null, "hours_per_week": null, "weeks": null, "maybe": ["Java"]}
+{"text": "Em không giỏi SQL lắm nhưng Python thì ổn, đang phân vân giữa backend với data, chắc nghiêng về data engineer hơn", "skills": ["SQL", "Python"], "learn": [], "excluded": [], "role": "Data Engineer", "hours_per_week": null, "weeks": null}
+{"text": "Bạn em làm DevOps dùng Docker, Kubernetes, còn em chỉ mới biết Linux cơ bản", "skills": ["Linux"], "learn": [], "excluded": [], "role": null, "hours_per_week": null, "weeks": null}
+{"text": "Ngoài React ra thì em chưa đụng tới framework nào khác, Angular hay Vue đều chưa", "skills": ["React"], "learn": [], "excluded": ["Angular", "Vue.js"], "role": null, "hours_per_week": null, "weeks": null}
+{"text": "Không phải em không biết Git, chỉ là ít dùng", "skills": ["Git"], "learn": [], "excluded": [], "role": null, "hours_per_week": null, "weeks": null}
+{"text": "Em ghét làm frontend, muốn chuyển sang phân tích dữ liệu, cuối tuần rảnh mỗi ngày 3 tiếng, ngày thường 1 tiếng, tới hè là phải xin được việc", "skills": [], "learn": [], "excluded": [], "role": "Data Analyst/BI", "hours_per_week": 11, "weeks": null}
+{"text": "Em biết làm web, biết truy vấn cơ sở dữ liệu, từng train mô hình nhận diện ảnh", "skills": [], "learn": [], "excluded": [], "role": null, "hours_per_week": null, "weeks": null, "maybe": ["SQL"]}
+{"text": "Mình là sinh viên năm 3, đã học Java, SQL và Git, muốn làm backend. Mỗi tuần rảnh 6 giờ, trong 4 tuần.", "skills": ["Java", "SQL", "Git"], "learn": [], "excluded": [], "role": "Backend", "hours_per_week": 6, "weeks": 4}
+{"text": "Em biết Python với Pandas, muốn học thêm Power BI để theo data analyst. 2 tiếng mỗi ngày trong 2 tháng", "skills": ["Python", "Pandas"], "learn": ["Power BI"], "excluded": [], "role": "Data Analyst/BI", "hours_per_week": 14, "weeks": 8}
+{"text": "Mình thích chơi đàn", "skills": [], "learn": [], "excluded": [], "role": null, "hours_per_week": null, "weeks": null}

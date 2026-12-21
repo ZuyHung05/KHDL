@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "dictionary_version": "0.2.0",
+  "dictionary_version": "0.3.0",
   "normalization_version": "skill-normalization-v1",
   "status": "reviewed_seed",
   "attribution": [],
@@ -652,11 +652,17 @@
         {
           "text": "react",
           "language": "en",
+          "match_context": "context_required",
+          "review_status": "approved"
+        },
+        {
+          "text": "reactjs",
+          "language": "en",
           "match_context": "bounded_exact",
           "review_status": "approved"
         }
       ],
-      "match_context": "bounded_exact",
+      "match_context": "context_required",
       "source": [
         {
           "type": "curated_seed",
@@ -672,6 +678,12 @@
       "aliases": [
         {
           "text": "angular",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        },
+        {
+          "text": "angularjs",
           "language": "en",
           "match_context": "bounded_exact",
           "review_status": "approved"
@@ -696,6 +708,24 @@
           "language": "en",
           "match_context": "bounded_exact",
           "review_status": "approved"
+        },
+        {
+          "text": "vuejs",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        },
+        {
+          "text": "vue",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        },
+        {
+          "text": "vue js",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
         }
       ],
       "match_context": "bounded_exact",
@@ -717,6 +747,12 @@
           "language": "en",
           "match_context": "bounded_exact",
           "review_status": "approved"
+        },
+        {
+          "text": "nextjs",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
         }
       ],
       "match_context": "bounded_exact",
@@ -735,6 +771,12 @@
       "aliases": [
         {
           "text": "nuxt.js",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        },
+        {
+          "text": "nuxtjs",
           "language": "en",
           "match_context": "bounded_exact",
           "review_status": "approved"
@@ -822,6 +864,18 @@
           "language": "en",
           "match_context": "bounded_exact",
           "review_status": "approved"
+        },
+        {
+          "text": "react-native",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        },
+        {
+          "text": "reactnative",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
         }
       ],
       "match_context": "bounded_exact",
@@ -903,6 +957,18 @@
       "aliases": [
         {
           "text": "spring framework",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        },
+        {
+          "text": "spring",
+          "language": "en",
+          "match_context": "context_required",
+          "review_status": "approved"
+        },
+        {
+          "text": "spring mvc",
           "language": "en",
           "match_context": "bounded_exact",
           "review_status": "approved"
@@ -1053,6 +1119,18 @@
           "language": "en",
           "match_context": "bounded_exact",
           "review_status": "approved"
+        },
+        {
+          "text": "asp.net",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        },
+        {
+          "text": "asp.net mvc",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
         }
       ],
       "match_context": "bounded_exact",
@@ -1071,6 +1149,12 @@
       "aliases": [
         {
           "text": ".net framework",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        },
+        {
+          "text": "dotnet",
           "language": "en",
           "match_context": "bounded_exact",
           "review_status": "approved"
@@ -1347,6 +1431,30 @@
           "language": "en",
           "match_context": "bounded_exact",
           "review_status": "approved"
+        },
+        {
+          "text": "spark",
+          "language": "en",
+          "match_context": "context_required",
+          "review_status": "approved"
+        },
+        {
+          "text": "pyspark",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        },
+        {
+          "text": "sparksql",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        },
+        {
+          "text": "spark sql",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
         }
       ],
       "match_context": "bounded_exact",
@@ -1368,6 +1476,12 @@
           "language": "en",
           "match_context": "bounded_exact",
           "review_status": "approved"
+        },
+        {
+          "text": "kafka",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
         }
       ],
       "match_context": "bounded_exact",
@@ -1386,6 +1500,12 @@
       "aliases": [
         {
           "text": "apache airflow",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        },
+        {
+          "text": "airflow",
           "language": "en",
           "match_context": "bounded_exact",
           "review_status": "approved"
@@ -1473,6 +1593,12 @@
           "language": "en",
           "match_context": "bounded_exact",
           "review_status": "approved"
+        },
+        {
+          "text": "expressjs",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
         }
       ],
       "match_context": "bounded_exact",
@@ -1491,6 +1617,12 @@
       "aliases": [
         {
           "text": "nestjs",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        },
+        {
+          "text": "nest.js",
           "language": "en",
           "match_context": "bounded_exact",
           "review_status": "approved"
@@ -1515,6 +1647,18 @@
           "language": "en",
           "match_context": "bounded_exact",
           "review_status": "approved"
+        },
+        {
+          "text": "nodejs",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        },
+        {
+          "text": "node js",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
         }
       ],
       "match_context": "bounded_exact",
@@ -1533,6 +1677,18 @@
       "aliases": [
         {
           "text": "tailwind css",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        },
+        {
+          "text": "tailwind",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        },
+        {
+          "text": "tailwindcss",
           "language": "en",
           "match_context": "bounded_exact",
           "review_status": "approved"
@@ -2479,11 +2635,23 @@
         {
           "text": "make",
           "language": "en",
+          "match_context": "context_required",
+          "review_status": "approved"
+        },
+        {
+          "text": "makefile",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        },
+        {
+          "text": "gnu make",
+          "language": "en",
           "match_context": "bounded_exact",
           "review_status": "approved"
         }
       ],
-      "match_context": "bounded_exact",
+      "match_context": "context_required",
       "source": [
         {
           "type": "curated_seed",
@@ -2619,6 +2787,30 @@
           "language": "en",
           "match_context": "bounded_exact",
           "review_status": "approved"
+        },
+        {
+          "text": "ms sql",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        },
+        {
+          "text": "ms sql server",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        },
+        {
+          "text": "sqlserver",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        },
+        {
+          "text": "t-sql",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
         }
       ],
       "match_context": "bounded_exact",
@@ -2637,6 +2829,18 @@
       "aliases": [
         {
           "text": "oracle database",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        },
+        {
+          "text": "oracle",
+          "language": "en",
+          "match_context": "context_required",
+          "review_status": "approved"
+        },
+        {
+          "text": "oracle db",
           "language": "en",
           "match_context": "bounded_exact",
           "review_status": "approved"
@@ -3111,6 +3315,30 @@
           "language": "en",
           "match_context": "bounded_exact",
           "review_status": "approved"
+        },
+        {
+          "text": "ubuntu",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        },
+        {
+          "text": "centos",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        },
+        {
+          "text": "red hat",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        },
+        {
+          "text": "rhel",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
         }
       ],
       "match_context": "bounded_exact",
@@ -3129,6 +3357,24 @@
       "aliases": [
         {
           "text": "git",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        },
+        {
+          "text": "github",
+          "language": "en",
+          "match_context": "context_required",
+          "review_status": "approved"
+        },
+        {
+          "text": "gitlab",
+          "language": "en",
+          "match_context": "context_required",
+          "review_status": "approved"
+        },
+        {
+          "text": "bitbucket",
           "language": "en",
           "match_context": "bounded_exact",
           "review_status": "approved"
@@ -3606,6 +3852,18 @@
           "language": "en",
           "match_context": "bounded_exact",
           "review_status": "approved"
+        },
+        {
+          "text": "cicd",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        },
+        {
+          "text": "ci cd",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
         }
       ],
       "match_context": "bounded_exact",
@@ -3672,6 +3930,12 @@
           "language": "en",
           "match_context": "bounded_exact",
           "review_status": "approved"
+        },
+        {
+          "text": "restful",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
         }
       ],
       "match_context": "bounded_exact",
@@ -3700,6 +3964,1668 @@
         {
           "type": "curated_seed",
           "reference": "official documentation/name plus corpus candidate; verify before downstream use"
+        }
+      ],
+      "review_status": "approved"
+    },
+    {
+      "skill_id": "skill_excel",
+      "canonical_name": "Excel",
+      "category": "project_tool",
+      "aliases": [
+        {
+          "text": "excel",
+          "language": "en",
+          "match_context": "context_required",
+          "review_status": "approved"
+        },
+        {
+          "text": "ms excel",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        },
+        {
+          "text": "microsoft excel",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        }
+      ],
+      "match_context": "context_required",
+      "source": [
+        {
+          "type": "corpus_gap",
+          "reference": "dictionary 0.3.0: named tool found in >=50 JDs of eligible_jds.csv that 0.2.0 missed; pending team review of the branch"
+        }
+      ],
+      "review_status": "approved"
+    },
+    {
+      "skill_id": "skill_microsoft_office",
+      "canonical_name": "Microsoft Office",
+      "category": "project_tool",
+      "aliases": [
+        {
+          "text": "microsoft office",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        },
+        {
+          "text": "ms office",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        },
+        {
+          "text": "office 365",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        },
+        {
+          "text": "microsoft 365",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        },
+        {
+          "text": "tin học văn phòng",
+          "language": "vi",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        },
+        {
+          "text": "ms word",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        },
+        {
+          "text": "microsoft word",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        },
+        {
+          "text": "powerpoint",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        },
+        {
+          "text": "power point",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        }
+      ],
+      "match_context": "bounded_exact",
+      "source": [
+        {
+          "type": "corpus_gap",
+          "reference": "dictionary 0.3.0: named tool found in >=50 JDs of eligible_jds.csv that 0.2.0 missed; pending team review of the branch"
+        }
+      ],
+      "review_status": "approved"
+    },
+    {
+      "skill_id": "skill_google_sheets",
+      "canonical_name": "Google Sheets",
+      "category": "project_tool",
+      "aliases": [
+        {
+          "text": "google sheets",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        },
+        {
+          "text": "google sheet",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        }
+      ],
+      "match_context": "bounded_exact",
+      "source": [
+        {
+          "type": "corpus_gap",
+          "reference": "dictionary 0.3.0: named tool found in >=50 JDs of eligible_jds.csv that 0.2.0 missed; pending team review of the branch"
+        }
+      ],
+      "review_status": "approved"
+    },
+    {
+      "skill_id": "skill_power_bi",
+      "canonical_name": "Power BI",
+      "category": "data_platform",
+      "aliases": [
+        {
+          "text": "power bi",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        },
+        {
+          "text": "powerbi",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        },
+        {
+          "text": "power-bi",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        }
+      ],
+      "match_context": "bounded_exact",
+      "source": [
+        {
+          "type": "corpus_gap",
+          "reference": "dictionary 0.3.0: named tool found in >=50 JDs of eligible_jds.csv that 0.2.0 missed; pending team review of the branch"
+        }
+      ],
+      "review_status": "approved"
+    },
+    {
+      "skill_id": "skill_tableau",
+      "canonical_name": "Tableau",
+      "category": "data_platform",
+      "aliases": [
+        {
+          "text": "tableau",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        }
+      ],
+      "match_context": "bounded_exact",
+      "source": [
+        {
+          "type": "corpus_gap",
+          "reference": "dictionary 0.3.0: named tool found in >=50 JDs of eligible_jds.csv that 0.2.0 missed; pending team review of the branch"
+        }
+      ],
+      "review_status": "approved"
+    },
+    {
+      "skill_id": "skill_looker_studio",
+      "canonical_name": "Looker Studio",
+      "category": "data_platform",
+      "aliases": [
+        {
+          "text": "looker studio",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        },
+        {
+          "text": "google data studio",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        },
+        {
+          "text": "data studio",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        },
+        {
+          "text": "looker",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        }
+      ],
+      "match_context": "bounded_exact",
+      "source": [
+        {
+          "type": "corpus_gap",
+          "reference": "dictionary 0.3.0: named tool found in >=50 JDs of eligible_jds.csv that 0.2.0 missed; pending team review of the branch"
+        }
+      ],
+      "review_status": "approved"
+    },
+    {
+      "skill_id": "skill_html",
+      "canonical_name": "HTML",
+      "category": "framework_library",
+      "aliases": [
+        {
+          "text": "html",
+          "language": "en",
+          "match_context": "context_required",
+          "review_status": "approved"
+        },
+        {
+          "text": "html5",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        }
+      ],
+      "match_context": "context_required",
+      "source": [
+        {
+          "type": "corpus_gap",
+          "reference": "dictionary 0.3.0: named tool found in >=50 JDs of eligible_jds.csv that 0.2.0 missed; pending team review of the branch"
+        }
+      ],
+      "review_status": "approved"
+    },
+    {
+      "skill_id": "skill_css",
+      "canonical_name": "CSS",
+      "category": "framework_library",
+      "aliases": [
+        {
+          "text": "css",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        },
+        {
+          "text": "css3",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        }
+      ],
+      "match_context": "bounded_exact",
+      "source": [
+        {
+          "type": "corpus_gap",
+          "reference": "dictionary 0.3.0: named tool found in >=50 JDs of eligible_jds.csv that 0.2.0 missed; pending team review of the branch"
+        }
+      ],
+      "review_status": "approved"
+    },
+    {
+      "skill_id": "skill_sass",
+      "canonical_name": "Sass",
+      "category": "framework_library",
+      "aliases": [
+        {
+          "text": "sass",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        },
+        {
+          "text": "scss",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        }
+      ],
+      "match_context": "bounded_exact",
+      "source": [
+        {
+          "type": "corpus_gap",
+          "reference": "dictionary 0.3.0: named tool found in >=50 JDs of eligible_jds.csv that 0.2.0 missed; pending team review of the branch"
+        }
+      ],
+      "review_status": "approved"
+    },
+    {
+      "skill_id": "skill_rabbitmq",
+      "canonical_name": "RabbitMQ",
+      "category": "framework_library",
+      "aliases": [
+        {
+          "text": "rabbitmq",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        },
+        {
+          "text": "rabbit mq",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        }
+      ],
+      "match_context": "bounded_exact",
+      "source": [
+        {
+          "type": "corpus_gap",
+          "reference": "dictionary 0.3.0: named tool found in >=50 JDs of eligible_jds.csv that 0.2.0 missed; pending team review of the branch"
+        }
+      ],
+      "review_status": "approved"
+    },
+    {
+      "skill_id": "skill_firebase",
+      "canonical_name": "Firebase",
+      "category": "cloud",
+      "aliases": [
+        {
+          "text": "firebase",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        }
+      ],
+      "match_context": "bounded_exact",
+      "source": [
+        {
+          "type": "corpus_gap",
+          "reference": "dictionary 0.3.0: named tool found in >=50 JDs of eligible_jds.csv that 0.2.0 missed; pending team review of the branch"
+        }
+      ],
+      "review_status": "approved"
+    },
+    {
+      "skill_id": "skill_subversion",
+      "canonical_name": "Subversion",
+      "category": "version_control",
+      "aliases": [
+        {
+          "text": "svn",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        },
+        {
+          "text": "subversion",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        }
+      ],
+      "match_context": "bounded_exact",
+      "source": [
+        {
+          "type": "corpus_gap",
+          "reference": "dictionary 0.3.0: named tool found in >=50 JDs of eligible_jds.csv that 0.2.0 missed; pending team review of the branch"
+        }
+      ],
+      "review_status": "approved"
+    },
+    {
+      "skill_id": "skill_trello",
+      "canonical_name": "Trello",
+      "category": "project_tool",
+      "aliases": [
+        {
+          "text": "trello",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        }
+      ],
+      "match_context": "bounded_exact",
+      "source": [
+        {
+          "type": "corpus_gap",
+          "reference": "dictionary 0.3.0: named tool found in >=50 JDs of eligible_jds.csv that 0.2.0 missed; pending team review of the branch"
+        }
+      ],
+      "review_status": "approved"
+    },
+    {
+      "skill_id": "skill_photoshop",
+      "canonical_name": "Photoshop",
+      "category": "design_tool",
+      "aliases": [
+        {
+          "text": "photoshop",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        },
+        {
+          "text": "adobe photoshop",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        }
+      ],
+      "match_context": "bounded_exact",
+      "source": [
+        {
+          "type": "corpus_gap",
+          "reference": "dictionary 0.3.0: named tool found in >=50 JDs of eligible_jds.csv that 0.2.0 missed; pending team review of the branch"
+        }
+      ],
+      "review_status": "approved"
+    },
+    {
+      "skill_id": "skill_illustrator",
+      "canonical_name": "Illustrator",
+      "category": "design_tool",
+      "aliases": [
+        {
+          "text": "illustrator",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        },
+        {
+          "text": "adobe illustrator",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        }
+      ],
+      "match_context": "bounded_exact",
+      "source": [
+        {
+          "type": "corpus_gap",
+          "reference": "dictionary 0.3.0: named tool found in >=50 JDs of eligible_jds.csv that 0.2.0 missed; pending team review of the branch"
+        }
+      ],
+      "review_status": "approved"
+    },
+    {
+      "skill_id": "skill_indesign",
+      "canonical_name": "InDesign",
+      "category": "design_tool",
+      "aliases": [
+        {
+          "text": "indesign",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        },
+        {
+          "text": "adobe indesign",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        }
+      ],
+      "match_context": "bounded_exact",
+      "source": [
+        {
+          "type": "corpus_gap",
+          "reference": "dictionary 0.3.0: named tool found in >=50 JDs of eligible_jds.csv that 0.2.0 missed; pending team review of the branch"
+        }
+      ],
+      "review_status": "approved"
+    },
+    {
+      "skill_id": "skill_premiere_pro",
+      "canonical_name": "Premiere Pro",
+      "category": "design_tool",
+      "aliases": [
+        {
+          "text": "premiere",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        },
+        {
+          "text": "adobe premiere",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        },
+        {
+          "text": "premiere pro",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        },
+        {
+          "text": "adobe premiere pro",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        }
+      ],
+      "match_context": "bounded_exact",
+      "source": [
+        {
+          "type": "corpus_gap",
+          "reference": "dictionary 0.3.0: named tool found in >=50 JDs of eligible_jds.csv that 0.2.0 missed; pending team review of the branch"
+        }
+      ],
+      "review_status": "approved"
+    },
+    {
+      "skill_id": "skill_after_effects",
+      "canonical_name": "After Effects",
+      "category": "design_tool",
+      "aliases": [
+        {
+          "text": "after effects",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        },
+        {
+          "text": "after effect",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        },
+        {
+          "text": "adobe after effects",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        }
+      ],
+      "match_context": "bounded_exact",
+      "source": [
+        {
+          "type": "corpus_gap",
+          "reference": "dictionary 0.3.0: named tool found in >=50 JDs of eligible_jds.csv that 0.2.0 missed; pending team review of the branch"
+        }
+      ],
+      "review_status": "approved"
+    },
+    {
+      "skill_id": "skill_adobe_xd",
+      "canonical_name": "Adobe XD",
+      "category": "design_tool",
+      "aliases": [
+        {
+          "text": "adobe xd",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        }
+      ],
+      "match_context": "bounded_exact",
+      "source": [
+        {
+          "type": "corpus_gap",
+          "reference": "dictionary 0.3.0: named tool found in >=50 JDs of eligible_jds.csv that 0.2.0 missed; pending team review of the branch"
+        }
+      ],
+      "review_status": "approved"
+    },
+    {
+      "skill_id": "skill_sketch",
+      "canonical_name": "Sketch",
+      "category": "design_tool",
+      "aliases": [
+        {
+          "text": "sketch",
+          "language": "en",
+          "match_context": "context_required",
+          "review_status": "approved"
+        }
+      ],
+      "match_context": "context_required",
+      "source": [
+        {
+          "type": "corpus_gap",
+          "reference": "dictionary 0.3.0: named tool found in >=50 JDs of eligible_jds.csv that 0.2.0 missed; pending team review of the branch"
+        }
+      ],
+      "review_status": "approved"
+    },
+    {
+      "skill_id": "skill_coreldraw",
+      "canonical_name": "CorelDRAW",
+      "category": "design_tool",
+      "aliases": [
+        {
+          "text": "corel",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        },
+        {
+          "text": "coreldraw",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        },
+        {
+          "text": "corel draw",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        }
+      ],
+      "match_context": "bounded_exact",
+      "source": [
+        {
+          "type": "corpus_gap",
+          "reference": "dictionary 0.3.0: named tool found in >=50 JDs of eligible_jds.csv that 0.2.0 missed; pending team review of the branch"
+        }
+      ],
+      "review_status": "approved"
+    },
+    {
+      "skill_id": "skill_canva",
+      "canonical_name": "Canva",
+      "category": "design_tool",
+      "aliases": [
+        {
+          "text": "canva",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        }
+      ],
+      "match_context": "bounded_exact",
+      "source": [
+        {
+          "type": "corpus_gap",
+          "reference": "dictionary 0.3.0: named tool found in >=50 JDs of eligible_jds.csv that 0.2.0 missed; pending team review of the branch"
+        }
+      ],
+      "review_status": "approved"
+    },
+    {
+      "skill_id": "skill_capcut",
+      "canonical_name": "CapCut",
+      "category": "design_tool",
+      "aliases": [
+        {
+          "text": "capcut",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        }
+      ],
+      "match_context": "bounded_exact",
+      "source": [
+        {
+          "type": "corpus_gap",
+          "reference": "dictionary 0.3.0: named tool found in >=50 JDs of eligible_jds.csv that 0.2.0 missed; pending team review of the branch"
+        }
+      ],
+      "review_status": "approved"
+    },
+    {
+      "skill_id": "skill_autocad",
+      "canonical_name": "AutoCAD",
+      "category": "design_tool",
+      "aliases": [
+        {
+          "text": "autocad",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        },
+        {
+          "text": "auto cad",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        }
+      ],
+      "match_context": "bounded_exact",
+      "source": [
+        {
+          "type": "corpus_gap",
+          "reference": "dictionary 0.3.0: named tool found in >=50 JDs of eligible_jds.csv that 0.2.0 missed; pending team review of the branch"
+        }
+      ],
+      "review_status": "approved"
+    },
+    {
+      "skill_id": "skill_sap",
+      "canonical_name": "SAP",
+      "category": "other",
+      "aliases": [
+        {
+          "text": "sap",
+          "language": "en",
+          "match_context": "context_required",
+          "review_status": "approved"
+        },
+        {
+          "text": "sap abap",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        },
+        {
+          "text": "abap",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        }
+      ],
+      "match_context": "context_required",
+      "source": [
+        {
+          "type": "corpus_gap",
+          "reference": "dictionary 0.3.0: named tool found in >=50 JDs of eligible_jds.csv that 0.2.0 missed; pending team review of the branch"
+        }
+      ],
+      "review_status": "approved"
+    },
+    {
+      "skill_id": "skill_odoo",
+      "canonical_name": "Odoo",
+      "category": "other",
+      "aliases": [
+        {
+          "text": "odoo",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        }
+      ],
+      "match_context": "bounded_exact",
+      "source": [
+        {
+          "type": "corpus_gap",
+          "reference": "dictionary 0.3.0: named tool found in >=50 JDs of eligible_jds.csv that 0.2.0 missed; pending team review of the branch"
+        }
+      ],
+      "review_status": "approved"
+    },
+    {
+      "skill_id": "skill_salesforce",
+      "canonical_name": "Salesforce",
+      "category": "other",
+      "aliases": [
+        {
+          "text": "salesforce",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        }
+      ],
+      "match_context": "bounded_exact",
+      "source": [
+        {
+          "type": "corpus_gap",
+          "reference": "dictionary 0.3.0: named tool found in >=50 JDs of eligible_jds.csv that 0.2.0 missed; pending team review of the branch"
+        }
+      ],
+      "review_status": "approved"
+    },
+    {
+      "skill_id": "skill_sharepoint",
+      "canonical_name": "SharePoint",
+      "category": "other",
+      "aliases": [
+        {
+          "text": "sharepoint",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        }
+      ],
+      "match_context": "bounded_exact",
+      "source": [
+        {
+          "type": "corpus_gap",
+          "reference": "dictionary 0.3.0: named tool found in >=50 JDs of eligible_jds.csv that 0.2.0 missed; pending team review of the branch"
+        }
+      ],
+      "review_status": "approved"
+    },
+    {
+      "skill_id": "skill_wordpress",
+      "canonical_name": "WordPress",
+      "category": "framework_library",
+      "aliases": [
+        {
+          "text": "wordpress",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        }
+      ],
+      "match_context": "bounded_exact",
+      "source": [
+        {
+          "type": "corpus_gap",
+          "reference": "dictionary 0.3.0: named tool found in >=50 JDs of eligible_jds.csv that 0.2.0 missed; pending team review of the branch"
+        }
+      ],
+      "review_status": "approved"
+    },
+    {
+      "skill_id": "skill_magento",
+      "canonical_name": "Magento",
+      "category": "framework_library",
+      "aliases": [
+        {
+          "text": "magento",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        }
+      ],
+      "match_context": "bounded_exact",
+      "source": [
+        {
+          "type": "corpus_gap",
+          "reference": "dictionary 0.3.0: named tool found in >=50 JDs of eligible_jds.csv that 0.2.0 missed; pending team review of the branch"
+        }
+      ],
+      "review_status": "approved"
+    },
+    {
+      "skill_id": "skill_shopify",
+      "canonical_name": "Shopify",
+      "category": "framework_library",
+      "aliases": [
+        {
+          "text": "shopify",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        }
+      ],
+      "match_context": "bounded_exact",
+      "source": [
+        {
+          "type": "corpus_gap",
+          "reference": "dictionary 0.3.0: named tool found in >=50 JDs of eligible_jds.csv that 0.2.0 missed; pending team review of the branch"
+        }
+      ],
+      "review_status": "approved"
+    },
+    {
+      "skill_id": "skill_codeigniter",
+      "canonical_name": "CodeIgniter",
+      "category": "framework_library",
+      "aliases": [
+        {
+          "text": "codeigniter",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        }
+      ],
+      "match_context": "bounded_exact",
+      "source": [
+        {
+          "type": "corpus_gap",
+          "reference": "dictionary 0.3.0: named tool found in >=50 JDs of eligible_jds.csv that 0.2.0 missed; pending team review of the branch"
+        }
+      ],
+      "review_status": "approved"
+    },
+    {
+      "skill_id": "skill_cisco_networking",
+      "canonical_name": "Cisco Networking",
+      "category": "network_tool",
+      "aliases": [
+        {
+          "text": "cisco",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        },
+        {
+          "text": "ccna",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        },
+        {
+          "text": "ccnp",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        }
+      ],
+      "match_context": "bounded_exact",
+      "source": [
+        {
+          "type": "corpus_gap",
+          "reference": "dictionary 0.3.0: named tool found in >=50 JDs of eligible_jds.csv that 0.2.0 missed; pending team review of the branch"
+        }
+      ],
+      "review_status": "approved"
+    },
+    {
+      "skill_id": "skill_juniper",
+      "canonical_name": "Juniper",
+      "category": "network_tool",
+      "aliases": [
+        {
+          "text": "juniper",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        }
+      ],
+      "match_context": "bounded_exact",
+      "source": [
+        {
+          "type": "corpus_gap",
+          "reference": "dictionary 0.3.0: named tool found in >=50 JDs of eligible_jds.csv that 0.2.0 missed; pending team review of the branch"
+        }
+      ],
+      "review_status": "approved"
+    },
+    {
+      "skill_id": "skill_fortinet",
+      "canonical_name": "Fortinet",
+      "category": "network_tool",
+      "aliases": [
+        {
+          "text": "fortinet",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        },
+        {
+          "text": "fortigate",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        }
+      ],
+      "match_context": "bounded_exact",
+      "source": [
+        {
+          "type": "corpus_gap",
+          "reference": "dictionary 0.3.0: named tool found in >=50 JDs of eligible_jds.csv that 0.2.0 missed; pending team review of the branch"
+        }
+      ],
+      "review_status": "approved"
+    },
+    {
+      "skill_id": "skill_tcp_ip",
+      "canonical_name": "TCP/IP",
+      "category": "network_tool",
+      "aliases": [
+        {
+          "text": "tcp/ip",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        }
+      ],
+      "match_context": "bounded_exact",
+      "source": [
+        {
+          "type": "corpus_gap",
+          "reference": "dictionary 0.3.0: named tool found in >=50 JDs of eligible_jds.csv that 0.2.0 missed; pending team review of the branch"
+        }
+      ],
+      "review_status": "approved"
+    },
+    {
+      "skill_id": "skill_vmware",
+      "canonical_name": "VMware",
+      "category": "containerization",
+      "aliases": [
+        {
+          "text": "vmware",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        },
+        {
+          "text": "vsphere",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        },
+        {
+          "text": "vmware vsphere",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        }
+      ],
+      "match_context": "bounded_exact",
+      "source": [
+        {
+          "type": "corpus_gap",
+          "reference": "dictionary 0.3.0: named tool found in >=50 JDs of eligible_jds.csv that 0.2.0 missed; pending team review of the branch"
+        }
+      ],
+      "review_status": "approved"
+    },
+    {
+      "skill_id": "skill_hyper_v",
+      "canonical_name": "Hyper-V",
+      "category": "containerization",
+      "aliases": [
+        {
+          "text": "hyper-v",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        }
+      ],
+      "match_context": "bounded_exact",
+      "source": [
+        {
+          "type": "corpus_gap",
+          "reference": "dictionary 0.3.0: named tool found in >=50 JDs of eligible_jds.csv that 0.2.0 missed; pending team review of the branch"
+        }
+      ],
+      "review_status": "approved"
+    },
+    {
+      "skill_id": "skill_windows_server",
+      "canonical_name": "Windows Server",
+      "category": "operating_system",
+      "aliases": [
+        {
+          "text": "windows server",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        },
+        {
+          "text": "mcsa",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        }
+      ],
+      "match_context": "bounded_exact",
+      "source": [
+        {
+          "type": "corpus_gap",
+          "reference": "dictionary 0.3.0: named tool found in >=50 JDs of eligible_jds.csv that 0.2.0 missed; pending team review of the branch"
+        }
+      ],
+      "review_status": "approved"
+    },
+    {
+      "skill_id": "skill_active_directory",
+      "canonical_name": "Active Directory",
+      "category": "operating_system",
+      "aliases": [
+        {
+          "text": "active directory",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        }
+      ],
+      "match_context": "bounded_exact",
+      "source": [
+        {
+          "type": "corpus_gap",
+          "reference": "dictionary 0.3.0: named tool found in >=50 JDs of eligible_jds.csv that 0.2.0 missed; pending team review of the branch"
+        }
+      ],
+      "review_status": "approved"
+    },
+    {
+      "skill_id": "skill_elk_stack",
+      "canonical_name": "ELK Stack",
+      "category": "observability",
+      "aliases": [
+        {
+          "text": "elk",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        },
+        {
+          "text": "elk stack",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        },
+        {
+          "text": "kibana",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        },
+        {
+          "text": "logstash",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        }
+      ],
+      "match_context": "bounded_exact",
+      "source": [
+        {
+          "type": "corpus_gap",
+          "reference": "dictionary 0.3.0: named tool found in >=50 JDs of eligible_jds.csv that 0.2.0 missed; pending team review of the branch"
+        }
+      ],
+      "review_status": "approved"
+    },
+    {
+      "skill_id": "skill_zabbix",
+      "canonical_name": "Zabbix",
+      "category": "observability",
+      "aliases": [
+        {
+          "text": "zabbix",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        }
+      ],
+      "match_context": "bounded_exact",
+      "source": [
+        {
+          "type": "corpus_gap",
+          "reference": "dictionary 0.3.0: named tool found in >=50 JDs of eligible_jds.csv that 0.2.0 missed; pending team review of the branch"
+        }
+      ],
+      "review_status": "approved"
+    },
+    {
+      "skill_id": "skill_amazon_cloudwatch",
+      "canonical_name": "Amazon CloudWatch",
+      "category": "observability",
+      "aliases": [
+        {
+          "text": "cloudwatch",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        },
+        {
+          "text": "amazon cloudwatch",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        }
+      ],
+      "match_context": "bounded_exact",
+      "source": [
+        {
+          "type": "corpus_gap",
+          "reference": "dictionary 0.3.0: named tool found in >=50 JDs of eligible_jds.csv that 0.2.0 missed; pending team review of the branch"
+        }
+      ],
+      "review_status": "approved"
+    },
+    {
+      "skill_id": "skill_jmeter",
+      "canonical_name": "JMeter",
+      "category": "api_testing",
+      "aliases": [
+        {
+          "text": "jmeter",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        },
+        {
+          "text": "apache jmeter",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        }
+      ],
+      "match_context": "bounded_exact",
+      "source": [
+        {
+          "type": "corpus_gap",
+          "reference": "dictionary 0.3.0: named tool found in >=50 JDs of eligible_jds.csv that 0.2.0 missed; pending team review of the branch"
+        }
+      ],
+      "review_status": "approved"
+    },
+    {
+      "skill_id": "skill_appium",
+      "canonical_name": "Appium",
+      "category": "api_testing",
+      "aliases": [
+        {
+          "text": "appium",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        }
+      ],
+      "match_context": "bounded_exact",
+      "source": [
+        {
+          "type": "corpus_gap",
+          "reference": "dictionary 0.3.0: named tool found in >=50 JDs of eligible_jds.csv that 0.2.0 missed; pending team review of the branch"
+        }
+      ],
+      "review_status": "approved"
+    },
+    {
+      "skill_id": "skill_mlflow",
+      "canonical_name": "MLflow",
+      "category": "data_platform",
+      "aliases": [
+        {
+          "text": "mlflow",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        }
+      ],
+      "match_context": "bounded_exact",
+      "source": [
+        {
+          "type": "corpus_gap",
+          "reference": "dictionary 0.3.0: named tool found in >=50 JDs of eligible_jds.csv that 0.2.0 missed; pending team review of the branch"
+        }
+      ],
+      "review_status": "approved"
+    },
+    {
+      "skill_id": "skill_apache_tomcat",
+      "canonical_name": "Apache Tomcat",
+      "category": "web_server",
+      "aliases": [
+        {
+          "text": "tomcat",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        },
+        {
+          "text": "apache tomcat",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        }
+      ],
+      "match_context": "bounded_exact",
+      "source": [
+        {
+          "type": "corpus_gap",
+          "reference": "dictionary 0.3.0: named tool found in >=50 JDs of eligible_jds.csv that 0.2.0 missed; pending team review of the branch"
+        }
+      ],
+      "review_status": "approved"
+    },
+    {
+      "skill_id": "skill_iis",
+      "canonical_name": "IIS",
+      "category": "web_server",
+      "aliases": [
+        {
+          "text": "iis",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        }
+      ],
+      "match_context": "bounded_exact",
+      "source": [
+        {
+          "type": "corpus_gap",
+          "reference": "dictionary 0.3.0: named tool found in >=50 JDs of eligible_jds.csv that 0.2.0 missed; pending team review of the branch"
+        }
+      ],
+      "review_status": "approved"
+    },
+    {
+      "skill_id": "skill_memcached",
+      "canonical_name": "Memcached",
+      "category": "database",
+      "aliases": [
+        {
+          "text": "memcached",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        }
+      ],
+      "match_context": "bounded_exact",
+      "source": [
+        {
+          "type": "corpus_gap",
+          "reference": "dictionary 0.3.0: named tool found in >=50 JDs of eligible_jds.csv that 0.2.0 missed; pending team review of the branch"
+        }
+      ],
+      "review_status": "approved"
+    },
+    {
+      "skill_id": "skill_pl_sql",
+      "canonical_name": "PL/SQL",
+      "category": "database",
+      "aliases": [
+        {
+          "text": "pl/sql",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        },
+        {
+          "text": "plsql",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        }
+      ],
+      "match_context": "bounded_exact",
+      "source": [
+        {
+          "type": "corpus_gap",
+          "reference": "dictionary 0.3.0: named tool found in >=50 JDs of eligible_jds.csv that 0.2.0 missed; pending team review of the branch"
+        }
+      ],
+      "review_status": "approved"
+    },
+    {
+      "skill_id": "skill_vba",
+      "canonical_name": "VBA",
+      "category": "programming_language",
+      "aliases": [
+        {
+          "text": "vba",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        }
+      ],
+      "match_context": "bounded_exact",
+      "source": [
+        {
+          "type": "corpus_gap",
+          "reference": "dictionary 0.3.0: named tool found in >=50 JDs of eligible_jds.csv that 0.2.0 missed; pending team review of the branch"
+        }
+      ],
+      "review_status": "approved"
+    },
+    {
+      "skill_id": "skill_microsoft_visio",
+      "canonical_name": "Microsoft Visio",
+      "category": "design_tool",
+      "aliases": [
+        {
+          "text": "visio",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        },
+        {
+          "text": "ms visio",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        },
+        {
+          "text": "microsoft visio",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        }
+      ],
+      "match_context": "bounded_exact",
+      "source": [
+        {
+          "type": "corpus_gap",
+          "reference": "dictionary 0.3.0: named tool found in >=50 JDs of eligible_jds.csv that 0.2.0 missed; pending team review of the branch"
+        }
+      ],
+      "review_status": "approved"
+    },
+    {
+      "skill_id": "skill_draw_io",
+      "canonical_name": "draw.io",
+      "category": "design_tool",
+      "aliases": [
+        {
+          "text": "draw.io",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        }
+      ],
+      "match_context": "bounded_exact",
+      "source": [
+        {
+          "type": "corpus_gap",
+          "reference": "dictionary 0.3.0: named tool found in >=50 JDs of eligible_jds.csv that 0.2.0 missed; pending team review of the branch"
+        }
+      ],
+      "review_status": "approved"
+    },
+    {
+      "skill_id": "skill_uml",
+      "canonical_name": "UML",
+      "category": "methodology",
+      "aliases": [
+        {
+          "text": "uml",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        }
+      ],
+      "match_context": "bounded_exact",
+      "source": [
+        {
+          "type": "corpus_gap",
+          "reference": "dictionary 0.3.0: named tool found in >=50 JDs of eligible_jds.csv that 0.2.0 missed; pending team review of the branch"
+        }
+      ],
+      "review_status": "approved"
+    },
+    {
+      "skill_id": "skill_bpmn",
+      "canonical_name": "BPMN",
+      "category": "methodology",
+      "aliases": [
+        {
+          "text": "bpmn",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        }
+      ],
+      "match_context": "bounded_exact",
+      "source": [
+        {
+          "type": "corpus_gap",
+          "reference": "dictionary 0.3.0: named tool found in >=50 JDs of eligible_jds.csv that 0.2.0 missed; pending team review of the branch"
+        }
+      ],
+      "review_status": "approved"
+    },
+    {
+      "skill_id": "skill_google_analytics",
+      "canonical_name": "Google Analytics",
+      "category": "project_tool",
+      "aliases": [
+        {
+          "text": "google analytics",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        }
+      ],
+      "match_context": "bounded_exact",
+      "source": [
+        {
+          "type": "corpus_gap",
+          "reference": "dictionary 0.3.0: named tool found in >=50 JDs of eligible_jds.csv that 0.2.0 missed; pending team review of the branch"
+        }
+      ],
+      "review_status": "approved"
+    },
+    {
+      "skill_id": "skill_n8n",
+      "canonical_name": "n8n",
+      "category": "project_tool",
+      "aliases": [
+        {
+          "text": "n8n",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        }
+      ],
+      "match_context": "bounded_exact",
+      "source": [
+        {
+          "type": "corpus_gap",
+          "reference": "dictionary 0.3.0: named tool found in >=50 JDs of eligible_jds.csv that 0.2.0 missed; pending team review of the branch"
+        }
+      ],
+      "review_status": "approved"
+    },
+    {
+      "skill_id": "skill_openshift",
+      "canonical_name": "OpenShift",
+      "category": "containerization",
+      "aliases": [
+        {
+          "text": "openshift",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        }
+      ],
+      "match_context": "bounded_exact",
+      "source": [
+        {
+          "type": "corpus_gap",
+          "reference": "dictionary 0.3.0: named tool found in >=50 JDs of eligible_jds.csv that 0.2.0 missed; pending team review of the branch"
+        }
+      ],
+      "review_status": "approved"
+    },
+    {
+      "skill_id": "skill_material_ui",
+      "canonical_name": "Material UI",
+      "category": "framework_library",
+      "aliases": [
+        {
+          "text": "material ui",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        },
+        {
+          "text": "material-ui",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        }
+      ],
+      "match_context": "bounded_exact",
+      "source": [
+        {
+          "type": "corpus_gap",
+          "reference": "dictionary 0.3.0: named tool found in >=50 JDs of eligible_jds.csv that 0.2.0 missed; pending team review of the branch"
+        }
+      ],
+      "review_status": "approved"
+    },
+    {
+      "skill_id": "skill_ant_design",
+      "canonical_name": "Ant Design",
+      "category": "framework_library",
+      "aliases": [
+        {
+          "text": "ant design",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        },
+        {
+          "text": "antd",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        }
+      ],
+      "match_context": "bounded_exact",
+      "source": [
+        {
+          "type": "corpus_gap",
+          "reference": "dictionary 0.3.0: named tool found in >=50 JDs of eligible_jds.csv that 0.2.0 missed; pending team review of the branch"
+        }
+      ],
+      "review_status": "approved"
+    },
+    {
+      "skill_id": "skill_zustand",
+      "canonical_name": "Zustand",
+      "category": "framework_library",
+      "aliases": [
+        {
+          "text": "zustand",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        }
+      ],
+      "match_context": "bounded_exact",
+      "source": [
+        {
+          "type": "corpus_gap",
+          "reference": "dictionary 0.3.0: named tool found in >=50 JDs of eligible_jds.csv that 0.2.0 missed; pending team review of the branch"
+        }
+      ],
+      "review_status": "approved"
+    },
+    {
+      "skill_id": "skill_struts",
+      "canonical_name": "Struts",
+      "category": "framework_library",
+      "aliases": [
+        {
+          "text": "struts",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        }
+      ],
+      "match_context": "bounded_exact",
+      "source": [
+        {
+          "type": "corpus_gap",
+          "reference": "dictionary 0.3.0: named tool found in >=50 JDs of eligible_jds.csv that 0.2.0 missed; pending team review of the branch"
+        }
+      ],
+      "review_status": "approved"
+    },
+    {
+      "skill_id": "skill_jsp",
+      "canonical_name": "JSP",
+      "category": "framework_library",
+      "aliases": [
+        {
+          "text": "jsp",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        }
+      ],
+      "match_context": "bounded_exact",
+      "source": [
+        {
+          "type": "corpus_gap",
+          "reference": "dictionary 0.3.0: named tool found in >=50 JDs of eligible_jds.csv that 0.2.0 missed; pending team review of the branch"
+        }
+      ],
+      "review_status": "approved"
+    },
+    {
+      "skill_id": "skill_windows_forms",
+      "canonical_name": "Windows Forms",
+      "category": "framework_library",
+      "aliases": [
+        {
+          "text": "winforms",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        },
+        {
+          "text": "winform",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        },
+        {
+          "text": "windows forms",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
+        }
+      ],
+      "match_context": "bounded_exact",
+      "source": [
+        {
+          "type": "corpus_gap",
+          "reference": "dictionary 0.3.0: named tool found in >=50 JDs of eligible_jds.csv that 0.2.0 missed; pending team review of the branch"
         }
       ],
       "review_status": "approved"

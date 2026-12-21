@@ -1,0 +1,1030 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="So kỹ năng của bạn với 14.999 tin tuyển dụng IT Việt Nam: mức đáp ứng, kỹ năng còn thiếu và kế hoạch học tối ưu theo ngân sách giờ.">
+<meta name="theme-color" content="#1c56c5">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Phân tích kỹ năng · tuyển dụng IT Việt Nam">
+<meta property="og:description" content="So kỹ năng của bạn với 14.999 tin tuyển dụng IT Việt Nam: mức đáp ứng, kỹ năng còn thiếu và kế hoạch học tối ưu theo ngân sách giờ.">
+<meta property="og:image" content="/og-image.png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="/base.css?v=5">
+<title>Phân tích kỹ năng · tuyển dụng IT Việt Nam</title>
+<style>
+  /* ---- tokens (reference palette slots 1-4; validated light + dark) ---- */
+    * { box-sizing:border-box; }
+  html,body { margin:0; }
+  body {
+    background:var(--surface-2); color:var(--ink-1);
+    font-family:var(--font); line-height:1.55; font-size:16px;
+    padding:0 0 56px;
+  }
+  .wrap { max-width:1120px; margin:0 auto; padding:0 24px; }
+
+  /* ---- header ---- */
+  .page-head { padding:44px 0 4px; }
+  .page-head h1 { font-size:clamp(28px,3.6vw,38px); line-height:1.2; letter-spacing:-.02em; margin:0; font-weight:700; text-wrap:balance; }
+  .page-head p { color:var(--ink-2); font-size:16px; max-width:64ch; margin:10px 0 0; }
+  .controls { display:flex; align-items:center; gap:10px; }
+  .btn { appearance:none; border:1px solid var(--border); background:var(--surface-1);
+    color:var(--ink-1); padding:10px 16px; border-radius:10px; font-size:15px; font-weight:600;
+    cursor:pointer; transition:background .15s, border-color .15s; }
+  .btn:hover { border-color:var(--ink-3); }
+  .btn.primary { background:var(--action); color:#fff; border-color:transparent; }
+  .btn.primary:hover { filter:brightness(1.06); }
+  .btn.primary:disabled { opacity:.5; cursor:not-allowed; }
+  .btn.icon { width:38px; height:38px; padding:0; display:grid; place-items:center; font-size:16px; }
+
+  /* ---- hero ---- */
+  .hero { margin-top:26px; }
+  .hero .huge { font-size:clamp(32px,5vw,48px); font-weight:700; letter-spacing:-.02em; line-height:1.1;
+    font-variant-numeric:proportional-nums; }
+  .hero .huge small { font-size:.5em; color:var(--ink-2); font-weight:600; }
+  .hero .lead { color:var(--ink-2); max-width:58ch; margin-top:6px; }
+
+  /* ---- input card ---- */
+  .card { background:var(--surface-1); border:1px solid var(--line); border-radius:var(--radius);
+    padding:28px; margin-top:20px; box-shadow:var(--shadow); }
+  .card h2 { margin:0 0 6px; font-size:20px; }
+  .card .hint { color:var(--ink-2); font-size:15px; max-width:78ch; margin:0 0 16px; }
+  .step-label { font-size:14px; font-weight:600;
+    color:var(--ink-2); margin:0 0 8px; }
+  .row { display:flex; gap:14px; flex-wrap:wrap; align-items:flex-start; }
+  .field { flex:1; min-width:240px; }
+  .chip-well { display:flex; flex-wrap:wrap; gap:6px; align-items:center; background:var(--surface-1);
+    border:1px solid var(--border); border-radius:10px; padding:7px; min-height:48px; }
+  .chip-well .chips { display:contents; }
+  .chip-well:focus-within { border-color:var(--action); box-shadow:0 0 0 3px color-mix(in srgb,var(--action) 18%,transparent); }
+  .opt { font-weight:400; color:var(--ink-3); }
+  .chip-well input { flex:1; min-width:140px; border:none; outline:none; font:inherit; font-size:15px;
+    background:transparent; color:var(--ink-1); padding:4px 4px; }
+  .chip-well input::placeholder { color:var(--ink-3); }
+  .chip { display:inline-flex; align-items:center; gap:4px; background:var(--mark); color:var(--mark-ink);
+    border:0; border-radius:6px; padding:3px 4px 3px 10px; font-size:14px;
+    font-weight:600; }
+  .chip button { border:none; background:none; cursor:pointer; color:inherit; font-size:15px;
+    line-height:1; padding:0; border-radius:50%; width:24px; height:24px; display:grid; place-items:center; }
+  .chip button:hover { background:var(--serious-soft); color:var(--serious); }
+  select { width:100%; height:48px; padding:0 12px; border:1px solid var(--border); border-radius:10px;
+    font:inherit; font-size:15px; background:var(--surface-1); color:var(--ink-1); }
+  .actions { margin-top:20px; }
+  .btn.primary { padding:12px 22px; font-size:16px; }
+  .err { color:var(--serious); font-size:14px; margin-top:10px; }
+  .err:empty { display:none; }
+
+  /* ---- result sections ---- */
+  .section { margin-top:56px; scroll-margin-top:80px; }
+  .section h2 { font-size:26px; line-height:1.25; margin:0 0 6px; letter-spacing:-.015em; text-wrap:balance; }
+  .section .sub { color:var(--ink-2); font-size:16px; margin:0 0 18px; max-width:68ch; }
+  .kpis { display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:12px; }
+  .kpi { padding:0 18px 0 0; }
+  .kpi .k { font-size:14px; font-weight:600;
+    color:var(--ink-2); }
+  .kpi .v { font-size:30px; font-weight:700; margin-top:6px; font-variant-numeric:proportional-nums; }
+  .kpi .v small { font-size:15px; color:var(--ink-2); font-weight:600; }
+  .kpi .d { font-size:14px; margin-top:4px; color:var(--ink-2); }
+  .kpi .d b { font-variant-numeric:tabular-nums; color:var(--ink-1); }
+
+  /* ranked bars */
+  .bar-list { display:flex; flex-direction:column; gap:10px; }
+  .bar-row { display:grid; grid-template-columns:minmax(120px,180px) minmax(0,1fr) 150px; gap:14px;
+    align-items:center; }
+  .bar-row .name { font-size:15px; font-weight:500; }
+  .bar-plot { position:relative; height:14px; }
+  .bar-plot .track { position:absolute; inset:0; background:var(--surface-2); border-radius:4px; }
+  .bar-plot .fill { position:absolute; inset:0 auto 0 0; width:0; background:var(--s1);
+    border-radius:4px; transition:width .4s ease; max-width:100%; }
+  .bar-row.clickable { cursor:pointer; border-radius:8px; padding:2px 6px; margin:-2px -6px; }
+  .bar-row.clickable:hover { background:var(--surface-2); }
+  .bar-row .val { font-size:14px; color:var(--ink-2); font-variant-numeric:tabular-nums; white-space:nowrap; }
+  .bar-row .val b { color:var(--ink-1); font-variant-numeric:proportional-nums; }
+  .legend { display:flex; flex-wrap:wrap; gap:8px 18px; margin-top:14px; font-size:14px; color:var(--ink-2); }
+  .lkey { display:inline-flex; align-items:center; gap:7px; }
+  .swatch { width:12px; height:12px; border-radius:3px; }
+
+  /* segmented bar (matched / missing) */
+  .seg .seg-bar { display:flex; height:28px; width:100%; border-radius:6px; overflow:hidden;
+    background:var(--surface-2); }
+  .seg .seg-part { display:flex; align-items:center; justify-content:flex-start; padding-left:10px;
+    color:#fff; font-size:13px; font-weight:700; min-width:0; }
+  .seg .seg-part.dim { color:var(--ink-2); }
+  .seg-legend { margin-top:10px; }
+
+  /* what-if toggles */
+  .toggle-row { display:flex; flex-wrap:wrap; gap:8px; margin-top:4px; }
+  .tgl { display:inline-flex; align-items:center; gap:7px; border:1px solid var(--border);
+    background:var(--surface-1); border-radius:999px; padding:6px 13px; cursor:pointer; font-size:14px;
+    font-weight:600; user-select:none; }
+  .tgl .box { width:17px; height:17px; border-radius:5px; border:2px solid var(--ink-3);
+    display:grid; place-items:center; font-size:11px; color:#fff; }
+  .tgl.on { background:var(--action); border-color:var(--action); color:#fff; }
+  .tgl.on .box { border-color:#fff; }
+  .wi-meter { margin-top:18px; max-width:520px; }
+  .wi-meter .lab { font-size:14px; font-weight:600;
+    color:var(--ink-2); }
+  .wi-meter .big { font-size:38px; font-weight:700; font-variant-numeric:proportional-nums; margin-top:2px; }
+  .wi-meter .track { height:12px; border-radius:999px; background:var(--surface-2); overflow:hidden; margin-top:8px; }
+  .wi-meter .fill { height:100%; border-radius:999px; background:var(--good-bg); transition:width .3s ease; }
+  .wi-meter .gain { font-size:14px; color:var(--ink-2); margin-top:6px; }
+  .wi-meter .gain b { color:var(--ink-1); }
+
+  /* tables */
+  .table-wrap { margin-top:16px; overflow-x:auto; }
+  table { width:100%; border-collapse:collapse; font-size:14px; }
+  th,td { text-align:right; padding:9px 10px; border-bottom:1px solid var(--line); }
+  th { color:var(--ink-2); font-weight:600; font-size:14px; }
+  td:first-child,th:first-child { text-align:left; }
+  td { font-variant-numeric:tabular-nums; }
+  .status { display:inline-flex; align-items:center; gap:6px; padding:1px 9px; border-radius:999px;
+    font-size:11.5px; font-weight:700; font-variant-numeric:proportional-nums; }
+  .status.sufficient { background:var(--good-soft); color:var(--good); }
+  .status.insufficient { background:var(--serious-soft); color:var(--serious); }
+
+  .budget-row { align-items:flex-end; gap:12px; }
+  .num-field { display:flex; flex-direction:column; }
+  .num-field input { width:96px; padding:9px 12px; border:1px solid var(--border); border-radius:10px;
+    font-size:15px; background:var(--surface-1); color:var(--ink-1); font-variant-numeric:tabular-nums; }
+  .times { color:var(--ink-3); font-size:18px; padding-bottom:8px; }
+  .budget-total b { display:block; font-size:24px; line-height:1.4; }
+  .plan-list { display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:12px; margin-top:14px; }
+  .plan-item { border:0; border-radius:10px;
+    padding:16px 18px; background:var(--surface-2); }
+  .plan-item .pn { font-weight:700; font-size:18px; }
+  .plan-item .pm { color:var(--ink-2); font-size:14px; margin-top:2px; font-variant-numeric:tabular-nums; }
+  .plan-item .pe { font-size:13px; margin-top:6px; }
+  .plan-item .pe a { color:var(--link); text-decoration:none; }
+  .plan-empty { color:var(--ink-2); font-size:14px; padding:8px 0; }
+  .bar-row.best .name { color:var(--ink-1); }
+  .cost-in { width:64px; padding:4px 6px; border:1px solid var(--border); border-radius:6px; text-align:right;
+    background:var(--surface-1); color:var(--ink-1); font-variant-numeric:tabular-nums; }
+  tr.picked td:first-child b::after { content:" ✓"; color:var(--good); }
+  .warns { margin-top:16px; font-size:14px; color:var(--ink-2); }
+  .warns div { padding:3px 0; }
+  .warns div::before { content:"ⓘ "; color:var(--warn); font-weight:700; }
+  td.ev { text-align:left; max-width:420px; }
+  .ev-list { display:flex; flex-direction:column; gap:6px; }
+  .ev-item a, .ev-item span { font-weight:600; color:var(--link); text-decoration:none; font-size:14px; }
+  .ev-item span { color:var(--ink-1); }
+  .ev-item a:hover { text-decoration:underline; }
+  .ev-snip { color:var(--ink-2); font-size:13px; line-height:1.4; margin-top:2px; }
+  .loading-overlay { position:fixed; inset:0; z-index:50; display:grid; place-items:center;
+    background:color-mix(in srgb, var(--surface-2) 88%, transparent); }
+  .loading-overlay[hidden] { display:none; }
+  .loading-box { background:var(--surface-1); border:1px solid var(--border); border-radius:var(--radius);
+    padding:26px 30px; box-shadow:var(--shadow); text-align:center; max-width:380px; display:grid; gap:8px; justify-items:center; }
+  .loading-box .muted { color:var(--ink-2); font-size:14px; }
+  .spinner { width:28px; height:28px; border-radius:50%; border:3px solid var(--line); border-top-color:var(--s1);
+    animation:spin .8s linear infinite; }
+  @keyframes spin { to { transform:rotate(360deg); } }
+  @media (prefers-reduced-motion: reduce) { .spinner { animation:none; } }
+  .samples { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin:0 0 16px; }
+  .samples .btn { font-size:14px; padding:6px 12px; }
+  .card h3 { font-size:16px; margin:0 0 14px; }
+  .check { margin-top:28px; border-top:1px solid var(--line); padding-top:24px; } .check h3 { margin-bottom:4px; }
+  #planMethods .bar-row { grid-template-columns:minmax(120px,270px) minmax(0,1fr) 70px; }
+  #planKpis { margin:28px 0 20px !important; }
+  .more { margin-top:24px; } .more summary { cursor:pointer; font-weight:600; color:var(--link); }
+  .gap-grid { display:grid; grid-template-columns:minmax(0,1.7fr) minmax(0,1fr); gap:44px; }
+  @media (max-width:860px) { .gap-grid { grid-template-columns:1fr; gap:28px; } }
+  .why { display:grid; gap:20px; }
+  .why-col h3 { margin:0 0 8px; }
+  .next { margin-top:28px; border-top:1px solid var(--line); padding-top:24px; }
+  .next h3 { margin:0 0 4px; }
+  .next ol { margin:8px 0 0; padding-left:20px; columns:2; column-gap:28px; }
+  @media (max-width:720px) { .next ol { columns:1; } }
+  .next li { margin:0 0 6px; break-inside:avoid; }
+  .next .via { color:var(--ink-2); font-size:14px; }
+  .why-col ul { margin:0; padding:0; list-style:none; font-size:15px; }
+  .why-col li { margin:7px 0; }
+  mark { background:var(--mark); color:var(--mark-ink); padding:1px 6px; border-radius:4px; font-weight:600; }
+  .why-col .ex { font-size:14px; color:var(--ink-2); margin-top:8px; }
+  .why-col .ex a { color:var(--link); text-decoration:none; }
+  .caution { margin-top:14px; font-size:14px; border-left:3px solid var(--warn); padding:6px 10px; background:var(--surface-2); border-radius:0 8px 8px 0; }
+  .tech summary { cursor:pointer; font-weight:600; }
+  .tech ul { margin:8px 0 0; padding-left:18px; }
+  .note { font-size:14px; color:var(--ink-2); border-top:1px solid var(--line);
+    padding-top:14px; margin:30px 0 0; }
+  .foot { margin-top:34px; color:var(--ink-3); font-size:14px; text-align:center; }
+  @media (max-width:720px) {
+    .bar-row { grid-template-columns:1fr; gap:4px; }
+    .bar-row .name { text-align:left; }
+    .bar-row .val { text-align:left; }
+  }
+  @media (max-width:560px) { .wrap { padding:0 16px; } .card, .chapter { padding:22px 18px; } .page-head { padding-top:28px; } }
+  #tell { width:100%; font:inherit; color:var(--ink-1); background:var(--surface-1); border:1px solid var(--axis); border-radius:10px;
+    padding:12px 14px; resize:vertical; min-height:112px; }
+  #tell:focus-visible { outline:2px solid var(--action); outline-offset:1px; }
+  .samples { margin:16px 0 0; }
+  .consent { margin:10px 0 0; font-size:14px; color:var(--ink-2); max-width:78ch; }
+  .consent p { margin:0 0 6px; font-size:inherit; }
+  .consent label { display:flex; gap:8px; align-items:flex-start; cursor:pointer; }
+  .understood .btn { padding:4px 12px; min-height:32px; margin:4px 6px 0 0; }
+  .understood { margin:18px 0 0; padding:12px 14px; background:var(--surface-2); border-radius:10px; max-width:none; }
+  #manual { margin-top:14px; } #manual .row { margin-top:14px; }
+</style>
+</head>
+<body>
+<div id="loading" class="loading-overlay" role="status" aria-live="polite">
+  <div class="loading-box">
+    <div class="spinner" aria-hidden="true"></div>
+    <b>Đang nạp dữ liệu tuyển dụng…</b>
+    <div class="muted" id="loadingMsg">Lần đầu mở server cần khoảng 1–2 phút để đọc và phân tích gần 15.000 tin; các lần sau mở ngay.</div>
+  </div>
+</div>
+<a class="skip-link" href="#main">Bỏ qua tới nội dung chính</a>
+<header class="site"><div class="site-in">
+  <a class="logo" href="/"><img src="/favicon.svg" alt="">Skill Gap</a>
+  <nav aria-label="Trang"><a href="/">Giới thiệu</a><a href="/app" aria-current="page">Phân tích</a><a href="/story">Dữ liệu</a><a href="/research">Nghiên cứu</a></nav>
+  <button class="theme" id="themeToggle" type="button" title="Đổi sáng/tối" aria-label="Đổi sáng/tối">◐</button>
+</div></header>
+<div class="wrap">
+  <header class="page-head">
+    <h1>Kỹ năng của bạn khớp với thị trường đến đâu?</h1>
+  </header>
+  <main id="main">
+
+  <section class="card">
+    <h2>Kể về bạn</h2>
+    <p class="hint" id="tellHint">Viết bằng lời của bạn, hoặc dán cả phần kỹ năng trong CV: bạn đã biết gì, muốn làm nghề nào, mỗi tuần học được bao lâu.
+      Hệ thống so với <span id="corpusN">…</span> tin tuyển dụng IT thật.</p>
+    <textarea id="tell" rows="4" maxlength="20000" aria-label="Kể về bạn" aria-describedby="tellHint"
+      placeholder="Ví dụ: Mình là sinh viên năm 3, đã học Java, SQL và Git, muốn làm backend. Mỗi tuần rảnh 6 giờ, trong 4 tuần."></textarea>
+    <div class="consent" id="consent" hidden>
+      <p>Google Gemini sẽ đọc đoạn này để hiểu ý bạn. Google có thể dùng nội dung để cải thiện dịch vụ của họ, nên đừng ghi họ tên, địa chỉ hay thông tin riêng.
+        Email, số điện thoại và liên kết được che trước khi gửi.</p>
+      <label><input type="checkbox" id="localOnly"> Không gửi cho Google, chỉ đọc bằng bộ luật có sẵn (hiểu kém hơn với câu phức tạp)</label>
+    </div>
+    <div class="actions" style="margin-top:12px"><button class="btn primary" id="tellBtn">Phân tích hồ sơ</button></div>
+    <div class="samples" id="samples"><span class="step-label" style="margin:0">Hoặc thử một hồ sơ mẫu:</span></div>
+    <div class="understood" id="understood" role="status" hidden></div>
+    <details class="more" id="manual"><summary>Xem và sửa những gì hệ thống đã hiểu</summary>
+    <div class="row">
+      <div class="field">
+        <div class="step-label" id="skillsLab">Kỹ năng bạn đang có</div>
+        <div class="chip-well"><span class="chips" id="skillsChips"></span><input id="skillsInput" list="skillList"
+          aria-labelledby="skillsLab" placeholder="Gõ tên, nhấn Enter"></div>
+      </div>
+      <div class="field">
+        <div class="step-label" id="roleLab">Nghề bạn muốn theo</div>
+        <select id="roleSelect" aria-labelledby="roleLab"></select>
+      </div>
+      <div class="field">
+        <div class="step-label" id="addLab">Kỹ năng định học <span class="opt">không bắt buộc</span></div>
+        <div class="chip-well"><span class="chips" id="addChips"></span><input id="addInput" list="skillList"
+          aria-labelledby="addLab" placeholder="Gõ tên, nhấn Enter"></div>
+      </div>
+    </div>
+    <div class="actions"><button class="btn" id="analyzeBtn">Tính lại</button></div>
+    </details>
+    <div class="err" id="err" role="alert"></div>
+  </section>
+
+  <datalist id="skillList"></datalist>
+
+  <div class="hero" id="heroArea" hidden>
+    <div class="huge" id="heroNum">…</div>
+    <p class="lead" id="heroLead"></p>
+  </div>
+
+  <section class="section" id="covSec" hidden>
+    <h2>Bạn khớp với nhóm nghề nào nhất?</h2>
+    <p class="sub">Mức đáp ứng = trung bình, trong mỗi tin tuyển dụng của nhóm, bạn đã có bao nhiêu % kỹ năng được nêu. Bấm vào một nhóm để xem bạn còn thiếu gì
+      của riêng nhóm.</p>
+    <div class="card">
+      <div class="bar-list" id="covBars"></div>
+    </div>
+  </section>
+
+  <section class="section" id="gapSec" hidden>
+    <h2>Thiếu gì so với vai trò <span id="gapTarget"></span>?</h2>
+    <p class="sub" id="gapSub"></p>
+    <div class="card">
+      <div class="gap-grid">
+        <div>
+          <h3>Kỹ năng nghề này hay cần mà bạn chưa có</h3>
+          <div class="bar-list" id="gapBars"></div>
+        </div>
+        <div id="whyBox"></div>
+      </div>
+      <div id="nextBox"></div>
+      <details class="more"><summary>Xem tin tuyển dụng làm bằng chứng cho từng kỹ năng</summary>
+        <div class="table-wrap" id="gapTableWrap"></div></details>
+      <div class="err" id="gapNotice" style="margin-top:12px"></div>
+    </div>
+  </section>
+
+  <section class="section" id="planSec" hidden>
+    <h2>Với <span id="planBudgetTitle">24 giờ</span>, nên học những kỹ năng nào?</h2>
+    <p class="sub">Hệ thống chọn <b>một nhóm</b> kỹ năng giúp bạn đáp ứng tin tuyển dụng nghề
+      <span id="planTarget"></span> nhiều nhất trong số giờ bạn có. Số giờ cho mỗi kỹ năng là độ dài điển hình của khóa học nhập môn
+      trên Coursera, không phải thời gian để thành thạo; bạn sửa được bên dưới.</p>
+    <div class="card">
+      <div class="row budget-row">
+        <label class="num-field"><span class="step-label">Giờ / tuần</span>
+          <input type="number" id="hpw" min="1" max="60" value="6"></label>
+        <span class="times">×</span>
+        <label class="num-field"><span class="step-label">Số tuần</span>
+          <input type="number" id="weeks" min="1" max="52" value="4"></label>
+        <span class="times">=</span>
+        <div class="budget-total"><span class="step-label">Ngân sách</span><b id="budgetTotal">24 giờ</b></div>
+      </div>
+      <div class="kpis" id="planKpis" style="margin-top:18px"></div>
+      <div class="plan-list" id="planList"></div>
+      <div class="actions"><button class="btn" id="planToWhatIf">Thử bật tắt từng kỹ năng này</button></div>
+      <details class="more"><summary>Xem lựa chọn khác và sửa số giờ học</summary>
+        <div class="table-wrap" id="planCands" style="margin-top:12px"></div></details>
+      <details class="more"><summary>So với hai cách chọn đơn giản hơn</summary>
+        <p class="hint" id="planValid" style="margin-top:12px"></p>
+        <div class="bar-list" id="planMethods"></div></details>
+      <div class="warns" id="planWarn"></div>
+    </div>
+  </section>
+
+  <section class="section" id="wiSec" hidden>
+    <h2>Nếu tôi học thêm vài kỹ năng thì sao?</h2>
+    <p class="sub">Bật hoặc tắt các kỹ năng bạn định học để xem mức đáp ứng thay đổi. Tính ngay trong
+      trình duyệt, trên cùng mẫu tin.</p>
+    <div class="card">
+      <div class="toggle-row" id="wiToggles"></div>
+      <div class="wi-meter">
+        <div class="lab">Mức đáp ứng sau khi học thêm</div>
+        <div class="big" id="wiFinal">0%</div>
+        <div class="track"><div class="fill" id="wiFill" style="width:0%"></div></div>
+        <div class="gain" id="wiGain"></div>
+      </div>
+      <div class="table-wrap" id="wiTableWrap"></div>
+    </div>
+  </section>
+
+  <p class="note">Mức đáp ứng chỉ đo kỹ năng bạn <b>tự khai</b> so với kỹ năng <b>được ghi trong tin tuyển dụng</b>;
+    nó không đo trình độ thật và không phải xác suất trúng tuyển. Xem thêm về nguồn dữ liệu ở trang <a href="/story">Dữ liệu</a>.</p>
+  <details class="note tech">
+    <summary>Chi tiết kỹ thuật (cho giảng viên / người quan tâm)</summary>
+    <ul>
+      <li><b>Mức đáp ứng</b> = coverage C(S, J+) = trung bình trên các JD có ≥1 kỹ năng nhận diện được (|J+|) của |S ∩ R<sub>j</sub>| / |R<sub>j</sub>|.</li>
+      <li><b>Kế hoạch học</b>: bài toán knapsack 0/1 (coverage cộng tính theo kỹ năng) giải chính xác bằng quy hoạch động; so với hai baseline cùng ngân sách: chọn theo tần suất và greedy lợi ích/giờ.</li>
+      <li><b>Kiểm tra lại</b>: chọn trên ~70% JD, đo trên ~30% JD còn lại (held-out, tách theo cụm trùng lặp).</li>
+      <li>Số liệu lấy trực tiếp từ <code>/api/*</code>; không lưu dữ liệu người dùng trên server.</li>
+    </ul>
+  </details>
+  </main>
+  <footer class="foot">IT4930 · Khoa học dữ liệu · Phân tích khoảng trống kỹ năng trên tin tuyển dụng IT Việt Nam</footer>
+</div>
+
+<script>
+(function () {
+  "use strict";
+  var META = null;
+  var userSkills = [], addSkills = [];
+  var targetRole = null;
+  var state = { coverage: null, gap: null, whatif: null, famGap: null };
+  var wiAdded = [];
+
+  var FAMS = ["Data & AI", "Infrastructure & Security", "QA & Business", "Software Engineering"];
+  var FCOL = ["#257de0", "#f47230", "#00b894", "#f2a600"];
+  var INK1 = "var(--ink-1)", MUTED = "var(--ink-2)", LINE = "var(--line)", SURF = "var(--surface-1)", SURF2 = "var(--surface-2)";
+
+  // ---------- theme toggle ----------
+  var stored = null;
+  try { stored = localStorage.getItem("skg.theme.v2"); } catch (e) {}
+  if (stored === "dark" || stored === "light") document.documentElement.dataset.theme = stored;
+  document.getElementById("themeToggle").addEventListener("click", function () {
+    var cur = document.documentElement.dataset.theme === "dark" ? "dark" : "light";
+    var next = cur === "dark" ? "light" : "dark";
+    document.documentElement.dataset.theme = next;
+    try { localStorage.setItem("skg.theme.v2", next); } catch (e) {}
+  });
+
+  // ---------- helpers ----------
+  function pct(x) { return (Math.round((x || 0) * 1000) / 10).toLocaleString("vi-VN") + "%"; }
+  function el(tag, attrs, children) {
+    var n = document.createElement(tag);
+    if (attrs) for (var k in attrs) { if (k === "class") n.className = attrs[k]; else if (k === "on") {} else n.setAttribute(k, attrs[k]); }
+    (children || []).forEach(function (c) { if (typeof c === "string") n.appendChild(document.createTextNode(c)); else n.appendChild(c); });
+    return n;
+  }
+  function clear(id) { document.getElementById(id).innerHTML = ""; }
+  function flash(msg) { document.getElementById("err").textContent = msg; }
+  function lookupCanonical(raw) {
+    if (!META || !raw.trim()) return null;
+    var key = raw.trim().toLowerCase();
+    // 1) dictionary alias (same lookup the backend uses: "js", "k8s", "postgres"…)
+    if (META.aliases && META.aliases[key]) return META.aliases[key];
+    // 2) canonical name, case-insensitive
+    var exact = META.skills.filter(function (s) { return s.toLowerCase() === key; });
+    if (exact.length) return exact[0];
+    // 3) unique prefix only — never guess between several candidates
+    var pref = META.skills.filter(function (s) { return s.toLowerCase().indexOf(key) === 0; });
+    return pref.length === 1 ? pref[0] : null;
+  }
+  function suggest(raw) {
+    var key = raw.trim().toLowerCase();
+    var hits = META.skills.filter(function (s) { return s.toLowerCase().indexOf(key) >= 0; });
+    // prefix matches first, then shorter names ("py" → Python before NumPy)
+    hits.sort(function (a, b) {
+      var pa = a.toLowerCase().indexOf(key) === 0 ? 0 : 1, pb = b.toLowerCase().indexOf(key) === 0 ? 0 : 1;
+      return pa - pb || a.length - b.length || a.localeCompare(b);
+    });
+    return hits.slice(0, 4);
+  }
+  function famColor(name) { var i = FAMS.indexOf(name); return FCOL[Math.max(0, i) % 4]; }
+
+  // ---------- chip inputs ----------
+  function buildChips(id, list) {
+    var well = document.getElementById(id);
+    clear(id);
+    list.forEach(function (s, i) {
+      var c = el("span", { class: "chip", role: "listitem" }, [document.createTextNode(s)]);
+      var x = el("button", { title: "Bỏ", "aria-label": "Bỏ " + s });
+      x.textContent = "×";
+      x.addEventListener("click", function () { list.splice(i, 1); buildChips(id, list); });
+      c.appendChild(x);
+      well.appendChild(c);
+    });
+  }
+  function bindAdd(inputId, chipsId, list) {
+    document.getElementById(inputId).addEventListener("keydown", function (e) {
+      if (e.key !== "Enter") return;
+      e.preventDefault();
+      var raw = (this.value || "").split(/[,\n;]/).map(function (s) { return s.trim(); }).filter(Boolean);
+      this.value = "";
+      raw.forEach(function (r) {
+        var c = lookupCanonical(r);
+        if (!c) {
+          var sug = suggest(r);
+          flash("Không nhận diện “" + r + "” trong từ điển kỹ năng." + (sug.length ? " Có phải: " + sug.join(", ") + "?" : ""));
+          return;
+        }
+        if (list.indexOf(c) < 0) list.push(c);
+      });
+      buildChips(chipsId, list);
+    });
+  }
+
+  // ---------- data ----------
+  function post(path, body) {
+    return fetch(path, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) })
+      .then(function (r) {
+        if (!r.ok) return r.text().then(function (t) { throw new Error("HTTP " + r.status + " · " + t.slice(0, 140)); });
+        return r.json();
+      });
+  }
+
+  // capture any text still sitting in a chip input so clicking the button
+  // works even without pressing Enter
+  function flushInput(inputId, list) {
+    var input = document.getElementById(inputId);
+    if (!input || !input.value.trim()) return;
+    var raw = input.value.split(/[,\n;]/).map(function (s) { return s.trim(); }).filter(Boolean);
+    input.value = "";
+    raw.forEach(function (r) {
+      var c = lookupCanonical(r);
+      if (c && list.indexOf(c) < 0) list.push(c);
+    });
+  }
+
+  function flushPending() {
+    flushInput("skillsInput", userSkills);
+    flushInput("addInput", addSkills);
+    buildChips("skillsChips", userSkills);
+    buildChips("addChips", addSkills);
+  }
+
+  var analyzing = false;
+  function analyze() {
+    if (analyzing) return;
+    flushPending();
+    if (!targetRole) { document.getElementById("manual").open = true; flash("Hãy chọn nghề bạn muốn theo."); return; }
+    analyzing = true;
+    var btn = document.getElementById("analyzeBtn");
+    btn.disabled = true; btn.textContent = "Đang tính…";
+    var covP = post("/api/coverage", { skills: userSkills.slice() });
+    var gapP = post("/api/gap", { skills: userSkills.slice(), target: targetRole, target_kind: "role" });
+    var whatP = post("/api/whatif", { skills: userSkills.slice(), add: addSkills.slice(), target: targetRole, target_kind: "role" });
+    Promise.all([covP, gapP, whatP]).then(function (res) {
+      state.coverage = res[0]; state.gap = res[1]; state.whatif = res[2];
+      renderHero();
+      renderCoverage();
+      renderGap(res[1]);
+      renderWhatIf(res[2]);
+      runPlan();
+      loadNext();
+    }).catch(function (e) { flash("Lỗi: " + e.message); })
+      .finally(function () { analyzing = false; btn.disabled = false; btn.textContent = "Tính lại"; });
+  }
+
+  // ---------- hero ----------
+  function renderHero() {
+    var heroArea = document.getElementById("heroArea");
+    heroArea.hidden = false;
+    showHero(state.gap.coverage, "nghề " + heroName(state.gap.target));
+  }
+  function showHero(cov, who) {
+    document.getElementById("heroNum").innerHTML = pct(cov) + "<small> mức đáp ứng " + escHtml(who) + "</small>";
+    document.getElementById("heroLead").textContent = "Trung bình trong mỗi tin " + who + ", bạn đã có " + pct(cov) +
+      " số kỹ năng được nêu. Con số này không phải xác suất trúng tuyển.";
+  }
+  function heroName(name) {
+    return name === "Data & AI" ? "Data & AI" : name === "Infrastructure & Security" ? "Hạ tầng & Bảo mật"
+      : name === "QA & Business" ? "QA & Kinh doanh" : name === "Software Engineering" ? "Phát triển phần mềm" : name;
+  }
+  function escHtml(s) {
+    var d = document.createElement("div"); d.textContent = s; return d.innerHTML;
+  }
+
+  // ---------- coverage ----------
+  function renderCoverage() {
+    document.getElementById("covSec").hidden = !userSkills.length;  // every family is 0% without skills
+    var fams = state.coverage.families;
+    var bars = document.getElementById("covBars");
+    clear("covBars");
+    fams.forEach(function (f) {
+      var row = el("div", { class: "bar-row clickable", role: "button", tabindex: 0,
+        "aria-label": "Xem chi tiết nhóm " + heroName(f.family) });
+      row.appendChild(el("div", { class: "name" }, [document.createTextNode(heroName(f.family))]));
+      var plot = el("div", { class: "bar-plot" });
+      plot.appendChild(el("div", { class: "track" }));
+      var fill = el("div", { class: "fill" });
+      plot.appendChild(fill);
+      row.appendChild(plot);
+      row.appendChild(el("div", { class: "val" }, [
+        el("b", {}, [document.createTextNode(pct(f.coverage))]),
+        document.createTextNode(" · " + f.n_with_skills.toLocaleString("vi-VN") + " tin" + (f.data_status === "sufficient" ? "" : ", ít dữ liệu")),
+      ]));
+      var activate = function () { selectFamily(f.family); };
+      row.addEventListener("click", activate);
+      row.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); activate(); } });
+      bars.appendChild(row);
+      requestAnimationFrame(function () { fill.style.width = (f.coverage * 100) + "%"; });
+    });
+  }
+
+  function selectFamily(family) {
+    if (!userSkills.length || !META) { return; }
+    post("/api/gap", { skills: userSkills.slice(), target: family, target_kind: "family" }).then(function (g) {
+      state.famGap = g;
+      renderGap(g, true);
+      post("/api/whatif", { skills: userSkills.slice(), add: addSkills.slice(), target: family, target_kind: "family" })
+        .then(renderWhatIf).catch(function () {});
+      // dim the hero to the chosen family coverage
+      var fam = (state.coverage.families.filter(function (f) { return f.family === family; }))[0];
+      if (fam) showHero(fam.coverage, "nhóm " + heroName(family));
+    }).catch(function (e) { flash("Lỗi gap nhóm: " + e.message); });
+  }
+
+  // ---------- gap ----------
+  function renderGap(gap, isFamily) {
+    document.getElementById("gapSec").hidden = false;
+    document.getElementById("gapTarget").textContent = heroName(gap.target) + (isFamily ? " (nhóm nghề)" : "");
+    document.getElementById("gapSub").textContent =
+      "Đang so với " + (gap.basis.n_total || 0).toLocaleString("vi-VN") + " tin (" +
+      (gap.basis.n_with_skills || 0).toLocaleString("vi-VN") + " tin có kỹ năng). " +
+      "Bạn đang đáp ứng trung bình " + pct(gap.coverage) + " kỹ năng mỗi tin, có " + (gap.n_matched || 0) + " kỹ năng nghề này hay cần.";
+
+    // missing bar list — one hue ranked
+    var bars = document.getElementById("gapBars");
+    clear("gapBars");
+    var miss = (gap.missing_skills || []).slice(0, 8);
+    if (!miss.length || gap.data_status !== "sufficient") {
+      document.getElementById("gapNotice").textContent = "Chưa đủ dữ liệu để đánh giá gap nhóm này. " +
+        "";
+      bars.appendChild(el("div", { class: "muted", style: "color:var(--ink-2)" }, [document.createTextNode("—")]));
+    } else {
+      document.getElementById("gapNotice").textContent = "";
+      miss.forEach(function (m) {
+        var row = el("div", { class: "bar-row" });
+        row.appendChild(el("div", { class: "name" }, [document.createTextNode(m.skill)]));
+        var plot = el("div", { class: "bar-plot" });
+        plot.appendChild(el("div", { class: "track" }));
+        var fill = el("div", { class: "fill" });
+        plot.appendChild(fill);
+        row.appendChild(plot);
+        row.appendChild(el("div", { class: "val" }, [el("b", {}, [document.createTextNode(pct(m.demand))]),
+          document.createTextNode(" · " + jdCount(m, gap).toLocaleString("vi-VN") + " tin")]));
+        bars.appendChild(row);
+        requestAnimationFrame(function () { fill.style.width = (m.demand * 100) + "%"; });
+      });
+    }
+
+    // table
+    var wrap = document.getElementById("gapTableWrap");
+    clear("gapTableWrap");
+    renderWhy(gap, isFamily);
+    if (miss.length && gap.data_status === "sufficient") {
+      var t = el("table");
+      t.appendChild(el("thead", {}, [el("tr", {}, ["Kỹ năng còn thiếu", "Nhu cầu", "Số tin", "Minh chứng"].map(function (h) { return el("th", {}, [document.createTextNode(h)]); }))]));
+      var tb = el("tbody");
+      (gap.missing_skills || []).slice(0, 12).forEach(function (m) {
+        var tr = el("tr", {}, [
+          el("td", {}, [el("b", {}, [document.createTextNode(m.skill)])]),
+          el("td", {}, [document.createTextNode(pct(m.demand))]),
+          el("td", {}, [document.createTextNode(jdCount(m, gap).toLocaleString("vi-VN"))]),
+          el("td", { class: "ev" }, [evidenceCell(m)]),
+        ]);
+        tb.appendChild(tr);
+      });
+      t.appendChild(tb);
+      wrap.appendChild(t);
+    }
+  }
+
+  var REASONS = {
+    demanded_by_cohort: "Nghề này có yêu cầu",
+    not_demanded_by_cohort: "Tin của nghề này không nhắc tới",
+    already_declared: "Bạn đã có kỹ năng này",
+  };
+  function plainWarn(w) { return String(w).replace(/^[a-z_]+: /, ""); }
+  function jdCount(m, gap) {
+    if (typeof m.jd_count === "number") return m.jd_count;
+    return Math.round((m.demand || 0) * ((gap.basis && gap.basis.n_with_skills) || 0));
+  }
+  // Evidence: readable JD cards (title · company, link, snippet) instead of raw hashes.
+  function evidenceCell(m) {
+    var box = el("div", { class: "ev-list" });
+    var ev = (m.evidence || []).slice(0, 2);
+    if (!ev.length) {
+      box.appendChild(document.createTextNode((m.evidence_jd_ids || []).length ? (m.evidence_jd_ids.length + " tin (không có tiêu đề)") : "—"));
+      return box;
+    }
+    ev.forEach(function (j) {
+      var label = (j.title || "tin") + (j.company ? " · " + j.company : "");
+      var head = j.source_url
+        ? el("a", { href: j.source_url, target: "_blank", rel: "noopener noreferrer" }, [document.createTextNode(label)])
+        : el("span", {}, [document.createTextNode(label)]);
+      var item = el("div", { class: "ev-item", title: "jd_id: " + j.jd_id }, [head]);
+      if (j.snippet) item.appendChild(el("div", { class: "ev-snip" }, [document.createTextNode(j.snippet)]));
+      box.appendChild(item);
+    });
+    return box;
+  }
+
+  // ---------- budget plan (M09) ----------
+  var costOverrides = {};
+  var planSeq = 0, planTimer = null;
+  function budgetHours() {
+    var h = Math.max(1, Math.min(60, parseInt(document.getElementById("hpw").value, 10) || 0));
+    var w = Math.max(1, Math.min(52, parseInt(document.getElementById("weeks").value, 10) || 0));
+    return h * w;
+  }
+  function schedulePlan() { clearTimeout(planTimer); planTimer = setTimeout(runPlan, 250); }
+  function runPlan() {
+    if (!targetRole) return;
+    var b = budgetHours();
+    document.getElementById("budgetTotal").textContent = b + " giờ";
+    document.getElementById("planBudgetTitle").textContent = b + " giờ";
+    var seq = ++planSeq;
+    post("/api/plan", { skills: userSkills.slice(), target: targetRole, target_kind: "role",
+      budget_hours: b, costs: costOverrides })
+      .then(function (p) { if (seq === planSeq) renderPlan(p); })
+      .catch(function (e) { flash("Lỗi lập kế hoạch: " + e.message); });
+  }
+  function renderPlan(p) {
+    var sec = document.getElementById("planSec");
+    sec.hidden = false;
+    document.getElementById("planTarget").textContent = p.target;
+    var warn = document.getElementById("planWarn");
+    clear("planWarn");
+    warn.appendChild(el("div", {}, ["Đây là nhóm kỹ năng nên học, không phải thứ tự học."]));
+    (p.warnings || []).forEach(function (w) { var m = /^(\d+) kỹ năng chưa có ước lượng giờ/.exec(w.replace(/^[a-z_]+: /, ""));
+      if (m) warn.appendChild(el("div", {}, [m[1] + " kỹ năng không có số giờ học nên không được đưa vào kế hoạch."])); });
+    ["planKpis", "planList", "planMethods", "planCands"].forEach(clear);
+    document.getElementById("planValid").textContent = "";
+    if (p.status !== "ok" || !p.plan) {
+      document.getElementById("planList").appendChild(el("div", { class: "plan-empty" },
+        [document.createTextNode("Chưa đủ dữ liệu cho vai trò này nên không đề xuất kế hoạch.")]));
+      return;
+    }
+    var plan = p.plan;
+    var kp = document.getElementById("planKpis");
+    [["Mức đáp ứng hiện tại", pct(plan.coverage_before), "trên " + p.basis.n_with_skills.toLocaleString("vi-VN") + " tin"],
+     ["Sau khi học", pct(plan.coverage_after), "+" + pct(plan.gain) + " so với hiện tại"],
+     ["Giờ sử dụng", plan.total_hours + "<small> / " + p.budget_hours + "h</small>", plan.skills.length + " kỹ năng"]]
+      .forEach(function (k) {
+        var v = el("div", { class: "v" }); v.innerHTML = k[1];
+        kp.appendChild(el("div", { class: "kpi" }, [el("div", { class: "k" }, [document.createTextNode(k[0])]), v,
+          el("div", { class: "d" }, [document.createTextNode(k[2])])]));
+      });
+    var list = document.getElementById("planList");
+    if (!plan.skills.length) {
+      list.appendChild(el("div", { class: "plan-empty" }, [document.createTextNode(
+        p.budget_hours === 0 ? "Ngân sách 0 giờ nên không chọn kỹ năng nào." :
+        "Không kỹ năng nào vừa ngân sách. Tăng số giờ hoặc sửa số giờ học bên dưới.")]));
+    }
+    plan.skills.forEach(function (s) {
+      var item = el("div", { class: "plan-item" }, [
+        el("div", { class: "pn" }, [document.createTextNode(s.skill)]),
+        el("div", { class: "pm" }, [document.createTextNode(s.hours + " giờ · +" + pct(s.gain) + " mức đáp ứng" +
+          hoursBasis(s))]),
+      ]);
+      var ev = (s.evidence || [])[0];
+      if (ev) {
+        var lab = "VD: " + (ev.title || "tin") + (ev.company ? " · " + ev.company : "");
+        item.appendChild(el("div", { class: "pe" }, [ev.source_url
+          ? el("a", { href: ev.source_url, target: "_blank", rel: "noopener noreferrer" }, [document.createTextNode(lab)])
+          : document.createTextNode(lab)]));
+      }
+      list.appendChild(item);
+    });
+    // method comparison on held-out JDs
+    var M = p.methods || {}, names = { frequency: "Học kỹ năng phổ biến nhất", greedy: "Lợi nhất cho mỗi giờ", exact: "Tối ưu cả ngân sách (đề xuất)" };
+    var order = ["frequency", "greedy", "exact"].filter(function (k) { return M[k]; });
+    var mmax = Math.max.apply(null, order.map(function (k) { return M[k].heldout_gain; }).concat([0.0001]));
+    var mb = document.getElementById("planMethods");
+    order.forEach(function (k) {
+      var row = el("div", { class: "bar-row" + (k === "exact" ? " best" : "") });
+      row.appendChild(el("div", { class: "name" }, [document.createTextNode(names[k])]));
+      var plot = el("div", { class: "bar-plot" }); plot.appendChild(el("div", { class: "track" }));
+      var fill = el("div", { class: "fill" }); fill.style.background = k === "exact" ? "var(--s1)" : "var(--axis)"; plot.firstChild.style.display = "none";
+      plot.appendChild(fill); row.appendChild(plot);
+      row.appendChild(el("div", { class: "val", title: M[k].skills.join(", ") }, [el("b", {}, [document.createTextNode("+" + pct(M[k].heldout_gain))])]));
+      mb.appendChild(row);
+      requestAnimationFrame(function () { fill.style.width = (M[k].heldout_gain / mmax * 100) + "%"; });
+    });
+    if (p.validation) document.getElementById("planValid").textContent =
+      "Mức đáp ứng tăng thêm khi có cùng số giờ, đo trên " + p.validation.n_heldout + " tin không dùng khi chọn.";
+    // alternatives with editable hours
+    var picked = {}; plan.skills.forEach(function (s) { picked[s.skill] = 1; });
+    var t = el("table");
+    t.appendChild(el("thead", {}, [el("tr", {}, ["Kỹ năng", "Lợi ích", "Giờ", "Lợi ích / 10h"].map(function (h) { return el("th", {}, [document.createTextNode(h)]); }))]));
+    var tb = el("tbody");
+    (p.candidates || []).forEach(function (c) {
+      var inp = el("input", { class: "cost-in", type: "number", min: "1", max: "500",
+        value: c.hours == null ? "" : String(c.hours), placeholder: "?", "aria-label": "Số giờ cho " + c.skill });
+      inp.addEventListener("change", function () {
+        var v = parseInt(inp.value, 10);
+        if (v >= 1) costOverrides[c.skill] = v; else delete costOverrides[c.skill];
+        schedulePlan();
+      });
+      tb.appendChild(el("tr", { class: picked[c.skill] ? "picked" : "" }, [
+        el("td", {}, [el("b", {}, [document.createTextNode(c.skill)])]),
+        el("td", {}, [document.createTextNode("+" + pct(c.gain))]),
+        el("td", {}, [inp]),
+        el("td", {}, [document.createTextNode(c.gain_per_10h == null ? "—" : "+" + pct(c.gain_per_10h))]),
+      ]));
+    });
+    t.appendChild(tb);
+    document.getElementById("planCands").appendChild(t);
+    state.plan = p;
+  }
+
+  // where the hours of one skill come from, in plain words
+  function hoursBasis(s) {
+    if (s.cost_source === "user") return " · giờ do bạn nhập";
+    if (s.n_courses) return " · giờ theo " + s.n_courses + " khóa học";
+    return " · giờ theo nhóm kỹ năng";
+  }
+
+  // ---------- what-if ----------
+  function renderWhatIf(w) {
+    document.getElementById("wiSec").hidden = !(w.per_skill || []).length;
+    wiAdded = (w.skills_to_add || []).slice();
+    var tgl = document.getElementById("wiToggles");
+    clear("wiToggles");
+    (w.per_skill || []).forEach(function (p) {
+      var on = wiAdded.indexOf(p.skill) >= 0;
+      var box = el("span", { class: "box" }, [on ? document.createTextNode("✓") : null]);
+      var t = el("button", { class: "tgl" + (on ? " on" : ""), role: "checkbox", "aria-checked": String(on) });
+      t.appendChild(box);
+      t.appendChild(document.createTextNode(p.skill + (p.gain > 0 ? "  +" + pct(p.gain) : "")));
+      t.addEventListener("click", function () {
+        var i = wiAdded.indexOf(p.skill);
+        if (i >= 0) wiAdded.splice(i, 1); else wiAdded.push(p.skill);
+        t.classList.toggle("on", wiAdded.indexOf(p.skill) >= 0);
+        t.setAttribute("aria-checked", String(wiAdded.indexOf(p.skill) >= 0));
+        t.querySelector(".box").textContent = wiAdded.indexOf(p.skill) >= 0 ? "✓" : "";
+        drawWhatIf(w);
+      });
+      tgl.appendChild(t);
+    });
+    drawWhatIf(w);
+    var wrap = document.getElementById("wiTableWrap");
+    clear("wiTableWrap");
+    var t = el("table");
+    t.appendChild(el("thead", {}, [el("tr", {}, ["Kỹ năng", "Lợi ích", "Lý do"].map(function (h) { return el("th", {}, [document.createTextNode(h)]); }))]));
+    var tb = el("tbody");
+    (w.per_skill || []).forEach(function (p) {
+      var tr = el("tr", {}, [
+        el("td", {}, [el("b", {}, [document.createTextNode(p.skill)])]),
+        el("td", {}, [document.createTextNode("+" + pct(p.gain))]),
+        el("td", {}, [document.createTextNode(REASONS[(p.reason || "").split(":")[0]] || p.reason || "")]),
+      ]);
+      tb.appendChild(tr);
+    });
+    t.appendChild(tb);
+    wrap.appendChild(t);
+  }
+  function drawWhatIf(w) {
+    var before = w.coverage_before || 0, after = before;
+    (w.per_skill || []).forEach(function (p) { if (wiAdded.indexOf(p.skill) >= 0) after += p.gain; });
+    after = Math.min(after, 1);
+    var gain = after - before;
+    document.getElementById("wiFinal").textContent = pct(after);
+    document.getElementById("wiFill").style.width = (after * 100) + "%";
+    document.getElementById("wiGain").innerHTML = wiAdded.length
+      ? "<b>" + pct(after) + "</b> · +" + pct(gain) + " so với hiện tại (" + pct(before) + ")"
+      : "Hiện tại " + pct(before) + ". Bấm một kỹ năng để thử.";
+  }
+
+  // ---------- "why" card + coverage caution ----------
+  function renderWhy(gap, isFamily) {
+    var box = document.getElementById("whyBox");
+    box.textContent = "";
+    if (gap.data_status !== "sufficient") return;
+    var name = heroName(gap.target);
+    var why = el("div", { class: "why" });
+    var good = el("div", { class: "why-col" }, [el("h3", {}, [document.createTextNode("Bạn đã có")])]);
+    var gl = el("ul");
+    (gap.matched_skills || []).slice(0, 5).forEach(function (m) {
+      gl.appendChild(el("li", {}, [el("mark", {}, [document.createTextNode(m.skill)]),
+        document.createTextNode(" " + pct(m.demand) + " tin " + name + " yêu cầu")]));
+    });
+    if (!gl.children.length) gl.appendChild(el("li", {}, [document.createTextNode("Chưa có kỹ năng nào trùng với yêu cầu thường gặp của nghề này.")]));
+    good.appendChild(gl);
+    var nu = (gap.not_observed_in_role || []).slice(0, 4);
+    if (nu.length) good.appendChild(el("div", { class: "ex" }, [document.createTextNode(
+      "Ít được nghề này nhắc tới: " + nu.join(", ") + ", vẫn có ích, nhưng không làm tăng mức đáp ứng.")]));
+    var bad = el("div", { class: "why-col" }, [el("h3", {}, [document.createTextNode("Xem một tin thật")])]);
+    var miss = (gap.missing_skills || []).slice(0, 4);
+    var ev = miss.length && (miss[0].evidence || [])[0];
+    if (ev) {
+      var lab = (ev.title || "Tin tuyển dụng") + (ev.company ? " · " + ev.company : "");
+      bad.appendChild(el("div", { class: "ex" }, [document.createTextNode("Tin này cần " + miss[0].skill + ": "),
+        ev.source_url ? el("a", { href: ev.source_url, target: "_blank", rel: "noopener noreferrer" }, [document.createTextNode(lab)])
+                      : document.createTextNode(lab)]));
+    }
+    why.appendChild(good); if (ev) why.appendChild(bad);
+    box.appendChild(why);
+    // Roles whose JDs list few recognised skills look deceptively easy to "cover" (see /story, finding 6).
+    var avg = !isFamily && META && META.role_avg_skills ? META.role_avg_skills[gap.target] : null;
+    if (avg && avg < 3) {
+      box.appendChild(el("div", { class: "caution" }, [document.createTextNode(
+        "Lưu ý: tin tuyển dụng " + name + " trung bình chỉ có " + avg.toLocaleString("vi-VN") +
+        " kỹ năng mà từ điển nhận ra được (nhiều nghề khác có 6–10), nên mức đáp ứng ở nghề này dễ cao hơn thực tế. " +
+        "Đừng so trực tiếp với nghề khác.")]));
+    }
+  }
+
+  // ---------- next skills: personalised PageRank on the skill graph ----------
+  function loadNext() {
+    var box = document.getElementById("nextBox");
+    box.textContent = "";
+    post("/api/next-skills", { skills: userSkills.slice(), target: targetRole, target_kind: "role" })
+      .then(renderNext).catch(function () { box.textContent = ""; });
+  }
+  function renderNext(r) {
+    var box = document.getElementById("nextBox");
+    box.textContent = "";
+    if (!r || !r.skills || !r.skills.length) return;
+    var wrap = el("div", { class: "next" }, [
+      el("h3", {}, [document.createTextNode("Nên học gì tiếp, sát với thứ bạn đã biết")]),
+      el("div", { class: "hint" }, [document.createTextNode(
+        "Ưu tiên kỹ năng hay xuất hiện cùng thứ bạn đã biết và được nghề " + heroName(r.target) + " yêu cầu nhiều. Dùng để tham khảo thêm bên cạnh kế hoạch học bên dưới.")])]);
+    var ol = el("ol");
+    r.skills.forEach(function (x) {
+      var via = (x.via || []).length ? "đi cùng " + x.via.join(", ") + " trong " + x.co_jds.toLocaleString("vi-VN") + " tin" : "";
+      ol.appendChild(el("li", {}, [el("b", {}, [document.createTextNode(x.skill)]),
+        document.createTextNode(x.demand != null ? ": " + pct(x.demand) + " tin yêu cầu" : ""),
+        via ? el("div", { class: "via" }, [document.createTextNode(via)]) : document.createTextNode("")]));
+    });
+    wrap.appendChild(ol);
+    box.appendChild(wrap);
+  }
+
+  // ---------- sample profiles ----------
+  var SAMPLES = [
+    ["Sinh viên năm 3, Backend", "Mình là sinh viên năm 3, đã học Java, SQL và Git, muốn làm backend. Mình định học thêm Spring Boot và Docker. Mỗi tuần rảnh 6 giờ, trong 4 tuần."],
+    ["Mới ra trường, Data", "Em mới ra trường ngành kinh tế, biết Python, SQL và Pandas, muốn làm data analyst. Em chưa biết Power BI. Mỗi ngày học được 2 tiếng, trong 1 tháng."],
+    ["Tự học Frontend", "Mình tự học JavaScript, React và Git được một năm, đang tìm việc frontend, muốn học thêm TypeScript. Mỗi tuần 10 giờ, trong 6 tuần."],
+    ["Chuyển sang DevOps", "Tôi đang quản trị máy chủ Linux, đã dùng Git và Docker, muốn chuyển hướng DevOps. Mỗi tuần dành được 5 giờ, trong 8 tuần."],
+  ];
+  function renderSamples() {
+    var box = document.getElementById("samples");
+    SAMPLES.forEach(function (p) {
+      var b = el("button", { class: "btn", type: "button" }, [p[0]]);
+      b.addEventListener("click", function () { document.getElementById("tell").value = p[1]; readTell(true); });
+      box.appendChild(b);
+    });
+  }
+
+  // ---------- free text → the editable form → analysis ----------
+  function setList(list, chipsId, values) { list.splice.apply(list, [0, list.length].concat(values)); buildChips(chipsId, list); }
+  // The fixed samples are simple and always read by the rules, so they cost no hosted call.
+  function readTell(sample) {
+    var text = document.getElementById("tell").value.trim(), btn = document.getElementById("tellBtn"), note = document.getElementById("understood");
+    if (!text) { flash("Hãy viết vài dòng về bạn, hoặc chọn một hồ sơ mẫu."); document.getElementById("tell").focus(); return; }
+    flash(""); btn.disabled = true; btn.textContent = "Đang đọc…";
+    post("/api/profile", { text: text, local_only: sample === true || document.getElementById("localOnly").checked }).then(function (p) {
+      if (!p.skills.length && !p.learn.length && !p.maybe.length && !p.role) {
+        flash("Chưa nhận ra kỹ năng hay nghề nào trong đoạn này. Hãy nêu tên kỹ năng, ví dụ Java, SQL, hoặc nghề bạn muốn theo."); return;
+      }
+      setList(userSkills, "skillsChips", p.skills); setList(addSkills, "addChips", p.learn);
+      if (p.role) { targetRole = p.role; document.getElementById("roleSelect").value = p.role; }
+      if (p.hours_per_week) document.getElementById("hpw").value = p.hours_per_week;
+      if (p.weeks) document.getElementById("weeks").value = p.weeks;
+      note.hidden = false; note.textContent = "";
+      var say = function (label, value) { if (!value) return; note.appendChild(el("b", {}, [label + ": "])); note.appendChild(document.createTextNode(value + ". ")); };
+      say("Đang có", p.skills.join(", ") || "bắt đầu từ đầu, chưa có kỹ năng nào trong từ điển"); say("Định học", p.learn.join(", ")); say("Chưa biết", p.excluded.join(", "));
+      say("Nghề", p.role || targetRole + " (bạn chưa nêu nghề, đang dùng lựa chọn này)");
+      say("Thời gian", (p.hours_per_week || p.weeks) ? document.getElementById("hpw").value + " giờ mỗi tuần, " + document.getElementById("weeks").value + " tuần" : "");
+      if (p.maybe.length) {
+        var ask = el("div", {}, [el("b", {}, ["Có thể bạn biết, bấm để thêm: "])]);
+        p.maybe.forEach(function (s) {
+          var b = el("button", { class: "btn", type: "button" }, ["+ " + s]);
+          b.addEventListener("click", function () { if (userSkills.indexOf(s) < 0) userSkills.push(s); setList(userSkills, "skillsChips", userSkills.slice()); b.remove(); analyze(); });
+          ask.appendChild(b);
+        });
+        note.appendChild(ask);
+      }
+      if (p.fallback) note.appendChild(el("div", {}, ["Gemini tạm thời không trả lời, nên đoạn này được đọc bằng bộ luật. Hãy kiểm tra lại các mục bên dưới."]));
+      if (!p.role || p.fallback) document.getElementById("manual").open = true;
+      analyze();
+    }).catch(function (e) { flash("Lỗi: " + e.message); }).finally(function () { btn.disabled = false; btn.textContent = "Phân tích hồ sơ"; });
+  }
+
+  // ---------- wait until the corpus is loaded ----------
+  function boot() {
+    fetch("/api/health").then(function (r) { return r.json(); }).then(function (h) {
+      if (h.status === "ok") { document.getElementById("loading").hidden = true; init(); return; }
+      if (h.status === "error") { document.getElementById("loadingMsg").textContent = "Không nạp được dữ liệu: " + (h.error || ""); return; }
+      setTimeout(boot, 1500);
+    }).catch(function () { setTimeout(boot, 2000); });
+  }
+
+  // ---------- boot ----------
+  function init() {
+    fetch("/api/meta").then(function (r) {
+      if (!r.ok) throw new Error("Không kết nối backend. Chạy uvicorn và đợi ~30s nạp corpus.");
+      return r.json();
+    }).then(function (meta) {
+      META = meta;
+      document.getElementById("consent").hidden = !meta.hosted_reader;
+      var dl = document.getElementById("skillList");
+      meta.skills.forEach(function (s) { var o = document.createElement("option"); o.value = s; dl.appendChild(o); });
+      var sel = document.getElementById("roleSelect");
+      var minN = meta.min_jds || 30, counts = meta.role_counts || {};
+      meta.roles.forEach(function (r) {
+        var o = document.createElement("option"); o.value = r;
+        var n = counts[r];
+        o.textContent = r + (n == null ? "" : " · " + n.toLocaleString("vi-VN") + " tin" + (n < minN ? " (ít dữ liệu)" : ""));
+        sel.appendChild(o);
+      });
+      renderSamples();
+      targetRole = meta.roles[0] || null;
+      // restore saved profile
+      try {
+        var saved = JSON.parse(localStorage.getItem("skg.profile") || "null");
+        if (saved && Array.isArray(saved.skills)) {
+          userSkills.splice.apply(userSkills, [0, userSkills.length].concat(saved.skills));
+          addSkills.splice.apply(addSkills, [0, addSkills.length].concat(saved.add || []));
+          if (saved.role && meta.roles.indexOf(saved.role) >= 0) targetRole = saved.role;
+        }
+      } catch (e) {}
+      if (targetRole) sel.value = targetRole;
+      // bug fix: the dropdown never updated targetRole, so every query used roles[0]
+      sel.addEventListener("change", function () {
+        targetRole = sel.value;
+        if (state.gap) analyze();
+      });
+      var cn = document.getElementById("corpusN");
+      if (cn) cn.textContent = (meta.jds_with_skills || meta.total_eligible_jds || 0).toLocaleString("vi-VN");
+      buildChips("skillsChips", userSkills); buildChips("addChips", addSkills);
+      document.getElementById("analyzeBtn").addEventListener("click", function () { flash(""); analyze(); });
+      document.getElementById("tellBtn").addEventListener("click", readTell);
+      document.getElementById("tell").addEventListener("keydown", function (e) { if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) readTell(); });
+      // deep link from the landing page: /app?skills=Java,SQL&role=Backend
+      var q = new URLSearchParams(location.search), qs = (q.get("skills") || "").split(",").map(lookupCanonical).filter(Boolean);
+      if (qs.length) {
+        userSkills.splice.apply(userSkills, [0, userSkills.length].concat(qs)); addSkills.length = 0;
+        if (meta.roles.indexOf(q.get("role")) >= 0) { targetRole = q.get("role"); sel.value = targetRole; }
+        buildChips("skillsChips", userSkills); buildChips("addChips", addSkills);
+        history.replaceState(null, "", "/app");
+      }
+      if (userSkills.length) { document.getElementById("manual").open = true; analyze(); }
+    }).catch(function (e) { flash(e.message); });
+  }
+
+  ["hpw", "weeks"].forEach(function (id) { document.getElementById(id).addEventListener("input", schedulePlan); });
+  document.getElementById("planToWhatIf").addEventListener("click", function () {
+    if (!state.plan || !state.plan.plan) return;
+    state.plan.plan.skills.forEach(function (s) { if (addSkills.indexOf(s.skill) < 0) addSkills.push(s.skill); });
+    buildChips("addChips", addSkills);
+    analyze();
+    setTimeout(function () { document.getElementById("wiSec").scrollIntoView({ behavior: "smooth" }); }, 400);
+  });
+  bindAdd("skillsInput", "skillsChips", userSkills);
+  bindAdd("addInput", "addChips", addSkills);
+  // persist profile on analyze
+  boot();
+  setInterval(function () {
+    if (!userSkills.length) return;
+    try { localStorage.setItem("skg.profile", JSON.stringify({ skills: userSkills, add: addSkills, role: targetRole })); } catch (e) {}
+  }, 2000);
+})();
+</script>
+</body>
+</html>

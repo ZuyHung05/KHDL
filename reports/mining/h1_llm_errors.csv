@@ -1,0 +1,76 @@
+﻿method,jd_id,type,skill,context
+keyword,5923572425dcea9eb52a448006438db8f086548583f7047cf60b86d5a3e355ee,FN,Spring Boot,Springboot
+keyword,08328bc8424afa091d92290e10b506a56a9928c9c658d281fbbe6c11c9cf8ca2,FP,Go,…port status to stakeholders. - Lead client workshops and deliver post-go-live support. - Mentor junior consultants and foster a collaborative…
+keyword,itviec:38bf72d95c35c6fc96bbbc9892d28b2316b4dcd1b18c920ade780b85a30ea8c1,FN,Amazon Web Services,AWS
+keyword,itviec:38bf72d95c35c6fc96bbbc9892d28b2316b4dcd1b18c920ade780b85a30ea8c1,FN,Google Cloud Platform,Google Cloud
+keyword,itviec:38bf72d95c35c6fc96bbbc9892d28b2316b4dcd1b18c920ade780b85a30ea8c1,FN,Microsoft Azure,Azure
+keyword,734ab66cdab991b71059c7de30f8181087dba6fb18d462be220981561b9a19f7,FP,Make,"…with our career development program and model, which are essential to make sure that all our software developers keep improving continuously. On…"
+keyword,2d7df7eff34af5239512e534e61d99efd2b30237d2c2f6e04701c234a6bd08c5,FN,CI/CD,Continuous Integration / Continuous Deployment
+keyword,2d7df7eff34af5239512e534e61d99efd2b30237d2c2f6e04701c234a6bd08c5,FN,Microsoft SQL Server,MS SQL Server
+keyword,dc43cbabd7552753d9ba4ab43947a83a93e2146248cbd5380700eb5b55e6c0a7,FP,C,
+keyword,dc43cbabd7552753d9ba4ab43947a83a93e2146248cbd5380700eb5b55e6c0a7,FN,Apache Kafka,Kafka
+keyword,39c49125bbc32898d51184c710d73febfae3faa55b8217e8e045959159be638f,FN,Amazon Web Services,AWS
+keyword,39c49125bbc32898d51184c710d73febfae3faa55b8217e8e045959159be638f,FN,REST API,restful API
+keyword,5aefde227f435831a5a9a7d222e1ec11c226c88262551c0f4183c8fcbabcf7f2,FN,Argo CD,ArgoCD
+keyword,6d24e3d73cabf6d9439ed7b4075bdb9432944f240e5002da66ebde9d95f3f21a,FN,Go,Golang
+keyword,0255645e6ddd86eed6e859c3cbe27461cc789eb4afc7be0e3045d9bcb4a18b79,FN,Amazon Web Services,AWS
+keyword,0255645e6ddd86eed6e859c3cbe27461cc789eb4afc7be0e3045d9bcb4a18b79,FN,REST API,RESTful API
+keyword,0255645e6ddd86eed6e859c3cbe27461cc789eb4afc7be0e3045d9bcb4a18b79,FN,React,ReactJS
+keyword,c2d7a983b911a96e8dfb5ebffc827a579c87c5a4e8890bb26ad578195533e58f,FN,REST API,RESTful
+keyword,88fdd46e5c48b980f1a16fc4e48bd23cca8c0338f0067e0ee6b7d7d5dd3fb1f6,FP,C,
+keyword,d94d6053f6a27124abca919d35bf3eea1265b7bf00e1815d07de035f85b0ed4c,FP,Make,"…reate them. Together we turn ideas into reality, working every day to make the world of tomorrow a better place. Do you have high standards whe…"
+keyword,064e1252704906029a490633eb8b2a09e42196af0e8c02e78ea8276cececf055,FP,Go,"…in Vietnam and are expanding into Thailand and Europe. With plans to go public in the next two years, we’re excited to share the opportunitie…"
+keyword,064e1252704906029a490633eb8b2a09e42196af0e8c02e78ea8276cececf055,FN,Next.js,NextJS
+keyword,064e1252704906029a490633eb8b2a09e42196af0e8c02e78ea8276cececf055,FN,PostgreSQL,Postgres
+keyword,a21e9ff6a6af89e6f514f9415c14edbf31b1c5f88e8c1e5fe392d68fa6c3256b,FN,Microsoft Azure,Azure
+keyword,c92065df433017a6f20f491ce41de377113839a2d39d9ba896e1684592b6667a,FP,Make,"…you! The objective? Learn about you, understand your motivations, and make sure we have the right job for you! Interviews (the average number o…"
+alias,5923572425dcea9eb52a448006438db8f086548583f7047cf60b86d5a3e355ee,FP,SQL,"…ụng thành thạo một trong các hệ quản trị cơ sở dữ liệu Mysql, Oracle, Sql server Thành thạo, hiểu biết sâu rộng Java Core. Có kinh nghiệm sử dụ…"
+alias,5923572425dcea9eb52a448006438db8f086548583f7047cf60b86d5a3e355ee,FN,Oracle Database,Oracle
+alias,5923572425dcea9eb52a448006438db8f086548583f7047cf60b86d5a3e355ee,FN,Spring Boot,Springboot
+alias,08328bc8424afa091d92290e10b506a56a9928c9c658d281fbbe6c11c9cf8ca2,FP,Go,…port status to stakeholders. - Lead client workshops and deliver post-go-live support. - Mentor junior consultants and foster a collaborative…
+alias,734ab66cdab991b71059c7de30f8181087dba6fb18d462be220981561b9a19f7,FP,Go,"…activities hosted by Netcompany After Dark (Summer Party, Friday bar, go-kart, DIY workshops, outdoor activities, football, badminton, table t…"
+alias,734ab66cdab991b71059c7de30f8181087dba6fb18d462be220981561b9a19f7,FP,Make,"…with our career development program and model, which are essential to make sure that all our software developers keep improving continuously. On…"
+alias,734ab66cdab991b71059c7de30f8181087dba6fb18d462be220981561b9a19f7,FP,SQL,"…e work with SharePoint, Microsoft Dynamics CRM, Salesforce, Microsoft SQL-server, Sitecore, Oracle and Weblogic to name just a few. We are loo…"
+alias,2d7df7eff34af5239512e534e61d99efd2b30237d2c2f6e04701c234a6bd08c5,FP,SQL,"…Kinh nghiệm làm việc với một trong các hệ thống CSDL như: Oracle, MS SQL Server, MySQL, PostgreSQL … - Kinh nghiệm xây dựng các ứng dụng trên…"
+alias,2d7df7eff34af5239512e534e61d99efd2b30237d2c2f6e04701c234a6bd08c5,FN,Microservices,Microservice
+alias,2d7df7eff34af5239512e534e61d99efd2b30237d2c2f6e04701c234a6bd08c5,FN,Oracle Database,Oracle
+alias,dc43cbabd7552753d9ba4ab43947a83a93e2146248cbd5380700eb5b55e6c0a7,FN,Apache Kafka,Kafka
+alias,39c49125bbc32898d51184c710d73febfae3faa55b8217e8e045959159be638f,FN,SQL optimization,SQL optimization
+alias,5aefde227f435831a5a9a7d222e1ec11c226c88262551c0f4183c8fcbabcf7f2,FN,Argo CD,ArgoCD
+alias,2ad54e3063253365c871719fbc459f156e711d03a45fa7b9e561d869635afbdc,FP,Make,…ing and updating models; - Working closely with software engineers to make the right trade-offs between model performance and engineering requir…
+alias,topcv:470aef598484906b0e59e933569aa2df8f1bb0059e913b00131ba20f6725d81d,FP,React,"…ity. Core Expertise Agentic AI architectures: Planner–Executor loops, ReAct-style agents, multi-agent systems, goal decomposition, task orchestra…"
+alias,0255645e6ddd86eed6e859c3cbe27461cc789eb4afc7be0e3045d9bcb4a18b79,FN,Amazon Web Services,AWS
+alias,0255645e6ddd86eed6e859c3cbe27461cc789eb4afc7be0e3045d9bcb4a18b79,FN,React,ReactJS
+alias,69eb3e9fa5efb9d86592be6013403c7f38ece1c34b7b72063c669b560ecb18a1,FP,Make,"…, innovation and flexibility. Find out more about the applications we make possible for smartphones, tablets, wearables, AR/VR, smart homes and…"
+alias,c2d7a983b911a96e8dfb5ebffc827a579c87c5a4e8890bb26ad578195533e58f,FN,Apache Kafka,Kafka
+alias,d94d6053f6a27124abca919d35bf3eea1265b7bf00e1815d07de035f85b0ed4c,FP,Make,"…reate them. Together we turn ideas into reality, working every day to make the world of tomorrow a better place. Do you have high standards whe…"
+alias,064e1252704906029a490633eb8b2a09e42196af0e8c02e78ea8276cececf055,FP,Go,"…in Vietnam and are expanding into Thailand and Europe. With plans to go public in the next two years, we’re excited to share the opportunitie…"
+alias,064e1252704906029a490633eb8b2a09e42196af0e8c02e78ea8276cececf055,FN,Apache Kafka,KAFKA
+alias,064e1252704906029a490633eb8b2a09e42196af0e8c02e78ea8276cececf055,FN,Next.js,NextJS
+alias,86201fcac62560c89eb4cba28883f20b03238b9a7768addb6dad944fd23b988d,FN,Oracle Database,Oracle
+alias,c92065df433017a6f20f491ce41de377113839a2d39d9ba896e1684592b6667a,FP,Make,"…you! The objective? Learn about you, understand your motivations, and make sure we have the right job for you! Interviews (the average number o…"
+proposed,5923572425dcea9eb52a448006438db8f086548583f7047cf60b86d5a3e355ee,FN,Oracle Database,Oracle
+proposed,5923572425dcea9eb52a448006438db8f086548583f7047cf60b86d5a3e355ee,FN,REST API,Restful
+proposed,5923572425dcea9eb52a448006438db8f086548583f7047cf60b86d5a3e355ee,FN,Spring Boot,Springboot
+proposed,734ab66cdab991b71059c7de30f8181087dba6fb18d462be220981561b9a19f7,FP,Make,"…with our career development program and model, which are essential to make sure that all our software developers keep improving continuously. On…"
+proposed,734ab66cdab991b71059c7de30f8181087dba6fb18d462be220981561b9a19f7,FP,SQL,"…e work with SharePoint, Microsoft Dynamics CRM, Salesforce, Microsoft SQL-server, Sitecore, Oracle and Weblogic to name just a few. We are loo…"
+proposed,2d7df7eff34af5239512e534e61d99efd2b30237d2c2f6e04701c234a6bd08c5,FN,Microservices,Microservice
+proposed,2d7df7eff34af5239512e534e61d99efd2b30237d2c2f6e04701c234a6bd08c5,FN,Oracle Database,Oracle
+proposed,5aefde227f435831a5a9a7d222e1ec11c226c88262551c0f4183c8fcbabcf7f2,FN,Argo CD,ArgoCD
+proposed,2ad54e3063253365c871719fbc459f156e711d03a45fa7b9e561d869635afbdc,FP,Make,…ing and updating models; - Working closely with software engineers to make the right trade-offs between model performance and engineering requir…
+proposed,topcv:470aef598484906b0e59e933569aa2df8f1bb0059e913b00131ba20f6725d81d,FP,React,"…ity. Core Expertise Agentic AI architectures: Planner–Executor loops, ReAct-style agents, multi-agent systems, goal decomposition, task orchestra…"
+proposed,0255645e6ddd86eed6e859c3cbe27461cc789eb4afc7be0e3045d9bcb4a18b79,FN,Amazon Web Services,AWS
+proposed,0255645e6ddd86eed6e859c3cbe27461cc789eb4afc7be0e3045d9bcb4a18b79,FN,React,ReactJS
+proposed,69eb3e9fa5efb9d86592be6013403c7f38ece1c34b7b72063c669b560ecb18a1,FP,Make,"…, innovation and flexibility. Find out more about the applications we make possible for smartphones, tablets, wearables, AR/VR, smart homes and…"
+proposed,69eb3e9fa5efb9d86592be6013403c7f38ece1c34b7b72063c669b560ecb18a1,FN,C,"C, C#, C++"
+proposed,c2d7a983b911a96e8dfb5ebffc827a579c87c5a4e8890bb26ad578195533e58f,FN,REST API,RESTful
+proposed,88fdd46e5c48b980f1a16fc4e48bd23cca8c0338f0067e0ee6b7d7d5dd3fb1f6,FN,Apache Spark,Spark
+proposed,88fdd46e5c48b980f1a16fc4e48bd23cca8c0338f0067e0ee6b7d7d5dd3fb1f6,FN,Hadoop MapReduce,MapReduce
+proposed,d94d6053f6a27124abca919d35bf3eea1265b7bf00e1815d07de035f85b0ed4c,FP,Make,"…reate them. Together we turn ideas into reality, working every day to make the world of tomorrow a better place. Do you have high standards whe…"
+proposed,064e1252704906029a490633eb8b2a09e42196af0e8c02e78ea8276cececf055,FN,Apache Kafka,KAFKA
+proposed,064e1252704906029a490633eb8b2a09e42196af0e8c02e78ea8276cececf055,FN,Next.js,NextJS
+proposed,86201fcac62560c89eb4cba28883f20b03238b9a7768addb6dad944fd23b988d,FN,Oracle Database,Oracle
+proposed,86201fcac62560c89eb4cba28883f20b03238b9a7768addb6dad944fd23b988d,FN,R,Python/R/SAS
+proposed,c92065df433017a6f20f491ce41de377113839a2d39d9ba896e1684592b6667a,FP,Make,"…you! The objective? Learn about you, understand your motivations, and make sure we have the right job for you! Interviews (the average number o…"
+proposed,9d39518aebaf1fa5f69babb98d847117406172781f6998e16445d66cf4d71361,FP,Make,…tion of medium to complex application - Solve technical conflicts and make rationale decision between technical choices - Adhere to the coding s…
+proposed,9d39518aebaf1fa5f69babb98d847117406172781f6998e16445d66cf4d71361,FN,Amazon Web Services,Amazon

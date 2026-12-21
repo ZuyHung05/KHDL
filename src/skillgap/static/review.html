@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Duyệt đúng/sai các kỹ năng ứng viên trong tin tuyển dụng.">
+<meta name="theme-color" content="#1c56c5">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="/base.css?v=5">
+<title>Duyệt kỹ năng</title>
+<style>
+  * { box-sizing:border-box; }
+  body { margin:0; height:100vh; height:100dvh; display:flex; flex-direction:column; background:var(--surface-2); color:var(--ink-1); font:14.5px/1.55 var(--font); }
+  select, input, button { font:inherit; color:inherit; }
+  select, input { border:1px solid var(--border); border-radius:8px; padding:7px 10px; background:var(--surface-1); }
+  .btn { border:1px solid var(--border); background:var(--surface-1); border-radius:10px; padding:7px 14px; font-weight:600; cursor:pointer; white-space:nowrap; }
+  .btn.primary { background:var(--action); color:#fff; border-color:transparent; padding:9px 20px; }
+  .btn:disabled { opacity:.45; cursor:not-allowed; }
+  .muted { color:var(--ink-2); font-size:13px; }
+  header, footer { flex:none; display:flex; gap:10px; align-items:center; padding:9px 16px; background:var(--surface-1); }
+  header { border-bottom:1px solid var(--line); flex-wrap:wrap; } footer { border-top:1px solid var(--line); }
+  header h1 { font-size:15px; margin:0; }
+  .bar { height:3px; background:var(--line); flex:none; } .bar i { display:block; height:100%; width:0; background:var(--good-bg); }
+  main { flex:1; min-height:0; overflow:auto; padding:16px; } .in { max-width:760px; margin:0 auto; }
+  h2 { font-size:18px; line-height:1.35; margin:0 0 2px; }
+  .rule { margin:10px 0 14px; padding:9px 12px; border-radius:10px; background:var(--surface-1); border:1px solid var(--line); font-size:13.5px; }
+  .card { background:var(--surface-1); border:1px solid var(--line); border-radius:12px; padding:11px 14px; margin-bottom:10px; scroll-margin:70px; }
+  .card.now { border-color:var(--action); box-shadow:0 0 0 1px var(--action); }
+  .top { display:flex; gap:10px; align-items:center; flex-wrap:wrap; } .top b { font-size:15.5px; flex:1; min-width:120px; }
+  .v { display:flex; gap:6px; } .v button { border:1px solid var(--border); background:var(--surface-1); border-radius:8px; padding:5px 12px; font-weight:600; font-size:13.5px; cursor:pointer; }
+  .v button[aria-checked=true][data-v=accepted] { background:var(--good-soft); color:var(--good); border-color:var(--good); }
+  .v button[aria-checked=true][data-v=rejected] { background:var(--serious-soft); color:var(--serious); border-color:var(--serious); }
+  .v button[aria-checked=true][data-v=unsure] { background:var(--line); border-color:var(--axis); }
+  .q { margin:7px 0 0; color:var(--ink-2); font-size:14px; overflow-wrap:anywhere; }
+  mark { background:var(--action); color:#fff; border-radius:4px; padding:0 3px; font-weight:600; }
+  details { margin:14px 0; } summary { cursor:pointer; font-weight:600; }
+  .jd { white-space:pre-wrap; overflow-wrap:anywhere; background:var(--surface-1); border:1px solid var(--line); border-radius:12px; padding:12px 16px; margin-top:8px; line-height:1.7; }
+  .add { display:flex; gap:8px; margin-top:8px; } .add input { flex:1; min-width:0; }
+  .chips { display:flex; flex-wrap:wrap; gap:6px; margin-top:8px; } .chip { border:0; border-radius:999px; padding:4px 11px; font-size:13px; font-weight:600; background:var(--action); color:#fff; cursor:pointer; }
+  kbd { font:600 12px var(--font); border:1px solid var(--border); border-bottom-width:2px; border-radius:5px; padding:0 5px; background:var(--surface-2); }
+  .msg { flex:1; min-width:0; font-size:13px; color:var(--ink-2); } .msg.err { color:var(--serious); font-weight:600; } .msg.ok { color:var(--good); }
+  [hidden] { display:none !important; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Duyệt kỹ năng</h1>
+  <select id="jump" aria-label="Chuyển tới tin" hidden></select>
+  <span class="muted" id="prog"></span>
+</header>
+<div class="bar" aria-hidden="true"><i id="bar"></i></div>
+<main id="main"><div class="in">
+  <h2 id="title">Đang mở…</h2>
+  <div class="muted" id="meta"></div>
+  <div class="rule">Chữ tô xanh có chỉ đúng kỹ năng đó, và tin có <b>yêu cầu hoặc ưu tiên</b> nó không?
+    Chỉ cần một câu trích đúng là chọn Đúng. Chọn Sai nếu chữ mang nghĩa khác (“make sure”) hoặc chỉ nằm trong phần giới thiệu công ty.
+    <br>Phím tắt: <kbd>1</kbd> Đúng · <kbd>2</kbd> Sai · <kbd>3</kbd> Không chắc · <kbd>↑</kbd> <kbd>↓</kbd> đổi thẻ · <kbd>Enter</kbd> lưu</div>
+  <div id="cards"></div>
+  <div id="extra" hidden>
+    <b>Còn kỹ năng nào trong tin mà danh sách thiếu?</b> <span class="muted">Không bắt buộc</span>
+    <div class="add"><input id="find" list="all" autocomplete="off" aria-label="Thêm kỹ năng còn thiếu" placeholder="Gõ tên kỹ năng, Enter"><datalist id="all"></datalist></div>
+    <div class="chips" id="added"></div>
+    <details id="full"><summary>Xem toàn bộ tin</summary><div class="jd" id="text"></div></details>
+  </div>
+</div></main>
+<footer id="foot" hidden>
+  <button class="btn" id="prev" aria-label="Tin trước">←</button>
+  <button class="btn" id="next" aria-label="Tin sau">→</button>
+  <div class="msg" id="msg" role="status"></div>
+  <button class="btn primary" id="save">Lưu, sang tin tiếp</button>
+</footer>
+<script>
+(function () {
+  "use strict";
+  var $ = function (id) { return document.getElementById(id); };
+  var V = [["accepted", "Đúng"], ["rejected", "Sai"], ["unsure", "Không chắc"]];
+  var task = null, idx = 0, cands = [], st = null, now = 0, ready = false, saving = false, seq = 0, spent = 0, since = 0;
+
+  function el(t, a, kids) { var n = document.createElement(t); for (var k in a || {}) n.setAttribute(k, a[k]);
+    (kids || []).forEach(function (c) { n.appendChild(typeof c === "string" ? document.createTextNode(c) : c); }); return n; }
+  function msg(t, cls) { $("msg").textContent = t || ""; $("msg").className = "msg " + (cls || ""); }
+  function api(u, opt) { return fetch(u, opt).then(function (r) { return r.json().catch(function () { return {}; }).then(function (d) {
+    if (!r.ok) throw new Error(typeof d.detail === "string" ? d.detail : JSON.stringify(d.detail || r.status)); return d; }); }).catch(function (e) {
+    if (e.message !== "loading") throw e;
+    $("title").textContent = "Đang nạp dữ liệu, chờ khoảng 1 phút…";
+    return new Promise(function (ok) { setTimeout(ok, 2000); }).then(function () { return api(u, opt); }); }); }
+  function key() { return "skg.review." + task.items[idx].jd_id; }
+  function draft(v) { try { if (v === undefined) return JSON.parse(localStorage.getItem(key())); localStorage.setItem(key(), JSON.stringify(v)); } catch (e) {} return null; }
+  function left() { return cands.filter(function (c) { return !st.v[c.skill]; }).length; }
+  /* only count time while the tab is visible */
+  function clock() { if (since) spent += (Date.now() - since) / 1000; since = document.hidden ? 0 : Date.now(); }
+  document.addEventListener("visibilitychange", clock);
+
+  function paint() {
+    [].forEach.call($("cards").children, function (n, i) {
+      n.classList.toggle("now", i === now);
+      n.querySelectorAll("[data-v]").forEach(function (b) { b.setAttribute("aria-checked", String(st.v[cands[i].skill] === b.dataset.v)); });
+    });
+    $("added").textContent = "";
+    st.added.forEach(function (s) { var b = el("button", { class: "chip", "aria-label": "Bỏ " + s }, [s + " ×"]);
+      b.onclick = function () { st.added = st.added.filter(function (x) { return x !== s; }); draft(st); paint(); }; $("added").appendChild(b); });
+    var l = left(); $("save").disabled = l > 0 || saving;
+    if (l) msg("Còn " + l + "/" + cands.length + " kỹ năng chưa duyệt");
+  }
+  function focusCard(i) { if (!cands.length) return; now = Math.max(0, Math.min(i, cands.length - 1)); paint(); $("cards").children[now].scrollIntoView({ block: "nearest" }); }
+  function judge(i, v) {
+    if (!ready) return; st.v[cands[i].skill] = v; draft(st); now = i;
+    var n = cands.findIndex(function (c, j) { return j > i && !st.v[c.skill]; });
+    if (n < 0) n = cands.findIndex(function (c) { return !st.v[c.skill]; });
+    if (n >= 0) focusCard(n); else { paint(); msg("Đã duyệt hết. Nhấn Enter để lưu.", "ok"); $("extra").scrollIntoView({ block: "nearest" }); }
+  }
+  function progress() {
+    var d = task.items.filter(function (x) { return x.done; }).length;
+    $("prog").textContent = "Đã duyệt " + d + "/" + task.items.length + " tin"; $("bar").style.width = 100 * d / task.items.length + "%";
+    var j = $("jump"); j.textContent = "";
+    task.items.forEach(function (it, i) { j.appendChild(el("option", { value: i }, ["Tin " + (i + 1) + (it.done ? " ✓" : "")])); });
+    j.value = idx; j.hidden = false; $("prev").disabled = idx === 0; $("next").disabled = idx === task.items.length - 1;
+  }
+  function open(i, note) {
+    if (i < 0 || i >= task.items.length) return;
+    idx = i; ready = false; progress(); var me = ++seq;
+    api("/api/review/jd/" + encodeURIComponent(task.items[i].jd_id)).then(function (d) {
+      if (me !== seq) return;
+      cands = d.candidates; st = draft(); now = 0;
+      if (!st || !st.v) { st = { v: {}, added: [] };
+        if (d.previous) { V.forEach(function (v) { d.previous[v[0]].forEach(function (s) { st.v[s] = v[0]; }); }); st.added = d.previous.added.slice(); } }
+      $("title").textContent = d.title || "(không có tiêu đề)";
+      $("meta").textContent = "Tin " + (i + 1) + "/" + task.items.length + ", " + cands.length + " kỹ năng cần duyệt";
+      $("text").textContent = d.text; $("full").open = !cands.length; $("find").value = "";
+      var box = $("cards"); box.textContent = "";
+      if (!cands.length) box.appendChild(el("div", { class: "rule" }, ["Tin này không có ứng viên nào. Đọc toàn bộ tin bên dưới, thêm kỹ năng nếu thấy, rồi lưu."]));
+      cands.forEach(function (c, k) {
+        var v = el("div", { class: "v", role: "radiogroup", "aria-label": c.skill });
+        V.forEach(function (x) { var b = el("button", { role: "radio", "data-v": x[0] }, [x[1]]); b.onclick = function () { judge(k, x[0]); }; v.appendChild(b); });
+        box.appendChild(el("div", { class: "card" }, [el("div", { class: "top" }, [el("b", {}, [c.skill]), v])].concat(
+          c.quotes.map(function (q) { return el("p", { class: "q" }, [q[0], el("mark", {}, [q[1]]), q[2]]); }))));
+      });
+      $("extra").hidden = $("foot").hidden = false; ready = true; spent = 0; since = document.hidden ? 0 : Date.now();
+      var f = cands.findIndex(function (c) { return !st.v[c.skill]; }); now = f < 0 ? 0 : f; paint(); $("main").scrollTop = 0;
+      if (f > 0) focusCard(f);
+      if (note) msg(note, "ok"); else if (!left()) msg(d.previous ? "Tin này đã duyệt. Sửa rồi lưu để ghi đè." : "");
+    }).catch(function (e) { if (me === seq) { $("title").textContent = "Không mở được tin"; msg(e.message, "err"); } });
+  }
+  function save() {
+    if (!ready || saving) return;
+    if (left()) { focusCard(cands.findIndex(function (c) { return !st.v[c.skill]; })); return; }
+    if ($("find").value.trim()) { msg("Ô thêm kỹ năng còn chữ chưa được thêm. Nhấn Enter trong ô hoặc xoá đi.", "err"); $("find").focus(); return; }
+    var it = task.items[idx], k = key(), body = { jd_id: it.jd_id, added: st.added }; clock(); body.seconds = Math.round(spent);
+    V.forEach(function (v) { body[v[0]] = cands.map(function (c) { return c.skill; }).filter(function (s) { return st.v[s] === v[0]; }); });
+    saving = true; $("save").disabled = true;
+    api("/api/review", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) }).then(function () {
+      saving = false; it.done = true; try { localStorage.removeItem(k); } catch (e) {}
+      if (task.items[idx] !== it) { progress(); return; }
+      var n = task.items.findIndex(function (x, j) { return j > idx && !x.done; }); if (n < 0) n = task.items.findIndex(function (x) { return !x.done; });
+      if (n >= 0) open(n, "Đã lưu tin " + (idx + 1)); else { progress(); paint(); msg("Bạn đã duyệt xong toàn bộ", "ok"); }
+    }).catch(function (e) { saving = false; paint(); msg("Chưa lưu được: " + e.message, "err"); });
+  }
+  $("find").addEventListener("keydown", function (e) {
+    if (e.isComposing || e.key !== "Enter") return; e.preventDefault(); e.stopPropagation(); if (!ready) return;
+    var q = this.value.trim().toLowerCase(), s = task.skills.filter(function (x) { return x.toLowerCase() === q; })[0]; if (!q) return;
+    if (!s) { msg("“" + this.value.trim() + "” không có trong từ điển. Chọn tên trong danh sách gợi ý.", "err"); return; }
+    if (cands.some(function (c) { return c.skill === s; })) { msg(s + " đã có trong danh sách trên", "err"); return; }
+    if (st.added.indexOf(s) < 0) st.added.push(s); this.value = ""; draft(st); paint(); msg("Đã thêm " + s, "ok");
+  });
+  $("save").onclick = save; $("prev").onclick = function () { open(idx - 1); }; $("next").onclick = function () { open(idx + 1); };
+  $("jump").onchange = function () { open(+this.value); this.blur(); };
+  document.addEventListener("click", function (e) { var b = e.target.closest("button, summary"); if (b && e.detail > 0) b.blur(); });
+  document.addEventListener("keydown", function (e) {
+    if (!ready || e.isComposing || e.repeat || e.ctrlKey || e.metaKey || e.altKey) return;
+    var a = document.activeElement; if (a && a !== document.body && !a.closest(".v")) return;
+    if (e.key === "Enter") { if (a && a.closest && a.closest(".v")) return; e.preventDefault(); save(); }
+    else if ("123".indexOf(e.key) >= 0 && cands.length) { e.preventDefault(); judge(now, V[+e.key - 1][0]); }
+    else if (e.key === "ArrowDown") { e.preventDefault(); focusCard(now + 1); }
+    else if (e.key === "ArrowUp") { e.preventDefault(); focusCard(now - 1); }
+  });
+  api("/api/review/task").then(function (t) {
+    task = t; t.skills.forEach(function (s) { $("all").appendChild(el("option", { value: s })); });
+    var f = t.items.findIndex(function (x) { return !x.done; }); open(f < 0 ? 0 : f);
+  }).catch(function (e) { $("title").textContent = e.message; });
+})();
+</script>
+</body>
+</html>

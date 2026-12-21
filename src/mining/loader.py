@@ -114,7 +114,10 @@ def extract_skills(
     if not norm.strip():
         return []
     matches: list[tuple[int, int, dict[str, Any], dict[str, Any]]] = []
+    lowered = norm.casefold()
     for pattern, skill, alias in compiled:
+        if alias["text"].casefold() not in lowered:  # cheap skip: most aliases are absent from most JDs
+            continue
         for m in pattern.finditer(norm):
             matches.append((m.start(), m.end(), skill, alias))
     matches.sort(key=lambda x: (x[0], -(x[1] - x[0]), x[2]["skill_id"]))

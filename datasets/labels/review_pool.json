@@ -1,0 +1,4785 @@
+{
+ "created_at": "2026-12-21T09:44:49+00:00",
+ "dictionary_version": "0.2.0",
+ "sources": [
+  "keyword",
+  "alias",
+  "proposed",
+  "llm",
+  "human_first_pass"
+ ],
+ "order": "position of first mention in the text",
+ "n_jds": 36,
+ "n_candidates": 260,
+ "dropped_not_in_text": [
+  {
+   "jd_id": "08328bc8424afa091d92290e10b506a56a9928c9c658d281fbbe6c11c9cf8ca2",
+   "skill": "Confluence",
+   "sources": [
+    "human_first_pass"
+   ]
+  },
+  {
+   "jd_id": "itviec:38bf72d95c35c6fc96bbbc9892d28b2316b4dcd1b18c920ade780b85a30ea8c1",
+   "skill": "GitLab CI/CD",
+   "sources": [
+    "human_first_pass"
+   ]
+  },
+  {
+   "jd_id": "2d7df7eff34af5239512e534e61d99efd2b30237d2c2f6e04701c234a6bd08c5",
+   "skill": "Express.js",
+   "sources": [
+    "human_first_pass"
+   ]
+  },
+  {
+   "jd_id": "2d7df7eff34af5239512e534e61d99efd2b30237d2c2f6e04701c234a6bd08c5",
+   "skill": "REST API",
+   "sources": [
+    "human_first_pass"
+   ]
+  },
+  {
+   "jd_id": "abf0c565a5f506008d422a22d242e4d9a9a7b08fba874240258df06dd8306b85",
+   "skill": "Gradle",
+   "sources": [
+    "human_first_pass"
+   ]
+  },
+  {
+   "jd_id": "a3f5481ab916b92ad6526cd9c93ee111cc02f0285b935cfe2b22870242df8209",
+   "skill": "Microsoft SQL Server",
+   "sources": [
+    "human_first_pass"
+   ]
+  },
+  {
+   "jd_id": "dc43cbabd7552753d9ba4ab43947a83a93e2146248cbd5380700eb5b55e6c0a7",
+   "skill": "Microsoft SQL Server",
+   "sources": [
+    "human_first_pass"
+   ]
+  },
+  {
+   "jd_id": "39c49125bbc32898d51184c710d73febfae3faa55b8217e8e045959159be638f",
+   "skill": "BigQuery",
+   "sources": [
+    "human_first_pass"
+   ]
+  },
+  {
+   "jd_id": "90c70c1dc1643d5c96ab83ae41ad21fde6fbbaf2e19802419bd7c45ef5e5f829",
+   "skill": "Make",
+   "sources": [
+    "human_first_pass"
+   ]
+  },
+  {
+   "jd_id": "d94d6053f6a27124abca919d35bf3eea1265b7bf00e1815d07de035f85b0ed4c",
+   "skill": "React",
+   "sources": [
+    "human_first_pass"
+   ]
+  },
+  {
+   "jd_id": "topcv:8728b99471e2334749e49255a19fbb53f919d453a06e7e6367a96a9323de3c8b",
+   "skill": "Assembly",
+   "sources": [
+    "human_first_pass"
+   ]
+  },
+  {
+   "jd_id": "6e834ae76a2f316fa8ca923691c54c79337edb1d3cd810f3013ac05d85b17b45",
+   "skill": "Apache Airflow",
+   "sources": [
+    "human_first_pass"
+   ]
+  },
+  {
+   "jd_id": "c92065df433017a6f20f491ce41de377113839a2d39d9ba896e1684592b6667a",
+   "skill": "Quarkus",
+   "sources": [
+    "human_first_pass"
+   ]
+  },
+  {
+   "jd_id": "9d39518aebaf1fa5f69babb98d847117406172781f6998e16445d66cf4d71361",
+   "skill": "React",
+   "sources": [
+    "human_first_pass"
+   ]
+  },
+  {
+   "jd_id": "topcv:4b448a160cb87f47d29f8550b8c9db00344b2f05f7618e3140eac526173f32a7",
+   "skill": "TensorFlow",
+   "sources": [
+    "human_first_pass"
+   ]
+  }
+ ],
+ "items": [
+  {
+   "jd_id": "5923572425dcea9eb52a448006438db8f086548583f7047cf60b86d5a3e355ee",
+   "text_sha256": "879b464ff33d753b4a2744cbc0b0fc659741c5e40666cfd52da502702580091b",
+   "candidates": [
+    {
+     "skill": "Agile",
+     "sources": [
+      "alias",
+      "keyword",
+      "llm",
+      "proposed"
+     ],
+     "quotes": [
+      [
+       "…g dẫn đồng nghiệp trong đơn vị và ngoài đơn vị về cách thức sử dụng phương pháp ",
+       "Agile",
+       " để thực thi công việc. Định kỳ báo cáo và cập nhật tình hình các công việc được…"
+      ],
+      [
+       "…ốt là một lợi thế. Kiến thức triển khai dự án với các phương pháp khác nhau như ",
+       "agile",
+       ", water-fall, Kanban Kỹ năng: Làm việc độc lập/theo nhóm. Có kĩ năng giao tiếp…"
+      ]
+     ]
+    },
+    {
+     "skill": "Java",
+     "sources": [
+      "alias",
+      "keyword",
+      "llm",
+      "proposed"
+     ],
+     "quotes": [
+      [
+       "…tạo công nghệ thông tin có tiếng. Tối thiểu 1 năm kinh nghiệm lập trình vị trí ",
+       "Java",
+       " Sử dụng thành thạo một trong các hệ quản trị cơ sở dữ liệu Mysql, Oracle, Sql s…"
+      ],
+      [
+       "…quản trị cơ sở dữ liệu Mysql, Oracle, Sql server Thành thạo, hiểu biết sâu rộng ",
+       "Java",
+       " Core. Có kinh nghiệm sử dụng framework Springboot Hiểu biết về webservice SOAP/…"
+      ]
+     ]
+    },
+    {
+     "skill": "MySQL",
+     "sources": [
+      "alias",
+      "keyword",
+      "llm",
+      "proposed"
+     ],
+     "quotes": [
+      [
+       "…ập trình vị trí Java Sử dụng thành thạo một trong các hệ quản trị cơ sở dữ liệu ",
+       "Mysql",
+       ", Oracle, Sql server Thành thạo, hiểu biết sâu rộng Java Core. Có kinh nghiệm sử…"
+      ]
+     ]
+    },
+    {
+     "skill": "Oracle Database",
+     "sources": [
+      "llm"
+     ],
+     "quotes": [
+      [
+       "…h vị trí Java Sử dụng thành thạo một trong các hệ quản trị cơ sở dữ liệu Mysql, ",
+       "Oracle",
+       ", Sql server Thành thạo, hiểu biết sâu rộng Java Core. Có kinh nghiệm sử dụng fr…"
+      ]
+     ]
+    },
+    {
+     "skill": "SQL",
+     "sources": [
+      "alias",
+      "keyword"
+     ],
+     "quotes": [
+      [
+       "…Java Sử dụng thành thạo một trong các hệ quản trị cơ sở dữ liệu Mysql, Oracle, ",
+       "Sql",
+       " server Thành thạo, hiểu biết sâu rộng Java Core. Có kinh nghiệm sử dụng framewo…"
+      ]
+     ]
+    },
+    {
+     "skill": "Microsoft SQL Server",
+     "sources": [
+      "alias",
+      "llm",
+      "proposed"
+     ],
+     "quotes": [
+      [
+       "…Java Sử dụng thành thạo một trong các hệ quản trị cơ sở dữ liệu Mysql, Oracle, ",
+       "Sql server",
+       " Thành thạo, hiểu biết sâu rộng Java Core. Có kinh nghiệm sử dụng framework Spri…"
+      ]
+     ]
+    },
+    {
+     "skill": "Spring Boot",
+     "sources": [
+      "llm"
+     ],
+     "quotes": [
+      [
+       "…rver Thành thạo, hiểu biết sâu rộng Java Core. Có kinh nghiệm sử dụng framework ",
+       "Springboot",
+       " Hiểu biết về webservice SOAP/Restful, chuẩn message JSON, OOP, XML, Design part…"
+      ]
+     ]
+    },
+    {
+     "skill": "REST API",
+     "sources": [
+      "llm"
+     ],
+     "quotes": [
+      [
+       "…Core. Có kinh nghiệm sử dụng framework Springboot Hiểu biết về webservice SOAP/",
+       "Restful",
+       ", chuẩn message JSON, OOP, XML, Design partern, web server.. Có kiến thức cơ bản…"
+      ]
+     ]
+    },
+    {
+     "skill": "Linux",
+     "sources": [
+      "alias",
+      "human_first_pass",
+      "keyword",
+      "llm",
+      "proposed"
+     ],
+     "quotes": [
+      [
+       "…ign partern, web server.. Có kiến thức cơ bản về hệ thống, Network, OS (Window, ",
+       "Linux",
+       " ..) Sử dụng thành thạo các IDE phát triển. Sử dụng thành thạo các tool quản lý…"
+      ]
+     ]
+    },
+    {
+     "skill": "Redis",
+     "sources": [
+      "alias",
+      "keyword",
+      "llm",
+      "proposed"
+     ],
+     "quotes": [
+      [
+       "…thành thạo các tool quản lý source code, quản lý công việc. Hiểu biết về cache (",
+       "redis",
+       ", memcache,..), MessageQueue (Rabbit, ActiveMQ..) là một lợi thế Tiếng anh đọc h…"
+      ]
+     ]
+    },
+    {
+     "skill": "Kanban",
+     "sources": [
+      "alias",
+      "keyword",
+      "llm",
+      "proposed"
+     ],
+     "quotes": [
+      [
+       "…Kiến thức triển khai dự án với các phương pháp khác nhau như agile, water-fall, ",
+       "Kanban",
+       " Kỹ năng: Làm việc độc lập/theo nhóm. Có kĩ năng giao tiếp làm việc trong nhóm,…"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "jd_id": "08328bc8424afa091d92290e10b506a56a9928c9c658d281fbbe6c11c9cf8ca2",
+   "text_sha256": "68ad9b968c5f45f82fff26de882e0513bc7de031eac159338e56fb9e28d72f51",
+   "candidates": [
+    {
+     "skill": "Go",
+     "sources": [
+      "alias",
+      "keyword"
+     ],
+     "quotes": [
+      [
+       "…ks, and report status to stakeholders. - Lead client workshops and deliver post-",
+       "go",
+       "-live support. - Mentor junior consultants and foster a collaborative consulting…"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "jd_id": "itviec:38bf72d95c35c6fc96bbbc9892d28b2316b4dcd1b18c920ade780b85a30ea8c1",
+   "text_sha256": "780bf3f5ce896838e90a52b3f5525be97dc71655c0e6f9a0f2e8ace86eb81afe",
+   "candidates": [
+    {
+     "skill": "Kubernetes",
+     "sources": [
+      "alias",
+      "keyword",
+      "llm",
+      "proposed"
+     ],
+     "quotes": [
+      [
+       "Every Orange Logic customer runs on cloud infrastructure our team operates: ",
+       "Kubernetes",
+       " clusters across several clouds and regions. We’re bringing that estate onto one…"
+      ],
+      [
+       "…with containerization technologies like Docker and orchestration tools such as ",
+       "Kubernetes",
+       " for application deployment and scaling. Coding / Scripting: Create and maintain…"
+      ],
+      [
+       "…). Experience in cloud-native approach and containers orchestration tools (e.g. ",
+       "Kubernetes",
+       "). Proficient with Windows/Unix systems using a terminal (e.g. Bash, Powershell)…"
+      ]
+     ]
+    },
+    {
+     "skill": "CI/CD",
+     "sources": [
+      "alias",
+      "keyword",
+      "llm",
+      "proposed"
+     ],
+     "quotes": [
+      [
+       "…r requests into self-service products, not a ticket queue. Essential Functions: ",
+       "CI/CD",
+       " Implementation : Design, develop, and maintain robust CI/CD pipelines to ensure…"
+      ],
+      [
+       "…ftware development . Security: Implement security best practices throughout the ",
+       "CI/CD",
+       " pipeline and infrastructure to propose a good balance and prevent breaches. Obs…"
+      ],
+      [
+       "…n experience of at least 3 years of experience in DevOps with a strong focus on ",
+       "CI/CD",
+       ". Experienced with IaC tools such as CloudFormation/Terraform Experienced in con…"
+      ]
+     ]
+    },
+    {
+     "skill": "Terraform",
+     "sources": [
+      "alias",
+      "keyword",
+      "llm",
+      "proposed"
+     ],
+     "quotes": [
+      [
+       "…re delivery. Infrastructure as Code (IaC): Utilize tools such as CloudFormation/",
+       "Terraform",
+       " to automate and manage infrastructure provisioning and configuration. Container…"
+      ],
+      [
+       "…with a strong focus on CI/CD. Experienced with IaC tools such as CloudFormation/",
+       "Terraform",
+       " Experienced in containers approach with Docker (Linux and Windows ). Candidates…"
+      ]
+     ]
+    },
+    {
+     "skill": "Docker",
+     "sources": [
+      "alias",
+      "keyword",
+      "llm",
+      "proposed"
+     ],
+     "quotes": [
+      [
+       "…d configuration. Containerization: Work with containerization technologies like ",
+       "Docker",
+       " and orchestration tools such as Kubernetes for application deployment and scali…"
+      ],
+      [
+       "…tools such as CloudFormation/Terraform Experienced in containers approach with ",
+       "Docker",
+       " (Linux and Windows ). Candidates must demonstrate the ability to use AI tools a…"
+      ]
+     ]
+    },
+    {
+     "skill": "Linux",
+     "sources": [
+      "alias",
+      "keyword",
+      "llm",
+      "proposed"
+     ],
+     "quotes": [
+      [
+       "…uch as CloudFormation/Terraform Experienced in containers approach with Docker (",
+       "Linux",
+       " and Windows ). Candidates must demonstrate the ability to use AI tools as a pai…"
+      ]
+     ]
+    },
+    {
+     "skill": "Amazon Web Services",
+     "sources": [
+      "alias",
+      "llm",
+      "proposed"
+     ],
+     "quotes": [
+      [
+       "…ity, and production risk. A Subject Matter Expert on cloud infrastructure (e.g. ",
+       "AWS",
+       ", Google Cloud, Azure). Experience with CI/CD pipelines (Azure Pipelines) Experi…"
+      ]
+     ]
+    },
+    {
+     "skill": "Google Cloud Platform",
+     "sources": [
+      "alias",
+      "llm",
+      "proposed"
+     ],
+     "quotes": [
+      [
+       "…and production risk. A Subject Matter Expert on cloud infrastructure (e.g. AWS, ",
+       "Google Cloud",
+       ", Azure). Experience with CI/CD pipelines (Azure Pipelines) Experience with conf…"
+      ]
+     ]
+    },
+    {
+     "skill": "Microsoft Azure",
+     "sources": [
+      "alias",
+      "llm",
+      "proposed"
+     ],
+     "quotes": [
+      [
+       "…risk. A Subject Matter Expert on cloud infrastructure (e.g. AWS, Google Cloud, ",
+       "Azure",
+       "). Experience with CI/CD pipelines (Azure Pipelines) Experience with configurati…"
+      ]
+     ]
+    },
+    {
+     "skill": "Ansible",
+     "sources": [
+      "alias",
+      "keyword",
+      "llm",
+      "proposed"
+     ],
+     "quotes": [
+      [
+       "…ipelines (Azure Pipelines) Experience with configuration management tools (e.g. ",
+       "Ansible",
+       "). Experience in cloud-native approach and containers orchestration tools (e.g.…"
+      ]
+     ]
+    },
+    {
+     "skill": "Bash",
+     "sources": [
+      "alias",
+      "keyword",
+      "llm",
+      "proposed"
+     ],
+     "quotes": [
+      [
+       "…(e.g. Kubernetes). Proficient with Windows/Unix systems using a terminal (e.g. ",
+       "Bash",
+       ", Powershell). Hands-on experience with developer toolsets and practices such as…"
+      ]
+     ]
+    },
+    {
+     "skill": "PowerShell",
+     "sources": [
+      "alias",
+      "keyword",
+      "llm",
+      "proposed"
+     ],
+     "quotes": [
+      [
+       "…Kubernetes). Proficient with Windows/Unix systems using a terminal (e.g. Bash, ",
+       "Powershell",
+       "). Hands-on experience with developer toolsets and practices such as using sourc…"
+      ]
+     ]
+    },
+    {
+     "skill": "Agile",
+     "sources": [
+      "alias",
+      "human_first_pass",
+      "keyword",
+      "llm",
+      "proposed"
+     ],
+     "quotes": [
+      [
+       "…ol, giving and receiving code reviews, writing unit tests, and familiarity with ",
+       "agile",
+       " principles. Strong understanding of common system architecture, provisioning, a…"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "jd_id": "734ab66cdab991b71059c7de30f8181087dba6fb18d462be220981561b9a19f7",
+   "text_sha256": "c064fc32c4aa49f3d079af4746f60c6bf8285eccc4e37b187b8f8589cd2d7219",
+   "candidates": [
+    {
+     "skill": "Angular",
+     "sources": [
+      "llm"
+     ],
+     "quotes": [
+      [
+       "…ry from project to project. A large part of our projects uses technologies like ",
+       "AngularJS",
+       ", gulp, Sass, React and node.js on Java and .NET. Besides that, we work with Sha…"
+      ]
+     ]
+    },
+    {
+     "skill": "React",
+     "sources": [
+      "alias",
+      "keyword",
+      "llm",
+      "proposed"
+     ],
+     "quotes": [
+      [
+       "…ect. A large part of our projects uses technologies like AngularJS, gulp, Sass, ",
+       "React",
+       " and node.js on Java and .NET. Besides that, we work with SharePoint, Microsoft…"
+      ]
+     ]
+    },
+    {
+     "skill": "Node.js",
+     "sources": [
+      "alias",
+      "keyword",
+      "llm",
+      "proposed"
+     ],
+     "quotes": [
+      [
+       "…ge part of our projects uses technologies like AngularJS, gulp, Sass, React and ",
+       "node.js",
+       " on Java and .NET. Besides that, we work with SharePoint, Microsoft Dynamics CRM…"
+      ]
+     ]
+    },
+    {
+     "skill": "Java",
+     "sources": [
+      "alias",
+      "keyword",
+      "llm",
+      "proposed"
+     ],
+     "quotes": [
+      [
+       "…our projects uses technologies like AngularJS, gulp, Sass, React and node.js on ",
+       "Java",
+       " and .NET. Besides that, we work with SharePoint, Microsoft Dynamics CRM, Salesf…"
+      ],
+      [
+       "…e range of different knowledge groups, from specific technologies like .NET and ",
+       "Java",
+       " to architecture. Combined, they offer the chance to learn from the best across…"
+      ]
+     ]
+    },
+    {
+     "skill": ".NET Framework",
+     "sources": [
+      "llm"
+     ],
+     "quotes": [
+      [
+       "…cts uses technologies like AngularJS, gulp, Sass, React and node.js on Java and ",
+       ".NET",
+       ". Besides that, we work with SharePoint, Microsoft Dynamics CRM, Salesforce, Mic…"
+      ]
+     ]
+    },
+    {
+     "skill": "Microsoft SQL Server",
+     "sources": [
+      "human_first_pass",
+      "llm"
+     ],
+     "quotes": [
+      [
+       "…NET. Besides that, we work with SharePoint, Microsoft Dynamics CRM, Salesforce, ",
+       "Microsoft SQL-server",
+       ", Sitecore, Oracle and Weblogic to name just a few. We are looking for ambitiou…"
+      ]
+     ]
+    },
+    {
+     "skill": "SQL",
+     "sources": [
+      "alias",
+      "keyword",
+      "proposed"
+     ],
+     "quotes": [
+      [
+       "…es that, we work with SharePoint, Microsoft Dynamics CRM, Salesforce, Microsoft ",
+       "SQL",
+       "-server, Sitecore, Oracle and Weblogic to name just a few. We are looking for a…"
+      ]
+     ]
+    },
+    {
+     "skill": "Oracle Database",
+     "sources": [
+      "llm"
+     ],
+     "quotes": [
+      [
+       "…SharePoint, Microsoft Dynamics CRM, Salesforce, Microsoft SQL-server, Sitecore, ",
+       "Oracle",
+       " and Weblogic to name just a few. We are looking for ambitious candidates to jo…"
+      ]
+     ]
+    },
+    {
+     "skill": "Make",
+     "sources": [
+      "alias",
+      "keyword",
+      "proposed"
+     ],
+     "quotes": [
+      [
+       "…ur skills with our career development program and model, which are essential to ",
+       "make",
+       " sure that all our software developers keep improving continuously. Once you joi…"
+      ]
+     ]
+    },
+    {
+     "skill": "Agile",
+     "sources": [
+      "alias",
+      "keyword",
+      "llm",
+      "proposed"
+     ],
+     "quotes": [
+      [
+       "…d manual testing and deliver high quality solutions. Work and collaborate in an ",
+       "agile",
+       " international environment with experienced and skilled colleagues in Vietnam an…"
+      ],
+      [
+       "…come challenges and crisis in your life and work. Advanced technical solutions, ",
+       "agile",
+       " culture and the opportunity to work with the latest technologies Attractive sal…"
+      ]
+     ]
+    },
+    {
+     "skill": "Go",
+     "sources": [
+      "alias",
+      "keyword"
+     ],
+     "quotes": [
+      [
+       "…nd sports activities hosted by Netcompany After Dark (Summer Party, Friday bar, ",
+       "go",
+       "-kart, DIY workshops, outdoor activities, football, badminton, table tennis, bas…"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "jd_id": "2d7df7eff34af5239512e534e61d99efd2b30237d2c2f6e04701c234a6bd08c5",
+   "text_sha256": "8f96d6faf526849ab554403d75cf15edce0f636b7a00166fcc48662ac005c821",
+   "candidates": [
+    {
+     "skill": ".NET Framework",
+     "sources": [
+      "alias",
+      "keyword",
+      "llm",
+      "proposed"
+     ],
+     "quotes": [
+      [
+       "…g, thiết kế cơ sở dữ liệu, Design Pattern. - Kinh nghiệm lập trình ứng dụng với ",
+       ".Net Framework",
+       ", Java và các ngôn ngữ lập trình phổ dụng khác. - Kinh nghiệm làm việc với một t…"
+      ]
+     ]
+    },
+    {
+     "skill": "Java",
+     "sources": [
+      "alias",
+      "keyword",
+      "llm",
+      "proposed"
+     ],
+     "quotes": [
+      [
+       "…ở dữ liệu, Design Pattern. - Kinh nghiệm lập trình ứng dụng với .Net Framework, ",
+       "Java",
+       " và các ngôn ngữ lập trình phổ dụng khác. - Kinh nghiệm làm việc với một trong c…"
+      ]
+     ]
+    },
+    {
+     "skill": "Oracle Database",
+     "sources": [
+      "llm"
+     ],
+     "quotes": [
+      [
+       "…rình phổ dụng khác. - Kinh nghiệm làm việc với một trong các hệ thống CSDL như: ",
+       "Oracle",
+       ", MS SQL Server, MySQL, PostgreSQL … - Kinh nghiệm xây dựng các ứng dụng trên nề…"
+      ]
+     ]
+    },
+    {
+     "skill": "Microsoft SQL Server",
+     "sources": [
+      "alias",
+      "llm",
+      "proposed"
+     ],
+     "quotes": [
+      [
+       "…dụng khác. - Kinh nghiệm làm việc với một trong các hệ thống CSDL như: Oracle, ",
+       "MS SQL Server",
+       ", MySQL, PostgreSQL … - Kinh nghiệm xây dựng các ứng dụng trên nền tảng Cloud Na…"
+      ]
+     ]
+    },
+    {
+     "skill": "SQL",
+     "sources": [
+      "alias",
+      "keyword"
+     ],
+     "quotes": [
+      [
+       "…ng khác. - Kinh nghiệm làm việc với một trong các hệ thống CSDL như: Oracle, MS ",
+       "SQL",
+       " Server, MySQL, PostgreSQL … - Kinh nghiệm xây dựng các ứng dụng trên nền tảng C…"
+      ]
+     ]
+    },
+    {
+     "skill": "MySQL",
+     "sources": [
+      "alias",
+      "keyword",
+      "llm",
+      "proposed"
+     ],
+     "quotes": [
+      [
+       "…inh nghiệm làm việc với một trong các hệ thống CSDL như: Oracle, MS SQL Server, ",
+       "MySQL",
+       ", PostgreSQL … - Kinh nghiệm xây dựng các ứng dụng trên nền tảng Cloud Native /…"
+      ]
+     ]
+    },
+    {
+     "skill": "PostgreSQL",
+     "sources": [
+      "alias",
+      "keyword",
+      "llm",
+      "proposed"
+     ],
+     "quotes": [
+      [
+       "…iệm làm việc với một trong các hệ thống CSDL như: Oracle, MS SQL Server, MySQL, ",
+       "PostgreSQL",
+       " … - Kinh nghiệm xây dựng các ứng dụng trên nền tảng Cloud Native / kiến trúc Mi…"
+      ]
+     ]
+    },
+    {
+     "skill": "Microservices",
+     "sources": [
+      "llm"
+     ],
+     "quotes": [
+      [
+       "…QL … - Kinh nghiệm xây dựng các ứng dụng trên nền tảng Cloud Native / kiến trúc ",
+       "Microservice",
+       ". - Kinh nghiệm triển khai các ứng dụng trên Container / Docker cho môi trường W…"
+      ]
+     ]
+    },
+    {
+     "skill": "Docker",
+     "sources": [
+      "alias",
+      "keyword",
+      "llm",
+      "proposed"
+     ],
+     "quotes": [
+      [
+       "…kiến trúc Microservice. - Kinh nghiệm triển khai các ứng dụng trên Container / ",
+       "Docker",
+       " cho môi trường Windows & Linux. - Kinh nghiệm và hiểu biết về các yêu cầu bảo m…"
+      ]
+     ]
+    },
+    {
+     "skill": "Linux",
+     "sources": [
+      "alias",
+      "keyword",
+      "llm",
+      "proposed"
+     ],
+     "quotes": [
+      [
+       "…nghiệm triển khai các ứng dụng trên Container / Docker cho môi trường Windows & ",
+       "Linux",
+       ". - Kinh nghiệm và hiểu biết về các yêu cầu bảo mật trên môi trường Cloud. - Que…"
+      ]
+     ]
+    },
+    {
+     "skill": "CI/CD",
+     "sources": [
+      "alias",
+      "llm",
+      "proposed"
+     ],
+     "quotes": [
+      [
+       "…iệm và hiểu biết về các yêu cầu bảo mật trên môi trường Cloud. - Quen thuộc với ",
+       "Continuous Integration",
+       " / Continuous Deployment. - Tiếng Anh giao tiếp, đọc hiểu tốt. - Khả năng làm vi…"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "jd_id": "abf0c565a5f506008d422a22d242e4d9a9a7b08fba874240258df06dd8306b85",
+   "text_sha256": "237883a63de8c5e0932b0b34d48ca31cb15ffa24fbb1fd6561c5fd7fa380f1c1",
+   "candidates": [
+    {
+     "skill": "Android SDK",
+     "sources": [
+      "llm"
+     ],
+     "quotes": [
+      [
+       "Mô tả công việc: - Tham gia phát triển các ứng dụng di động ",
+       "Android",
+       " sử dụng Kotlin - Nghiên cứu và ứng dụng các công nghệ mới trong phát triển ứng…"
+      ]
+     ]
+    },
+    {
+     "skill": "Kotlin",
+     "sources": [
+      "alias",
+      "keyword",
+      "llm",
+      "proposed"
+     ],
+     "quotes": [
+      [
+       "Mô tả công việc: - Tham gia phát triển các ứng dụng di động Android sử dụng ",
+       "Kotlin",
+       " - Nghiên cứu và ứng dụng các công nghệ mới trong phát triển ứng dụng di động -…"
+      ],
+      [
+       "…êu cầu ứng viên: - Có ít nhất 3 năm kinh nghiệm lập trình android bằng ngôn ngữ ",
+       "Kotlin",
+       ". - Có kinh nghiệm phát triển ứng dụng IAA & IAP - Nắm vững kiến thức về Android…"
+      ],
+      [
+       "…kinh nghiệm phát triển ứng dụng IAA & IAP - Nắm vững kiến thức về Android, OOP, ",
+       "Kotlin",
+       ", Java và các kiến thức về lập trình di động - Nắm vững mô hình phát triển ứng d…"
+      ]
+     ]
+    },
+    {
+     "skill": "Java",
+     "sources": [
+      "alias",
+      "keyword",
+      "llm",
+      "proposed"
+     ],
+     "quotes": [
+      [
+       "…iệm phát triển ứng dụng IAA & IAP - Nắm vững kiến thức về Android, OOP, Kotlin, ",
+       "Java",
+       " và các kiến thức về lập trình di động - Nắm vững mô hình phát triển ứng dụng an…"
+      ]
+     ]
+    },
+    {
+     "skill": "Git",
+     "sources": [
+      "alias",
+      "keyword",
+      "llm",
+      "proposed"
+     ],
+     "quotes": [
+      [
+       "…vững mô hình phát triển ứng dụng android (MVVM, MVC, ...) - Sử dụng thành thạo ",
+       "git",
+       " version control - Có kinh nghiệm làm việc với các công nghệ khác như REST API,…"
+      ]
+     ]
+    },
+    {
+     "skill": "REST API",
+     "sources": [
+      "alias",
+      "keyword",
+      "llm",
+      "proposed"
+     ],
+     "quotes": [
+      [
+       "…h thạo git version control - Có kinh nghiệm làm việc với các công nghệ khác như ",
+       "REST API",
+       ", JSON, SQL,... - Có khả năng làm việc độc lập và làm việc nhóm tốt - Có khả năn…"
+      ]
+     ]
+    },
+    {
+     "skill": "SQL",
+     "sources": [
+      "alias",
+      "keyword",
+      "llm",
+      "proposed"
+     ],
+     "quotes": [
+      [
+       "…on control - Có kinh nghiệm làm việc với các công nghệ khác như REST API, JSON, ",
+       "SQL",
+       ",... - Có khả năng làm việc độc lập và làm việc nhóm tốt - Có khả năng học hỏi v…"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "jd_id": "a3f5481ab916b92ad6526cd9c93ee111cc02f0285b935cfe2b22870242df8209",
+   "text_sha256": "df00787bbac489b1bbeb71a9250beac140fc4137d5f2f8a93a9cf237f3112326",
+   "candidates": [
+    {
+     "skill": "Python",
+     "sources": [
+      "alias",
+      "keyword",
+      "llm",
+      "proposed"
+     ],
+     "quotes": [
+      [
+       "…ỊA ĐIỂM: Quận Hoàn Kiếm, Hà Nội MỨC LƯƠNG: Thỏa thuận KỸ NĂNG: LLM Agents, RAG, ",
+       "Python",
+       ", Java, Linux --- MÔ TẢ CÔNG VIỆC --- Top 3 Reasons To Join Us Thưởng dự án và…"
+      ],
+      [
+       "…mềm, xây dựng các nền tảng số • Ưu tiên ứng viên có kinh nghiệm lập trình Java, ",
+       "Python",
+       " và/hoặc Linux. • Chủ động học hỏi, sẵn sàng thử nghiệm cái mới • Có khả năng là…"
+      ],
+      [
+       "…ềm, xây dựng các nền tảng số - Ưu tiên ứng viên có kinh nghiệm lập trình Java, ",
+       "Python",
+       " và/hoặc Linux. - Chủ động học hỏi, sẵn sàng thử nghiệm cái mới - Có khả năng…"
+      ]
+     ]
+    },
+    {
+     "skill": "Java",
+     "sources": [
+      "alias",
+      "keyword",
+      "llm",
+      "proposed"
+     ],
+     "quotes": [
+      [
+       "…Quận Hoàn Kiếm, Hà Nội MỨC LƯƠNG: Thỏa thuận KỸ NĂNG: LLM Agents, RAG, Python, ",
+       "Java",
+       ", Linux --- MÔ TẢ CÔNG VIỆC --- Top 3 Reasons To Join Us Thưởng dự án và thưởng…"
+      ],
+      [
+       "…phần mềm, xây dựng các nền tảng số • Ưu tiên ứng viên có kinh nghiệm lập trình ",
+       "Java",
+       ", Python và/hoặc Linux. • Chủ động học hỏi, sẵn sàng thử nghiệm cái mới • Có khả…"
+      ],
+      [
+       "…phần mềm, xây dựng các nền tảng số - Ưu tiên ứng viên có kinh nghiệm lập trình ",
+       "Java",
+       ", Python và/hoặc Linux. - Chủ động học hỏi, sẵn sàng thử nghiệm cái mới - Có k…"
+      ]
+     ]
+    },
+    {
+     "skill": "Linux",
+     "sources": [
+      "alias",
+      "keyword",
+      "llm",
+      "proposed"
+     ],
+     "quotes": [
+      [
+       "…Hoàn Kiếm, Hà Nội MỨC LƯƠNG: Thỏa thuận KỸ NĂNG: LLM Agents, RAG, Python, Java, ",
+       "Linux",
+       " --- MÔ TẢ CÔNG VIỆC --- Top 3 Reasons To Join Us Thưởng dự án và thưởng cuối n…"
+      ],
+      [
+       "…ác nền tảng số • Ưu tiên ứng viên có kinh nghiệm lập trình Java, Python và/hoặc ",
+       "Linux",
+       ". • Chủ động học hỏi, sẵn sàng thử nghiệm cái mới • Có khả năng làm việc nhóm và…"
+      ],
+      [
+       "…c nền tảng số - Ưu tiên ứng viên có kinh nghiệm lập trình Java, Python và/hoặc ",
+       "Linux",
+       ". - Chủ động học hỏi, sẵn sàng thử nghiệm cái mới - Có khả năng làm việc nhóm…"
+      ]
+     ]
+    },
+    {
+     "skill": "Prometheus",
+     "sources": [
+      "alias",
+      "keyword",
+      "llm",
+      "proposed"
+     ],
+     "quotes": [
+      [
+       "…framework đánh giá • Xây dựng và vận hành hệ thống monitoring, logging, alert (",
+       "Prometheus",
+       ", Grafana, ELK, OpenTelemetry…) • Tham gia quản lý vòng đời mô hình: versioning,…"
+      ]
+     ]
+    },
+    {
+     "skill": "Grafana",
+     "sources": [
+      "alias",
+      "keyword",
+      "llm",
+      "proposed"
+     ],
+     "quotes": [
+      [
+       "…ánh giá • Xây dựng và vận hành hệ thống monitoring, logging, alert (Prometheus, ",
+       "Grafana",
+       ", ELK, OpenTelemetry…) • Tham gia quản lý vòng đời mô hình: versioning, deployme…"
+      ]
+     ]
+    },
+    {
+     "skill": "Elasticsearch",
+     "sources": [
+      "llm"
+     ],
+     "quotes": [
+      [
+       "…Xây dựng và vận hành hệ thống monitoring, logging, alert (Prometheus, Grafana, ",
+       "ELK",
+       ", OpenTelemetry…) • Tham gia quản lý vòng đời mô hình: versioning, deployment, A…"
+      ]
+     ]
+    },
+    {
+     "skill": "OpenTelemetry",
+     "sources": [
+      "alias",
+      "keyword",
+      "llm",
+      "proposed"
+     ],
+     "quotes": [
+      [
+       "…dựng và vận hành hệ thống monitoring, logging, alert (Prometheus, Grafana, ELK, ",
+       "OpenTelemetry",
+       "…) • Tham gia quản lý vòng đời mô hình: versioning, deployment, A/B testing, can…"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "jd_id": "dc43cbabd7552753d9ba4ab43947a83a93e2146248cbd5380700eb5b55e6c0a7",
+   "text_sha256": "ad1ad1ab370ede7c67305205d80de486031ba69af2955a1e31697dfb89e58c11",
+   "candidates": [
+    {
+     "skill": ".NET Framework",
+     "sources": [
+      "llm"
+     ],
+     "quotes": [
+      [
+       "…Job description Development & Deployment - Develop clean, scalable code using ",
+       ".NET",
+       " Core in Micro-service Architecture & Cloud-native. - Develop backend Data-stora…"
+      ]
+     ]
+    },
+    {
+     "skill": "ASP.NET Core",
+     "sources": [
+      "llm"
+     ],
+     "quotes": [
+      [
+       "…Job description Development & Deployment - Develop clean, scalable code using ",
+       ".NET Core",
+       " in Micro-service Architecture & Cloud-native. - Develop backend Data-storage &…"
+      ]
+     ]
+    },
+    {
+     "skill": "PostgreSQL",
+     "sources": [
+      "alias",
+      "llm",
+      "proposed"
+     ],
+     "quotes": [
+      [
+       "…e Architecture & Cloud-native. - Develop backend Data-storage & Data-flows with ",
+       "Postgres",
+       ", ES, Kafka, and various Cloud data toolsets. - Test and deploy system (micro-)s…"
+      ],
+      [
+       "…ity Framework Core, LINQ - Expert in Relational database modeling & design with ",
+       "Postgres",
+       " - Deep understanding of computer architectures, data structures and algorithms,…"
+      ]
+     ]
+    },
+    {
+     "skill": "Apache Kafka",
+     "sources": [
+      "llm"
+     ],
+     "quotes": [
+      [
+       "…& Cloud-native. - Develop backend Data-storage & Data-flows with Postgres, ES, ",
+       "Kafka",
+       ", and various Cloud data toolsets. - Test and deploy system (micro-)services & (…"
+      ]
+     ]
+    },
+    {
+     "skill": "Amazon Web Services",
+     "sources": [
+      "alias",
+      "llm",
+      "proposed"
+     ],
+     "quotes": [
+      [
+       "…loud data toolsets. - Test and deploy system (micro-)services & (micro-)apps on ",
+       "AWS",
+       " EKS/Kubernetes with Docker toolset. Project Management: - Develop and maintain…"
+      ],
+      [
+       "…year of hands-on experience with Cloud Native Computing using platforms such as ",
+       "AWS",
+       ", GCP, or Azure. - At least 2 years of experience leading a team. - Proven track…"
+      ],
+      [
+       "…equired) - Document DB modeling & design with Elasticsearch - DevOps, SysOps in ",
+       "AWS",
+       " and Git CI/CD experience - Object Storages with AWS S3 - Message Queues with KA…"
+      ]
+     ]
+    },
+    {
+     "skill": "Kubernetes",
+     "sources": [
+      "alias",
+      "keyword",
+      "llm",
+      "proposed"
+     ],
+     "quotes": [
+      [
+       "…a toolsets. - Test and deploy system (micro-)services & (micro-)apps on AWS EKS/",
+       "Kubernetes",
+       " with Docker toolset. Project Management: - Develop and maintain comprehensive…"
+      ]
+     ]
+    },
+    {
+     "skill": "Docker",
+     "sources": [
+      "alias",
+      "keyword",
+      "llm",
+      "proposed"
+     ],
+     "quotes": [
+      [
+       "…st and deploy system (micro-)services & (micro-)apps on AWS EKS/Kubernetes with ",
+       "Docker",
+       " toolset. Project Management: - Develop and maintain comprehensive documentatio…"
+      ]
+     ]
+    },
+    {
+     "skill": "Agile",
+     "sources": [
+      "alias",
+      "keyword",
+      "llm",
+      "proposed"
+     ],
+     "quotes": [
+      [
+       "…(SDLC). - Actively participate in defining technical specifications within the ",
+       "Agile",
+       "/Scrum development process. - Support Product Owner in planning and prioritize b…"
+      ],
+      [
+       "…inciples - Proficient knowledge of Microservices, Clean-code - Understanding of ",
+       "Agile",
+       "/Scrum methodologies Soft Skills: - Good communication skills. - Strong problem-…"
+      ]
+     ]
+    },
+    {
+     "skill": "Scrum",
+     "sources": [
+      "alias",
+      "keyword",
+      "llm",
+      "proposed"
+     ],
+     "quotes": [
+      [
+       "…). - Actively participate in defining technical specifications within the Agile/",
+       "Scrum",
+       " development process. - Support Product Owner in planning and prioritize backend…"
+      ],
+      [
+       "…es - Proficient knowledge of Microservices, Clean-code - Understanding of Agile/",
+       "Scrum",
+       " methodologies Soft Skills: - Good communication skills. - Strong problem-solvin…"
+      ]
+     ]
+    },
+    {
+     "skill": "Google Cloud Platform",
+     "sources": [
+      "alias",
+      "llm",
+      "proposed"
+     ],
+     "quotes": [
+      [
+       "…of hands-on experience with Cloud Native Computing using platforms such as AWS, ",
+       "GCP",
+       ", or Azure. - At least 2 years of experience leading a team. - Proven track reco…"
+      ]
+     ]
+    },
+    {
+     "skill": "Microsoft Azure",
+     "sources": [
+      "alias",
+      "llm",
+      "proposed"
+     ],
+     "quotes": [
+      [
+       "…-on experience with Cloud Native Computing using platforms such as AWS, GCP, or ",
+       "Azure",
+       ". - At least 2 years of experience leading a team. - Proven track record of work…"
+      ]
+     ]
+    },
+    {
+     "skill": "C",
+     "sources": [
+      "keyword"
+     ],
+     "quotes": [
+      [
+       "…ompany for at least the last 2 consecutive years. Technical Skills: - Expert in ",
+       "C",
+       "#, .NET, .NET Core, Core, Entity Framework Core, LINQ - Expert in Relational dat…"
+      ]
+     ]
+    },
+    {
+     "skill": "C#",
+     "sources": [
+      "alias",
+      "keyword",
+      "llm",
+      "proposed"
+     ],
+     "quotes": [
+      [
+       "…ompany for at least the last 2 consecutive years. Technical Skills: - Expert in ",
+       "C#",
+       ", .NET, .NET Core, Core, Entity Framework Core, LINQ - Expert in Relational data…"
+      ]
+     ]
+    },
+    {
+     "skill": "Entity Framework",
+     "sources": [
+      "alias",
+      "keyword",
+      "llm",
+      "proposed"
+     ],
+     "quotes": [
+      [
+       "…t 2 consecutive years. Technical Skills: - Expert in C#, .NET, .NET Core, Core, ",
+       "Entity Framework",
+       " Core, LINQ - Expert in Relational database modeling & design with Postgres - De…"
+      ]
+     ]
+    },
+    {
+     "skill": "Microservices",
+     "sources": [
+      "alias",
+      "keyword",
+      "llm",
+      "proposed"
+     ],
+     "quotes": [
+      [
+       "…res, data structures and algorithms, SOLID principles - Proficient knowledge of ",
+       "Microservices",
+       ", Clean-code - Understanding of Agile/Scrum methodologies Soft Skills: - Good co…"
+      ]
+     ]
+    },
+    {
+     "skill": "Elasticsearch",
+     "sources": [
+      "alias",
+      "keyword",
+      "llm",
+      "proposed"
+     ],
+     "quotes": [
+      [
+       "…ng & Writing) Preferred (but not required) - Document DB modeling & design with ",
+       "Elasticsearch",
+       " - DevOps, SysOps in AWS and Git CI/CD experience - Object Storages with AWS S3…"
+      ]
+     ]
+    },
+    {
+     "skill": "Git",
+     "sources": [
+      "alias",
+      "keyword",
+      "llm",
+      "proposed"
+     ],
+     "quotes": [
+      [
+       "…- Document DB modeling & design with Elasticsearch - DevOps, SysOps in AWS and ",
+       "Git",
+       " CI/CD experience - Object Storages with AWS S3 - Message Queues with KAFKA & Me…"
+      ]
+     ]
+    },
+    {
+     "skill": "CI/CD",
+     "sources": [
+      "alias",
+      "keyword",
+      "llm",
+      "proposed"
+     ],
+     "quotes": [
+      [
+       "…ocument DB modeling & design with Elasticsearch - DevOps, SysOps in AWS and Git ",
+       "CI/CD",
+       " experience - Object Storages with AWS S3 - Message Queues with KAFKA & Message…"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "jd_id": "39c49125bbc32898d51184c710d73febfae3faa55b8217e8e045959159be638f",
+   "text_sha256": "1876a83f4e6bdbbc8d3b77240b1d49f0749fa796bb3223442a8d2294c4d568ea",
+   "candidates": [
+    {
+     "skill": "Java",
+     "sources": [
+      "alias",
+      "keyword",
+      "llm",
+      "proposed"
+     ],
+     "quotes": [
+      [
+       "…two years of backend development experience. • Solid foundational knowledge of ",
+       "Java",
+       ", with a thorough understanding of concepts such as JVM, I/O, concurrency, and m…"
+      ]
+     ]
+    },
+    {
+     "skill": "SQL",
+     "sources": [
+      "alias",
+      "keyword",
+      "llm",
+      "proposed"
+     ],
+     "quotes": [
+      [
+       "…s such as JVM, I/O, concurrency, and multithreaded programming. • Proficient in ",
+       "SQL",
+       ", with strong skills in using databases like MySQL, and a certain level of SQL o…"
+      ]
+     ]
+    },
+    {
+     "skill": "MySQL",
+     "sources": [
+      "alias",
+      "keyword",
+      "llm",
+      "proposed"
+     ],
+     "quotes": [
+      [
+       "…ed programming. • Proficient in SQL, with strong skills in using databases like ",
+       "MySQL",
+       ", and a certain level of SQL optimization capability; familiarity with common No…"
+      ]
+     ]
+    },
+    {
+     "skill": "SQL optimization",
+     "sources": [
+      "keyword",
+      "llm"
+     ],
+     "quotes": [
+      [
+       "…n SQL, with strong skills in using databases like MySQL, and a certain level of ",
+       "SQL optimization",
+       " capability; familiarity with common NoSQL solutions such as Redis, along with a…"
+      ]
+     ]
+    },
+    {
+     "skill": "NoSQL",
+     "sources": [
+      "alias",
+      "keyword",
+      "llm",
+      "proposed"
+     ],
+     "quotes": [
+      [
+       "…QL, and a certain level of SQL optimization capability; familiarity with common ",
+       "NoSQL",
+       " solutions such as Redis, along with an understanding of their respective advant…"
+      ]
+     ]
+    },
+    {
+     "skill": "Redis",
+     "sources": [
+      "alias",
+      "keyword",
+      "llm",
+      "proposed"
+     ],
+     "quotes": [
+      [
+       "…of SQL optimization capability; familiarity with common NoSQL solutions such as ",
+       "Redis",
+       ", along with an understanding of their respective advantages, disadvantages, and…"
+      ]
+     ]
+    },
+    {
+     "skill": "Kubernetes",
+     "sources": [
+      "alias",
+      "keyword",
+      "llm",
+      "proposed"
+     ],
+     "quotes": [
+      [
+       "…ll as strong time management abilities. • Some basic knowledge of container and ",
+       "Kubernetes",
+       " • Good understanding of Http and restful API. Preferred Qualifications • Experi…"
+      ]
+     ]
+    },
+    {
+     "skill": "REST API",
+     "sources": [
+      "alias",
+      "llm",
+      "proposed"
+     ],
+     "quotes": [
+      [
+       "…me basic knowledge of container and Kubernetes • Good understanding of Http and ",
+       "restful API",
+       ". Preferred Qualifications • Experience with serverless architecture. • Expertis…"
+      ]
+     ]
+    },
+    {
+     "skill": "Amazon Web Services",
+     "sources": [
+      "alias",
+      "llm",
+      "proposed"
+     ],
+     "quotes": [
+      [
+       "…esign of high-performance systems, ensuring system stability. • Experience with ",
+       "AWS",
+       " network infrastructure."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "jd_id": "c9c378e357e2cf8d6d120ec1c8da8ac1d67e56385a7d76042464b25a9c88d2ca",
+   "text_sha256": "86144cc4bef53405f2b6a4890937b42e3a19ccf12035b63ddab7b142e63a83ec",
+   "candidates": [
+    {
+     "skill": "Python",
+     "sources": [
+      "alias",
+      "human_first_pass",
+      "keyword",
+      "llm",
+      "proposed"
+     ],
+     "quotes": [
+      [
+       "…G TMCP QUÂN ĐỘI – MBBANK ĐỊA ĐIỂM: Hà Nội MỨC LƯƠNG: 20tr-50tr ₫/tháng KỸ NĂNG: ",
+       "PYTHON",
+       ", C++, Tensorflow, Kubernetes, ONNX --- MÔ TẢ CÔNG VIỆC --- MB là một trong nhữ…"
+      ]
+     ]
+    },
+    {
+     "skill": "C",
+     "sources": [
+      "keyword"
+     ],
+     "quotes": [
+      [
+       "…UÂN ĐỘI – MBBANK ĐỊA ĐIỂM: Hà Nội MỨC LƯƠNG: 20tr-50tr ₫/tháng KỸ NĂNG: PYTHON, ",
+       "C",
+       "++, Tensorflow, Kubernetes, ONNX --- MÔ TẢ CÔNG VIỆC --- MB là một trong những…"
+      ]
+     ]
+    },
+    {
+     "skill": "C++",
+     "sources": [
+      "alias",
+      "human_first_pass",
+      "keyword",
+      "llm",
+      "proposed"
+     ],
+     "quotes": [
+      [
+       "…UÂN ĐỘI – MBBANK ĐỊA ĐIỂM: Hà Nội MỨC LƯƠNG: 20tr-50tr ₫/tháng KỸ NĂNG: PYTHON, ",
+       "C++",
+       ", Tensorflow, Kubernetes, ONNX --- MÔ TẢ CÔNG VIỆC --- MB là một trong những ng…"
+      ]
+     ]
+    },
+    {
+     "skill": "TensorFlow",
+     "sources": [
+      "alias",
+      "keyword",
+      "llm",
+      "proposed"
+     ],
+     "quotes": [
+      [
+       "…ỘI – MBBANK ĐỊA ĐIỂM: Hà Nội MỨC LƯƠNG: 20tr-50tr ₫/tháng KỸ NĂNG: PYTHON, C++, ",
+       "Tensorflow",
+       ", Kubernetes, ONNX --- MÔ TẢ CÔNG VIỆC --- MB là một trong những ngân hàng hệ s…"
+      ]
+     ]
+    },
+    {
+     "skill": "Kubernetes",
+     "sources": [
+      "alias",
+      "human_first_pass",
+      "keyword",
+      "llm",
+      "proposed"
+     ],
+     "quotes": [
+      [
+       "…ĐỊA ĐIỂM: Hà Nội MỨC LƯƠNG: 20tr-50tr ₫/tháng KỸ NĂNG: PYTHON, C++, Tensorflow, ",
+       "Kubernetes",
+       ", ONNX --- MÔ TẢ CÔNG VIỆC --- MB là một trong những ngân hàng hệ sinh thái Số…"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "jd_id": "5aefde227f435831a5a9a7d222e1ec11c226c88262551c0f4183c8fcbabcf7f2",
+   "text_sha256": "e78bd50cfccfd6be5ce413b4e9347e5c462e63d95e46c448964df9b5cdaa1be4",
+   "candidates": [
+    {
+     "skill": "CI/CD",
+     "sources": [
+      "alias",
+      "human_first_pass",
+      "keyword",
+      "llm",
+      "proposed"
+     ],
+     "quotes": [
+      [
+       "…nage infrastructure across cloud environments with guidance. Build and maintain ",
+       "CI/CD",
+       " pipelines for efficient deployments. Set up monitoring, logging, and alerting s…"
+      ],
+      [
+       "…e of containerization technologies (e.g., Docker, Kubernetes). Familiarity with ",
+       "CI/CD",
+       " pipeline tools (e.g., GitLab CI/CD, ArgoCD). Exposure to monitoring and logging…"
+      ]
+     ]
+    },
+    {
+     "skill": "Linux",
+     "sources": [
+      "alias",
+      "keyword",
+      "llm",
+      "proposed"
+     ],
+     "quotes": [
+      [
+       "…rmance. Requirement Min 2 years of experience in system administration (e.g., ",
+       "Linux",
+       ", server management). Familiarity with cloud platforms (e.g., AWS, GCP). Solid e…"
+      ],
+      [
+       "…ment). Familiarity with cloud platforms (e.g., AWS, GCP). Solid experience with ",
+       "Linux",
+       " system administration and troubleshooting. Proficiency in scripting languages (…"
+      ]
+     ]
+    },
+    {
+     "skill": "Amazon Web Services",
+     "sources": [
+      "alias",
+      "human_first_pass",
+      "llm",
+      "proposed"
+     ],
+     "quotes": [
+      [
+       "…ation (e.g., Linux, server management). Familiarity with cloud platforms (e.g., ",
+       "AWS",
+       ", GCP). Solid experience with Linux system administration and troubleshooting. P…"
+      ]
+     ]
+    },
+    {
+     "skill": "Google Cloud Platform",
+     "sources": [
+      "alias",
+      "human_first_pass",
+      "llm",
+      "proposed"
+     ],
+     "quotes": [
+      [
+       "…(e.g., Linux, server management). Familiarity with cloud platforms (e.g., AWS, ",
+       "GCP",
+       "). Solid experience with Linux system administration and troubleshooting. Profic…"
+      ]
+     ]
+    },
+    {
+     "skill": "Bash",
+     "sources": [
+      "alias",
+      "keyword",
+      "llm",
+      "proposed"
+     ],
+     "quotes": [
+      [
+       "…m administration and troubleshooting. Proficiency in scripting languages (e.g., ",
+       "Bash",
+       ", Python) for automation. Hands-on experience with configuration management or I…"
+      ]
+     ]
+    },
+    {
+     "skill": "Python",
+     "sources": [
+      "alias",
+      "keyword",
+      "llm",
+      "proposed"
+     ],
+     "quotes": [
+      [
+       "…nistration and troubleshooting. Proficiency in scripting languages (e.g., Bash, ",
+       "Python",
+       ") for automation. Hands-on experience with configuration management or IaC tools…"
+      ]
+     ]
+    },
+    {
+     "skill": "Ansible",
+     "sources": [
+      "alias",
+      "keyword",
+      "llm",
+      "proposed"
+     ],
+     "quotes": [
+      [
+       "…tomation. Hands-on experience with configuration management or IaC tools (e.g., ",
+       "Ansible",
+       ", Terraform). Basic knowledge of containerization technologies (e.g., Docker, Ku…"
+      ]
+     ]
+    },
+    {
+     "skill": "Terraform",
+     "sources": [
+      "alias",
+      "keyword",
+      "llm",
+      "proposed"
+     ],
+     "quotes": [
+      [
+       "…Hands-on experience with configuration management or IaC tools (e.g., Ansible, ",
+       "Terraform",
+       "). Basic knowledge of containerization technologies (e.g., Docker, Kubernetes).…"
+      ]
+     ]
+    },
+    {
+     "skill": "Docker",
+     "sources": [
+      "alias",
+      "human_first_pass",
+      "keyword",
+      "llm",
+      "proposed"
+     ],
+     "quotes": [
+      [
+       "…., Ansible, Terraform). Basic knowledge of containerization technologies (e.g., ",
+       "Docker",
+       ", Kubernetes). Familiarity with CI/CD pipeline tools (e.g., GitLab CI/CD, ArgoCD…"
+      ]
+     ]
+    },
+    {
+     "skill": "Kubernetes",
+     "sources": [
+      "alias",
+      "human_first_pass",
+      "keyword",
+      "llm",
+      "proposed"
+     ],
+     "quotes": [
+      [
+       "…le, Terraform). Basic knowledge of containerization technologies (e.g., Docker, ",
+       "Kubernetes",
+       "). Familiarity with CI/CD pipeline tools (e.g., GitLab CI/CD, ArgoCD). Exposure…"
+      ]
+     ]
+    },
+    {
+     "skill": "GitLab CI/CD",
+     "sources": [
+      "alias",
+      "human_first_pass",
+      "keyword",
+      "llm",
+      "proposed"
+     ],
+     "quotes": [
+      [
+       "…logies (e.g., Docker, Kubernetes). Familiarity with CI/CD pipeline tools (e.g., ",
+       "GitLab CI",
+       "/CD, ArgoCD). Exposure to monitoring and logging tools (e.g., Prometheus, Grafan…"
+      ]
+     ]
+    },
+    {
+     "skill": "Argo CD",
+     "sources": [
+      "llm"
+     ],
+     "quotes": [
+      [
+       "…Docker, Kubernetes). Familiarity with CI/CD pipeline tools (e.g., GitLab CI/CD, ",
+       "ArgoCD",
+       "). Exposure to monitoring and logging tools (e.g., Prometheus, Grafana, ELK). Ex…"
+      ]
+     ]
+    },
+    {
+     "skill": "Prometheus",
+     "sources": [
+      "alias",
+      "human_first_pass",
+      "keyword",
+      "llm",
+      "proposed"
+     ],
+     "quotes": [
+      [
+       "…s (e.g., GitLab CI/CD, ArgoCD). Exposure to monitoring and logging tools (e.g., ",
+       "Prometheus",
+       ", Grafana, ELK). Experience installing or managing databases (e.g., Couchbase, M…"
+      ]
+     ]
+    },
+    {
+     "skill": "Grafana",
+     "sources": [
+      "alias",
+      "human_first_pass",
+      "keyword",
+      "llm",
+      "proposed"
+     ],
+     "quotes": [
+      [
+       "…Lab CI/CD, ArgoCD). Exposure to monitoring and logging tools (e.g., Prometheus, ",
+       "Grafana",
+       ", ELK). Experience installing or managing databases (e.g., Couchbase, MySQL). Un…"
+      ]
+     ]
+    },
+    {
+     "skill": "Elasticsearch",
+     "sources": [
+      "llm"
+     ],
+     "quotes": [
+      [
+       "…, ArgoCD). Exposure to monitoring and logging tools (e.g., Prometheus, Grafana, ",
+       "ELK",
+       "). Experience installing or managing databases (e.g., Couchbase, MySQL). Underst…"
+      ]
+     ]
+    },
+    {
+     "skill": "MySQL",
+     "sources": [
+      "alias",
+      "human_first_pass",
+      "keyword",
+      "llm",
+      "proposed"
+     ],
+     "quotes": [
+      [
+       "…s, Grafana, ELK). Experience installing or managing databases (e.g., Couchbase, ",
+       "MySQL",
+       "). Understanding of basic networking concepts. Strong problem-solving skills and…"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "jd_id": "6d24e3d73cabf6d9439ed7b4075bdb9432944f240e5002da66ebde9d95f3f21a",
+   "text_sha256": "36ef119cb716603fdf0168f4b4dcce238f55e389bfeebda737f3174b81c555b1",
+   "candidates": [
+    {
+     "skill": "Go",
+     "sources": [
+      "alias",
+      "human_first_pass",
+      "llm",
+      "proposed"
+     ],
+     "quotes": [
+      [
+       "…k closely with our esteemed customer, a prominent banking company. As a Backend ",
+       "Golang",
+       " Developer, you will play a crucial role in designing, developing, and maintaini…"
+      ],
+      [
+       "…ions. - Design, develop, and deploy server-side applications and services using ",
+       "Golang",
+       " programming language. - Write clean, reusable, and efficient code following ind…"
+      ],
+      [
+       "…practices. - Proficient in programming languages such as Java, Node.JS, Python, ",
+       "Golang",
+       " and its ecosystem, with a solid understanding of core language concepts and sta…"
+      ]
+     ]
+    },
+    {
+     "skill": "Java",
+     "sources": [
+      "alias",
+      "human_first_pass",
+      "keyword",
+      "llm",
+      "proposed"
+     ],
+     "quotes": [
+      [
+       "…ts, patterns, and best practices. - Proficient in programming languages such as ",
+       "Java",
+       ", Node.JS, Python, Golang and its ecosystem, with a solid understanding of core…"
+      ]
+     ]
+    },
+    {
+     "skill": "Node.js",
+     "sources": [
+      "alias",
+      "keyword",
+      "llm",
+      "proposed"
+     ],
+     "quotes": [
+      [
+       "…tterns, and best practices. - Proficient in programming languages such as Java, ",
+       "Node.JS",
+       ", Python, Golang and its ecosystem, with a solid understanding of core language…"
+      ]
+     ]
+    },
+    {
+     "skill": "Python",
+     "sources": [
+      "alias",
+      "human_first_pass",
+      "keyword",
+      "llm",
+      "proposed"
+     ],
+     "quotes": [
+      [
+       "…nd best practices. - Proficient in programming languages such as Java, Node.JS, ",
+       "Python",
+       ", Golang and its ecosystem, with a solid understanding of core language concepts…"
+      ]
+     ]
+    },
+    {
+     "skill": "REST API",
+     "sources": [
+      "alias",
+      "llm",
+      "proposed"
+     ],
+     "quotes": [
+      [
+       "…ng of core language concepts and standard library. - Experience with developing ",
+       "RESTful APIs",
+       " and microservices architectures. - Familiarity with database systems such as Po…"
+      ]
+     ]
+    },
+    {
+     "skill": "Microservices",
+     "sources": [
+      "alias",
+      "keyword",
+      "llm",
+      "proposed"
+     ],
+     "quotes": [
+      [
+       "…ge concepts and standard library. - Experience with developing RESTful APIs and ",
+       "microservices",
+       " architectures. - Familiarity with database systems such as PostgreSQL, MySQL, o…"
+      ]
+     ]
+    },
+    {
+     "skill": "PostgreSQL",
+     "sources": [
+      "alias",
+      "human_first_pass",
+      "keyword",
+      "llm",
+      "proposed"
+     ],
+     "quotes": [
+      [
+       "…Is and microservices architectures. - Familiarity with database systems such as ",
+       "PostgreSQL",
+       ", MySQL, or MongoDB. - Knowledge of containerization technologies like Docker an…"
+      ]
+     ]
+    },
+    {
+     "skill": "MySQL",
+     "sources": [
+      "alias",
+      "human_first_pass",
+      "keyword",
+      "llm",
+      "proposed"
+     ],
+     "quotes": [
+      [
+       "…services architectures. - Familiarity with database systems such as PostgreSQL, ",
+       "MySQL",
+       ", or MongoDB. - Knowledge of containerization technologies like Docker and conta…"
+      ]
+     ]
+    },
+    {
+     "skill": "MongoDB",
+     "sources": [
+      "alias",
+      "human_first_pass",
+      "keyword",
+      "llm",
+      "proposed"
+     ],
+     "quotes": [
+      [
+       "…rchitectures. - Familiarity with database systems such as PostgreSQL, MySQL, or ",
+       "MongoDB",
+       ". - Knowledge of containerization technologies like Docker and container orchest…"
+      ]
+     ]
+    },
+    {
+     "skill": "Docker",
+     "sources": [
+      "alias",
+      "keyword",
+      "llm",
+      "proposed"
+     ],
+     "quotes": [
+      [
+       "…ostgreSQL, MySQL, or MongoDB. - Knowledge of containerization technologies like ",
+       "Docker",
+       " and container orchestration platforms like Kubernetes is a plus. - Familiarity…"
+      ]
+     ]
+    },
+    {
+     "skill": "Kubernetes",
+     "sources": [
+      "alias",
+      "keyword",
+      "llm",
+      "proposed"
+     ],
+     "quotes": [
+      [
+       "…inerization technologies like Docker and container orchestration platforms like ",
+       "Kubernetes",
+       " is a plus. - Familiarity with DevOps practices and tools for continuous integra…"
+      ]
+     ]
+    },
+    {
+     "skill": "CI/CD",
+     "sources": [
+      "alias",
+      "llm",
+      "proposed"
+     ],
+     "quotes": [
+      [
+       "…ms like Kubernetes is a plus. - Familiarity with DevOps practices and tools for ",
+       "continuous integration",
+       " and deployment is a plus. - Ability to work effectively both independently and…"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "jd_id": "topcv:740be0fd387c15bfff84474bce71e32d7797df384b19b0efecdfacc874befc86",
+   "text_sha256": "ad286ea2aad69ee407d38094cc4c466a4ad41b4d8cc47e8142e1c09d66d8b289",
+   "candidates": []
+  },
+  {
+   "jd_id": "2ad54e3063253365c871719fbc459f156e711d03a45fa7b9e561d869635afbdc",
+   "text_sha256": "b59aab8c11fce980d1b0851f2f85a9bd8f5dfcc41b6123ad263852ccf419f49a",
+   "candidates": [
+    {
+     "skill": "Make",
+     "sources": [
+      "alias",
+      "human_first_pass",
+      "keyword",
+      "proposed"
+     ],
+     "quotes": [
+      [
+       "…ly validating and updating models; - Working closely with software engineers to ",
+       "make",
+       " the right trade-offs between model performance and engineering requirements; -…"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "jd_id": "90c70c1dc1643d5c96ab83ae41ad21fde6fbbaf2e19802419bd7c45ef5e5f829",
+   "text_sha256": "a0f5834e9be58f231c99947931f0bb59ef39b70b880a8c5354221cf6976029bf",
+   "candidates": [
+    {
+     "skill": "Python",
+     "sources": [
+      "alias",
+      "keyword",
+      "llm",
+      "proposed"
+     ],
+     "quotes": [
+      [
+       "…). - Có kinh nghiệm trong việc sử dụng các phần mềm về dữ liệu và phân tích như ",
+       "Python",
+       ", SQL, R, SAS, Matlab,... Ưu tiên ứng viên có kinh nghiệm - Triển khai các dự án…"
+      ]
+     ]
+    },
+    {
+     "skill": "SQL",
+     "sources": [
+      "alias",
+      "keyword",
+      "llm",
+      "proposed"
+     ],
+     "quotes": [
+      [
+       "…kinh nghiệm trong việc sử dụng các phần mềm về dữ liệu và phân tích như Python, ",
+       "SQL",
+       ", R, SAS, Matlab,... Ưu tiên ứng viên có kinh nghiệm - Triển khai các dự án đặc…"
+      ]
+     ]
+    },
+    {
+     "skill": "R",
+     "sources": [
+      "alias",
+      "keyword",
+      "llm",
+      "proposed"
+     ],
+     "quotes": [
+      [
+       "…kinh nghiệm trong việc sử dụng các phần mềm về dữ liệu và phân tích như Python, ",
+       "SQL, R, SAS",
+       ", Matlab,... Ưu tiên ứng viên có kinh nghiệm - Triển khai các dự án đặc biệt dự…"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "jd_id": "a7f5d20901e5c991e53a073234a9cf95600404425b2e4f56c8270b2be5e3c2ca",
+   "text_sha256": "38b7f6c4d0c0683dee96a66f3d490f9235d8376175817fc2cbd69eadd34bb666",
+   "candidates": [
+    {
+     "skill": "SQL",
+     "sources": [
+      "alias",
+      "human_first_pass",
+      "keyword",
+      "llm",
+      "proposed"
+     ],
+     "quotes": [
+      [
+       "…sis techniques; Familiar with data analysis using programming languages such as ",
+       "SQL",
+       ", Python, R, etc. is an advantaged; Able to work onsite for 3-4 days per week"
+      ]
+     ]
+    },
+    {
+     "skill": "Python",
+     "sources": [
+      "alias",
+      "human_first_pass",
+      "keyword",
+      "llm",
+      "proposed"
+     ],
+     "quotes": [
+      [
+       "…echniques; Familiar with data analysis using programming languages such as SQL, ",
+       "Python",
+       ", R, etc. is an advantaged; Able to work onsite for 3-4 days per week"
+      ]
+     ]
+    },
+    {
+     "skill": "R",
+     "sources": [
+      "alias",
+      "human_first_pass",
+      "keyword",
+      "llm",
+      "proposed"
+     ],
+     "quotes": [
+      [
+       "…echniques; Familiar with data analysis using programming languages such as SQL, ",
+       "Python, R",
+       ", etc. is an advantaged; Able to work onsite for 3-4 days per week"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "jd_id": "topcv:470aef598484906b0e59e933569aa2df8f1bb0059e913b00131ba20f6725d81d",
+   "text_sha256": "62c8e33be7c4b617dff93b3df879c2a73162e7b274d5aeaa2c5865c315048cab",
+   "candidates": [
+    {
+     "skill": "Python",
+     "sources": [
+      "alias",
+      "keyword",
+      "llm",
+      "proposed"
+     ],
+     "quotes": [
+      [
+       "…nce with LLMs, agent architectures, and decision-making systems. Proficiency in ",
+       "Python",
+       " (PyTorch required). Strong system-thinking mindset and rigorous experimental de…"
+      ]
+     ]
+    },
+    {
+     "skill": "PyTorch",
+     "sources": [
+      "alias",
+      "keyword",
+      "llm",
+      "proposed"
+     ],
+     "quotes": [
+      [
+       "…LLMs, agent architectures, and decision-making systems. Proficiency in Python (",
+       "PyTorch",
+       " required). Strong system-thinking mindset and rigorous experimental design capa…"
+      ]
+     ]
+    },
+    {
+     "skill": "React",
+     "sources": [
+      "alias",
+      "human_first_pass",
+      "keyword",
+      "proposed"
+     ],
+     "quotes": [
+      [
+       "…gn capability. Core Expertise Agentic AI architectures: Planner–Executor loops, ",
+       "ReAct",
+       "-style agents, multi-agent systems, goal decomposition, task orchestration. LLM…"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "jd_id": "0255645e6ddd86eed6e859c3cbe27461cc789eb4afc7be0e3045d9bcb4a18b79",
+   "text_sha256": "07fa67bcdc97ae346e9714460cc655179780922636f1ab56460aebc324d149cd",
+   "candidates": [
+    {
+     "skill": "JavaScript",
+     "sources": [
+      "alias",
+      "keyword",
+      "llm",
+      "proposed"
+     ],
+     "quotes": [
+      [
+       "…s a software developer, software architect, or similar. - Strong proficiency in ",
+       "JavaScript",
+       "/TypeScript and Node.js - Knowledge of multiple front-end (e.g. HTML/CSS, JavaSc…"
+      ]
+     ]
+    },
+    {
+     "skill": "TypeScript",
+     "sources": [
+      "alias",
+      "keyword",
+      "llm",
+      "proposed"
+     ],
+     "quotes": [
+      [
+       "…e developer, software architect, or similar. - Strong proficiency in JavaScript/",
+       "TypeScript",
+       " and Node.js - Knowledge of multiple front-end (e.g. HTML/CSS, JavaScript) and s…"
+      ]
+     ]
+    },
+    {
+     "skill": "Node.js",
+     "sources": [
+      "alias",
+      "keyword",
+      "llm",
+      "proposed"
+     ],
+     "quotes": [
+      [
+       "…ftware architect, or similar. - Strong proficiency in JavaScript/TypeScript and ",
+       "Node.js",
+       " - Knowledge of multiple front-end (e.g. HTML/CSS, JavaScript) and server-side (…"
+      ],
+      [
+       "…ge of multiple front-end (e.g. HTML/CSS, JavaScript) and server-side (e.g. PHP, ",
+       "Node.js",
+       ") languages - Experience with the Git version control system - Familiar with Agi…"
+      ]
+     ]
+    },
+    {
+     "skill": "PHP",
+     "sources": [
+      "alias",
+      "keyword",
+      "llm",
+      "proposed"
+     ],
+     "quotes": [
+      [
+       "…owledge of multiple front-end (e.g. HTML/CSS, JavaScript) and server-side (e.g. ",
+       "PHP",
+       ", Node.js) languages - Experience with the Git version control system - Familiar…"
+      ]
+     ]
+    },
+    {
+     "skill": "Git",
+     "sources": [
+      "alias",
+      "keyword",
+      "llm",
+      "proposed"
+     ],
+     "quotes": [
+      [
+       "…JavaScript) and server-side (e.g. PHP, Node.js) languages - Experience with the ",
+       "Git",
+       " version control system - Familiar with Agile software development practices - S…"
+      ]
+     ]
+    },
+    {
+     "skill": "Agile",
+     "sources": [
+      "alias",
+      "keyword",
+      "llm",
+      "proposed"
+     ],
+     "quotes": [
+      [
+       "….js) languages - Experience with the Git version control system - Familiar with ",
+       "Agile",
+       " software development practices - Solid understanding of RESTful API design prin…"
+      ]
+     ]
+    },
+    {
+     "skill": "REST API",
+     "sources": [
+      "alias",
+      "human_first_pass",
+      "llm",
+      "proposed"
+     ],
+     "quotes": [
+      [
+       "…m - Familiar with Agile software development practices - Solid understanding of ",
+       "RESTful API",
+       " design principles - Experience with ReactJS/Laravel & WordPress - Experience in…"
+      ]
+     ]
+    },
+    {
+     "skill": "React",
+     "sources": [
+      "llm"
+     ],
+     "quotes": [
+      [
+       "…ctices - Solid understanding of RESTful API design principles - Experience with ",
+       "ReactJS",
+       "/Laravel & WordPress - Experience in cloud solution development with AWSs - Flue…"
+      ]
+     ]
+    },
+    {
+     "skill": "Laravel",
+     "sources": [
+      "alias",
+      "human_first_pass",
+      "keyword",
+      "llm",
+      "proposed"
+     ],
+     "quotes": [
+      [
+       "…Solid understanding of RESTful API design principles - Experience with ReactJS/",
+       "Laravel",
+       " & WordPress - Experience in cloud solution development with AWSs - Fluent in En…"
+      ]
+     ]
+    },
+    {
+     "skill": "Amazon Web Services",
+     "sources": [
+      "llm"
+     ],
+     "quotes": [
+      [
+       "…ith ReactJS/Laravel & WordPress - Experience in cloud solution development with ",
+       "AWS",
+       "s - Fluent in English skills (writing, speaking, listening, reading) - Experienc…"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "jd_id": "69eb3e9fa5efb9d86592be6013403c7f38ece1c34b7b72063c669b560ecb18a1",
+   "text_sha256": "75dba3c3f583e774eba9560ebcb77b97a34880f9efe50599eee19caf8f22cc20",
+   "candidates": [
+    {
+     "skill": "Make",
+     "sources": [
+      "alias",
+      "keyword",
+      "proposed"
+     ],
+     "quotes": [
+      [
+       "…by passion, innovation and flexibility. Find out more about the applications we ",
+       "make",
+       " possible for smartphones, tablets, wearables, AR/VR, smart homes and the IoT in…"
+      ],
+      [
+       "…ends, we create them. Together we turn ideas into reality, working every day to ",
+       "make",
+       " the world of tomorrow a better place. Do you have high standards when it comes…"
+      ]
+     ]
+    },
+    {
+     "skill": "Flutter",
+     "sources": [
+      "alias",
+      "keyword",
+      "llm",
+      "proposed"
+     ],
+     "quotes": [
+      [
+       "…the IoT in our website Key responsibilities: - Develop and maintain apps using ",
+       "Flutter",
+       " & Dart. - Integrate with native components (C, C#, C++). - Ensure app performan…"
+      ],
+      [
+       "…ter Science or Information Technology or related field - Strong experience with ",
+       "Flutter",
+       " / Dart. - Experience building cross-platform apps (Android/iOS/Windows). - Soli…"
+      ],
+      [
+       "…gration, or location services. - Experience with embedded systems or full-stack ",
+       "Flutter",
+       " development. - Familiarity with CI/CD, Git, Jenkins, Jira, Confluence. Why you…"
+      ]
+     ]
+    },
+    {
+     "skill": "Dart",
+     "sources": [
+      "alias",
+      "keyword",
+      "llm",
+      "proposed"
+     ],
+     "quotes": [
+      [
+       "…our website Key responsibilities: - Develop and maintain apps using Flutter & ",
+       "Dart",
+       ". - Integrate with native components (C, C#, C++). - Ensure app performance, sca…"
+      ],
+      [
+       "…e or Information Technology or related field - Strong experience with Flutter / ",
+       "Dart",
+       ". - Experience building cross-platform apps (Android/iOS/Windows). - Solid under…"
+      ]
+     ]
+    },
+    {
+     "skill": "C",
+     "sources": [
+      "alias",
+      "human_first_pass",
+      "keyword",
+      "llm"
+     ],
+     "quotes": [
+      [
+       "…lop and maintain apps using Flutter & Dart. - Integrate with native components (",
+       "C",
+       ", C#, C++). - Ensure app performance, scalability and stability. - Review code,…"
+      ]
+     ]
+    },
+    {
+     "skill": "C#",
+     "sources": [
+      "alias",
+      "human_first_pass",
+      "keyword",
+      "llm",
+      "proposed"
+     ],
+     "quotes": [
+      [
+       "…and maintain apps using Flutter & Dart. - Integrate with native components (C, ",
+       "C#",
+       ", C++). - Ensure app performance, scalability and stability. - Review code, debu…"
+      ]
+     ]
+    },
+    {
+     "skill": "C++",
+     "sources": [
+      "alias",
+      "human_first_pass",
+      "keyword",
+      "llm",
+      "proposed"
+     ],
+     "quotes": [
+      [
+       "…maintain apps using Flutter & Dart. - Integrate with native components (C, C#, ",
+       "C++",
+       "). - Ensure app performance, scalability and stability. - Review code, debug iss…"
+      ]
+     ]
+    },
+    {
+     "skill": "Android SDK",
+     "sources": [
+      "llm"
+     ],
+     "quotes": [
+      [
+       "…rong experience with Flutter / Dart. - Experience building cross-platform apps (",
+       "Android",
+       "/iOS/Windows). - Solid understanding of OOP, SOLID, MVVM/MVC, BLoC. - Good knowl…"
+      ]
+     ]
+    },
+    {
+     "skill": "iOS SDK",
+     "sources": [
+      "llm"
+     ],
+     "quotes": [
+      [
+       "…erience with Flutter / Dart. - Experience building cross-platform apps (Android/",
+       "iOS",
+       "/Windows). - Solid understanding of OOP, SOLID, MVVM/MVC, BLoC. - Good knowledge…"
+      ]
+     ]
+    },
+    {
+     "skill": "CI/CD",
+     "sources": [
+      "alias",
+      "human_first_pass",
+      "keyword",
+      "llm",
+      "proposed"
+     ],
+     "quotes": [
+      [
+       "…nce with embedded systems or full-stack Flutter development. - Familiarity with ",
+       "CI/CD",
+       ", Git, Jenkins, Jira, Confluence. Why you'll love working here Why BOSCH? Becau…"
+      ]
+     ]
+    },
+    {
+     "skill": "Git",
+     "sources": [
+      "alias",
+      "keyword",
+      "llm",
+      "proposed"
+     ],
+     "quotes": [
+      [
+       "…h embedded systems or full-stack Flutter development. - Familiarity with CI/CD, ",
+       "Git",
+       ", Jenkins, Jira, Confluence. Why you'll love working here Why BOSCH? Because we…"
+      ]
+     ]
+    },
+    {
+     "skill": "Jenkins",
+     "sources": [
+      "alias",
+      "human_first_pass",
+      "keyword",
+      "llm",
+      "proposed"
+     ],
+     "quotes": [
+      [
+       "…edded systems or full-stack Flutter development. - Familiarity with CI/CD, Git, ",
+       "Jenkins",
+       ", Jira, Confluence. Why you'll love working here Why BOSCH? Because we do not j…"
+      ]
+     ]
+    },
+    {
+     "skill": "Jira",
+     "sources": [
+      "alias",
+      "human_first_pass",
+      "keyword",
+      "llm",
+      "proposed"
+     ],
+     "quotes": [
+      [
+       "…tems or full-stack Flutter development. - Familiarity with CI/CD, Git, Jenkins, ",
+       "Jira",
+       ", Confluence. Why you'll love working here Why BOSCH? Because we do not just fo…"
+      ]
+     ]
+    },
+    {
+     "skill": "Confluence",
+     "sources": [
+      "alias",
+      "human_first_pass",
+      "keyword",
+      "llm",
+      "proposed"
+     ],
+     "quotes": [
+      [
+       "…r full-stack Flutter development. - Familiarity with CI/CD, Git, Jenkins, Jira, ",
+       "Confluence",
+       ". Why you'll love working here Why BOSCH? Because we do not just follow trends,…"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "jd_id": "c2d7a983b911a96e8dfb5ebffc827a579c87c5a4e8890bb26ad578195533e58f",
+   "text_sha256": "fe8a5e7d04fed7f6775b9e26f92db0fa9d750bd7ce53c1722c38223df039ae0e",
+   "candidates": [
+    {
+     "skill": "Java",
+     "sources": [
+      "alias",
+      "keyword",
+      "llm",
+      "proposed"
+     ],
+     "quotes": [
+      [
+       "…ện quản trị nội bộ (WebAdminPortal) • Phát triển các thành phần backend sử dụng ",
+       "Java",
+       ", Spring Boot, triển khai logic nghiệp vụ và tích hợp với frontend qua các API R…"
+      ],
+      [
+       "…Tối thiểu 4 năm kinh nghiệm phát triển phần mềm, trong đó ít nhất: • Thành thạo ",
+       "Java",
+       " Core, OOP, Spring Boot (MVC, Security, JPA), API design. • Có kinh nghiệm làm v…"
+      ]
+     ]
+    },
+    {
+     "skill": "Spring Boot",
+     "sources": [
+      "alias",
+      "keyword",
+      "llm",
+      "proposed"
+     ],
+     "quotes": [
+      [
+       "…n trị nội bộ (WebAdminPortal) • Phát triển các thành phần backend sử dụng Java, ",
+       "Spring Boot",
+       ", triển khai logic nghiệp vụ và tích hợp với frontend qua các API RESTful. • Phố…"
+      ],
+      [
+       "…kinh nghiệm phát triển phần mềm, trong đó ít nhất: • Thành thạo Java Core, OOP, ",
+       "Spring Boot",
+       " (MVC, Security, JPA), API design. • Có kinh nghiệm làm việc với ReactJS (Hooks,…"
+      ]
+     ]
+    },
+    {
+     "skill": "REST API",
+     "sources": [
+      "llm"
+     ],
+     "quotes": [
+      [
+       "…a, Spring Boot, triển khai logic nghiệp vụ và tích hợp với frontend qua các API ",
+       "RESTful",
+       ". • Phối hợp với frontend (ReactJS) để thiết kế giao diện quản trị mượt mà, dễ s…"
+      ]
+     ]
+    },
+    {
+     "skill": "React",
+     "sources": [
+      "alias",
+      "keyword",
+      "llm",
+      "proposed"
+     ],
+     "quotes": [
+      [
+       "…ghiệp vụ và tích hợp với frontend qua các API RESTful. • Phối hợp với frontend (",
+       "ReactJS",
+       ") để thiết kế giao diện quản trị mượt mà, dễ sử dụng. • Phân tích và giải quyết…"
+      ],
+      [
+       "…ecurity, JPA), API design. • Có kinh nghiệm làm việc với ReactJS (Hooks, Redux, ",
+       "React",
+       " Router, Axios...). • Nắm vững HTML, CSS, JavaScript (ES6+), TypeScript là một l…"
+      ]
+     ]
+    },
+    {
+     "skill": "Agile",
+     "sources": [
+      "alias",
+      "human_first_pass",
+      "keyword",
+      "llm",
+      "proposed"
+     ],
+     "quotes": [
+      [
+       "…và trải nghiệm người dùng trong hệ thống quản trị. • Làm việc trong môi trường ",
+       "Agile",
+       "/Scrum, phối hợp với DevOps, QA, BA trong toàn bộ vòng đời phát triển phần mềm.…"
+      ],
+      [
+       "…), CORS, session/cookie. • Kỹ năng tốt về Git, CI/CD, làm việc trong môi trường ",
+       "Agile",
+       "/Scrum. • Tư duy logic tốt, có kinh nghiệm phân tích và giải quyết bài toán nghi…"
+      ]
+     ]
+    },
+    {
+     "skill": "Scrum",
+     "sources": [
+      "alias",
+      "human_first_pass",
+      "keyword",
+      "llm",
+      "proposed"
+     ],
+     "quotes": [
+      [
+       "…ải nghiệm người dùng trong hệ thống quản trị. • Làm việc trong môi trường Agile/",
+       "Scrum",
+       ", phối hợp với DevOps, QA, BA trong toàn bộ vòng đời phát triển phần mềm. Yêu c…"
+      ],
+      [
+       "…S, session/cookie. • Kỹ năng tốt về Git, CI/CD, làm việc trong môi trường Agile/",
+       "Scrum",
+       ". • Tư duy logic tốt, có kinh nghiệm phân tích và giải quyết bài toán nghiệp vụ…"
+      ]
+     ]
+    },
+    {
+     "skill": "Spring Framework",
+     "sources": [
+      "llm"
+     ],
+     "quotes": [
+      [
+       "…kinh nghiệm phát triển phần mềm, trong đó ít nhất: • Thành thạo Java Core, OOP, ",
+       "Spring Boot (MVC",
+       ", Security, JPA), API design. • Có kinh nghiệm làm việc với ReactJS (Hooks, Redu…"
+      ]
+     ]
+    },
+    {
+     "skill": "Spring Security",
+     "sources": [
+      "llm"
+     ],
+     "quotes": [
+      [
+       "…kinh nghiệm phát triển phần mềm, trong đó ít nhất: • Thành thạo Java Core, OOP, ",
+       "Spring Boot (MVC, Security",
+       ", JPA), API design. • Có kinh nghiệm làm việc với ReactJS (Hooks, Redux, React R…"
+      ]
+     ]
+    },
+    {
+     "skill": "Spring Data",
+     "sources": [
+      "llm"
+     ],
+     "quotes": [
+      [
+       "…mềm, trong đó ít nhất: • Thành thạo Java Core, OOP, Spring Boot (MVC, Security, ",
+       "JPA",
+       "), API design. • Có kinh nghiệm làm việc với ReactJS (Hooks, Redux, React Router…"
+      ]
+     ]
+    },
+    {
+     "skill": "Redux",
+     "sources": [
+      "alias",
+      "keyword",
+      "llm",
+      "proposed"
+     ],
+     "quotes": [
+      [
+       "…(MVC, Security, JPA), API design. • Có kinh nghiệm làm việc với ReactJS (Hooks, ",
+       "Redux",
+       ", React Router, Axios...). • Nắm vững HTML, CSS, JavaScript (ES6+), TypeScript l…"
+      ]
+     ]
+    },
+    {
+     "skill": "JavaScript",
+     "sources": [
+      "alias",
+      "keyword",
+      "llm",
+      "proposed"
+     ],
+     "quotes": [
+      [
+       "…việc với ReactJS (Hooks, Redux, React Router, Axios...). • Nắm vững HTML, CSS, ",
+       "JavaScript",
+       " (ES6+), TypeScript là một lợi thế. • Hiểu về mô hình RESTful, cơ chế xác thực (…"
+      ]
+     ]
+    },
+    {
+     "skill": "TypeScript",
+     "sources": [
+      "alias",
+      "keyword",
+      "llm",
+      "proposed"
+     ],
+     "quotes": [
+      [
+       "…Hooks, Redux, React Router, Axios...). • Nắm vững HTML, CSS, JavaScript (ES6+), ",
+       "TypeScript",
+       " là một lợi thế. • Hiểu về mô hình RESTful, cơ chế xác thực (JWT, OAuth2), CORS,…"
+      ]
+     ]
+    },
+    {
+     "skill": "Git",
+     "sources": [
+      "alias",
+      "keyword",
+      "llm",
+      "proposed"
+     ],
+     "quotes": [
+      [
+       "…RESTful, cơ chế xác thực (JWT, OAuth2), CORS, session/cookie. • Kỹ năng tốt về ",
+       "Git",
+       ", CI/CD, làm việc trong môi trường Agile/Scrum. • Tư duy logic tốt, có kinh nghi…"
+      ]
+     ]
+    },
+    {
+     "skill": "CI/CD",
+     "sources": [
+      "alias",
+      "keyword",
+      "llm",
+      "proposed"
+     ],
+     "quotes": [
+      [
+       "…ful, cơ chế xác thực (JWT, OAuth2), CORS, session/cookie. • Kỹ năng tốt về Git, ",
+       "CI/CD",
+       ", làm việc trong môi trường Agile/Scrum. • Tư duy logic tốt, có kinh nghiệm phân…"
+      ]
+     ]
+    },
+    {
+     "skill": "Docker",
+     "sources": [
+      "alias",
+      "keyword",
+      "llm",
+      "proposed"
+     ],
+     "quotes": [
+      [
+       "…m về cấu trúc monorepo hoặc tách biệt FE/BE rõ ràng. • Hiểu và làm việc tốt với ",
+       "Docker",
+       ", Kafka, Redis, hoặc PostgreSQL. • Từng tham gia các hệ thống lớn: e-commerce, f…"
+      ]
+     ]
+    },
+    {
+     "skill": "Apache Kafka",
+     "sources": [
+      "llm"
+     ],
+     "quotes": [
+      [
+       "…trúc monorepo hoặc tách biệt FE/BE rõ ràng. • Hiểu và làm việc tốt với Docker, ",
+       "Kafka",
+       ", Redis, hoặc PostgreSQL. • Từng tham gia các hệ thống lớn: e-commerce, fintech,…"
+      ]
+     ]
+    },
+    {
+     "skill": "Redis",
+     "sources": [
+      "alias",
+      "keyword",
+      "llm",
+      "proposed"
+     ],
+     "quotes": [
+      [
+       "…onorepo hoặc tách biệt FE/BE rõ ràng. • Hiểu và làm việc tốt với Docker, Kafka, ",
+       "Redis",
+       ", hoặc PostgreSQL. • Từng tham gia các hệ thống lớn: e-commerce, fintech, SaaS..…"
+      ]
+     ]
+    },
+    {
+     "skill": "PostgreSQL",
+     "sources": [
+      "alias",
+      "keyword",
+      "llm",
+      "proposed"
+     ],
+     "quotes": [
+      [
+       "…tách biệt FE/BE rõ ràng. • Hiểu và làm việc tốt với Docker, Kafka, Redis, hoặc ",
+       "PostgreSQL",
+       ". • Từng tham gia các hệ thống lớn: e-commerce, fintech, SaaS... là lợi thế. • C…"
+      ]
+     ]
+    },
+    {
+     "skill": "Jest",
+     "sources": [
+      "alias",
+      "keyword",
+      "llm",
+      "proposed"
+     ],
+     "quotes": [
+      [
+       "…ống lớn: e-commerce, fintech, SaaS... là lợi thế. • Có khả năng viết test unit (",
+       "Jest",
+       ", JUnit) và hiểu về TDD là điểm cộng. Quyền lợi 1. Chế độ lương, thưởng, thu nh…"
+      ]
+     ]
+    },
+    {
+     "skill": "JUnit",
+     "sources": [
+      "alias",
+      "keyword",
+      "llm",
+      "proposed"
+     ],
+     "quotes": [
+      [
+       "…n: e-commerce, fintech, SaaS... là lợi thế. • Có khả năng viết test unit (Jest, ",
+       "JUnit",
+       ") và hiểu về TDD là điểm cộng. Quyền lợi 1. Chế độ lương, thưởng, thu nhập: • T…"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "jd_id": "e14db9dce8af4c3c234cd0fe163211c6dbb17092b6f5e04fe59eaa7585863a31",
+   "text_sha256": "09d43520fea87eb20dbfb0b88454c9248750ca8a8de3c5eb5357c8d570d9587f",
+   "candidates": [
+    {
+     "skill": "Microsoft Azure",
+     "sources": [
+      "alias",
+      "human_first_pass",
+      "keyword",
+      "llm",
+      "proposed"
+     ],
+     "quotes": [
+      [
+       "…echnical Skills: - Proficiency in designing data pipelines and ETL tools (e.g., ",
+       "Azure",
+       " Databricks or MS Fabric). - Proficiency in Python or strong SQL knowledge for d…"
+      ],
+      [
+       "…n or strong SQL knowledge for data manipulation and querying. - Experience with ",
+       "Microsoft Azure",
+       " cloud platform. - Experience with CI/CD pipelines and good software development…"
+      ]
+     ]
+    },
+    {
+     "skill": "Databricks",
+     "sources": [
+      "alias",
+      "human_first_pass",
+      "keyword",
+      "llm",
+      "proposed"
+     ],
+     "quotes": [
+      [
+       "…al Skills: - Proficiency in designing data pipelines and ETL tools (e.g., Azure ",
+       "Databricks",
+       " or MS Fabric). - Proficiency in Python or strong SQL knowledge for data manipul…"
+      ]
+     ]
+    },
+    {
+     "skill": "Python",
+     "sources": [
+      "alias",
+      "keyword",
+      "llm",
+      "proposed"
+     ],
+     "quotes": [
+      [
+       "…pipelines and ETL tools (e.g., Azure Databricks or MS Fabric). - Proficiency in ",
+       "Python",
+       " or strong SQL knowledge for data manipulation and querying. - Experience with M…"
+      ]
+     ]
+    },
+    {
+     "skill": "SQL",
+     "sources": [
+      "alias",
+      "human_first_pass",
+      "keyword",
+      "llm",
+      "proposed"
+     ],
+     "quotes": [
+      [
+       "…tools (e.g., Azure Databricks or MS Fabric). - Proficiency in Python or strong ",
+       "SQL",
+       " knowledge for data manipulation and querying. - Experience with Microsoft Azure…"
+      ]
+     ]
+    },
+    {
+     "skill": "CI/CD",
+     "sources": [
+      "alias",
+      "human_first_pass",
+      "keyword",
+      "llm",
+      "proposed"
+     ],
+     "quotes": [
+      [
+       "…d querying. - Experience with Microsoft Azure cloud platform. - Experience with ",
+       "CI/CD",
+       " pipelines and good software development practices, including version control, c…"
+      ]
+     ]
+    },
+    {
+     "skill": "Agile",
+     "sources": [
+      "alias",
+      "keyword",
+      "llm",
+      "proposed"
+     ],
+     "quotes": [
+      [
+       "…ation and testing. - Knowledge in DataOps and MLOps. - Experience working in an ",
+       "agile",
+       " (Scrum or Kanban) framework. - Ability to share knowledge and mentoring junior…"
+      ]
+     ]
+    },
+    {
+     "skill": "Scrum",
+     "sources": [
+      "alias",
+      "keyword",
+      "llm",
+      "proposed"
+     ],
+     "quotes": [
+      [
+       "…nd testing. - Knowledge in DataOps and MLOps. - Experience working in an agile (",
+       "Scrum",
+       " or Kanban) framework. - Ability to share knowledge and mentoring junior team me…"
+      ]
+     ]
+    },
+    {
+     "skill": "Kanban",
+     "sources": [
+      "alias",
+      "keyword",
+      "llm",
+      "proposed"
+     ],
+     "quotes": [
+      [
+       "…g. - Knowledge in DataOps and MLOps. - Experience working in an agile (Scrum or ",
+       "Kanban",
+       ") framework. - Ability to share knowledge and mentoring junior team members. - G…"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "jd_id": "88fdd46e5c48b980f1a16fc4e48bd23cca8c0338f0067e0ee6b7d7d5dd3fb1f6",
+   "text_sha256": "1347efa23f5b049a24c2e5a86dda56893339aac656251eeff5880c5d31eeb4c0",
+   "candidates": [
+    {
+     "skill": "TensorFlow",
+     "sources": [
+      "alias",
+      "human_first_pass",
+      "keyword",
+      "llm",
+      "proposed"
+     ],
+     "quotes": [
+      [
+       "…ms, data structures. • Experience with at least one framework or library (e.g., ",
+       "TensorFlow",
+       ", PyTorch) and one programming language (Python and C# preferred). • Knowledge o…"
+      ]
+     ]
+    },
+    {
+     "skill": "PyTorch",
+     "sources": [
+      "alias",
+      "human_first_pass",
+      "keyword",
+      "llm",
+      "proposed"
+     ],
+     "quotes": [
+      [
+       "…uctures. • Experience with at least one framework or library (e.g., TensorFlow, ",
+       "PyTorch",
+       ") and one programming language (Python and C# preferred). • Knowledge of Big Dat…"
+      ]
+     ]
+    },
+    {
+     "skill": "Python",
+     "sources": [
+      "alias",
+      "human_first_pass",
+      "keyword",
+      "llm",
+      "proposed"
+     ],
+     "quotes": [
+      [
+       "…framework or library (e.g., TensorFlow, PyTorch) and one programming language (",
+       "Python",
+       " and C# preferred). • Knowledge of Big Data processing tools like Hadoop and Spa…"
+      ]
+     ]
+    },
+    {
+     "skill": "C",
+     "sources": [
+      "keyword"
+     ],
+     "quotes": [
+      [
+       "…or library (e.g., TensorFlow, PyTorch) and one programming language (Python and ",
+       "C",
+       "# preferred). • Knowledge of Big Data processing tools like Hadoop and Spark, in…"
+      ]
+     ]
+    },
+    {
+     "skill": "C#",
+     "sources": [
+      "alias",
+      "keyword",
+      "llm",
+      "proposed"
+     ],
+     "quotes": [
+      [
+       "…or library (e.g., TensorFlow, PyTorch) and one programming language (Python and ",
+       "C#",
+       " preferred). • Knowledge of Big Data processing tools like Hadoop and Spark, inc…"
+      ]
+     ]
+    },
+    {
+     "skill": "Hadoop",
+     "sources": [
+      "alias",
+      "keyword",
+      "llm",
+      "proposed"
+     ],
+     "quotes": [
+      [
+       "…nguage (Python and C# preferred). • Knowledge of Big Data processing tools like ",
+       "Hadoop",
+       " and Spark, including concepts such as MapReduce and data parallelism. • Strong…"
+      ]
+     ]
+    },
+    {
+     "skill": "Apache Spark",
+     "sources": [
+      "llm"
+     ],
+     "quotes": [
+      [
+       "…hon and C# preferred). • Knowledge of Big Data processing tools like Hadoop and ",
+       "Spark",
+       ", including concepts such as MapReduce and data parallelism. • Strong learning a…"
+      ]
+     ]
+    },
+    {
+     "skill": "Hadoop MapReduce",
+     "sources": [
+      "llm"
+     ],
+     "quotes": [
+      [
+       "…of Big Data processing tools like Hadoop and Spark, including concepts such as ",
+       "MapReduce",
+       " and data parallelism. • Strong learning attitude, enthusiasm for research and a…"
+      ]
+     ]
+    },
+    {
+     "skill": "NoSQL",
+     "sources": [
+      "alias",
+      "human_first_pass",
+      "keyword",
+      "llm",
+      "proposed"
+     ],
+     "quotes": [
+      [
+       "…LP, Big Data related projects. • Experience working with distributed databases (",
+       "NoSQL",
+       ") and Big Data storage solutions. WORK LOCATION 4F Artemis, No 3 Le Trong Tan,…"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "jd_id": "1e531db5c580e4d8ff1b5da9c3912fe4267c281ae93db092c5fa4142c324c8ad",
+   "text_sha256": "39d37da17b05c05c5fb770aeba73d3a888ed463171e4fbb3be29cf208f8b6cda",
+   "candidates": [
+    {
+     "skill": "PHP",
+     "sources": [
+      "alias",
+      "keyword",
+      "llm",
+      "proposed"
+     ],
+     "quotes": [
+      [
+       "…a lập trình và phát triển các dự án xây dựng Website sử dụng ngôn ngữ lập trình ",
+       "PHP",
+       " với các framework như: Magento, Wordpress, Yii, Laravel... - Xây dựng các tính…"
+      ]
+     ]
+    },
+    {
+     "skill": "Laravel",
+     "sources": [
+      "alias",
+      "human_first_pass",
+      "keyword",
+      "llm",
+      "proposed"
+     ],
+     "quotes": [
+      [
+       "…sử dụng ngôn ngữ lập trình PHP với các framework như: Magento, Wordpress, Yii, ",
+       "Laravel",
+       "... - Xây dựng các tính năng hỗ trợ cho website thương mại điện tử - Tham gia đị…"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "jd_id": "d94d6053f6a27124abca919d35bf3eea1265b7bf00e1815d07de035f85b0ed4c",
+   "text_sha256": "d498e6648508f0f2212d8c7ceaee87fbe4bc14ff823e3f954c983b9fecca2d66",
+   "candidates": [
+    {
+     "skill": "Java",
+     "sources": [
+      "alias",
+      "keyword",
+      "llm",
+      "proposed"
+     ],
+     "quotes": [
+      [
+       "…f hands-on experience in automation testing for web, API, and mobile apps using ",
+       "Java",
+       ", Selenium, and Appium. - Bonus points for experience with JMeter for performanc…"
+      ]
+     ]
+    },
+    {
+     "skill": "Selenium",
+     "sources": [
+      "alias",
+      "keyword",
+      "llm",
+      "proposed"
+     ],
+     "quotes": [
+      [
+       "…s-on experience in automation testing for web, API, and mobile apps using Java, ",
+       "Selenium",
+       ", and Appium. - Bonus points for experience with JMeter for performance testing.…"
+      ]
+     ]
+    },
+    {
+     "skill": "Git",
+     "sources": [
+      "alias",
+      "keyword",
+      "llm",
+      "proposed"
+     ],
+     "quotes": [
+      [
+       "…onsive testing (Web, API and mobile) - Familiar with version control tools like ",
+       "Git",
+       " or similar. - Analytical mindset with strong problem-solving skills. - Curious,…"
+      ]
+     ]
+    },
+    {
+     "skill": "Make",
+     "sources": [
+      "alias",
+      "keyword",
+      "proposed"
+     ],
+     "quotes": [
+      [
+       "…ends, we create them. Together we turn ideas into reality, working every day to ",
+       "make",
+       " the world of tomorrow a better place. Do you have high standards when it comes…"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "jd_id": "topcv:948f20f822766cbfac4831e6ac5742beaf40a838c5eadab1ac6b4b03f8489d20",
+   "text_sha256": "3fda660802d95e72fcd24b54b47fde28eac38a3f7a717643ee415f6d3374db2d",
+   "candidates": [
+    {
+     "skill": "Angular",
+     "sources": [
+      "alias",
+      "keyword",
+      "llm",
+      "proposed"
+     ],
+     "quotes": [
+      [
+       "Thiết kế, phát triển và bảo trì các ứng dụng web Frontend sử dụng ",
+       "Angular",
+       " và TypeScript. Xây dựng kiến trúc Frontend có khả năng mở rộng, dễ bảo trì và đ…"
+      ],
+      [
+       "…và chuyên môn Có từ 5 năm kinh nghiệm phát triển phần mềm Frontend. Thành thạo ",
+       "Angular",
+       " và TypeScript. Nắm vững kiến trúc Angular, bao gồm Components, Directives, Pipe…"
+      ],
+      [
+       "…phức tạp. Có kinh nghiệm thực tế với các giải pháp quản lý trạng thái như NgRx, ",
+       "Angular",
+       " Signals, RxJS hoặc các giải pháp tương đương. Nắm vững JavaScript, HTML5, CSS3…"
+      ]
+     ]
+    },
+    {
+     "skill": "TypeScript",
+     "sources": [
+      "alias",
+      "keyword",
+      "llm",
+      "proposed"
+     ],
+     "quotes": [
+      [
+       "Thiết kế, phát triển và bảo trì các ứng dụng web Frontend sử dụng Angular và ",
+       "TypeScript",
+       ". Xây dựng kiến trúc Frontend có khả năng mở rộng, dễ bảo trì và đáp ứng yêu cầu…"
+      ],
+      [
+       "…môn Có từ 5 năm kinh nghiệm phát triển phần mềm Frontend. Thành thạo Angular và ",
+       "TypeScript",
+       ". Nắm vững kiến trúc Angular, bao gồm Components, Directives, Pipes, Services, D…"
+      ],
+      [
+       "…liên chức năng. Kiến thức ngành IT - Phần mềm Kỹ năng cần có Git, HTML5, CSS3, ",
+       "TypeScript",
+       ", Angular, Rxjs, Javascript"
+      ]
+     ]
+    },
+    {
+     "skill": "REST API",
+     "sources": [
+      "alias",
+      "llm",
+      "proposed"
+     ],
+     "quotes": [
+      [
+       "…ng, đảm bảo hiệu năng và trải nghiệm người dùng. Tích hợp ứng dụng Frontend với ",
+       "REST API",
+       "s và các dịch vụ Backend. Triển khai các giải pháp quản lý trạng thái ứng dụng,…"
+      ],
+      [
+       "…háp phát triển Frontend hiện đại. Có kinh nghiệm tích hợp ứng dụng Frontend với ",
+       "REST APIs",
+       " và Backend Services. Hiểu biết về các cơ chế xác thực và phân quyền như OAuth2,…"
+      ]
+     ]
+    },
+    {
+     "skill": "JavaScript",
+     "sources": [
+      "alias",
+      "keyword",
+      "llm",
+      "proposed"
+     ],
+     "quotes": [
+      [
+       "…g thái như NgRx, Angular Signals, RxJS hoặc các giải pháp tương đương. Nắm vững ",
+       "JavaScript",
+       ", HTML5, CSS3 và các phương pháp phát triển Frontend hiện đại. Có kinh nghiệm tí…"
+      ],
+      [
+       "…ngành IT - Phần mềm Kỹ năng cần có Git, HTML5, CSS3, TypeScript, Angular, Rxjs, ",
+       "Javascript",
+       ""
+      ]
+     ]
+    },
+    {
+     "skill": "Jest",
+     "sources": [
+      "alias",
+      "keyword",
+      "llm",
+      "proposed"
+     ],
+     "quotes": [
+      [
+       "…n tắc tích hợp bảo mật phía Frontend. Có kinh nghiệm viết kiểm thử tự động bằng ",
+       "Jest",
+       ", Jasmine, Karma hoặc các công cụ tương đương. Có kỹ năng debug và troubleshooti…"
+      ]
+     ]
+    },
+    {
+     "skill": "Git",
+     "sources": [
+      "alias",
+      "human_first_pass",
+      "keyword",
+      "llm",
+      "proposed"
+     ],
+     "quotes": [
+      [
+       "…hiệu năng ứng dụng Frontend. Công cụ và kỹ năng làm việc Có kinh nghiệm sử dụng ",
+       "Git",
+       " (bao gồm Git Submodules), code review và CI/CD pipelines. Có khả năng giải quyế…"
+      ],
+      [
+       "…i hợp với các nhóm liên chức năng. Kiến thức ngành IT - Phần mềm Kỹ năng cần có ",
+       "Git",
+       ", HTML5, CSS3, TypeScript, Angular, Rxjs, Javascript"
+      ]
+     ]
+    },
+    {
+     "skill": "CI/CD",
+     "sources": [
+      "alias",
+      "keyword",
+      "llm",
+      "proposed"
+     ],
+     "quotes": [
+      [
+       "…ng làm việc Có kinh nghiệm sử dụng Git (bao gồm Git Submodules), code review và ",
+       "CI/CD",
+       " pipelines. Có khả năng giải quyết vấn đề, làm việc độc lập và phối hợp hiệu quả…"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "jd_id": "17c0cff9e6b81277296d36a27bad9815296a624dfaff23735de5d4be97ede8b2",
+   "text_sha256": "c6fe0d714ef35bc8cd0a97c0a24c3801af2eb3c57b360a3744467cb03c7490f7",
+   "candidates": [
+    {
+     "skill": "Unity",
+     "sources": [
+      "alias",
+      "keyword",
+      "llm",
+      "proposed"
+     ],
+     "quotes": [
+      [
+       "TIÊU ĐỀ: ",
+       "Unity",
+       " Game Developer C# CÔNG TY: NEXON DEV VINA ĐỊA ĐIỂM: Quận 7, Hồ Chí Minh MỨC LƯƠ…"
+      ],
+      [
+       "…EV VINA ĐỊA ĐIỂM: Quận 7, Hồ Chí Minh MỨC LƯƠNG: Thỏa thuận KỸ NĂNG: C# / .NET, ",
+       "Unity",
+       ", C/C++ --- MÔ TẢ CÔNG VIỆC --- Top 3 Reasons To Join Us 13th Month salary, wor…"
+      ],
+      [
+       "…ding Premium health insurance, Support sport clubs The Job We are looking for a ",
+       "Unity",
+       " Game Developer who enjoys building game systems and tools in a collaborative en…"
+      ]
+     ]
+    },
+    {
+     "skill": "C",
+     "sources": [
+      "alias",
+      "keyword",
+      "llm"
+     ],
+     "quotes": [
+      [
+       "TIÊU ĐỀ: Unity Game Developer ",
+       "C",
+       "# CÔNG TY: NEXON DEV VINA ĐỊA ĐIỂM: Quận 7, Hồ Chí Minh MỨC LƯƠNG: Thỏa thuận KỸ…"
+      ],
+      [
+       "…TY: NEXON DEV VINA ĐỊA ĐIỂM: Quận 7, Hồ Chí Minh MỨC LƯƠNG: Thỏa thuận KỸ NĂNG: ",
+       "C",
+       "# / .NET, Unity, C/C++ --- MÔ TẢ CÔNG VIỆC --- Top 3 Reasons To Join Us 13th Mo…"
+      ],
+      [
+       "…ncies • Experience using the Unity Engine for game development • Proficiency in ",
+       "C",
+       "# programming • Understanding of 2D / 3D programming concepts • Basic knowledge…"
+      ]
+     ]
+    },
+    {
+     "skill": "C#",
+     "sources": [
+      "alias",
+      "human_first_pass",
+      "keyword",
+      "llm",
+      "proposed"
+     ],
+     "quotes": [
+      [
+       "TIÊU ĐỀ: Unity Game Developer ",
+       "C#",
+       " CÔNG TY: NEXON DEV VINA ĐỊA ĐIỂM: Quận 7, Hồ Chí Minh MỨC LƯƠNG: Thỏa thuận KỸ…"
+      ],
+      [
+       "…TY: NEXON DEV VINA ĐỊA ĐIỂM: Quận 7, Hồ Chí Minh MỨC LƯƠNG: Thỏa thuận KỸ NĂNG: ",
+       "C#",
+       " / .NET, Unity, C/C++ --- MÔ TẢ CÔNG VIỆC --- Top 3 Reasons To Join Us 13th Mon…"
+      ],
+      [
+       "…ncies • Experience using the Unity Engine for game development • Proficiency in ",
+       "C#",
+       " programming • Understanding of 2D / 3D programming concepts • Basic knowledge o…"
+      ]
+     ]
+    },
+    {
+     "skill": ".NET Framework",
+     "sources": [
+      "llm"
+     ],
+     "quotes": [
+      [
+       "…EXON DEV VINA ĐỊA ĐIỂM: Quận 7, Hồ Chí Minh MỨC LƯƠNG: Thỏa thuận KỸ NĂNG: C# / ",
+       ".NET",
+       ", Unity, C/C++ --- MÔ TẢ CÔNG VIỆC --- Top 3 Reasons To Join Us 13th Month sala…"
+      ]
+     ]
+    },
+    {
+     "skill": "C++",
+     "sources": [
+      "alias",
+      "keyword",
+      "llm",
+      "proposed"
+     ],
+     "quotes": [
+      [
+       "…ỊA ĐIỂM: Quận 7, Hồ Chí Minh MỨC LƯƠNG: Thỏa thuận KỸ NĂNG: C# / .NET, Unity, C/",
+       "C++",
+       " --- MÔ TẢ CÔNG VIỆC --- Top 3 Reasons To Join Us 13th Month salary, work 5 day…"
+      ],
+      [
+       "…ience improving build environments and development workflows • Familiarity with ",
+       "C++",
+       " is a plus Note: please apply with your resume/CV in English and choose which pr…"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "jd_id": "064e1252704906029a490633eb8b2a09e42196af0e8c02e78ea8276cececf055",
+   "text_sha256": "a1f3cdb7f0d7b174ea6796675d89f7a3992bcf03315b0509096cfae48736d13c",
+   "candidates": [
+    {
+     "skill": "Go",
+     "sources": [
+      "alias",
+      "keyword"
+     ],
+     "quotes": [
+      [
+       "…nt offices in Vietnam and are expanding into Thailand and Europe. With plans to ",
+       "go",
+       " public in the next two years, we’re excited to share the opportunities that are…"
+      ]
+     ]
+    },
+    {
+     "skill": "React",
+     "sources": [
+      "alias",
+      "keyword",
+      "llm",
+      "proposed"
+     ],
+     "quotes": [
+      [
+       "…RESPONSIBILITIES: - Design, develop, and implement user-facing features using ",
+       "ReactJS",
+       " and NextJS. - Optimize web applications for performance, scalability, and cross…"
+      ],
+      [
+       "…es, KAFKA, Elasticsearch, S3/Minio - Knowledge of testing frameworks like Jest, ",
+       "React",
+       " Testing Library. - Familiarity with CI/CD pipelines for frontend applications.…"
+      ]
+     ]
+    },
+    {
+     "skill": "Next.js",
+     "sources": [
+      "llm"
+     ],
+     "quotes": [
+      [
+       "…ITIES: - Design, develop, and implement user-facing features using ReactJS and ",
+       "NextJS",
+       ". - Optimize web applications for performance, scalability, and cross-browser co…"
+      ]
+     ]
+    },
+    {
+     "skill": "Sentry",
+     "sources": [
+      "alias",
+      "human_first_pass",
+      "keyword",
+      "llm",
+      "proposed"
+     ],
+     "quotes": [
+      [
+       "…peer code reviews. - Debug and resolve performance bottlenecks using tools like ",
+       "Sentry",
+       ", Kong logs, and Cloudflare. - Translate wireframes and prototypes into high-qua…"
+      ]
+     ]
+    },
+    {
+     "skill": "JavaScript",
+     "sources": [
+      "alias",
+      "keyword",
+      "llm",
+      "proposed"
+     ],
+     "quotes": [
+      [
+       "…ce in frontend development with strong expertise in ReactJS, NextJS, and modern ",
+       "JavaScript",
+       ". - Proficient in state management tools like Redux, Recoil, or similar librarie…"
+      ]
+     ]
+    },
+    {
+     "skill": "Redux",
+     "sources": [
+      "alias",
+      "keyword",
+      "llm",
+      "proposed"
+     ],
+     "quotes": [
+      [
+       "…tJS, NextJS, and modern JavaScript. - Proficient in state management tools like ",
+       "Redux",
+       ", Recoil, or similar libraries. - Hands-on experience in building responsive, cr…"
+      ]
+     ]
+    },
+    {
+     "skill": "Node.js",
+     "sources": [
+      "alias",
+      "keyword",
+      "llm",
+      "proposed"
+     ],
+     "quotes": [
+      [
+       "…browser-compatible, and accessible web applications. - Hands-on experience with ",
+       "Node.js",
+       " to develop APIs and optimize SSR logic. - Familiarity with modern frontend tool…"
+      ]
+     ]
+    },
+    {
+     "skill": "Webpack",
+     "sources": [
+      "alias",
+      "human_first_pass",
+      "keyword",
+      "llm",
+      "proposed"
+     ],
+     "quotes": [
+      [
+       "…timize SSR logic. - Familiarity with modern frontend tools and workflows (e.g., ",
+       "Webpack",
+       ", Vite, Git). - Basic understanding of AWS S3, Cloudflare, or similar tools for…"
+      ]
+     ]
+    },
+    {
+     "skill": "Vite",
+     "sources": [
+      "alias",
+      "human_first_pass",
+      "keyword",
+      "llm",
+      "proposed"
+     ],
+     "quotes": [
+      [
+       "…R logic. - Familiarity with modern frontend tools and workflows (e.g., Webpack, ",
+       "Vite",
+       ", Git). - Basic understanding of AWS S3, Cloudflare, or similar tools for asset…"
+      ]
+     ]
+    },
+    {
+     "skill": "Git",
+     "sources": [
+      "alias",
+      "human_first_pass",
+      "keyword",
+      "llm",
+      "proposed"
+     ],
+     "quotes": [
+      [
+       "…c. - Familiarity with modern frontend tools and workflows (e.g., Webpack, Vite, ",
+       "Git",
+       "). - Basic understanding of AWS S3, Cloudflare, or similar tools for asset deliv…"
+      ]
+     ]
+    },
+    {
+     "skill": "Amazon Web Services",
+     "sources": [
+      "alias",
+      "llm",
+      "proposed"
+     ],
+     "quotes": [
+      [
+       "…ontend tools and workflows (e.g., Webpack, Vite, Git). - Basic understanding of ",
+       "AWS",
+       " S3, Cloudflare, or similar tools for asset delivery. - Capable of translating b…"
+      ]
+     ]
+    },
+    {
+     "skill": "Agile",
+     "sources": [
+      "alias",
+      "human_first_pass",
+      "keyword",
+      "llm",
+      "proposed"
+     ],
+     "quotes": [
+      [
+       "…proficiency NICE TO HAVE - Strong problem-solving skills. - Familiarity with ",
+       "Agile",
+       "/Scrum - Preferred Skills (but not required): - Has knowledge of design, and cod…"
+      ]
+     ]
+    },
+    {
+     "skill": "Scrum",
+     "sources": [
+      "alias",
+      "human_first_pass",
+      "keyword",
+      "llm",
+      "proposed"
+     ],
+     "quotes": [
+      [
+       "…ciency NICE TO HAVE - Strong problem-solving skills. - Familiarity with Agile/",
+       "Scrum",
+       " - Preferred Skills (but not required): - Has knowledge of design, and coding pr…"
+      ]
+     ]
+    },
+    {
+     "skill": "PostgreSQL",
+     "sources": [
+      "alias",
+      "human_first_pass",
+      "llm",
+      "proposed"
+     ],
+     "quotes": [
+      [
+       "…n, and coding principles (e.g.: clean code, DRY/KISS, SOLID) - Has knowledge of ",
+       "Postgres",
+       ", KAFKA, Elasticsearch, S3/Minio - Knowledge of testing frameworks like Jest, Re…"
+      ]
+     ]
+    },
+    {
+     "skill": "Apache Kafka",
+     "sources": [
+      "llm"
+     ],
+     "quotes": [
+      [
+       "…ing principles (e.g.: clean code, DRY/KISS, SOLID) - Has knowledge of Postgres, ",
+       "KAFKA",
+       ", Elasticsearch, S3/Minio - Knowledge of testing frameworks like Jest, React Tes…"
+      ]
+     ]
+    },
+    {
+     "skill": "Elasticsearch",
+     "sources": [
+      "alias",
+      "human_first_pass",
+      "keyword",
+      "llm",
+      "proposed"
+     ],
+     "quotes": [
+      [
+       "…nciples (e.g.: clean code, DRY/KISS, SOLID) - Has knowledge of Postgres, KAFKA, ",
+       "Elasticsearch",
+       ", S3/Minio - Knowledge of testing frameworks like Jest, React Testing Library. -…"
+      ]
+     ]
+    },
+    {
+     "skill": "Jest",
+     "sources": [
+      "alias",
+      "keyword",
+      "llm",
+      "proposed"
+     ],
+     "quotes": [
+      [
+       "…Postgres, KAFKA, Elasticsearch, S3/Minio - Knowledge of testing frameworks like ",
+       "Jest",
+       ", React Testing Library. - Familiarity with CI/CD pipelines for frontend applica…"
+      ]
+     ]
+    },
+    {
+     "skill": "CI/CD",
+     "sources": [
+      "alias",
+      "human_first_pass",
+      "keyword",
+      "llm",
+      "proposed"
+     ],
+     "quotes": [
+      [
+       "…edge of testing frameworks like Jest, React Testing Library. - Familiarity with ",
+       "CI/CD",
+       " pipelines for frontend applications. - Experience with Online Games is a plus.…"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "jd_id": "topcv:8728b99471e2334749e49255a19fbb53f919d453a06e7e6367a96a9323de3c8b",
+   "text_sha256": "8457c5fceaf89015aa0afcd6d8746bb5255bd608d106c6320e8212bb4ff699fc",
+   "candidates": []
+  },
+  {
+   "jd_id": "topcv:5b781ab8f6a42de186e3e94ceb9c2cbd85c4a32328ff03deebe5908f25c6a813",
+   "text_sha256": "673a13b2e4eb65840293ba895af35c2c014c39840d95332b0bbb3d7a52700333",
+   "candidates": [
+    {
+     "skill": "Python",
+     "sources": [
+      "alias",
+      "human_first_pass",
+      "keyword",
+      "llm",
+      "proposed"
+     ],
+     "quotes": [
+      [
+       "…hợp Audio Weaver và phát triển VST Plugin Tham gia convert, tối ưu source code (",
+       "Python",
+       " → C/C++) cho các module xử lý âm thanh chạy trên phần cứng tài nguyên hữu hạn P…"
+      ],
+      [
+       "…Audio Processing, State/Preset. Có kinh nghiệm ML/AI trên thiết bị nhúng. Biết ",
+       "Python",
+       ", Max/MSP, OSC/UDP. Kiến thức ngành IT - Phần mềm"
+      ]
+     ]
+    },
+    {
+     "skill": "C",
+     "sources": [
+      "alias",
+      "human_first_pass",
+      "keyword",
+      "llm",
+      "proposed"
+     ],
+     "quotes": [
+      [
+       "…Weaver và phát triển VST Plugin Tham gia convert, tối ưu source code (Python → ",
+       "C",
+       "/C++) cho các module xử lý âm thanh chạy trên phần cứng tài nguyên hữu hạn Phối…"
+      ],
+      [
+       "…tử – Viễn thông, Tự động hóa hoặc tương đương. Từ 4 năm kinh nghiệm phát triển ",
+       "C",
+       "/C++ trở lên Có kinh nghiệm Embedded/Real-time, xử lý trên phần cứng có tài nguy…"
+      ],
+      [
+       "…hiệm Embedded/Real-time, xử lý trên phần cứng có tài nguyên hạn chế. Thành thạo ",
+       "C",
+       "/C++, OOP, STL, Design Patterns; hiểu Multi-threading, IPC, Networking. Có kinh…"
+      ]
+     ]
+    },
+    {
+     "skill": "C++",
+     "sources": [
+      "alias",
+      "human_first_pass",
+      "keyword",
+      "llm",
+      "proposed"
+     ],
+     "quotes": [
+      [
+       "…eaver và phát triển VST Plugin Tham gia convert, tối ưu source code (Python → C/",
+       "C++",
+       ") cho các module xử lý âm thanh chạy trên phần cứng tài nguyên hữu hạn Phối hợp…"
+      ],
+      [
+       "…ử – Viễn thông, Tự động hóa hoặc tương đương. Từ 4 năm kinh nghiệm phát triển C/",
+       "C++",
+       " trở lên Có kinh nghiệm Embedded/Real-time, xử lý trên phần cứng có tài nguyên h…"
+      ],
+      [
+       "…ệm Embedded/Real-time, xử lý trên phần cứng có tài nguyên hạn chế. Thành thạo C/",
+       "C++",
+       ", OOP, STL, Design Patterns; hiểu Multi-threading, IPC, Networking. Có kinh nghi…"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "jd_id": "topcv:2964f3b4c59012d94a35e748b455495f84c9ede2a1fc7b7a56c83f6cb318385e",
+   "text_sha256": "4e237bb524c55362faa7cb052fc536c7d7959b39e22ba6c6e1228084d98fa80d",
+   "candidates": [
+    {
+     "skill": "Figma",
+     "sources": [
+      "alias",
+      "human_first_pass",
+      "keyword",
+      "llm",
+      "proposed"
+     ],
+     "quotes": [
+      [
+       "…pography, and color theory. Proficiency in design and prototyping tools such as ",
+       "Figma",
+       ", Sketch, Adobe XD, Photoshop, and Illustrator . Strong portfolio showcasing a v…"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "jd_id": "86201fcac62560c89eb4cba28883f20b03238b9a7768addb6dad944fd23b988d",
+   "text_sha256": "e5a8b96f506868167e81011e821a5882619b47a3ae01d6864cc5ca482e71d6b0",
+   "candidates": [
+    {
+     "skill": "SQL",
+     "sources": [
+      "alias",
+      "human_first_pass",
+      "keyword",
+      "llm",
+      "proposed"
+     ],
+     "quotes": [
+      [
+       "…e Company ĐỊA ĐIỂM: Hồ Chí Minh MỨC LƯƠNG: Thương lượng KỸ NĂNG: Data Analysis, ",
+       "SQL",
+       ", Oracle, SPSS Analysis --- MÔ TẢ CÔNG VIỆC --- Job Summary: We are seeking a d…"
+      ],
+      [
+       "…role in the financial/fintech company. • Strong programing skills (Python/R/SAS/",
+       "SQL",
+       ") • Strong analytical and problem-solving skill. • Business acumen with... ---…"
+      ],
+      [
+       "…role in the financial/fintech company.\",\"Strong programing skills (Python/R/SAS/",
+       "SQL",
+       ")\",\"Strong analytical and problem-solving skill.\",\"Business acumen with...\"]"
+      ]
+     ]
+    },
+    {
+     "skill": "Oracle Database",
+     "sources": [
+      "llm"
+     ],
+     "quotes": [
+      [
+       "…pany ĐỊA ĐIỂM: Hồ Chí Minh MỨC LƯƠNG: Thương lượng KỸ NĂNG: Data Analysis, SQL, ",
+       "Oracle",
+       ", SPSS Analysis --- MÔ TẢ CÔNG VIỆC --- Job Summary: We are seeking a detail-or…"
+      ]
+     ]
+    },
+    {
+     "skill": "Python",
+     "sources": [
+      "alias",
+      "human_first_pass",
+      "keyword",
+      "llm",
+      "proposed"
+     ],
+     "quotes": [
+      [
+       "…or a similar role in the financial/fintech company. • Strong programing skills (",
+       "Python",
+       "/R/SAS/SQL) • Strong analytical and problem-solving skill. • Business acumen wit…"
+      ],
+      [
+       "…or a similar role in the financial/fintech company.\",\"Strong programing skills (",
+       "Python",
+       "/R/SAS/SQL)\",\"Strong analytical and problem-solving skill.\",\"Business acumen wit…"
+      ]
+     ]
+    },
+    {
+     "skill": "R",
+     "sources": [
+      "alias",
+      "human_first_pass",
+      "keyword",
+      "llm"
+     ],
+     "quotes": [
+      [
+       "…or a similar role in the financial/fintech company. • Strong programing skills (",
+       "Python/R/SAS",
+       "/SQL) • Strong analytical and problem-solving skill. • Business acumen with...…"
+      ],
+      [
+       "…milar role in the financial/fintech company.\",\"Strong programing skills (Python/",
+       "R",
+       "/SAS/SQL)\",\"Strong analytical and problem-solving skill.\",\"Business acumen with.…"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "jd_id": "6e834ae76a2f316fa8ca923691c54c79337edb1d3cd810f3013ac05d85b17b45",
+   "text_sha256": "1312d39a070107f0b7a4d9fdc2b143f20d023338689f41652e91560ac27dcc96",
+   "candidates": []
+  },
+  {
+   "jd_id": "a21e9ff6a6af89e6f514f9415c14edbf31b1c5f88e8c1e5fe392d68fa6c3256b",
+   "text_sha256": "0577fb4d49b973c22095bd4a7cb3917a5830c27902f97cb91edd2c06c1c906fc",
+   "candidates": [
+    {
+     "skill": "Python",
+     "sources": [
+      "alias",
+      "human_first_pass",
+      "keyword",
+      "llm",
+      "proposed"
+     ],
+     "quotes": [
+      [
+       "…business success Job description - Build and maintain fullstack web apps using ",
+       "Python",
+       " (Flask, FastAPI) and JavaScript/TypeScript (React, Next.js) - Develop and integ…"
+      ],
+      [
+       "…5 years of hands-on fullstack software development experience, especially in: - ",
+       "Python",
+       " (Flask, FastAPI) - JavaScript / TypeScript (Node.js, React, Next.js) - Practica…"
+      ]
+     ]
+    },
+    {
+     "skill": "Flask",
+     "sources": [
+      "alias",
+      "human_first_pass",
+      "keyword",
+      "llm",
+      "proposed"
+     ],
+     "quotes": [
+      [
+       "…success Job description - Build and maintain fullstack web apps using Python (",
+       "Flask",
+       ", FastAPI) and JavaScript/TypeScript (React, Next.js) - Develop and integrate RE…"
+      ],
+      [
+       "…of hands-on fullstack software development experience, especially in: - Python (",
+       "Flask",
+       ", FastAPI) - JavaScript / TypeScript (Node.js, React, Next.js) - Practical exper…"
+      ],
+      [
+       "…development and integration, including: - Backend: Building scalable APIs with ",
+       "Flask",
+       " and FastAPI. - Frontend: Integrating APIs into modern React/Next.js application…"
+      ]
+     ]
+    },
+    {
+     "skill": "FastAPI",
+     "sources": [
+      "alias",
+      "human_first_pass",
+      "keyword",
+      "llm",
+      "proposed"
+     ],
+     "quotes": [
+      [
+       "…s Job description - Build and maintain fullstack web apps using Python (Flask, ",
+       "FastAPI",
+       ") and JavaScript/TypeScript (React, Next.js) - Develop and integrate REST APIs f…"
+      ],
+      [
+       "…s-on fullstack software development experience, especially in: - Python (Flask, ",
+       "FastAPI",
+       ") - JavaScript / TypeScript (Node.js, React, Next.js) - Practical experience wor…"
+      ],
+      [
+       "…nt and integration, including: - Backend: Building scalable APIs with Flask and ",
+       "FastAPI",
+       ". - Frontend: Integrating APIs into modern React/Next.js applications. - Solid u…"
+      ]
+     ]
+    },
+    {
+     "skill": "JavaScript",
+     "sources": [
+      "alias",
+      "keyword",
+      "llm",
+      "proposed"
+     ],
+     "quotes": [
+      [
+       "…ption - Build and maintain fullstack web apps using Python (Flask, FastAPI) and ",
+       "JavaScript",
+       "/TypeScript (React, Next.js) - Develop and integrate REST APIs for modern web ap…"
+      ],
+      [
+       "…ack software development experience, especially in: - Python (Flask, FastAPI) - ",
+       "JavaScript",
+       " / TypeScript (Node.js, React, Next.js) - Practical experience working with vect…"
+      ]
+     ]
+    },
+    {
+     "skill": "TypeScript",
+     "sources": [
+      "alias",
+      "keyword",
+      "llm",
+      "proposed"
+     ],
+     "quotes": [
+      [
+       "…ld and maintain fullstack web apps using Python (Flask, FastAPI) and JavaScript/",
+       "TypeScript",
+       " (React, Next.js) - Develop and integrate REST APIs for modern web applications…"
+      ],
+      [
+       "…development experience, especially in: - Python (Flask, FastAPI) - JavaScript / ",
+       "TypeScript",
+       " (Node.js, React, Next.js) - Practical experience working with vector search tec…"
+      ]
+     ]
+    },
+    {
+     "skill": "React",
+     "sources": [
+      "alias",
+      "keyword",
+      "llm",
+      "proposed"
+     ],
+     "quotes": [
+      [
+       "…ain fullstack web apps using Python (Flask, FastAPI) and JavaScript/TypeScript (",
+       "React",
+       ", Next.js) - Develop and integrate REST APIs for modern web applications - Colla…"
+      ],
+      [
+       "…e, especially in: - Python (Flask, FastAPI) - JavaScript / TypeScript (Node.js, ",
+       "React",
+       ", Next.js) - Practical experience working with vector search technologies, parti…"
+      ],
+      [
+       "…scalable APIs with Flask and FastAPI. - Frontend: Integrating APIs into modern ",
+       "React",
+       "/Next.js applications. - Solid understanding of data structures, algorithms, and…"
+      ]
+     ]
+    },
+    {
+     "skill": "Next.js",
+     "sources": [
+      "alias",
+      "keyword",
+      "llm",
+      "proposed"
+     ],
+     "quotes": [
+      [
+       "…lstack web apps using Python (Flask, FastAPI) and JavaScript/TypeScript (React, ",
+       "Next.js",
+       ") - Develop and integrate REST APIs for modern web applications - Collaborate cl…"
+      ],
+      [
+       "…cially in: - Python (Flask, FastAPI) - JavaScript / TypeScript (Node.js, React, ",
+       "Next.js",
+       ") - Practical experience working with vector search technologies, particularly C…"
+      ],
+      [
+       "…ble APIs with Flask and FastAPI. - Frontend: Integrating APIs into modern React/",
+       "Next.js",
+       " applications. - Solid understanding of data structures, algorithms, and softwar…"
+      ]
+     ]
+    },
+    {
+     "skill": "REST API",
+     "sources": [
+      "alias",
+      "human_first_pass",
+      "keyword",
+      "llm",
+      "proposed"
+     ],
+     "quotes": [
+      [
+       "…sk, FastAPI) and JavaScript/TypeScript (React, Next.js) - Develop and integrate ",
+       "REST API",
+       "s for modern web applications - Collaborate closely with product, design, and en…"
+      ],
+      [
+       "…nagement (PIM) systems is an advantage. Technical Skills - Strong expertise in ",
+       "REST API",
+       " development and integration, including: - Backend: Building scalable APIs with…"
+      ]
+     ]
+    },
+    {
+     "skill": "Node.js",
+     "sources": [
+      "alias",
+      "keyword",
+      "llm",
+      "proposed"
+     ],
+     "quotes": [
+      [
+       "…experience, especially in: - Python (Flask, FastAPI) - JavaScript / TypeScript (",
+       "Node.js",
+       ", React, Next.js) - Practical experience working with vector search technologies…"
+      ]
+     ]
+    },
+    {
+     "skill": "TensorFlow",
+     "sources": [
+      "alias",
+      "keyword",
+      "llm",
+      "proposed"
+     ],
+     "quotes": [
+      [
+       "…search, AI assistants). - Familiarity with machine learning frameworks such as ",
+       "TensorFlow",
+       ", PyTorch, and scikit-learn (preferred). - Deployment experience using cloud pla…"
+      ]
+     ]
+    },
+    {
+     "skill": "PyTorch",
+     "sources": [
+      "alias",
+      "keyword",
+      "llm",
+      "proposed"
+     ],
+     "quotes": [
+      [
+       "…assistants). - Familiarity with machine learning frameworks such as TensorFlow, ",
+       "PyTorch",
+       ", and scikit-learn (preferred). - Deployment experience using cloud platforms (A…"
+      ]
+     ]
+    },
+    {
+     "skill": "Scikit-learn",
+     "sources": [
+      "alias",
+      "keyword",
+      "llm",
+      "proposed"
+     ],
+     "quotes": [
+      [
+       "…- Familiarity with machine learning frameworks such as TensorFlow, PyTorch, and ",
+       "scikit-learn",
+       " (preferred). - Deployment experience using cloud platforms (AWS, GCP, Azure — b…"
+      ]
+     ]
+    },
+    {
+     "skill": "Amazon Web Services",
+     "sources": [
+      "alias",
+      "llm",
+      "proposed"
+     ],
+     "quotes": [
+      [
+       "…h, and scikit-learn (preferred). - Deployment experience using cloud platforms (",
+       "AWS",
+       ", GCP, Azure — bonus) and serverless environments (Vercel, Convex). - Experience…"
+      ]
+     ]
+    },
+    {
+     "skill": "Google Cloud Platform",
+     "sources": [
+      "alias",
+      "llm",
+      "proposed"
+     ],
+     "quotes": [
+      [
+       "…d scikit-learn (preferred). - Deployment experience using cloud platforms (AWS, ",
+       "GCP",
+       ", Azure — bonus) and serverless environments (Vercel, Convex). - Experience with…"
+      ]
+     ]
+    },
+    {
+     "skill": "Microsoft Azure",
+     "sources": [
+      "alias",
+      "llm",
+      "proposed"
+     ],
+     "quotes": [
+      [
+       "…kit-learn (preferred). - Deployment experience using cloud platforms (AWS, GCP, ",
+       "Azure",
+       " — bonus) and serverless environments (Vercel, Convex). - Experience with Docker…"
+      ]
+     ]
+    },
+    {
+     "skill": "Docker",
+     "sources": [
+      "alias",
+      "keyword",
+      "llm",
+      "proposed"
+     ],
+     "quotes": [
+      [
+       "…Azure — bonus) and serverless environments (Vercel, Convex). - Experience with ",
+       "Docker",
+       " for containerized fullstack development (preferred). Soft Skills - Strong prob…"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "jd_id": "c92065df433017a6f20f491ce41de377113839a2d39d9ba896e1684592b6667a",
+   "text_sha256": "cc15ee58f4e46fc4241b9e86d92b915df9eb68509f42170155966662bcafa4c9",
+   "candidates": [
+    {
+     "skill": "Make",
+     "sources": [
+      "alias",
+      "keyword",
+      "proposed"
+     ],
+     "quotes": [
+      [
+       "…t to know you! The objective? Learn about you, understand your motivations, and ",
+       "make",
+       " sure we have the right job for you! Interviews (the average number of intervie…"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "jd_id": "9d39518aebaf1fa5f69babb98d847117406172781f6998e16445d66cf4d71361",
+   "text_sha256": "375532f2a9d67f9a48260933b9e56ec83bc3efb673a5db0627d190bcff313dbd",
+   "candidates": [
+    {
+     "skill": "Agile",
+     "sources": [
+      "alias",
+      "keyword",
+      "llm",
+      "proposed"
+     ],
+     "quotes": [
+      [
+       "…ponsibilities - Participate in innovative software development life cycle using ",
+       "agile",
+       " methodologies - Be responsible for quality of technical solution of medium to c…"
+      ],
+      [
+       "…Experience on IT Operations and live systems (in production) - Knowledge of the ",
+       "Agile",
+       " methodology (Scrum) - Knowledge of other programming languages - Experience in…"
+      ]
+     ]
+    },
+    {
+     "skill": "Make",
+     "sources": [
+      "alias",
+      "keyword",
+      "proposed"
+     ],
+     "quotes": [
+      [
+       "…nical solution of medium to complex application - Solve technical conflicts and ",
+       "make",
+       " rationale decision between technical choices - Adhere to the coding standards,…"
+      ]
+     ]
+    },
+    {
+     "skill": "CI/CD",
+     "sources": [
+      "alias",
+      "llm",
+      "proposed"
+     ],
+     "quotes": [
+      [
+       "…cumented in mainstream methodologies such as ADD, UML and BPMN - Experienced in ",
+       "continuous integration",
+       " and deployment technologies (Jenkins, Docker, Cloud) - Strong mindset and skill…"
+      ]
+     ]
+    },
+    {
+     "skill": "Jenkins",
+     "sources": [
+      "alias",
+      "keyword",
+      "llm",
+      "proposed"
+     ],
+     "quotes": [
+      [
+       "…L and BPMN - Experienced in continuous integration and deployment technologies (",
+       "Jenkins",
+       ", Docker, Cloud) - Strong mindset and skillset in controlling technical quality,…"
+      ]
+     ]
+    },
+    {
+     "skill": "Docker",
+     "sources": [
+      "alias",
+      "keyword",
+      "llm",
+      "proposed"
+     ],
+     "quotes": [
+      [
+       "…N - Experienced in continuous integration and deployment technologies (Jenkins, ",
+       "Docker",
+       ", Cloud) - Strong mindset and skillset in controlling technical quality, proven…"
+      ]
+     ]
+    },
+    {
+     "skill": "Amazon Web Services",
+     "sources": [
+      "llm"
+     ],
+     "quotes": [
+      [
+       "…an-code tools such as Sonar Nice to have - Experience and/or certifications on ",
+       "Amazon",
+       ", Azure and Oracle clouds - Experience on IT Operations and live systems (in pro…"
+      ]
+     ]
+    },
+    {
+     "skill": "Microsoft Azure",
+     "sources": [
+      "alias",
+      "llm",
+      "proposed"
+     ],
+     "quotes": [
+      [
+       "…tools such as Sonar Nice to have - Experience and/or certifications on Amazon, ",
+       "Azure",
+       " and Oracle clouds - Experience on IT Operations and live systems (in production…"
+      ]
+     ]
+    },
+    {
+     "skill": "Scrum",
+     "sources": [
+      "alias",
+      "keyword",
+      "llm",
+      "proposed"
+     ],
+     "quotes": [
+      [
+       "…erations and live systems (in production) - Knowledge of the Agile methodology (",
+       "Scrum",
+       ") - Knowledge of other programming languages - Experience in leading a project o…"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "jd_id": "topcv:4b448a160cb87f47d29f8550b8c9db00344b2f05f7618e3140eac526173f32a7",
+   "text_sha256": "73d95b6ce8ba6d48fd13bde3dda8a1af357623daed43dfaf39b9337dc6b29043",
+   "candidates": [
+    {
+     "skill": "Python",
+     "sources": [
+      "alias",
+      "keyword",
+      "llm",
+      "proposed"
+     ],
+     "quotes": [
+      [
+       "…iên cứu vận hành, Phân tích tài chính hoặc các lĩnh vực liên quan. - Thành thạo ",
+       "Python",
+       " và SQL. - Có kinh nghiệm thực tế về dự báo chuỗi thời gian, học máy và mô hình…"
+      ]
+     ]
+    },
+    {
+     "skill": "SQL",
+     "sources": [
+      "alias",
+      "keyword",
+      "llm",
+      "proposed"
+     ],
+     "quotes": [
+      [
+       "…n hành, Phân tích tài chính hoặc các lĩnh vực liên quan. - Thành thạo Python và ",
+       "SQL",
+       ". - Có kinh nghiệm thực tế về dự báo chuỗi thời gian, học máy và mô hình thống k…"
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}
