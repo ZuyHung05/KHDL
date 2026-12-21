@@ -1,19 +1,19 @@
 ﻿primary_role,role_family,total_jds,jds_with_skills,missing_skill_jds,missing_skill_pct,entry_level_jds,avg_skills_per_jd,data_status
-unknown,Software Engineering,7249,3980,3269,45.1,712,2.81,unknown_role
-Backend,Software Engineering,834,824,10,1.2,84,9.83,sufficient
-Data Analyst/BI,Data & AI,815,324,491,60.25,65,1.05,sufficient
-Data Engineer,Data & AI,770,349,421,54.68,39,2.51,sufficient
-Fullstack,Software Engineering,731,720,11,1.5,79,9.96,sufficient
-QA/Testing,QA & Business,695,492,203,29.21,103,2.66,sufficient
-System/Network/IT Support,Infrastructure & Security,618,283,335,54.21,32,1.64,sufficient
-Frontend,Software Engineering,601,582,19,3.16,69,6.44,sufficient
-Mobile,Software Engineering,559,524,35,6.26,78,4.98,sufficient
-Business Analyst,QA & Business,530,303,227,42.83,45,1.54,sufficient
-AI/ML Engineer,Data & AI,446,300,146,32.74,42,4.57,sufficient
-DevOps/SRE,Infrastructure & Security,331,330,1,0.3,35,11.74,sufficient
-Data Scientist,Data & AI,268,104,164,61.19,9,1.89,sufficient
-UI/UX,Software Engineering,195,174,21,10.77,25,1.64,sufficient
-Embedded,Software Engineering,148,132,16,10.81,16,3.07,sufficient
-Cybersecurity,Infrastructure & Security,139,82,57,41.01,11,2.27,sufficient
-Cloud,Infrastructure & Security,56,55,1,1.79,3,7.07,sufficient
-ERP/SAP,QA & Business,14,10,4,28.57,2,3.57,insufficient_data
+unknown,Software Engineering,7249,5257,1992,27.48,712,4.13,unknown_role
+Backend,Software Engineering,834,824,10,1.2,84,11.27,sufficient
+Data Analyst/BI,Data & AI,815,398,417,51.17,65,1.91,sufficient
+Data Engineer,Data & AI,770,354,416,54.03,39,3.07,sufficient
+Fullstack,Software Engineering,731,725,6,0.82,79,12.42,sufficient
+QA/Testing,QA & Business,695,501,194,27.91,103,3.15,sufficient
+System/Network/IT Support,Infrastructure & Security,618,430,188,30.42,32,3.01,sufficient
+Frontend,Software Engineering,601,592,9,1.5,69,9.4,sufficient
+Mobile,Software Engineering,559,529,30,5.37,78,5.9,sufficient
+Business Analyst,QA & Business,530,377,153,28.87,45,2.48,sufficient
+AI/ML Engineer,Data & AI,446,300,146,32.74,42,4.86,sufficient
+DevOps/SRE,Infrastructure & Security,331,330,1,0.3,35,13.19,sufficient
+Data Scientist,Data & AI,268,104,164,61.19,9,2.27,sufficient
+UI/UX,Software Engineering,195,181,14,7.18,25,3.69,sufficient
+Embedded,Software Engineering,148,134,14,9.46,16,3.37,sufficient
+Cybersecurity,Infrastructure & Security,139,98,41,29.5,11,3.01,sufficient
+Cloud,Infrastructure & Security,56,55,1,1.79,3,8.52,sufficient
+ERP/SAP,QA & Business,14,14,0,0.0,2,5.21,insufficient_data

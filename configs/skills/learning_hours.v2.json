@@ -1,0 +1,371 @@
+{
+  "schema_version": "2.0",
+  "cost_version": "learning_hours.v2",
+  "status": "sourced_course_durations_pending_team_review",
+  "unit": "hours",
+  "note": "Số giờ = trung vị thời lượng công bố của các khóa học Coursera có tên nêu đúng một kỹ năng. Kỹ năng có dưới 3 khóa dùng trung vị của nhóm kỹ năng. Đây là độ dài điển hình của một khóa nhập môn, KHÔNG phải thời gian để thành thạo.",
+  "source": {
+    "dataset": "azrai99/coursera-course-dataset",
+    "url": "https://huggingface.co/datasets/azrai99/coursera-course-dataset",
+    "revision": "ccd36c1660fee9610d5262e7517d8397c343168b",
+    "license": "Apache-2.0",
+    "snapshot": "2024-11-15",
+    "retrieved": "2026-12-21"
+  },
+  "min_courses": 3,
+  "n_courses": 460,
+  "all_courses_median": 9,
+  "by_category": {
+    "api_architecture": 9,
+    "api_testing": 9,
+    "architecture": 9,
+    "ci_cd": 9,
+    "cloud": 7,
+    "configuration_management": 8,
+    "containerization": 9,
+    "data_platform": 12,
+    "database": 15,
+    "design_tool": 13,
+    "framework_library": 10,
+    "infrastructure_as_code": 9,
+    "methodology": 11,
+    "network_tool": 12,
+    "observability": 4,
+    "operating_system": 6,
+    "programming_language": 13,
+    "project_tool": 17,
+    "version_control": 9,
+    "web_server": 9
+  },
+  "by_skill": {
+    "ASP.NET Core": 10,
+    "Agile": 13,
+    "Amazon Web Services": 6,
+    "Angular": 11,
+    "Ansible": 9,
+    "BigQuery": 6,
+    "C": 10,
+    "C++": 9,
+    "Databricks": 8,
+    "Django": 9,
+    "Docker": 9,
+    "Excel": 21,
+    "Google Cloud Platform": 4,
+    "Java": 13,
+    "JavaScript": 13,
+    "Kubernetes": 8,
+    "Linux": 6,
+    "Microsoft Azure": 12,
+    "MongoDB": 18,
+    "Oracle Database": 7,
+    "Pandas": 12,
+    "Power BI": 14,
+    "PyTorch": 8,
+    "Python": 16,
+    "React": 13,
+    "Ruby": 13,
+    "Rust": 40,
+    "SAP": 13,
+    "SQL": 22,
+    "Salesforce": 5,
+    "Scrum": 10,
+    "Snowflake": 10,
+    "Splunk": 4,
+    "Tableau": 22,
+    "Unreal Engine": 12
+  },
+  "category_source": {
+    "api_architecture": {
+      "basis": "all_courses_median",
+      "n_courses": 1
+    },
+    "api_testing": {
+      "basis": "all_courses_median",
+      "n_courses": 0
+    },
+    "architecture": {
+      "basis": "all_courses_median",
+      "n_courses": 0
+    },
+    "ci_cd": {
+      "basis": "all_courses_median",
+      "n_courses": 2
+    },
+    "cloud": {
+      "basis": "category_median",
+      "n_courses": 135
+    },
+    "configuration_management": {
+      "basis": "category_median",
+      "n_courses": 6
+    },
+    "containerization": {
+      "basis": "category_median",
+      "n_courses": 12
+    },
+    "data_platform": {
+      "basis": "category_median",
+      "n_courses": 37
+    },
+    "database": {
+      "basis": "category_median",
+      "n_courses": 15
+    },
+    "design_tool": {
+      "basis": "category_median",
+      "n_courses": 5
+    },
+    "framework_library": {
+      "basis": "category_median",
+      "n_courses": 53
+    },
+    "infrastructure_as_code": {
+      "basis": "all_courses_median",
+      "n_courses": 2
+    },
+    "methodology": {
+      "basis": "category_median",
+      "n_courses": 16
+    },
+    "network_tool": {
+      "basis": "category_median",
+      "n_courses": 4
+    },
+    "observability": {
+      "basis": "category_median",
+      "n_courses": 9
+    },
+    "operating_system": {
+      "basis": "category_median",
+      "n_courses": 26
+    },
+    "programming_language": {
+      "basis": "category_median",
+      "n_courses": 111
+    },
+    "project_tool": {
+      "basis": "category_median",
+      "n_courses": 13
+    },
+    "version_control": {
+      "basis": "all_courses_median",
+      "n_courses": 1
+    },
+    "web_server": {
+      "basis": "all_courses_median",
+      "n_courses": 0
+    }
+  },
+  "skill_source": {
+    "ASP.NET Core": {
+      "basis": "all_level_courses",
+      "n_courses": 6,
+      "q1": 6.25,
+      "q3": 16.5
+    },
+    "Agile": {
+      "basis": "beginner_courses",
+      "n_courses": 6,
+      "q1": 11.0,
+      "q3": 18.0
+    },
+    "Amazon Web Services": {
+      "basis": "beginner_courses",
+      "n_courses": 29,
+      "q1": 5.0,
+      "q3": 9.0
+    },
+    "Angular": {
+      "basis": "beginner_courses",
+      "n_courses": 3,
+      "q1": 11.0,
+      "q3": 11.0
+    },
+    "Ansible": {
+      "basis": "beginner_courses",
+      "n_courses": 5,
+      "q1": 6.0,
+      "q3": 10.0
+    },
+    "BigQuery": {
+      "basis": "all_level_courses",
+      "n_courses": 4,
+      "q1": 5.0,
+      "q3": 8.25
+    },
+    "C": {
+      "basis": "beginner_courses",
+      "n_courses": 5,
+      "q1": 7.0,
+      "q3": 10.0
+    },
+    "C++": {
+      "basis": "all_level_courses",
+      "n_courses": 10,
+      "q1": 5.0,
+      "q3": 15.0
+    },
+    "Databricks": {
+      "basis": "all_level_courses",
+      "n_courses": 3,
+      "q1": 7.5,
+      "q3": 17.5
+    },
+    "Django": {
+      "basis": "all_level_courses",
+      "n_courses": 3,
+      "q1": 9.0,
+      "q3": 9.0
+    },
+    "Docker": {
+      "basis": "all_level_courses",
+      "n_courses": 3,
+      "q1": 7.0,
+      "q3": 10.5
+    },
+    "Excel": {
+      "basis": "beginner_courses",
+      "n_courses": 4,
+      "q1": 18.25,
+      "q3": 26.75
+    },
+    "Google Cloud Platform": {
+      "basis": "beginner_courses",
+      "n_courses": 21,
+      "q1": 1.0,
+      "q3": 7.0
+    },
+    "Java": {
+      "basis": "beginner_courses",
+      "n_courses": 9,
+      "q1": 11.0,
+      "q3": 17.0
+    },
+    "JavaScript": {
+      "basis": "all_level_courses",
+      "n_courses": 7,
+      "q1": 2.5,
+      "q3": 16.0
+    },
+    "Kubernetes": {
+      "basis": "all_level_courses",
+      "n_courses": 9,
+      "q1": 6.0,
+      "q3": 11.0
+    },
+    "Linux": {
+      "basis": "beginner_courses",
+      "n_courses": 16,
+      "q1": 4.75,
+      "q3": 12.25
+    },
+    "Microsoft Azure": {
+      "basis": "beginner_courses",
+      "n_courses": 14,
+      "q1": 7.25,
+      "q3": 17.75
+    },
+    "MongoDB": {
+      "basis": "all_level_courses",
+      "n_courses": 3,
+      "q1": 16.5,
+      "q3": 19.5
+    },
+    "Oracle Database": {
+      "basis": "all_level_courses",
+      "n_courses": 3,
+      "q1": 6.5,
+      "q3": 11.0
+    },
+    "Pandas": {
+      "basis": "all_level_courses",
+      "n_courses": 3,
+      "q1": 8.5,
+      "q3": 26.5
+    },
+    "Power BI": {
+      "basis": "beginner_courses",
+      "n_courses": 8,
+      "q1": 7.25,
+      "q3": 20.75
+    },
+    "PyTorch": {
+      "basis": "all_level_courses",
+      "n_courses": 4,
+      "q1": 6.75,
+      "q3": 11.5
+    },
+    "Python": {
+      "basis": "beginner_courses",
+      "n_courses": 22,
+      "q1": 10.25,
+      "q3": 23.0
+    },
+    "React": {
+      "basis": "all_level_courses",
+      "n_courses": 6,
+      "q1": 7.5,
+      "q3": 13.0
+    },
+    "Ruby": {
+      "basis": "all_level_courses",
+      "n_courses": 3,
+      "q1": 12.0,
+      "q3": 16.0
+    },
+    "Rust": {
+      "basis": "all_level_courses",
+      "n_courses": 3,
+      "q1": 25.0,
+      "q3": 51.5
+    },
+    "SAP": {
+      "basis": "beginner_courses",
+      "n_courses": 6,
+      "q1": 9.25,
+      "q3": 13.75
+    },
+    "SQL": {
+      "basis": "all_level_courses",
+      "n_courses": 4,
+      "q1": 16.0,
+      "q3": 28.25
+    },
+    "Salesforce": {
+      "basis": "beginner_courses",
+      "n_courses": 3,
+      "q1": 4.5,
+      "q3": 14.0
+    },
+    "Scrum": {
+      "basis": "all_level_courses",
+      "n_courses": 4,
+      "q1": 5.75,
+      "q3": 14.0
+    },
+    "Snowflake": {
+      "basis": "all_level_courses",
+      "n_courses": 3,
+      "q1": 8.0,
+      "q3": 13.0
+    },
+    "Splunk": {
+      "basis": "beginner_courses",
+      "n_courses": 6,
+      "q1": 2.25,
+      "q3": 4.75
+    },
+    "Tableau": {
+      "basis": "beginner_courses",
+      "n_courses": 6,
+      "q1": 14.25,
+      "q3": 23.0
+    },
+    "Unreal Engine": {
+      "basis": "beginner_courses",
+      "n_courses": 4,
+      "q1": 10.5,
+      "q3": 14.25
+    }
+  }
+}

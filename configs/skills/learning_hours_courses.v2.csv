@@ -1,0 +1,461 @@
+skill,hours,level,title,organization,url
+ASP.NET Core,18,Intermediate,Backend Development using ASP.Net,Board Infinity,https://www.coursera.org/learn/backend-development-with-asp-dot-net
+ASP.NET Core,22,Intermediate,Building Services with ASP.NET Web API,Board Infinity,https://www.coursera.org/learn/building-services-with-asp-net-web-api
+ASP.NET Core,6,Intermediate,Cloud Deployment and Scaling with ASP.NET Core,EDUCBA,https://www.coursera.org/learn/cloud-deployment-and-scaling-with-asp-net-core
+ASP.NET Core,2,Advanced,Develop an ASP.NET Core web app that consumes an API,Microsoft,https://www.coursera.org/learn/develop-an-asp-net-core-web-app-that-consumes-an-api
+ASP.NET Core,7,Beginner,ASP.NET Core MVC - Cross-Platform Development,Packt,https://www.coursera.org/learn/packt-asp-net-core-mvc-cross-platform-development-udgh6
+ASP.NET Core,12,Intermediate,ASP.NET Core - SOLID and Clean Architecture (.NET 5 and Up),Packt,https://www.coursera.org/learn/packt-asp-net-core-solid-and-clean-architecture-net-5-and-up-iqwi9
+After Effects,22,Beginner,VFX with Adobe After Effects from Novice to Expert,EDUCBA,https://www.coursera.org/learn/vfx-with-adobe-after-effects-from-novice-to-expert
+Agile,15,Beginner,Agile Business Processes: Systems for Operational Success,Northeastern University,https://www.coursera.org/learn/agile-business-processes-system-operational-success
+Agile,11,Beginner,Agile Dev Practices: SDLC & Project Management,Northeastern University,https://www.coursera.org/learn/agile-dev-practices-sdlc--project-management
+Agile,12,,Agile Planning for Software Products,University of Alberta,https://www.coursera.org/learn/agile-planning-for-software-products
+Agile,11,Beginner,Introduction to SAFe: Navigating Scaled Agile Framework,Board Infinity,https://www.coursera.org/learn/introduction-to-safe-navigating-scaled-agile-framework
+Agile,19,Beginner,PM4R Agile: 5 steps for hybrid management of projects,Banco Interamericano de Desarrollo,https://www.coursera.org/learn/pm4r-agile-5-steps-for-hybrid-management-of-projects
+Agile,21,Beginner,PM4R Agile: Agile Mindset in Development Projects,Banco Interamericano de Desarrollo,https://www.coursera.org/learn/pm4r-agile-mindset-in-development-projects
+Agile,5,Intermediate,"Project Approaches, Lifecycles, and Agile Implementation",LearnKartS,https://www.coursera.org/learn/pmi-pmp-certification-project-approaches-lifecycles-and-agile-implementation
+Agile,8,,Software Processes and Agile Practices,University of Alberta,https://www.coursera.org/learn/software-processes-and-agile-practices
+Agile,8,Beginner,"Tobacco Control: Agile Policy, Research and Practice",Imperial College London,https://www.coursera.org/learn/tobacco-control-agile-policy-research-practice
+Agile,11,,Managing an Agile Team,University of Virginia,https://www.coursera.org/learn/uva-darden-agile-team-management
+Amazon Web Services,8,Beginner,Automation in the AWS Cloud,Amazon Web Services,https://www.coursera.org/learn/automation-in-aws
+Amazon Web Services,6,Intermediate,Architecting in AWS,LearnKartS,https://www.coursera.org/learn/aws-architect-associate-architecting-in-aws
+Amazon Web Services,6,Intermediate,AWS Advanced,LearnKartS,https://www.coursera.org/learn/aws-architect-associate-aws-advanced
+Amazon Web Services,8,Intermediate,AWS Certified Solutions Architect,LearnKartS,https://www.coursera.org/learn/aws-architect-associate-aws-services
+Amazon Web Services,3,Beginner,Cloud and AWS Basics,LearnKartS,https://www.coursera.org/learn/aws-architect-associate-cloud-and-aws-basics
+Amazon Web Services,8,Intermediate,Exam Prep: AWS Certified Solutions Architect - Associate,Amazon Web Services,https://www.coursera.org/learn/aws-certified-solutions-architect-associate
+Amazon Web Services,4,Beginner,Introduction to AWS Cloud Careers,Amazon Web Services,https://www.coursera.org/learn/aws-cloud-careers
+Amazon Web Services,10,Beginner,Skills for Working as an AWS Cloud Consultant,Amazon Web Services,https://www.coursera.org/learn/aws-cloud-consultant-skills
+Amazon Web Services,3,Intermediate,AWS Pricing,LearnKartS,https://www.coursera.org/learn/aws-cloud-practitioner-certification-aws-pricing
+Amazon Web Services,5,Intermediate,AWS Services,LearnKartS,https://www.coursera.org/learn/aws-cloud-practitioner-certification-aws-services
+Amazon Web Services,19,Intermediate,AWS Core Services,Edureka,https://www.coursera.org/learn/aws-core-services
+Amazon Web Services,6,Intermediate,AWS: Data Analytics,Whizlabs,https://www.coursera.org/learn/aws-data-analytics
+Amazon Web Services,4,Beginner,AWS: Data Management and Backups,Whizlabs,https://www.coursera.org/learn/aws-data-management-and-backups
+Amazon Web Services,19,Beginner,AWS Database Specialty Certification,EDUCBA,https://www.coursera.org/learn/aws-database-spciality-certification
+Amazon Web Services,6,Intermediate,Migrating to the AWS Cloud,Amazon Web Services,https://www.coursera.org/learn/aws-fundamentals-migrating-to-the-cloud
+Amazon Web Services,2,Beginner,Hands-on with AWS for IT Professionals,Amazon Web Services,https://www.coursera.org/learn/aws-handson-skills
+Amazon Web Services,5,Beginner,AWS: Monitoring and Logging,Whizlabs,https://www.coursera.org/learn/aws-monitoring-and-logging
+Amazon Web Services,5,Beginner,AWS: Networking,Whizlabs,https://www.coursera.org/learn/aws-networking
+Amazon Web Services,5,Beginner,"AWS: Scalability, Deployment, and Provisioning",Whizlabs,https://www.coursera.org/learn/aws-scalability-deployment-and-provisioning
+Amazon Web Services,4,Beginner,AWS: Security and Cost Optimization strategies,Whizlabs,https://www.coursera.org/learn/aws-security-and-cost-optimization-strategies
+Amazon Web Services,10,Beginner,Serverless Architectures on AWS,Amazon Web Services,https://www.coursera.org/learn/aws-serverless
+Amazon Web Services,4,Beginner,AWS Services Overview for IT Professionals,Amazon Web Services,https://www.coursera.org/learn/aws-services-tech-pros
+Amazon Web Services,7,Beginner,Hands-on with AWS: Software Development Practices,Amazon Web Services,https://www.coursera.org/learn/aws-software-dev
+Amazon Web Services,7,Intermediate,AWS: Storage,Whizlabs,https://www.coursera.org/learn/aws-storage
+Amazon Web Services,5,Intermediate,"AWS: Threat Detection, Logging and Monitoring",Whizlabs,https://www.coursera.org/learn/aws-threat-detection-logging-and-monitoring
+Amazon Web Services,11,Beginner,Capstone: Following the AWS Well Architected Framework,Amazon Web Services,https://www.coursera.org/learn/aws-well-architected-framework
+Amazon Web Services,15,Intermediate,Build a Data Warehouse in AWS,Edureka,https://www.coursera.org/learn/build-data-warehouse-in-aws
+Amazon Web Services,9,Beginner,Exam Prep: AWS Certified Cloud Practitioner Foundations,Amazon Web Services,https://www.coursera.org/learn/cloud-practitioner-exam-prep
+Amazon Web Services,9,Beginner,Data Analytics and Databases on AWS,Amazon Web Services,https://www.coursera.org/learn/data-analytics-and-databases-aws
+Amazon Web Services,5,Beginner,Data Engineering in AWS,Whizlabs,https://www.coursera.org/learn/data-engineering-in-aws
+Amazon Web Services,8,Beginner,DevOps on AWS and Project Management,Amazon Web Services,https://www.coursera.org/learn/devops-and-project-management-aws
+Amazon Web Services,3,Intermediate,"DevOps on AWS: Code, Build, and Test",Amazon Web Services,https://www.coursera.org/learn/devops-aws-code-build-test
+Amazon Web Services,3,Intermediate,DevOps on AWS: Operate and Monitor,Amazon Web Services,https://www.coursera.org/learn/devops-aws-operate-monitor
+Amazon Web Services,3,Intermediate,DevOps on AWS: Release and Deploy,Amazon Web Services,https://www.coursera.org/learn/devops-aws-release-deploy
+Amazon Web Services,6,Beginner,Exploratory Data Analysis in AWS,Whizlabs,https://www.coursera.org/learn/exploratory-data-analysis-in-aws
+Amazon Web Services,45,Beginner,GenAI and LLMs on AWS,Duke University,https://www.coursera.org/learn/genai-llm-aws
+Amazon Web Services,11,Beginner,Integrating AWS with the SDK,Amazon Web Services,https://www.coursera.org/learn/integrate-aws-sdk
+Amazon Web Services,6,Beginner,Machine Learning Implementation and Operations in AWS,Whizlabs,https://www.coursera.org/learn/machine-learning-implementation-and-operations-in-aws
+Amazon Web Services,6,Beginner,Introduction to Machine Learning on AWS,Amazon Web Services,https://www.coursera.org/learn/machine-learning-on-aws
+Amazon Web Services,4,Beginner,Modeling in AWS,Whizlabs,https://www.coursera.org/learn/modeling-in-aws
+Amazon Web Services,7,Beginner,AWS Data Collection and Storage,Packt,https://www.coursera.org/learn/packt-aws-data-collection-and-storage-bjwsr
+Amazon Web Services,8,Intermediate,AWS Data Processing and Analysis,Packt,https://www.coursera.org/learn/packt-aws-data-processing-and-analysis-fezz2
+Amazon Web Services,17,Beginner,AWS Tutorial: AWS Solutions Architect & SysOps Administrator,Packt,https://www.coursera.org/learn/packt-aws-tutorial-aws-solutions-architect-and-sysops-administrator-la2fz
+Amazon Web Services,5,Advanced,"AWS Visualization, Security, and Exam Preparation",Packt,https://www.coursera.org/learn/packt-aws-visualization-security-and-exam-preparation-qhnbz
+Amazon Web Services,7,Beginner,Providing Technical Support for AWS Workloads,Amazon Web Services,https://www.coursera.org/learn/technical-support-for-aws-workloads
+Amazon Web Services,5,Beginner,The ABCs of AWS: Learn the Basics of the AWS Cloud,Amazon Web Services,https://www.coursera.org/learn/the-abcs-of-aws
+Angular,11,Beginner,Advanced Angular Development,LearnQuest,https://www.coursera.org/learn/advanced-angular-development
+Angular,11,Beginner,Advanced Angular Topics,LearnQuest,https://www.coursera.org/learn/advanced-angular-topics
+Angular,11,Beginner,Angular 17 Overview & Basics,LearnQuest,https://www.coursera.org/learn/angular17course1
+Angular,24,Intermediate,Frontend Development using Angular,Board Infinity,https://www.coursera.org/learn/frontend-development-using-angular
+Ansible,3,Intermediate,Ansible for Network Automation,Cisco Learning and Certifications,https://www.coursera.org/learn/ansible-for-network-automation
+Ansible,10,Beginner,Ansible for the Absolute Beginners,KodeKloud,https://www.coursera.org/learn/ansible-for-the-absolute-beginners
+Ansible,5,Beginner,Automation with Ansible,Whizlabs,https://www.coursera.org/learn/automation-with-ansible
+Ansible,6,Beginner,Fundamentals of Ansible,Red Hat,https://www.coursera.org/learn/fundamentals-of-ansible
+Ansible,10,Beginner,Mastering Ansible Automation,Codio,https://www.coursera.org/learn/mastering-ansible-automation
+Ansible,9,Beginner,Dive Into Ansible - From Beginner to Expert in Ansible,Packt,https://www.coursera.org/learn/packt-dive-into-ansible-from-beginner-to-expert-in-ansible-wdgvt
+Apache Kafka,3,Intermediate,Kafka Architecture and Internals,LearnKartS,https://www.coursera.org/learn/apache-kafka-architecture-and-internals
+Apache Kafka,4,Intermediate,Kafka Fundamentals,LearnKartS,https://www.coursera.org/learn/apache-kafka-fundamentals
+Apache Spark,15,Intermediate,Machine Learning with Apache Spark,IBM,https://www.coursera.org/learn/machine-learning-with-apache-spark
+Assembly,21,Beginner,Malware Analysis and Introduction to Assembly Language,IBM,https://www.coursera.org/learn/malware-analysis-and-assembly
+AutoCAD,6,Beginner,AutoCAD 2023 Masterclass - Produce Amazing Site Plans,Packt,https://www.coursera.org/learn/packt-autocad-2023-masterclass-produce-amazing-site-plans-quickly-qsjyw
+Bash,10,Beginner,Bash Scripting and System Configuration,Codio,https://www.coursera.org/learn/codio-bash-scripting-and-system-configuration
+BigQuery,12,Intermediate,BigQuery for Data Analysts,Google Cloud,https://www.coursera.org/learn/bigquery-for-data-analysts
+BigQuery,5,Intermediate,BigQuery Fundamentals for Oracle Professionals,Google Cloud,https://www.coursera.org/learn/bigquery-fundamentals-for-oracle-professionals
+BigQuery,5,Intermediate,BigQuery Fundamentals for Teradata Professionals,Google Cloud,https://www.coursera.org/learn/bigquery-fundamentals-for-teradata-professionals
+BigQuery,7,Beginner,Achieving Advanced Insights with BigQuery,Google Cloud,https://www.coursera.org/learn/gcp-advanced-insights-bigquery
+Bootstrap,8,Intermediate,Developing Websites and Front-Ends with Bootstrap,IBM,https://www.coursera.org/learn/developing-websites-and-front-ends-with-bootstrap
+C,12,,The Arduino Platform and C Programming,"University of California, Irvine",https://www.coursera.org/learn/arduino-platform
+C,7,Beginner,C Programming: Advanced Data Types - 5,Dartmouth College,https://www.coursera.org/learn/c-programming-advanced-data-types
+C,13,Beginner,C Programming: Language Foundations - 2,Dartmouth College,https://www.coursera.org/learn/c-programming-language-foundations
+C,10,Beginner,C Programming: Modular Programming and Memory Management - 3,Dartmouth College,https://www.coursera.org/learn/c-programming-modular-programming-and-memory-management
+C,7,Beginner,C Programming: Pointers and Memory Management - 4,Dartmouth College,https://www.coursera.org/learn/c-programming-pointers-and-memory-management
+C,11,Intermediate,Design of CPS with ARM processor using Embedded C,L&T EduTech,https://www.coursera.org/learn/design-of-cyber-physicals-system-with-arm-processor
+C,10,Intermediate,Embedded C Programming Essentials,EDUCBA,https://www.coursera.org/learn/embedded-c-programming-essentials
+C,10,Beginner,Embedded Systems using C,EDUCBA,https://www.coursera.org/learn/embedded-systems-using-c
+C,13,Intermediate,Programming in C,University of Michigan,https://www.coursera.org/learn/programming-c
+C#,10,Intermediate,Advanced C# Programming in .NET Core,EDUCBA,https://www.coursera.org/learn/advanced-c-programming-in-net-core
+C#,17,Intermediate,C# for .NET Developers,Board Infinity,https://www.coursera.org/learn/c-sharp-for-dot-net
+C++,4,,C++ Interacting with the World and Error Handling,Infosec,https://www.coursera.org/learn/c-interacting-with-the-world-and-error-handling
+C++,3,,C++ Superpowers and More,Infosec,https://www.coursera.org/learn/c-superpowers-and-more
+C++,9,Beginner,"C++ Basic Structures: Vectors, Pointers, Strings, and Files",Codio,https://www.coursera.org/learn/cpp-basic-structures-vectors-pointers-strings-and-files
+C++,18,Intermediate,C++ Class Development,University of Colorado System,https://www.coursera.org/learn/cpp-class-development
+C++,8,Intermediate,"C++ Object Basics: Functions, Recursion, and Objects",Codio,https://www.coursera.org/learn/cpp-object-basics
+C++,3,,Introduction to C++,Infosec,https://www.coursera.org/learn/introduction-to-c
+C++,19,Intermediate,Introduction to C++ Programming and Unreal,University of Colorado System,https://www.coursera.org/learn/introductionprogrammingunreal
+C++,17,Intermediate,More C++ Programming and Unreal,University of Colorado System,https://www.coursera.org/learn/more-programming-unreal
+C++,9,Intermediate,Object-Oriented C++: Inheritance and Encapsulation,Codio,https://www.coursera.org/learn/object-oriented-cpp
+C++,9,Intermediate,Creational Design Patterns in Modern C++,Packt,https://www.coursera.org/learn/packt-creational-design-patterns-in-modern-c-5n9at
+Cisco Networking,13,Beginner,Basics of Cisco Networking,LearnQuest,https://www.coursera.org/learn/basics-of-cisco-networking
+Cisco Networking,11,Beginner,Fundamentals of Networking and Cisco Devices,Packt,https://www.coursera.org/learn/packt-fundamentals-of-networking-and-cisco-devices-gvjwp
+Databricks,7,Intermediate,Data Governance with Databricks,Board Infinity,https://www.coursera.org/learn/data-governance-databricks
+Databricks,8,Intermediate,Data Governance with Databricks,Whizlabs,https://www.coursera.org/learn/data-governance-with-databricks-and-aws
+Databricks,27,Beginner,Databricks to Local LLMs,Duke University,https://www.coursera.org/learn/databricks-to-local-llms
+Django,9,Advanced,Advanced Django: Advanced Django Rest Framework,Codio,https://www.coursera.org/learn/codio-advanced-django-advanced-drf
+Django,9,Advanced,Advanced Django: Building a Blog,Codio,https://www.coursera.org/learn/codio-advanced-django-building-blog
+Django,9,Advanced,Advanced Django: Introduction to Django Rest Framework,Codio,https://www.coursera.org/learn/codio-advanced-django-intro-drf
+Docker,5,Intermediate,Getting Started with Docker,LearnKartS,https://www.coursera.org/learn/docker-certified-associate-getting-started-with-docker
+Docker,9,Beginner,Docker for Beginners with Hands-on labs,KodeKloud,https://www.coursera.org/learn/docker-for-the-absolute-beginner
+Docker,12,Beginner,Introduction to Docker,LearnQuest,https://www.coursera.org/learn/introduction-to-docker
+Elasticsearch,6,Beginner,Foundations of Elasticsearch,Packt,https://www.coursera.org/learn/packt-foundations-of-elasticsearch-uohrj
+Excel,21,,Mastering Data Analysis in Excel,Duke University,https://www.coursera.org/learn/analytics-excel
+Excel,19,Beginner,Data for Analysis with Microsoft Excel,Microsoft,https://www.coursera.org/learn/data-for-analysis-with-microsoft-excel
+Excel,23,Beginner,Data for Business Analysts Using Microsoft Excel,Microsoft,https://www.coursera.org/learn/data-for-business-analysts-using-microsoft-excel
+Excel,14,Advanced,"Everyday Excel, Part 3 (Projects)",University of Colorado Boulder,https://www.coursera.org/learn/everyday-excel-projects
+Excel,24,,Introduction to Data Analysis Using Excel,Rice University,https://www.coursera.org/learn/excel-data-analysis
+Excel,38,Beginner,Excel Essentials and Beyond,Board Infinity,https://www.coursera.org/learn/excel-essentials-and-beyond
+Excel,5,Intermediate,Project Finance & Excel: Build Financial Models from Scratch,Packt,https://www.coursera.org/learn/packt-project-finance-and-excel-build-financial-models-from-scratch-dibcs
+Excel,16,Beginner,"Statistics and Data Analysis with Excel, Part 1",University of Colorado Boulder,https://www.coursera.org/learn/statistics-and-data-analysis-with-excel-part-1
+Excel,21,Intermediate,"Statistics and Data Analysis with Excel, Part 2",University of Colorado Boulder,https://www.coursera.org/learn/statistics-and-data-analysis-with-excel-part-2
+Excel,13,Intermediate,Statistical Analysis Fundamentals using Excel,IBM,https://www.coursera.org/learn/statistics-fundamentals-using-excel
+Figma,6,Intermediate,From Figma to Code,Scrimba,https://www.coursera.org/learn/from-figma-to-code
+Figma,13,Intermediate,Figma for UI/UX: Master Web Design in Figma,Packt,https://www.coursera.org/learn/packt-figma-for-ui-ux-master-web-design-in-figma-essgs
+Firebase,3,Intermediate,Learn Firebase,Scrimba,https://www.coursera.org/learn/learn-firebase
+Flutter,4,Beginner,Build Generative AI Agents with Vertex AI and Flutter,Google Cloud,https://www.coursera.org/learn/build-generative-ai-agents-with-vertex-ai-and-flutter
+Fortinet,6,Intermediate,FortiGate Administrator,"Fortinet, Inc.",https://www.coursera.org/learn/fortigate-administrator
+Git,13,,Version Control with Git,Atlassian,https://www.coursera.org/learn/version-control-with-git
+Go,10,Beginner,Advanced Golang Concepts,Edureka,https://www.coursera.org/learn/advanced-golang-concepts
+Go,12,Beginner,Programming with Golang,Edureka,https://www.coursera.org/learn/programming-with-golang
+Google Cloud Platform,8,Beginner,API Security on Google Cloud's Apigee API Platform,Google Cloud,https://www.coursera.org/learn/api-security-apigee-gcp
+Google Cloud Platform,7,Beginner,Applying Machine Learning to your Data with Google Cloud,Google Cloud,https://www.coursera.org/learn/data-insights-gcp-apply-ml
+Google Cloud Platform,3,Intermediate,Dataplex by Google Cloud,Board Infinity,https://www.coursera.org/learn/dataplex-google-cloud
+Google Cloud Platform,5,Intermediate,Developing Applications with Cloud Run Functions on Google Cloud,Google Cloud,https://www.coursera.org/learn/developing-applications-with-cloud-functions-on-google-cloud
+Google Cloud Platform,4,Beginner,Developing Applications with Cloud Run on Google Cloud: Fundamentals,Google Cloud,https://www.coursera.org/learn/developing-applications-with-cloud-run-on-gcp-fundamentals
+Google Cloud Platform,7,Beginner,Developing Applications with Google Cloud: Foundations,Google Cloud,https://www.coursera.org/learn/developing-applications-with-google-cloud-foundations
+Google Cloud Platform,5,Beginner,Developing Containerized Applications on Google Cloud,Google Cloud,https://www.coursera.org/learn/developing-containerized-applications-on-google-cloud
+Google Cloud Platform,2,Beginner,Digital Transformation with Google Cloud - Português Brasileiro,Google Cloud,https://www.coursera.org/learn/digital-transformation-with-gc-portugus-brasileiro
+Google Cloud Platform,4,Beginner,Understanding Your Google Cloud Costs,Google Cloud,https://www.coursera.org/learn/gcp-cost-management
+Google Cloud Platform,6,Intermediate,Optimizing Your Google Cloud Costs,Google Cloud,https://www.coursera.org/learn/gcp-cost-optimization
+Google Cloud Platform,6,Beginner,Google Cloud DevOps Fundamentals,Whizlabs,https://www.coursera.org/learn/gcp-google-cloud-devops-fundamentals
+Google Cloud Platform,3,Intermediate,Cloud Computing and GCP Fundamentals,LearnKartS,https://www.coursera.org/learn/gcp-professional-architect-cloud-computing-and-gcp-fundamentals
+Google Cloud Platform,5,Intermediate,"Database, Big Data, and DevOps Services in GCP",LearnKartS,https://www.coursera.org/learn/gcp-professional-architect-database-big-data-and-devops-services
+Google Cloud Platform,4,Intermediate,Deployment in GCP,LearnKartS,https://www.coursera.org/learn/gcp-professional-architect-deployment-in-gcp
+Google Cloud Platform,4,Intermediate,GCP Computing and Storage Services,LearnKartS,https://www.coursera.org/learn/gcp-professional-architect-gcp-computing-and-storage-services
+Google Cloud Platform,1,Beginner,Google Cloud Customer Care Fundamentals,Google Cloud,https://www.coursera.org/learn/google-cloud-customer-care-fundamentals
+Google Cloud Platform,8,Intermediate,Google Cloud DevOps Fundamentals,Board Infinity,https://www.coursera.org/learn/google-cloud-devops-fundamentals
+Google Cloud Platform,5,Intermediate,Hands-On Labs in Google Cloud for Networking Engineers,Google Cloud,https://www.coursera.org/learn/hands-on-labs-google-cloud-networking-engineer
+Google Cloud Platform,5,Intermediate,Hands-On Labs in Google Cloud for Security Engineers,Google Cloud,https://www.coursera.org/learn/hands-on-labs-google-cloud-security-engineer
+Google Cloud Platform,1,Beginner,Innovating with Google Cloud Artificial Intelligence,Google Cloud,https://www.coursera.org/learn/innovating-with-google-cloud-artificial-intelligence
+Google Cloud Platform,1,Beginner,Innovating with Google Cloud Artificial Intelligence - Español,Google Cloud,https://www.coursera.org/learn/innovating-with-google-cloud-artificial-intelligence-es
+Google Cloud Platform,9,Beginner,Introduction to AI and Machine Learning on Google Cloud,Google Cloud,https://www.coursera.org/learn/introduction-to-ai-and-machine-learning-on-google-cloud
+Google Cloud Platform,15,Beginner,Introduction to Data Analytics in Google Cloud,Google Cloud,https://www.coursera.org/learn/introduction-to-data-analytics-in-google-cloud
+Google Cloud Platform,9,Beginner,Introduction to Data Engineering on Google Cloud,Google Cloud,https://www.coursera.org/learn/introduction-to-data-engineering-on-google-cloud
+Google Cloud Platform,7,Beginner,Logging and Monitoring in Google Cloud,Google Cloud,https://www.coursera.org/learn/logging-monitoring-observability-google-cloud
+Google Cloud Platform,6,Intermediate,Mitigating Security Vulnerabilities on Google Cloud,Google Cloud,https://www.coursera.org/learn/mitigating-security-vulnerabilites-gcp
+Google Cloud Platform,10,Advanced,ML Pipelines on Google Cloud,Google Cloud,https://www.coursera.org/learn/ml-pipelines-google-cloud
+Google Cloud Platform,2,Intermediate,Networking in Google Cloud: Load Balancing,Google Cloud,https://www.coursera.org/learn/networking-in-google-cloud-load-balancing
+Google Cloud Platform,1,Intermediate,Networking in Google Cloud: Network Architecture,Google Cloud,https://www.coursera.org/learn/networking-in-google-cloud-network-architecture
+Google Cloud Platform,5,Beginner,Observability in Google Cloud,Google Cloud,https://www.coursera.org/learn/observability-in-google-cloud
+Google Cloud Platform,1,Beginner,Responsible AI: Applying AI Principles with Google Cloud,Google Cloud,https://www.coursera.org/learn/responsible-ai-applying-ai-principles-with-google-cloud
+Google Cloud Platform,1,Beginner,Responsible AI for Digital Leaders with Google Cloud,Google Cloud,https://www.coursera.org/learn/responsible-ai-for-digital-leaders-with-google-cloud
+Google Cloud Platform,11,Intermediate,Security Best Practices in Google Cloud,Google Cloud,https://www.coursera.org/learn/security-best-practices-in-google-cloud
+Google Cloud Platform,2,Beginner,Service Orchestration and Choreography on Google Cloud,Google Cloud,https://www.coursera.org/learn/service-orchestration-and-choreography-on-google-cloud
+Google Cloud Platform,1,Beginner,Trust and Security with Google Cloud,Google Cloud,https://www.coursera.org/learn/trust-and-security-with-google-cloud
+Google Cloud Platform,1,Beginner,Trust and Security with Google Cloud - Français,Google Cloud,https://www.coursera.org/learn/trust-and-security-with-google-cloud-fr
+Google Sheets,2,Intermediate,Google Sheets - Advanced Topics,Google Cloud,https://www.coursera.org/learn/google-sheets---advanced-topics
+Hadoop,25,,Hadoop Platform and Application Framework,University of California San Diego,https://www.coursera.org/learn/hadoop
+Hadoop,16,Intermediate,The Ultimate Hands-On Hadoop,Packt,https://www.coursera.org/learn/packt-the-ultimate-hands-on-hadoop-enniy
+Java,17,Advanced,Advanced Java,LearnQuest,https://www.coursera.org/learn/advanced-java
+Java,13,Intermediate,Advanced Java,LearnKartS,https://www.coursera.org/learn/advanced-java-certification-course
+Java,19,Advanced,Data Structures & Backend with Java,Board Infinity,https://www.coursera.org/learn/data-structures--backend-with-java
+Java,24,Intermediate,Frontend for Java Full Stack Development,Board Infinity,https://www.coursera.org/learn/frontend-development-for-java-full-stack
+Java,18,Intermediate,Functional Programming with Java and Threads,Vanderbilt University,https://www.coursera.org/learn/functional-programming-with-java-and-threads
+Java,17,Beginner,Fundamentals of Java Programming,Board Infinity,https://www.coursera.org/learn/fundamentals-of-java-programming
+Java,29,Intermediate,Java Class Library,LearnQuest,https://www.coursera.org/learn/java-class-library
+Java,9,Beginner,Java Database Connectivity (JDBC) Introduction,LearnQuest,https://www.coursera.org/learn/java-database-connectivity-introduction
+Java,21,Beginner,Inheritance and Data Structures in Java,University of Pennsylvania,https://www.coursera.org/learn/java-inheritance-data-structures
+Java,16,Intermediate,Java Servlet Pages (JSPs),LearnQuest,https://www.coursera.org/learn/java-servlet-pages
+Java,20,Intermediate,Object-Oriented Hierarchies in Java,LearnQuest,https://www.coursera.org/learn/object-oriented-hierarchies-java
+Java,10,Intermediate,Object-Oriented Programming with Java,Universidad de Palermo,https://www.coursera.org/learn/object-oriented-programming-with-java-up
+Java,26,Beginner,Programming with Java,Amazon,https://www.coursera.org/learn/programming-with-java
+Java,11,Beginner,Learn to Teach Java:  ArrayLists and 2D Arrays,University of California San Diego,https://www.coursera.org/learn/teach-java-arraylist-2d-arrays
+Java,17,Beginner,"Learn to Teach Java:   Boolean Expressions, If Statements, and Iteration",University of California San Diego,https://www.coursera.org/learn/teach-java-boolean-expressions-if-statements-iteration
+Java,13,Beginner,Learn to Teach Java:  Writing Classes and Arrays,University of California San Diego,https://www.coursera.org/learn/teach-java-classes-arrays
+Java,11,Beginner,Learn to Teach Java: Inheritance and Recursion,University of California San Diego,https://www.coursera.org/learn/teach-java-inheritance-recursion
+Java,13,Beginner,"Learn to Teach Java:  Sequences, Primitive Types and Using Objects",University of California San Diego,https://www.coursera.org/learn/teach-java-sequences-primitive-types-object
+JavaScript,13,,Introduction to Javascript and Ajax: Building Web Apps,Johns Hopkins University,https://www.coursera.org/learn/introduction-to-javascript-and-ajax-building-web-apps-jhu
+JavaScript,16,Intermediate,JavaScript Deep Dive,Scrimba,https://www.coursera.org/learn/javascript-deep-dive
+JavaScript,20,Advanced,JavaScript Full Stack Capstone Project,IBM,https://www.coursera.org/learn/javascript-full-stack-capstone-project
+JavaScript,16,Beginner,JavaScript Programming Essentials,IBM,https://www.coursera.org/learn/javascript-programming-essentials
+JavaScript,3,Intermediate,JavaScript Security Part 2,Infosec,https://www.coursera.org/learn/javascript-security-part-2
+JavaScript,2,Intermediate,JavaScript Security Part 3,Infosec,https://www.coursera.org/learn/javascript-security-part-3
+JavaScript,2,Intermediate,JavaScript Security Refreshers,Infosec,https://www.coursera.org/learn/javascript-security-refreshers
+Jenkins,10,Beginner,Exam Prep CJE: Certified Jenkins Engineer,Whizlabs,https://www.coursera.org/learn/cje-certified-jenkins-engineer
+Jenkins,4,Beginner,Jenkins for Beginners,KodeKloud,https://www.coursera.org/learn/jenkins-for-beginners
+Kanban,3,Beginner,Kanban for Software Project Management,Packt,https://www.coursera.org/learn/packt-kanban-for-software-project-management-t9l2d
+Kubernetes,11,Advanced,Kubernetes Integration and Advanced Orchestration Techniques,LearnQuest,https://www.coursera.org/learn/advanced-kubernetes-third-course-3
+Kubernetes,4,Intermediate,Advanced Kubernetes,LearnKartS,https://www.coursera.org/learn/certified-kubernetes-application-developer-advanced-kubernetes
+Kubernetes,6,Beginner,Kubernetes Fundamentals,LearnKartS,https://www.coursera.org/learn/certified-kubernetes-application-developer-kubernetes-fundamentals
+Kubernetes,20,Intermediate,Exam Prep CKA: Certified Kubernetes Administrator,Whizlabs,https://www.coursera.org/learn/exam-prep-cka-certified-kubernetes-administrator
+Kubernetes,8,Intermediate,Fundamentals of Kubernetes Deployment,LearnQuest,https://www.coursera.org/learn/kubernetes-deployment
+Kubernetes,13,Beginner,Kubernetes for the Absolute Beginners with Hands-on Labs,KodeKloud,https://www.coursera.org/learn/kubernetes-for-absolute-beginners
+Kubernetes,8,Intermediate,Managing Cloud-native Applications with Kubernetes,Red Hat,https://www.coursera.org/learn/managing-cloud-native-applications-with-kubernetes
+Kubernetes,9,Advanced,Certified Kubernetes Security Specialist (CKS) Course,Packt,https://www.coursera.org/learn/packt-certified-kubernetes-security-specialist-cks-course-whn0d
+Kubernetes,5,Intermediate,Kubernetes for Beginners,Packt,https://www.coursera.org/learn/packt-kubernetes-for-beginners-pj7v5
+LangChain,6,Intermediate,Fundamentals of AI Agents Using RAG and LangChain,IBM,https://www.coursera.org/learn/fundamentals-of-ai-agents-using-rag-and-langchain
+LangChain,9,Intermediate,Project: Generative AI Applications with RAG and LangChain,IBM,https://www.coursera.org/learn/project-generative-ai-applications-with-rag-and-langchain
+Laravel,2,Beginner,"Laravel: Configure, Validate, Authenticate and Authorize",Infosec,https://www.coursera.org/learn/secure-coding-in-laravel-course-1
+Linux,6,Beginner,Linux for Security Experts,Codio,https://www.coursera.org/learn/codio-linux-for-security-experts
+Linux,5,Intermediate,Foundations of Red Hat Cloud-native Development,Red Hat,https://www.coursera.org/learn/foundations-of-red-hat-cloud-native-development
+Linux,10,Beginner,Fundamentals of Red Hat Enterprise Linux 9,Red Hat,https://www.coursera.org/learn/fundamentals-of-red-hat-enterprise-linux-9
+Linux,4,Intermediate,Kali Linux,Board Infinity,https://www.coursera.org/learn/kali-linux
+Linux,7,Beginner,Linux Basics: The Command Line Interface - 6,Dartmouth College,https://www.coursera.org/learn/linux-basics-the-command-line-interface
+Linux,12,Beginner,Linux Cloud and DevOps,LearnQuest,https://www.coursera.org/learn/linux-cloud-devops
+Linux,47,Advanced,Linux Embedded System Topics and Projects,University of Colorado Boulder,https://www.coursera.org/learn/linux-embedded-systems-topics-projects
+Linux,13,Beginner,Linux for beginners with Hands-on Labs,KodeKloud,https://www.coursera.org/learn/linux-for-beginners-with-hands-on-labs
+Linux,1,Beginner,Linux on LinuxONE,IBM,https://www.coursera.org/learn/linux-on-linuxone
+Linux,14,Intermediate,Linux System Administration with IBM Power Systems,IBM,https://www.coursera.org/learn/linux-system-administration-ibm-power-systems
+Linux,16,Beginner,Managing Linux Systems,LearnQuest,https://www.coursera.org/learn/managing-linux-systems
+Linux,3,Beginner,A Beginners Guide to Linux,Packt,https://www.coursera.org/learn/packt-a-beginners-guide-to-linux-z2e2k
+Linux,7,Advanced,Advanced Linux Troubleshooting and System Recovery,Packt,https://www.coursera.org/learn/packt-advanced-linux-troubleshooting-and-system-recovery-50iib
+Linux,3,Intermediate,Getting Started in Port Scanning Using Nmap and Kali Linux,Packt,https://www.coursera.org/learn/packt-getting-started-in-port-scanning-using-nmap-and-kali-linux-vymdv
+Linux,7,Intermediate,Hacking WEP/WPA/WPA2 Wi-Fi Networks Using Kali Linux,Packt,https://www.coursera.org/learn/packt-hacking-wep-wpa-wpa2-wi-fi-networks-using-kali-linux-6xxcq
+Linux,6,Intermediate,Intermediate Linux Troubleshooting,Packt,https://www.coursera.org/learn/packt-intermediate-linux-troubleshooting-mvrrj
+Linux,5,Beginner,Linux Command Line for Beginners,Packt,https://www.coursera.org/learn/packt-linux-command-line-for-beginners-mmodv
+Linux,6,Beginner,Linux for Cloud and DevOps Engineers,Packt,https://www.coursera.org/learn/packt-linux-for-cloud-and-devops-engineers-7plvl
+Linux,7,Intermediate,Linux Fundamentals,Packt,https://www.coursera.org/learn/packt-linux-fundamentals-s5i8y
+Linux,4,Beginner,Linux Network Administration,Packt,https://www.coursera.org/learn/packt-linux-network-administration-o4s5g
+Linux,5,Beginner,Linux Operating System: A Complete Linux Guide for Beginners,Packt,https://www.coursera.org/learn/packt-linux-operating-system-a-complete-linux-guide-for-beginners-mntno
+Linux,5,Intermediate,Linux Server Administration Made Easy with Hands-On Training,Packt,https://www.coursera.org/learn/packt-linux-server-administration-made-easy-with-hands-on-training-olaap
+Linux,3,Beginner,Linux Troubleshooting Fundamentals,Packt,https://www.coursera.org/learn/packt-linux-troubleshooting-fundamentals-mv91v
+Linux,15,Beginner,Mastering Linux Command Line,Packt,https://www.coursera.org/learn/packt-mastering-linux-command-line-lvkfq
+Linux,5,Beginner,Practical Linux Command Line 2.0,Packt,https://www.coursera.org/learn/packt-practical-linux-command-line-2-0-4gmnv
+Linux,13,Beginner,Securing Linux Systems,LearnQuest,https://www.coursera.org/learn/securing-linux-systems
+Looker Studio,11,Beginner,BI Dashboards with IBM Cognos Analytics and Google Looker,IBM,https://www.coursera.org/learn/bi-dashboards-with-ibm-cognos-analytics-and-google-looker
+MLflow,25,Advanced,MLOps Tools: MLflow and Hugging Face,Duke University,https://www.coursera.org/learn/mlops-mlflow-huggingface-duke
+Maven,5,Beginner,Maven and SonarQube for DevOps Engineers - Beginners Guide,Packt,https://www.coursera.org/learn/packt-maven-and-sonarqube-for-devops-engineers-beginners-guide-k6bm4
+Microsoft Azure,17,Intermediate,Exam Prep AI-102: Microsoft Azure AI Engineer Associate,Whizlabs,https://www.coursera.org/learn/ai-102-microsoft-azure-ai-engineer-associate-course
+Microsoft Azure,5,Intermediate,HPE Aruba Networking ClearPass Integration with Azure,HPE Aruba Networking,https://www.coursera.org/learn/aruba-clearpass-cloud-integration
+Microsoft Azure,7,Intermediate,Authorization and Managing Identity in Azure,SkillUp EdTech,https://www.coursera.org/learn/authorization-and-managing-identity-in-azure
+Microsoft Azure,7,Intermediate,Prepare for AZ-204: Developing Solutions for Microsoft Azure,Microsoft,https://www.coursera.org/learn/az-204-developing-solutions-for-microsoft-azure
+Microsoft Azure,4,Intermediate,Automation and Optimization in Azure,EDUCBA,https://www.coursera.org/learn/azure-automation-and-optimization-in-azure
+Microsoft Azure,18,Beginner,Azure Cloud Services,Microsoft,https://www.coursera.org/learn/azure-cloud-services
+Microsoft Azure,8,Intermediate,"Azure: Compute, Storage, and Database Security",Whizlabs,https://www.coursera.org/learn/azure-compute-storage-and-database-security
+Microsoft Azure,15,Intermediate,Data Integration with Microsoft Azure Data Factory,Microsoft,https://www.coursera.org/learn/azure-data-factory-data-integration
+Microsoft Azure,9,Intermediate,Azure Data Lake Storage Gen2 and Data Streaming Solution,Microsoft,https://www.coursera.org/learn/azure-data-lake-storage-gen2-and-data-streaming-solution
+Microsoft Azure,8,Intermediate,Azure: Identity and Access Management,Whizlabs,https://www.coursera.org/learn/azure-identity-and-access-management
+Microsoft Azure,21,Beginner,Azure Identity and Networking Essentials,Microsoft,https://www.coursera.org/learn/azure-identity-and-networking-essentials
+Microsoft Azure,30,Advanced,Azure Infrastructure Fundamentals,LearnQuest,https://www.coursera.org/learn/azure-infrastructure
+Microsoft Azure,17,Beginner,Azure Monitoring and Analytics Fundamentals,Microsoft,https://www.coursera.org/learn/azure-monitoring-and-analytics-fundamentals
+Microsoft Azure,17,Beginner,Azure Network Configuration,Microsoft,https://www.coursera.org/learn/azure-network-configuration
+Microsoft Azure,7,Intermediate,Azure: Network Security,Whizlabs,https://www.coursera.org/learn/azure-network-security
+Microsoft Azure,5,Intermediate,Azure Network Services,EDUCBA,https://www.coursera.org/learn/azure-network-services
+Microsoft Azure,5,Intermediate,Azure Network Troubleshooting and Governance,EDUCBA,https://www.coursera.org/learn/azure-network-troubleshooting-and-governance
+Microsoft Azure,7,Beginner,Azure Networking Fundamentals,EDUCBA,https://www.coursera.org/learn/azure-networking-fundamentals
+Microsoft Azure,9,Intermediate,Azure: Security Operations Management,Whizlabs,https://www.coursera.org/learn/azure-security-operations-management
+Microsoft Azure,4,Intermediate,Storage in Azure,Whizlabs,https://www.coursera.org/learn/azure-storage
+Microsoft Azure,6,Intermediate,Virtual Networks in Azure,Whizlabs,https://www.coursera.org/learn/azure-virtual-networks
+Microsoft Azure,14,Beginner,Build A Data Warehouse in Azure,EDUCBA,https://www.coursera.org/learn/build-a-data-warehouse-in-azure
+Microsoft Azure,31,Intermediate,Build and Operate Machine Learning Solutions with Azure,Microsoft,https://www.coursera.org/learn/build-and-operate-machine-learning-solutions-with-azure
+Microsoft Azure,18,Beginner,Cloud Computing Essentials with Azure Management,Microsoft,https://www.coursera.org/learn/cloud-computing-essentials-with-azure-management
+Microsoft Azure,6,Intermediate,Compute Resources in Azure,Whizlabs,https://www.coursera.org/learn/compute-resources-in-azure
+Microsoft Azure,8,Beginner,Computer Vision in Microsoft Azure,Microsoft,https://www.coursera.org/learn/computer-vision-microsoft-azure
+Microsoft Azure,10,Intermediate,Connect Your Services with Microsoft Azure Service Bus,Microsoft,https://www.coursera.org/learn/connect-your-services-with-microsoft-azure-service-bus
+Microsoft Azure,20,Beginner,Cybersecurity Identity and Access Solutions with Azure AD,Microsoft,https://www.coursera.org/learn/cybersecurity-identity-access-solutions-azure-ad
+Microsoft Azure,12,Intermediate,Data Processing with Azure,LearnQuest,https://www.coursera.org/learn/data-processing-with-azure
+Microsoft Azure,15,Intermediate,Data Storage in Microsoft Azure for Associate Developers,Microsoft,https://www.coursera.org/learn/data-storage-microsoft-azure-developers
+Microsoft Azure,4,Beginner,Modern Data Warehouse Analytics in Microsoft Azure,Microsoft,https://www.coursera.org/learn/data-warehouse-analytics-microsoft-azure
+Microsoft Azure,14,Intermediate,Data Warehousing with Microsoft Azure Synapse Analytics,Microsoft,https://www.coursera.org/learn/data-warehousing-with-microsoft-azure-synapse-analytics
+Microsoft Azure,8,Intermediate,Deploy a website to Azure with Azure App Service,Microsoft,https://www.coursera.org/learn/deploy-a-website-to-azure-with-azure-app-service
+Microsoft Azure,8,Intermediate,Deploy a website with Azure Virtual Machines,Microsoft,https://www.coursera.org/learn/deploy-a-website-with-azure-virtual-machines
+Microsoft Azure,8,Intermediate,Introduction to Microsoft Azure Synapse Analytics,Microsoft,https://www.coursera.org/learn/introduction-to-microsoft-azure-synapse-analytics
+Microsoft Azure,10,Intermediate,Operationalizing LLMs on Azure,Duke University,https://www.coursera.org/learn/llmops-azure
+Microsoft Azure,7,Intermediate,Logging and Monitoring Tools in Azure,SkillUp EdTech,https://www.coursera.org/learn/logging-and-monitoring-tools-in-azure
+Microsoft Azure,5,Intermediate,Manage Identities and Governance in Azure,Whizlabs,https://www.coursera.org/learn/manage-identities-and-governance-in-azure
+Microsoft Azure,10,Intermediate,Manage Resources in Azure,Microsoft,https://www.coursera.org/learn/manage-resources-azure
+Microsoft Azure,9,Beginner,Preparing for AI-900: Microsoft Azure AI Fundamentals exam,Microsoft,https://www.coursera.org/learn/microsoft-ai-900-exam-prep
+Microsoft Azure,10,Beginner,Microsoft Azure Cosmos DB,Microsoft,https://www.coursera.org/learn/microsoft-azure-cosmos-db
+Microsoft Azure,15,Intermediate,Exam Prep DP-300: Azure Database Administrator Associate,Whizlabs,https://www.coursera.org/learn/microsoft-azure-dp-300-exam
+Microsoft Azure,11,Intermediate,Microsoft Azure Machine Learning for Data Scientists,Microsoft,https://www.coursera.org/learn/microsoft-azure-machine-learning-for-data-scientist
+Microsoft Azure,5,Intermediate,Prepare for DP-203: Data Engineering on Microsoft Azure Exam,Microsoft,https://www.coursera.org/learn/microsoft-dp-203-practice-exam
+Microsoft Azure,5,Beginner,Preparing for DP-900: Microsoft Azure Data Fundamentals Exam,Microsoft,https://www.coursera.org/learn/microsoft-dp-900-exam-prep
+Microsoft Azure,30,Advanced,MLOps Platforms: Amazon SageMaker and Azure ML,Duke University,https://www.coursera.org/learn/mlops-aws-azure-duke
+Microsoft Azure,4,Intermediate,Monitoring and Backup in Azure,Whizlabs,https://www.coursera.org/learn/monitoring-backup-in-azure
+Microsoft Azure,7,Intermediate,Networking and Migration in Azure,SkillUp EdTech,https://www.coursera.org/learn/networking-and-migration-in-azure
+Microsoft Azure,7,Beginner,Natural Language Processing in Microsoft Azure,Microsoft,https://www.coursera.org/learn/nlp-microsoft-azure
+Microsoft Azure,11,Intermediate,Operational Analytics with Microsoft Azure Synapse Analytics,Microsoft,https://www.coursera.org/learn/operational-analytics-with-microsoft-azure-synapse-analytics
+Microsoft Azure,2,Intermediate,Prep for Microsoft Azure Data Engineer Associate Cert DP-203,SkillUp EdTech,https://www.coursera.org/learn/prep-for-microsoft-azure-data-engineer-associate-cert-dp-203
+Microsoft Azure,9,Intermediate,Prepare for DP-100: Data Science on Microsoft Azure Exam,Microsoft,https://www.coursera.org/learn/prepare-for-dp-100-design-a-data-science-solution-on-azure
+Microsoft Office,4,Beginner,Introduction to Microsoft 365 Copilot,Microsoft,https://www.coursera.org/learn/introduction-to-microsoft-365-copilot
+Microsoft Office,17,Beginner,The Microsoft 365 Ecosystem,Microsoft,https://www.coursera.org/learn/the-microsoft-365-ecosystem
+Microsoft SQL Server,10,Beginner,Microsoft SQL Server Development for Everyone,Packt,https://www.coursera.org/learn/packt-microsoft-sql-server-development-for-everyone-3pojn
+Microsoft Visio,15,Beginner,Data and Business Process Modeling with Microsoft Visio,Microsoft,https://www.coursera.org/learn/data-and-business-process-modeling-with-microsoft-visio
+MongoDB,21,Intermediate,Data Wrangling with MongoDB,Edureka,https://www.coursera.org/learn/data-wrangling-with-mongodb
+MongoDB,15,Beginner,Introduction to MongoDB,MongoDB Inc.,https://www.coursera.org/learn/introduction-to-mongodb
+MongoDB,18,Intermediate,MongoDB Aggregation Framework,MongoDB Inc.,https://www.coursera.org/learn/mongodb-aggregation-framework
+MySQL,27,,Managing Big Data with MySQL,Duke University,https://www.coursera.org/learn/analytics-mysql
+NoSQL,9,Intermediate,NoSQL systems,Universidad Nacional Autónoma de México,https://www.coursera.org/learn/nosql-databases
+NumPy,30,Beginner,"Data Science with NumPy, Sets, and Dictionaries",Duke University,https://www.coursera.org/learn/numpy-data-science
+Oracle Database,7,Intermediate,Oracle Autonomous Database Professional Workshop,Oracle,https://www.coursera.org/learn/oracle-autonomous-database-professional-workshop
+Oracle Database,6,Beginner,Oracle Database Platform,LearnQuest,https://www.coursera.org/learn/oracle-database-platform
+Oracle Database,15,Beginner,The Oracle Database Multitenant Administration Course,Packt,https://www.coursera.org/learn/packt-the-oracle-database-multitenant-administration-course-zhi8z
+Pandas,5,Advanced,Advanced Data Analysis and Visualization with Pandas,Packt,https://www.coursera.org/learn/packt-advanced-data-analysis-and-visualization-with-pandas-ofifg
+Pandas,12,Intermediate,Intermediate Data Analysis Techniques with Pandas,Packt,https://www.coursera.org/learn/packt-intermediate-data-analysis-techniques-with-pandas-ofifg
+Pandas,41,Beginner,Pandas for Data Science,Duke University,https://www.coursera.org/learn/pandas-data-science
+PostgreSQL,16,Intermediate,JSON and Natural Language Processing in PostgreSQL,University of Michigan,https://www.coursera.org/learn/json-natural-language-processing-postgresql
+Power BI,29,Beginner,Analysis and Visualization of Data with Power BI,Microsoft,https://www.coursera.org/learn/analysis-and-visualization-of-data-with-power-bi
+Power BI,18,Intermediate,Data Connection and Functionalities in Power BI,Edureka,https://www.coursera.org/learn/data-connection-and-functionalities-in-power-bi
+Power BI,20,Beginner,"Data Extract, Transform, and Load in Power BI",Microsoft,https://www.coursera.org/learn/data-extract-transform-and-load-in-power-bi
+Power BI,12,Intermediate,Data Storytelling with Power BI,Edureka,https://www.coursera.org/learn/data-storytelling-with-power-bi
+Power BI,12,Intermediate,Learn Data Storytelling: Power BI Techniques,Edureka,https://www.coursera.org/learn/learn-data-storytelling-power-bi-techniques
+Power BI,23,Beginner,Modeling Data in Power BI,Microsoft,https://www.coursera.org/learn/modeling-data-in-power-bi
+Power BI,8,Beginner,Power BI & Power Virtual Agents,Microsoft,https://www.coursera.org/learn/power-bi-and-power-virtual-agents
+Power BI,3,Intermediate,Power BI Data Analyst Associate Prep,SkillUp EdTech,https://www.coursera.org/learn/power-bi-data-analyst-associate-prep
+Power BI,3,Beginner,Power BI Data Analyst Prep,SkillUp EdTech,https://www.coursera.org/learn/power-bi-data-analyst-prep
+Power BI,13,Intermediate,Power BI for Data Science and Analytics,Edureka,https://www.coursera.org/learn/power-bi-for-data-science-and-analytics
+Power BI,5,Beginner,Power BI Fundamentals,Corporate Finance Institute,https://www.coursera.org/learn/power-bi-fundamentals
+Power BI,14,Beginner,Insights of Power BI,Fractal Analytics,https://www.coursera.org/learn/power-bi-insights
+Power BI,3,Intermediate,Power BI Desktop - Query Editor Master Data Transformation,Board Infinity,https://www.coursera.org/learn/power-bi-query-editor-master-data-transformation
+Power BI,14,Beginner,Unlock the Power of Data with Power BI,Microsoft,https://www.coursera.org/learn/unlock-the-power-of-data-with-power-bi
+PowerShell,6,Beginner,PowerShell for Automating Administration,Packt,https://www.coursera.org/learn/packt-powershell-for-automating-administration-zi82v
+PyTorch,19,Intermediate,Deep Learning with PyTorch,IBM,https://www.coursera.org/learn/advanced-deep-learning-with-pytorch
+PyTorch,7,Intermediate,Building and Training Neural Networks with PyTorch,Packt,https://www.coursera.org/learn/packt-building-and-training-neural-networks-with-pytorch-jmkne
+PyTorch,9,Intermediate,Deep Learning - Computer Vision for Beginners Using PyTorch,Packt,https://www.coursera.org/learn/packt-deep-learning-computer-vision-for-beginners-using-pytorch-zbw0x
+PyTorch,6,Intermediate,Foundations and Core Concepts of PyTorch,Packt,https://www.coursera.org/learn/packt-foundations-and-core-concepts-of-pytorch-jmkne
+Python,12,Intermediate,Advanced Portfolio Construction and Analysis with Python,EDHEC Business School,https://www.coursera.org/learn/advanced-portfolio-construction-python
+Python,33,Beginner,Python Scripting Fundamentals,"Akamai Technologies, Inc.",https://www.coursera.org/learn/akamai-programming
+Python,9,Beginner,An Introduction to Programming using Python,University of Leeds,https://www.coursera.org/learn/an-introduction-to-programming-using-python
+Python,23,Intermediate,Applied Calculus with Python,Johns Hopkins University,https://www.coursera.org/learn/applied-calculus-with-python
+Python,23,Beginner,Basic Programming in Python I,Northeastern University,https://www.coursera.org/learn/basic-programming-in-python-i
+Python,10,Beginner,Basic Programming in Python II,Northeastern University,https://www.coursera.org/learn/basic-programming-in-python-ii
+Python,23,Beginner,Big Ideas in Programming: Expressing Yourself with Python,University of Michigan,https://www.coursera.org/learn/bigideasinpython
+Python,13,Intermediate,Building Generative AI-Powered Applications with Python,IBM,https://www.coursera.org/learn/building-gen-ai-powered-applications
+Python,17,,Data Analysis in Python,Codio,https://www.coursera.org/learn/codio-data-analysis-in-python
+Python,9,Beginner,Python Basics: Selection and Iteration,Codio,https://www.coursera.org/learn/codio-python-basics
+Python,3,Intermediate,"Python for Command-and-control, Exfiltration and Impact",Infosec,https://www.coursera.org/learn/command-and-control-exfiltration-and-impact
+Python,27,Advanced,Creative Coding for Designers Using Python,University of Michigan,https://www.coursera.org/learn/creative-coding-for-designers-using-python
+Python,16,Beginner,Data Analysis and Visualization with Python,Arizona State University,https://www.coursera.org/learn/data-analysis-and-visualization-with-python
+Python,9,Intermediate,Data Visualization with Python,Duke University,https://www.coursera.org/learn/data-visualization-python
+Python,25,Intermediate,Data Wrangling with Python Project,University of Colorado Boulder,https://www.coursera.org/learn/data-wrangling-with-python-project
+Python,13,Beginner,DevOps and Build Automation with Python,LearnQuest,https://www.coursera.org/learn/devops-build-automation-python
+Python,32,,Global Warming II: Create Your Own Models in Python,The University of Chicago,https://www.coursera.org/learn/global-warming-model
+Python,19,,An Introduction to Interactive Programming in Python (Part 1),Rice University,https://www.coursera.org/learn/interactive-python-1
+Python,25,,Introduction to Portfolio Construction and Analysis with Python,EDHEC Business School,https://www.coursera.org/learn/introduction-portfolio-construction-python
+Python,20,Beginner,Introduction to Python Fundamentals,University of Colorado Boulder,https://www.coursera.org/learn/introduction-python-fundamentals
+Python,17,,Data Visualization with Python & R for Engineers,Northeastern University,https://www.coursera.org/learn/introduction-to-computation
+Python,12,Beginner,Introduction to Machine Learning with Python,Arizona State University,https://www.coursera.org/learn/introduction-to-machine-learning-with-python
+Python,16,Beginner,Introduction to Python,Arizona State University,https://www.coursera.org/learn/introduction-to-python-1
+Python,10,,Fundamental Linear Algebra Concepts with Python,Howard University,https://www.coursera.org/learn/linear-algebra-concepts-python
+Python,5,Intermediate,Llama for Python Programmers,University of Michigan,https://www.coursera.org/learn/llama-for-python-programmers
+Python,9,Intermediate,Object-Oriented Python: Inheritance and Encapsulation,Codio,https://www.coursera.org/learn/object-oriented-python
+Python,4,Intermediate,Basics of Chatbots with Machine Learning & Python,Packt,https://www.coursera.org/learn/packt-basics-of-chatbots-with-machine-learning-python-vvx03
+Python,7,Intermediate,Concurrent and Parallel Programming in Python,Packt,https://www.coursera.org/learn/packt-concurrent-and-parallel-programming-in-python-um1n1
+Python,8,Beginner,"Fundamentals of AI, Machine Learning, and Python Programming",Packt,https://www.coursera.org/learn/packt-keras-deep-learning-and-generative-adversarial-networks-gan-ilsxz
+Python,9,Intermediate,Python for Finance: Investment Fundamentals & Data Analytics,Packt,https://www.coursera.org/learn/packt-python-for-finance-investment-fundamentals-and-data-analytics-zafvf
+Python,16,Beginner,Python Fundamentals and Data Science Essentials,Packt,https://www.coursera.org/learn/packt-python-fundamentals-and-data-science-essentials-trjtx
+Python,7,Beginner,Python Programming for Quantum Computing,Packt,https://www.coursera.org/learn/packt-python-programming-for-quantum-computing-9rifk
+Python,11,Beginner,Practical Python for AI Coding 1,Korea Advanced Institute of Science and Technology(KAIST),https://www.coursera.org/learn/practical-python-for-ai-coding--preparation-for-coding
+Python,8,Beginner,Practical Python for AI Coding 2,Korea Advanced Institute of Science and Technology(KAIST),https://www.coursera.org/learn/practical-python-for-ai-coding-2
+Python,21,Beginner,Python Data Analytics,Meta,https://www.coursera.org/learn/python-data-analytics
+Python,39,Beginner,Python for Data Science,Fractal Analytics,https://www.coursera.org/learn/python-data-science
+Python,4,Intermediate,Python for Active Defense,Infosec,https://www.coursera.org/learn/python-for-active-defense
+Python,34,Beginner,Python for the Absolute Beginner,KodeKloud,https://www.coursera.org/learn/python-for-the-absolute-beginner
+Python,26,Beginner,Python Fundamentals for Designers,University of Michigan,https://www.coursera.org/learn/python-fundamentals-for-designers
+Python,8,,Python for Genomic Data Science,Johns Hopkins University,https://www.coursera.org/learn/python-genomics
+Python,3,,Advanced Python - Reconnaissance,Infosec,https://www.coursera.org/learn/python-in-recon
+Python,19,Intermediate,Python Packages for Data Science,University of Colorado Boulder,https://www.coursera.org/learn/python-packages-data-science
+Python,23,Beginner,Python Programming Fundamentals,Duke University,https://www.coursera.org/learn/python-programming-fundamentals
+Python,3,Intermediate,Introduction to Python for Cybersecurity,Infosec,https://www.coursera.org/learn/pythonforcybersecurity-introduction
+Python,11,,The Raspberry Pi Platform and Python Programming for the Raspberry Pi,"University of California, Irvine",https://www.coursera.org/learn/raspberry-pi-platform
+Python,12,Intermediate,Regression & Forecasting for Data Scientists using Python,EDUCBA,https://www.coursera.org/learn/regression--forecasting-for-data-scientists-using-python
+Python,17,Beginner,Statistics and Clustering in Python,University of London,https://www.coursera.org/learn/statistics-and-clustering-in-python
+Python,14,,Statistics for Data Science with Python,IBM,https://www.coursera.org/learn/statistics-for-data-science-python
+R,24,Intermediate,Data Science with R - Capstone Project,IBM,https://www.coursera.org/learn/data-science-with-r-capstone-project
+R,9,Beginner,R Programming and Tidyverse Capstone Project,University of Colorado Boulder,https://www.coursera.org/learn/r-programming-tidyverse-capstone-project
+REST API,8,Beginner,RESTful Web Services with JAX-RS,LearnQuest,https://www.coursera.org/learn/restful-web-services-jax-rs
+Rails,10,Intermediate,Construction Practices in Metro Rails,L&T EduTech,https://www.coursera.org/learn/construction-practices-in-metro-rails
+Rails,9,Intermediate,Design Concepts in Metro Rails,L&T EduTech,https://www.coursera.org/learn/design-concepts-in-metro-rails
+React,13,Intermediate,Capstone (React App),Meta,https://www.coursera.org/learn/capstone-react-app
+React,23,Intermediate,Frontend Development using React,Board Infinity,https://www.coursera.org/learn/frontend-development-using-react
+React,13,Advanced,Learn Advanced React,Scrimba,https://www.coursera.org/learn/learn-advanced-react
+React,12,Intermediate,Advanced React Projects and Ecommerce Development,Packt,https://www.coursera.org/learn/packt-advanced-react-projects-and-ecommerce-development-neuup
+React,6,Intermediate,Frontend Development with React,Packt,https://www.coursera.org/learn/packt-frontend-development-with-react-2gq1p
+React,4,Intermediate,ReactJS Development and Project-Based Learning,Packt,https://www.coursera.org/learn/packt-reactjs-development-and-project-based-learning-kqbcr
+React Native,6,Beginner,The Ultimate ChatGPT Guide with React Native - Develop Mobile Apps,Packt,https://www.coursera.org/learn/packt-the-ultimate-chatgpt-guide-with-react-native-develop-mobile-apps-oovcc
+React Native,22,Intermediate,React Native: Developing Android and iOS Apps,SkillUp EdTech,https://www.coursera.org/learn/react-native-developing-android-and-ios-apps
+Ruby,19,Advanced,Advanced Ruby Programming and Object-Oriented Design,Packt,https://www.coursera.org/learn/packt-advanced-ruby-programming-and-object-oriented-design-prbon
+Ruby,13,Intermediate,Intermediate Ruby Programming and Control Structures,Packt,https://www.coursera.org/learn/packt-intermediate-ruby-programming-and-control-structures-raksd
+Ruby,11,Beginner,Ruby Fundamentals and Basic Programming Concepts,Packt,https://www.coursera.org/learn/packt-ruby-fundamentals-and-basic-programming-concepts-oiwfl
+Rust,63,Intermediate,Data Engineering with Rust,Duke University,https://www.coursera.org/learn/data-engineering-rust
+Rust,10,Beginner,Introduction to Rust Programming and Core Concepts,Packt,https://www.coursera.org/learn/packt-introduction-to-rust-programming-and-core-concepts-tb86d
+Rust,40,Beginner,Rust Fundamentals,Duke University,https://www.coursera.org/learn/rust-fundamentals
+SAP,8,Beginner,Becoming an SAP Professional,SAP,https://www.coursera.org/learn/becoming-an-sap-professional
+SAP,13,Beginner,Designing an SAP Solution,SAP,https://www.coursera.org/learn/designing-an-sap-solution
+SAP,14,Beginner,Implementing an SAP Solution,SAP,https://www.coursera.org/learn/implementing-an-sap-solution
+SAP,13,Beginner,SAP Customer Engagement and Discovery,SAP,https://www.coursera.org/learn/sap-customer-engagement-and-discovery
+SAP,18,Beginner,SAP Technology Consultant Hands-on Project,SAP,https://www.coursera.org/learn/sap-technology-consultant-hands-on-project
+SAP,2,Beginner,Software Development on SAP HANA,SkillUp EdTech,https://www.coursera.org/learn/software-development-on-sap-hana
+SQL,18,Beginner,Data Analysis Using SQL,Fractal Analytics,https://www.coursera.org/learn/data-analysis-sql
+SQL,10,,"Data-Driven Systems: DBMS, SQL & Data Modeling",Northeastern University,https://www.coursera.org/learn/data-driven-systems-dbms-sql--data-modeling
+SQL,26,,Structured Query Language (SQL) using SAS,SAS,https://www.coursera.org/learn/sas-sql
+SQL,35,Intermediate,SQL for Data Science Capstone Project,"University of California, Davis",https://www.coursera.org/learn/sql-data-science-capstone
+Salesforce,3,Intermediate,ChatGPT for Salesforce Development,Packt,https://www.coursera.org/learn/packt-chatgpt-for-salesforce-development-vyd5i
+Salesforce,12,Advanced,Salesforce Experience (Community) Cloud Consultant Training,Packt,https://www.coursera.org/learn/packt-salesforce-experience-community-cloud-consultant-training-f26f7
+Salesforce,5,Beginner,Salesforce Fundamentals and Setup,LearnKartS,https://www.coursera.org/learn/salesforce-admin-and-app-builder-salesforce-fundamentals
+Salesforce,11,Intermediate,Salesforce Admin Functions,LearnKartS,https://www.coursera.org/learn/salesforce-admin-certification-salesforce-admin-functions
+Salesforce,4,Beginner,Salesforce Introduction,LearnKartS,https://www.coursera.org/learn/salesforce-admin-certification-salesforce-introduction
+Salesforce,23,Beginner,Salesforce Basics,"University of California, Irvine",https://www.coursera.org/learn/salesforce-basics
+Scala,32,,Functional Programming in Scala Capstone,École Polytechnique Fédérale de Lausanne,https://www.coursera.org/learn/scala-capstone
+Scala,44,Intermediate,Functional Programming Principles in Scala (Scala 2 version),École Polytechnique Fédérale de Lausanne,https://www.coursera.org/learn/scala2-functional-programming
+Scrum,7,Beginner,Scrum Master Certification Exam Preparation,LearnQuest,https://www.coursera.org/learn/certified-scrum-master-exam-preparation
+Scrum,2,Advanced,Practice Exam for Certified Scrum Master (CSM) Certification,SkillUp EdTech,https://www.coursera.org/learn/practice-exam-for-scrum-alliance-csm-certification
+Scrum,13,Advanced,Scrum Master Capstone,SkillUp EdTech,https://www.coursera.org/learn/scrum-master-capstone
+Scrum,17,Intermediate,Working as a Scrum Master,SkillUp EdTech,https://www.coursera.org/learn/working-as-a-scrum-master
+Selenium,13,Intermediate,Selenium Automation and Testing Frameworks,Packt,https://www.coursera.org/learn/packt-selenium-automation-and-testing-frameworks-e66rj
+Selenium,20,Intermediate,Web and Mobile Testing with Selenium,University of Minnesota,https://www.coursera.org/learn/web-mobile-testing
+Snowflake,6,Intermediate,Introduction to Modern Data Engineering with Snowflake,Snowflake,https://www.coursera.org/learn/data-engineering-snowflake
+Snowflake,10,Beginner,"Intro to Snowflake for Devs, Data Scientists, Data Engineers",Snowflake,https://www.coursera.org/learn/snowflake-intro-app-developers-data-scientists-data-engineers
+Snowflake,16,Intermediate,Snowflake - SnowPro Core Certification Preparation,Board Infinity,https://www.coursera.org/learn/snowflake-snowpro-core-certification-preparation
+Splunk,6,Beginner,Introduction to SIEM (Splunk),EDUCBA,https://www.coursera.org/learn/siem-splunk-hands-on-guide
+Splunk,7,Advanced,Splunk Administration and Advanced Topics,EDUCBA,https://www.coursera.org/learn/splunk-administration-and-advanced-topics
+Splunk,2,Beginner,Splunk Knowledge Manager 101,Splunk Inc.,https://www.coursera.org/learn/splunk-knowledge-manager-101
+Splunk,3,Beginner,Splunk Knowledge Manager 102,Splunk Inc.,https://www.coursera.org/learn/splunk-knowledge-manager-102
+Splunk,4,Intermediate,Splunk Knowledge Manager 103,Splunk Inc.,https://www.coursera.org/learn/splunk-knowledge-manager-103
+Splunk,7,Intermediate,Splunk Query Language and Data Analysis,EDUCBA,https://www.coursera.org/learn/splunk-query-language-and-data-analysis
+Splunk,2,Beginner,Splunk Search Expert 101,Splunk Inc.,https://www.coursera.org/learn/splunk-search-expert-101
+Splunk,5,Beginner,Splunk Search Expert 102,Splunk Inc.,https://www.coursera.org/learn/splunk-search-expert-102
+Splunk,4,Beginner,Splunk Search Expert 103,Splunk Inc.,https://www.coursera.org/learn/splunk-search-expert-103
+Spring Data,9,Intermediate,Spring Data Repositories,LearnQuest,https://www.coursera.org/learn/spring-repositories
+Swift,19,Intermediate,Advanced Programming in Swift,Meta,https://www.coursera.org/learn/advanced-programming-in-swift
+TCP/IP,16,,TCP/IP and Advanced Topics,University of Colorado System,https://www.coursera.org/learn/tcp-ip-advanced
+Tableau,11,Intermediate,Advanced Data Visualization with Tableau,SkillUp EdTech,https://www.coursera.org/learn/advanced-data-visualization-with-tableau
+Tableau,21,Beginner,Advanced Data Visualization with Tableau,Tableau Learning Partner,https://www.coursera.org/learn/advanced-data-visualization-with-tableau-public
+Tableau,24,,Data Visualization and Communication with Tableau,Duke University,https://www.coursera.org/learn/analytics-tableau
+Tableau,23,Beginner,Communicating Data Insights with Tableau,Tableau Learning Partner,https://www.coursera.org/learn/communicating-data-insights-with-tableau
+Tableau,26,Beginner,Data Analysis with Tableau,Tableau Learning Partner,https://www.coursera.org/learn/data-analysis-with-tableau-public
+Tableau,23,Beginner,Data Visualization with Tableau,Board Infinity,https://www.coursera.org/learn/data-visualization-with-tableau
+Tableau,12,Beginner,Getting Started with Tableau,SkillUp EdTech,https://www.coursera.org/learn/getting-started-with-tableau
+Tableau,7,Intermediate,Mastering Advanced Data and Analytics Features in Tableau,SkillUp EdTech,https://www.coursera.org/learn/mastering-advanced-data-and-analytics-features-tableau
+Tableau,4,Advanced,Practice Exam for Tableau Certified Data Analyst,SkillUp EdTech,https://www.coursera.org/learn/practice-exam-for-tableau-certified-data-analyst
+Tableau,6,Advanced,Tableau Capstone Project,SkillUp EdTech,https://www.coursera.org/learn/tableau-capstone-project
+Tableau,10,Beginner,Tableau for Data Visualization and Analysis,LearnKartS,https://www.coursera.org/learn/tableau-certification-course
+TensorFlow,52,Advanced,Probabilistic Deep Learning with TensorFlow 2,Imperial College London,https://www.coursera.org/learn/probabilistic-deep-learning-with-tensorflow2
+Terraform,10,Intermediate,Introduction to Terraform,Codio,https://www.coursera.org/learn/codio-terraform
+Terraform,14,,Infrastructure Automation with Terraform,Whizlabs,https://www.coursera.org/learn/infrastructure-automation-with-terraform
+TypeScript,5,Intermediate,Learn TypeScript,Scrimba,https://www.coursera.org/learn/learn-typescript
+UML,28,Intermediate,Software Engineering: Modeling Software Systems using UML,The Hong Kong University of Science and Technology,https://www.coursera.org/learn/software-engineering-modeling-software-systems-using-uml
+Unity,32,Intermediate,"Developing AR/VR/MR/XR Apps with WebXR, Unity & Unreal",University of Michigan,https://www.coursera.org/learn/develop-augmented-virtual-mixed-extended-reality-applications-webxr-unity-unreal
+Unreal Engine,11,Beginner,Fundamentals of Level Design with Unreal Engine,Epic Games,https://www.coursera.org/learn/level-design
+Unreal Engine,9,Beginner,Blender to Unreal Engine 5 — 3D Props - Medieval Market,Packt,https://www.coursera.org/learn/packt-blender-to-unreal-engine-5-3d-props-medieval-market-jqbsr
+Unreal Engine,8,Intermediate,Unreal Engine 5 – Create A Zombie Survivor FPS Game,Packt,https://www.coursera.org/learn/packt-unreal-engine-5-create-a-zombie-survivor-fps-game-lzx8u
+Unreal Engine,12,Beginner,Unreal Engine 5 - The Complete Beginner's Course,Packt,https://www.coursera.org/learn/packt-unreal-engine-5-the-complete-beginners-course-ozoef
+Unreal Engine,21,Beginner,Unreal Engine Fundamentals,Epic Games,https://www.coursera.org/learn/unreal-engine-fundamentals
+Vue.js,4,Intermediate,Fundamentals of VueJS,Board Infinity,https://www.coursera.org/learn/fundamentals-of-vuejs
