@@ -106,6 +106,20 @@ if "sensitivity" in X:
         "\\cmidrule(lr){2-2}\\cmidrule(lr){3-6}\\cmidrule(lr){7-7}\n"
         "\\thead{$B$ (giờ)} & \\thead{$\\bar d$} & \\thead{Trung vị} & \\thead{P5--P95} & \\thead{$\\bar d>0$} & \\thead{$p_\\text{Holm}<0{,}05$} & \\thead{Khoảng}\\\\\\midrule\n"
         + "\n".join(rows) + "\n\\bottomrule\\end{tabular}\n")
+# skill extraction vs the LLM reference (reports/mining/h1_llm_metrics.json)
+import csv
+hr = {r["method"]: r for r in csv.DictReader(open("reports/mining/h1_llm_table.csv", encoding="utf-8-sig"))}
+hn = {"keyword": "So khớp từ khóa", "alias": "Thêm alias", "proposed": "Đề xuất (alias + ngữ cảnh)"}
+(G / "tab_h1.tex").write_text(
+    "\\begin{tabular}{@{}l rrr c r@{}}\\toprule\n\\thead{Phương pháp} & \\thead{P} & \\thead{R} & \\thead{F1} & \\thead{CI 95\\%} & \\thead{Macro-F1} \\\\ \\midrule\n"
+    + "\n".join(f"{hn[k]} & {f(float(r['precision']),3)} & {f(float(r['recall']),3)} & {f(float(r['f1']),3)} & "
+                f"{ci3([float(r['f1_ci95_lo']), float(r['f1_ci95_hi'])])} & {f(float(r['macro_f1']),3)} \\\\" for k, r in hr.items())
+    + "\n\\bottomrule\\end{tabular}\n")
+if "alt_costs" in X:
+    (G / "tab_alt.tex").write_text(
+        "\\begin{tabular}{@{}l" + "r" * 5 + "@{}}\\toprule\n\\thead{$B$ (giờ)} & " + " & ".join(str(r["budget"]) for r in X["alt_costs"]["rows"])
+        + " \\\\ \\midrule\n$\\bar d$ (điểm \\%) & " + " & ".join(sg(r["diff"]) for r in X["alt_costs"]["rows"])
+        + " \\\\\n$p_{\\text{Holm}}$ & " + " & ".join(pv(r["p_holm"]) for r in X["alt_costs"]["rows"]) + " \\\\ \\bottomrule\\end{tabular}\n")
 E = X["errors"]
 CN = {"short": "Văn bản bị cắt ngắn ($<$400 ký tự)", "out_of_scope": "Việc ngoài phần mềm (theo tiêu đề)",
       "missing_tool": "Có tên công cụ nhưng thiếu trong từ điển", "generic_it": "Việc IT mô tả chung, không nêu công cụ",

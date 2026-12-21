@@ -11,7 +11,7 @@ thì nên học gì trước*. Mọi con số đều truy về JD gốc và đư
 
 <p align="center"><img src="docs/assets/demo.gif" width="860" alt="Demo: chọn hồ sơ mẫu Java, SQL, Git hướng Backend; hệ thống hiện mức đáp ứng theo nhóm nghề, kỹ năng còn thiếu kèm JD minh chứng, kế hoạch học 24 giờ và gợi ý học tiếp."></p>
 
-📄 **Báo cáo đầy đủ:** [reports/final/BaoCao_KHDL.pdf](reports/final/BaoCao_KHDL.pdf) (32 trang, LaTeX) ·
+📄 **Báo cáo đầy đủ:** [reports/final/BaoCao_KHDL.pdf](reports/final/BaoCao_KHDL.pdf) (27 trang, LaTeX) ·
 📋 **Đặc tả:** [docs/reference/IT4930_Proposed_Project_Specification.md](docs/reference/IT4930_Proposed_Project_Specification.md)
 
 ## Chạy thử trong 2 phút
@@ -38,15 +38,16 @@ Giao diện có chế độ sáng/tối, dùng được bằng bàn phím, và c
 
 ## Kết quả chính
 
-Đánh giá trên JD giữ lại (held-out), tách train/test theo cụm JD gần trùng (MinHash) để tránh rò rỉ. Khoảng tin cậy
+Đánh giá trên JD giữ lại (held-out), tách train/test theo cụm JD trùng để tránh rò rỉ, và chạy lại với cụm
+gần trùng (MinHash); ở H3 chỉ mức 80 giờ còn ý nghĩa trong lần chạy lại này. Khoảng tin cậy
 95% bằng bootstrap; H3 dùng thêm kiểm định hoán vị trên 16 nghề, hiệu chỉnh Holm cho 5 mức ngân sách.
 
 | Câu hỏi | Kết quả | Kết luận |
 |---|---|---|
-| **H1** — Trích xuất có ngữ cảnh tốt hơn khớp từ khóa? | Đã có công cụ gán nhãn mù và 52 JD, chưa đủ nhãn tay | ⏳ Chưa kiểm định |
-| **H2** — Ghép nghề có cấu trúc tốt hơn đếm kỹ năng trùng? | Recall@1 0,35 → 0,40 (+5,0 điểm, CI [2,5; 7,5]); NDCG@5 +4,6 điểm | 🔎 Thăm dò: có tín hiệu, nhãn nghề còn do luật |
-| **H3** — Chọn kỹ năng theo lợi ích/chi phí tốt hơn chọn theo tần suất? | +1,46 điểm độ phủ ở 80 giờ (p<sub>Holm</sub> = 0,041); dương nhưng chưa có ý nghĩa ở 24–40 giờ | ✅ Ở ngân sách lớn. Hướng bền khi nhiễu chi phí ×0,5–2 |
-| **Q4** — PageRank cá nhân hoá gợi ý kỹ năng tiếp theo tốt hơn? | Hit@5 0,429 so với 0,428; MRR 0,310 so với 0,311 | ❌ Không hơn cách đếm đơn giản |
+| **H1** — Trích xuất có ngữ cảnh tốt hơn khớp từ khóa? | So với nhãn tham chiếu **do LLM tạo** (36 JD test): F1 0,936, từ khóa 0,860. Nhãn người mới có 3/120 JD | ⏳ Chưa kiểm định bằng nhãn người |
+| **H2** — Ghép nghề có cấu trúc tốt hơn đếm kỹ năng trùng? | Recall@1 0,36 → 0,40 (+3,8 điểm, CI [1,5; 6,2]); NDCG@5 +4,4 điểm | 🔎 Thăm dò: có tín hiệu, nhãn nghề còn do luật |
+| **H3** — Chọn kỹ năng theo lợi ích/chi phí tốt hơn chọn theo tần suất? | +1,48 điểm độ phủ ở 80 giờ (p<sub>Holm</sub> = 0,029), +0,91 ở 40 giờ (0,038); chưa có ý nghĩa ở 24 giờ | 🟡 Một phần: hướng bền khi nhiễu chi phí ×0,5–2, nhưng không còn ý nghĩa thống kê với bảng chi phí thứ hai |
+| **Q4** — PageRank cá nhân hoá gợi ý kỹ năng tiếp theo tốt hơn? | Hit@5 0,448 so với 0,445; MRR 0,319 so với 0,318 | ❌ Không hơn cách đếm đơn giản |
 | **Q5** — Thị trường nói gì? | CI/CD, Docker tăng 1,9–2,7 lần (2022→2026); lương lệch phải mạnh; JD gom theo bộ công nghệ hơn là theo nghề | Xem trang `/story` |
 
 Báo cáo ghi rõ cả các kết quả âm và hạn chế: 36% JD không trích được kỹ năng nào, phần lớn do từ điển còn thiếu công
@@ -62,7 +63,7 @@ flowchart LR
     P --> D[(datasets/eligible_jds.csv<br/>14.999 JD)]
   end
   subgraph analysis [Phân tích]
-    D --> E[Trích xuất kỹ năng<br/>từ điển 169 mục]
+    D --> E[Trích xuất kỹ năng<br/>từ điển 0.2.0, 169 mục]
     E --> M[Khai phá<br/>EDA, luật kết hợp, mạng kỹ năng]
     E --> G[Khoảng trống kỹ năng<br/>độ phủ, minh chứng JD]
     G --> O[Tối ưu học tập<br/>knapsack 0/1 theo giờ]
@@ -82,17 +83,18 @@ flowchart LR
 | `crawlers/`, `src/collection/` | Thu thập TopCV, ITviec; lịch crawl tháng |
 | `src/preparation/` | Chuẩn hoá, khử trùng, gán nghề, xuất bộ dữ liệu chung |
 | `src/mining/` | Trích xuất kỹ năng, EDA, luật kết hợp, mạng kỹ năng, H2 |
-| `src/skillgap/` | Khoảng trống kỹ năng, tối ưu học tập (H3), phân tích thị trường, API và web (`static/`) |
+| `src/skillgap/` | Khoảng trống kỹ năng, tối ưu học tập (H3, **bản chính thức**), phân tích thị trường, API và web (`static/`) |
+| `src/decision/` | Bản cài đặt M06, M08–M10 và H3 độc lập trên kho 4.467 JD (`reports/decision/`), dùng để đối chiếu |
 | `configs/` | Từ điển kỹ năng, phân loại nghề, bảng chi phí học (giả định) |
 | `datasets/` | Bộ JD dùng chung và bảng phụ lương/năm đăng |
 | `reports/` | Kết quả thực nghiệm (`evaluation/`, `mining/`) và báo cáo cuối (`final/`) |
-| `tests/` | 136 kiểm thử offline, chạy trên GitHub Actions |
+| `tests/` | 170 kiểm thử offline, chạy trên GitHub Actions |
 | `docs/` | Kiến trúc, hợp đồng dữ liệu, [sổ tay vận hành](docs/RUNBOOK.md) |
 
 ## Tái lập kết quả
 
 ```bash
-make test                                   # 136 kiểm thử
+make test                                   # 170 kiểm thử
 make h3                                     # thực nghiệm H3 -> reports/evaluation/
 python -m src.skillgap.insights             # Q4, Q5 -> reports/evaluation/next_skill_results.json
 python reports/final/analysis.py            # thống kê của báo cáo (bootstrap, hoán vị, Holm)
@@ -100,6 +102,10 @@ python reports/final/extra.py               # độ nhạy chi phí, phân tích
 python reports/final/tables.py && python reports/final/figures.py
 cd reports/final && xelatex BaoCao_KHDL.tex # biên dịch báo cáo (chạy 2 lần)
 ```
+
+Từ điển kỹ năng `0.2.0`: preparation và mining dùng cùng một quy tắc trích xuất; các tên ngắn C, Go, R chỉ được nhận khi có
+ngữ cảnh lập trình. Kiểm tra bằng `python -m src.preparation.skill_dictionary check`; khi đổi từ điển, tạo release mới với
+`--dictionary` và `--run-id` mới, không ghi đè release đã phát hành.
 
 Thu thập dữ liệu, cập nhật bộ JD, API và công cụ gán nhãn: xem [docs/RUNBOOK.md](docs/RUNBOOK.md).
 Ảnh trong README được chụp lại bằng `python scripts/readme_screens.py` khi server đang chạy.

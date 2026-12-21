@@ -168,7 +168,7 @@ save(fig, "bridges")
 
 # 9. Clusters: SVD projection coloured by dominant role family + purity ---------------------------
 cl = ins["clusters"]
-fig, (a1, a2) = plt.subplots(1, 2, figsize=(W2, 2.95), gridspec_kw={"width_ratios": [1, 1.25], "wspace": 0.35})
+fig, (a1, a2) = plt.subplots(1, 2, figsize=(W2, 2.95), gridspec_kw={"width_ratios": [1, 1.25], "wspace": 0.62})
 cs = sorted(cl["clusters"], key=lambda c: -c["n"]); top = [c["cluster"] for c in cs[:7]]
 pts = cl["points"]
 for c in set(p["c"] for p in pts):
@@ -177,7 +177,8 @@ for c in set(p["c"] for p in pts):
     a1.scatter(xy[:, 0], xy[:, 1], s=2.2, color=col, lw=0, alpha=0.75 if c in top else 0.45, rasterized=True)
 a1.set_xticks([]); a1.set_yticks([]); a1.set_xlabel("SVD 1"); a1.set_ylabel("SVD 2")
 a1.set_title(f"(a) Chiếu 2 chiều, mẫu {vn(len(pts),0)} JD")
-lab = [f"{' + '.join(c['top_skills'][:2])}" for c in cs]
+ABBR = {"Amazon Web Services": "AWS", "Microsoft SQL Server": "SQL Server"}
+lab = [" + ".join(ABBR.get(s, s) for s in c["top_skills"][:2]) for c in cs]
 y = np.arange(len(cs))[::-1]
 a2.barh(y, [c["purity"] * 100 for c in cs], color=[C[top.index(c["cluster"])] if c["cluster"] in top else "#c8c8c8" for c in cs], height=0.66)
 for yy, c in zip(y, cs): a2.text(103, yy, c["dominant_role"], va="center", fontsize=7.1, color=INK2)

@@ -139,7 +139,7 @@ def compute_eda(
                 "id": "insight_overall_top_skills",
                 "statement": f"Trên toàn bộ corpus có trích xuất được kỹ năng (|J+|={len(with_skills_df):,}/{total:,}), 3 kỹ năng dẫn đầu là: {', '.join(top_list)}.",
                 "evidence_jd_ids": with_skills_df["jd_id"].head(5).tolist(),
-                "caveat": "Phản ánh các kỹ năng đã approved trong từ điển; một số kỹ năng trạng thái candidate chưa được tính.",
+                "caveat": "Kết quả trích xuất tự động từ các mục approved trong từ điển, chưa phải nhãn do người kiểm tra.",
             })
     unknown_cnt = int((df["primary_role"] == "unknown").sum())
     unknown_sen = int((df["seniority_norm"] == "unknown").sum())

@@ -211,9 +211,12 @@ def load_inputs(paths: tuple[Path, ...]) -> list[dict]:
 
 
 def run(root: Path, run_id: str, *, execute: bool = False,
-        inputs: tuple[Path, ...] = (), output_dir: Path | None = None, taxonomy_path: Path | None = None):
+        inputs: tuple[Path, ...] = (), output_dir: Path | None = None, taxonomy_path: Path | None = None, dictionary_path: Path | None = None):
     from .taxonomy import enrich, load_catalog, DEFAULT_CATALOG
     taxonomy_path = Path(taxonomy_path or DEFAULT_CATALOG)
+    from .skill_dictionary import DEFAULT as DEFAULT_DICTIONARY, load as load_dictionary
+    dictionary_path = Path(dictionary_path or DEFAULT_DICTIONARY)
+    dictionary_version = load_dictionary(dictionary_path)[0]["dictionary_version"]
     catalog = load_catalog(taxonomy_path)[0]
     root = Path(root)
     if not re.fullmatch(r'[A-Za-z0-9_-]+', run_id): raise ValueError('Invalid run ID')
@@ -230,7 +233,7 @@ def run(root: Path, run_id: str, *, execute: bool = False,
                     'role_patterns': sha(Path(__file__).with_name('role_report.py')),
                     'export_rules': sha(Path(__file__).with_name('export_csv.py')),
                     'report_rules': sha(Path(__file__).with_name('report.py')),
-                    'schema_rules': sha(Path(__file__).with_name('schema_v2.py')), 'taxonomy_catalog': sha(taxonomy_path)}
+                    'schema_rules': sha(Path(__file__).with_name('schema_v2.py')), 'taxonomy_catalog': sha(taxonomy_path), 'skill_dictionary': sha(dictionary_path), 'skill_extractor': sha(Path(__file__).with_name('skill_dictionary.py'))}
     dest = Path(output_dir) if output_dir else root / 'data/curated/preparation' / run_id
     if not execute:
         print(json.dumps({'run_id': run_id, 'input_records': len(rows),
@@ -264,7 +267,7 @@ def run(root: Path, run_id: str, *, execute: bool = False,
     reps, mappings = [], []
     for indices in groups.values():
         representative = max(indices, key=lambda i:(rows[i]['parse_status'] in ('restored', 'original_source'),bool(rows[i]['requirements']),len(rows[i]['duties'])))
-        rep = enrich(dict(rows[representative]), taxonomy_path); rep['group_members'] = [rows[i]['record_id'] for i in indices]
+        rep = enrich(dict(rows[representative]), taxonomy_path, dictionary_path); rep['group_members'] = [rows[i]['record_id'] for i in indices]
         rep['member_count'] = sum(rows[i]['member_count'] for i in indices)
         if any(rows[i].get('lineage_status') != 'verified' for i in indices): rep['lineage_status'] = 'unresolved'
         rep = enrich_schema(rep)
@@ -333,7 +336,7 @@ def run(root: Path, run_id: str, *, execute: bool = False,
         from .report import render
         render(dest, summary)
         files = {p.name:sha(p) for p in dest.iterdir() if p.is_file()}
-        manifest = {'taxonomy_version': catalog['taxonomy_version'], 'schema_version': SCHEMA_VERSION, 'pipeline_version': hashlib.sha256(json.dumps({k:v for k,v in fingerprints.items() if k != 'sources'},sort_keys=True).encode()).hexdigest(), 'normalization_version': NORMALIZATION_VERSION, 'content_hash_version': CONTENT_HASH_VERSION, 'cluster_version': CLUSTER_VERSION, 'lineage_unresolved': sum(r.get('lineage_status') != 'verified' for r in rows), 'run_id': run_id, 'created_at': datetime.now(timezone.utc).isoformat(), 'inputs': fingerprints, 'files': files, 'counts': counts}
+        manifest = {'taxonomy_version': catalog['taxonomy_version'], 'dictionary_version': dictionary_version, 'schema_version': SCHEMA_VERSION, 'pipeline_version': hashlib.sha256(json.dumps({k:v for k,v in fingerprints.items() if k != 'sources'},sort_keys=True).encode()).hexdigest(), 'normalization_version': NORMALIZATION_VERSION, 'content_hash_version': CONTENT_HASH_VERSION, 'cluster_version': CLUSTER_VERSION, 'lineage_unresolved': sum(r.get('lineage_status') != 'verified' for r in rows), 'run_id': run_id, 'created_at': datetime.now(timezone.utc).isoformat(), 'inputs': fingerprints, 'files': files, 'counts': counts}
         (dest / 'manifest.json').write_text(json.dumps(manifest, ensure_ascii=False, indent=2))
         if final_dest.exists(): raise FileExistsError(final_dest)
         os.rename(dest, final_dest)

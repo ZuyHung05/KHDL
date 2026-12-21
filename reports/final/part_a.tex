@@ -67,7 +67,7 @@ Khác với các công trình trích xuất kỹ năng, mục tiêu của đề 
 \draw[ar] (know)--(eval); \draw[ar,dashed] (dec.south)|-(eval.west);
 \begin{scope}[on background layer]
 \node[lay,fit=(src)(prep)(ext),label={[font=\sffamily\scriptsize\color{ink2}]above:Offline: L1 dữ liệu}] {};
-\node[lay,fit=(dec)(know),label={[font=\sffamily\scriptsize\color{ink2}]below:L2--L4 tri thức \label={[font=\sffamily\scriptsize\color{ink2}]above right:L2--L4 tri thức \& quyết định} quyết định}] {};
+\node[lay,fit=(dec)(know),label={[font=\sffamily\scriptsize\color{ink2},anchor=south west]north west:L2--L4 tri thức \& quyết định}] {};
 \end{scope}
 \end{tikzpicture}
 \caption{Kiến trúc tổng thể. Phần khoa học dữ liệu nằm ở bốn lớp tri thức (L1 dữ liệu chuẩn hóa, L2 quan hệ đồng xuất hiện, L3 hồ sơ nghề, L4 quyết định) và ở khối đánh giá; giao diện chỉ hiển thị kết quả.}\label{fig:arch}
@@ -87,7 +87,7 @@ Lấy trung bình \emph{theo JD} thay vì gộp mọi kỹ năng giúp mỗi tin
 
 \subsection{Trích xuất kỹ năng}
 \begin{algo}{Trích xuất kỹ năng có bằng chứng (tất định)}
-\item Chuẩn hóa Unicode NFC; với mỗi alias $a$ của kỹ năng $k$ trong từ điển (169 kỹ năng, 197 alias), tìm mọi lần xuất hiện có biên từ.
+\item Chuẩn hóa Unicode NFC; với mỗi alias $a$ của kỹ năng $k$ trong từ điển (169 kỹ năng, 193 alias), tìm mọi lần xuất hiện có biên từ.
 \item Sắp các đoạn khớp theo (vị trí đầu, $-$độ dài); duyệt và bỏ đoạn chồng lấn với đoạn đã giữ \hfill $\triangleright$ ưu tiên đoạn dài nhất
 \item \textbf{if} $a$ là alias mơ hồ (\textit{Java}, \textit{C}, \textit{Go}) \textbf{and} cửa sổ ngữ cảnh không thỏa luật của $k$ \textbf{then} bỏ
 \item Trả về $\{(k,\text{trường},\text{vị trí},\text{trích dẫn})\}$

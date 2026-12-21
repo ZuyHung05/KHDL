@@ -14,6 +14,7 @@ from pathlib import Path
 import pyarrow.parquet as pq
 
 from .freeze import split_rows
+from .skill_dictionary import extract as extract_dictionary_skills, load as load_dictionary
 
 ROOT = Path(__file__).resolve().parents[2]
 CORPUS = ROOT / 'data/curated/preparation/taxonomy_v1_20261128'
@@ -42,29 +43,19 @@ def build(out: Path, corpus=CORPUS, courses=COURSES, dictionary=DICT):
     out.mkdir(parents=True)
     jd = pq.read_table(corpus/'master_jds.parquet').to_pylist()
     dup = pq.read_table(corpus/'duplicate_mapping.parquet').to_pylist()
-    d = json.loads(dictionary.read_text())
+    d, _ = load_dictionary(dictionary)
     skill_by_id = {s['skill_id']:s for s in d['skills']}
-    aliases = defaultdict(set)
-    for s in d['skills']:
-        if s['review_status'] != 'approved': continue
-        for a in s.get('aliases', []):
-            if a.get('review_status') == 'approved': aliases[a['text'].casefold()].add(s['skill_id'])
-    safe = [(a,next(iter(ids))) for a,ids in aliases.items() if len(ids)==1 and len(a)>=3]
-    safe.sort(key=lambda x:-len(x[0]))
     skill_rows=[]; matched_jds=set()
     for row in jd:
         if row.get('eligibility_status')!='eligible':continue
         for field in ('duties','requirements'):
-            body=row.get(field) or ''; occupied=[]
-            for alias,sid in safe:
-                for m in re.finditer(r'(?<![\w])'+re.escape(alias)+r'(?![\w])',body,re.I):
-                    if any(m.start()<end and m.end()>start for start,end in occupied):continue
-                    occupied.append((m.start(),m.end()))
-                    skill_rows.append(dict(jd_id=row['record_id'],duplicate_cluster_id=row.get('duplicate_cluster_id'),
-                        skill_id=sid,field=field,start=m.start(),end=m.end(),evidence=m.group(),
-                        requirement_type='mentioned',extractor_version='handoff-literal-v1',
-                        dictionary_version=d['dictionary_version'],review_status='automated_candidate'))
-                    matched_jds.add(row['record_id'])
+            body=row.get(field) or ''
+            for hit in extract_dictionary_skills(body,field,path=dictionary):
+                skill_rows.append(dict(jd_id=row['record_id'],duplicate_cluster_id=row.get('duplicate_cluster_id'),
+                    skill_id=hit['skill_id'],field=field,start=hit['start'],end=hit['end'],evidence=hit['quote'],
+                    requirement_type='mentioned',extractor_version='literal-v1',
+                    dictionary_version=d['dictionary_version'],review_status='automated_candidate'))
+                matched_jds.add(row['record_id'])
     write_csv(out/'jd_skills.csv',['jd_id','duplicate_cluster_id','skill_id','field','start','end','evidence','requirement_type','extractor_version','dictionary_version','review_status'],skill_rows)
 
     # Historical audit examples have been visible to the team; these packets are
@@ -139,7 +130,7 @@ def build(out: Path, corpus=CORPUS, courses=COURSES, dictionary=DICT):
         'research_ready':False}
     (out/'quality_report.json').write_text(json.dumps(summary,ensure_ascii=False,indent=2)+'\n')
     input_paths=[corpus/'manifest.json',corpus/'master_jds.parquet',corpus/'duplicate_mapping.parquet',courses/'manifest.json',courses/'courses.csv',courses/'course_skill_mapping.csv',dictionary]
-    manifest={'release_id':out.name,'inputs':{str(p.relative_to(ROOT)):sha(p) for p in input_paths},
+    manifest={'release_id':out.name,'inputs':{str(p.resolve().relative_to(ROOT)):sha(p) for p in input_paths},
               'outputs':{p.name:sha(p) for p in sorted(out.iterdir()) if p.is_file()},
               'status':'technical_handoff_not_research_ready'}
     (out/'manifest.json').write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+'\n')
@@ -148,4 +139,6 @@ def build(out: Path, corpus=CORPUS, courses=COURSES, dictionary=DICT):
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser();parser.add_argument('--out',type=Path,required=True)
-    args=parser.parse_args();print(json.dumps(build(args.out),ensure_ascii=False,indent=2))
+    parser.add_argument('--corpus',type=Path,default=CORPUS);parser.add_argument('--courses',type=Path,default=COURSES)
+    parser.add_argument('--dictionary',type=Path,default=DICT)
+    args=parser.parse_args();print(json.dumps(build(args.out,args.corpus,args.courses,args.dictionary),ensure_ascii=False,indent=2))

@@ -46,7 +46,7 @@ def _write_p2_report(
         + (f" (Macro F1 = **{m03_eval['macro_f1']}**, Accuracy = **{m03_eval['accuracy']}**)." if m03_eval["macro_f1"] is not None else " (chưa có file nhãn tay; giữ nguyên `None` thay vì bịa chỉ số)."),
         "",
         "## 3. M05 — EDA & Tác động chuẩn hoá",
-        f"- Trước chuẩn hoá (cột `skills` regex thô): {norm['raw_csv_jds_with_skills']:,} JD có kỹ năng ({norm['raw_unique_skills']} kỹ năng duy nhất).",
+        f"- Cột `skills` từ preparation: {norm['raw_csv_jds_with_skills']:,} JD có kỹ năng ({norm['raw_unique_skills']} kỹ năng duy nhất).",
         f"- Sau chuẩn hoá (`skill_dictionary.v1.json`): {norm['normalized_jds_with_skills']:,} JD có kỹ năng ({norm['normalized_unique_skills']} kỹ năng duy nhất).",
         "",
         "### Các insight chính có bằng chứng JD",

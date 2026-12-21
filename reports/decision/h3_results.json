@@ -1,0 +1,498 @@
+{
+  "hypothesis": "H3",
+  "question": "Lựa chọn kỹ năng theo gain/cost và tối ưu knapsack có tăng held-out coverage cao hơn baseline tần suất trong cùng ngân sách giờ không?",
+  "split_info": {
+    "seed": 4930,
+    "test_ratio": 0.2,
+    "train_jds": 3574,
+    "test_jds": 893,
+    "cluster_overlap_leakage": 0
+  },
+  "role_audit": [
+    {
+      "role": "AI/ML Engineer",
+      "train_jds_with_skills": 80,
+      "test_jds_with_skills": 18,
+      "status": "excluded_insufficient_split_sample"
+    },
+    {
+      "role": "Backend",
+      "train_jds_with_skills": 261,
+      "test_jds_with_skills": 65,
+      "status": "eligible"
+    },
+    {
+      "role": "Business Analyst",
+      "train_jds_with_skills": 66,
+      "test_jds_with_skills": 18,
+      "status": "excluded_insufficient_split_sample"
+    },
+    {
+      "role": "Cloud",
+      "train_jds_with_skills": 13,
+      "test_jds_with_skills": 4,
+      "status": "excluded_insufficient_split_sample"
+    },
+    {
+      "role": "Cybersecurity",
+      "train_jds_with_skills": 40,
+      "test_jds_with_skills": 3,
+      "status": "excluded_insufficient_split_sample"
+    },
+    {
+      "role": "Data Analyst/BI",
+      "train_jds_with_skills": 114,
+      "test_jds_with_skills": 30,
+      "status": "eligible"
+    },
+    {
+      "role": "Data Engineer",
+      "train_jds_with_skills": 164,
+      "test_jds_with_skills": 45,
+      "status": "eligible"
+    },
+    {
+      "role": "Data Scientist",
+      "train_jds_with_skills": 32,
+      "test_jds_with_skills": 5,
+      "status": "excluded_insufficient_split_sample"
+    },
+    {
+      "role": "DevOps/SRE",
+      "train_jds_with_skills": 66,
+      "test_jds_with_skills": 16,
+      "status": "excluded_insufficient_split_sample"
+    },
+    {
+      "role": "ERP/SAP",
+      "train_jds_with_skills": 3,
+      "test_jds_with_skills": 0,
+      "status": "excluded_insufficient_split_sample"
+    },
+    {
+      "role": "Embedded",
+      "train_jds_with_skills": 55,
+      "test_jds_with_skills": 14,
+      "status": "excluded_insufficient_split_sample"
+    },
+    {
+      "role": "Frontend",
+      "train_jds_with_skills": 169,
+      "test_jds_with_skills": 44,
+      "status": "eligible"
+    },
+    {
+      "role": "Fullstack",
+      "train_jds_with_skills": 237,
+      "test_jds_with_skills": 58,
+      "status": "eligible"
+    },
+    {
+      "role": "Mobile",
+      "train_jds_with_skills": 124,
+      "test_jds_with_skills": 29,
+      "status": "eligible"
+    },
+    {
+      "role": "QA/Testing",
+      "train_jds_with_skills": 127,
+      "test_jds_with_skills": 32,
+      "status": "eligible"
+    },
+    {
+      "role": "System/Network/IT Support",
+      "train_jds_with_skills": 42,
+      "test_jds_with_skills": 6,
+      "status": "excluded_insufficient_split_sample"
+    },
+    {
+      "role": "UI/UX",
+      "train_jds_with_skills": 43,
+      "test_jds_with_skills": 11,
+      "status": "excluded_insufficient_split_sample"
+    }
+  ],
+  "n_profiles": 35,
+  "budgets": [
+    12.0,
+    24.0,
+    40.0
+  ],
+  "main_results": {
+    "n_trials": 105,
+    "total_constraint_violations": 0,
+    "overall_mean_test_gain": {
+      "frequency_baseline": 0.162053,
+      "greedy_gain_per_cost": 0.168063,
+      "exact_knapsack": 0.170158
+    },
+    "greedy_vs_frequency": {
+      "mean_diff": 0.00601,
+      "ci_95": [
+        0.001517,
+        0.009858
+      ],
+      "wilcoxon_p_value": 0.00374589,
+      "wins": 50,
+      "ties": 38,
+      "losses": 17
+    },
+    "exact_vs_frequency": {
+      "mean_diff": 0.008105,
+      "ci_95": [
+        0.003994,
+        0.011824
+      ],
+      "wilcoxon_p_value": 0.00017042,
+      "wins": 41,
+      "ties": 54,
+      "losses": 10
+    },
+    "exact_vs_greedy": {
+      "mean_diff": 0.002095,
+      "ci_95": [
+        -0.00102,
+        0.005252
+      ],
+      "wilcoxon_p_value": 0.45084339,
+      "wins": 19,
+      "ties": 70,
+      "losses": 16
+    },
+    "by_budget": [
+      {
+        "budget_hours": 12.0,
+        "n_trials": 35,
+        "frequency_mean_test_gain": 0.070578,
+        "greedy_mean_test_gain": 0.077266,
+        "exact_mean_test_gain": 0.077281,
+        "greedy_vs_freq_diff": 0.006689,
+        "exact_vs_freq_diff": 0.006703
+      },
+      {
+        "budget_hours": 24.0,
+        "n_trials": 35,
+        "frequency_mean_test_gain": 0.180935,
+        "greedy_mean_test_gain": 0.181894,
+        "exact_mean_test_gain": 0.185098,
+        "greedy_vs_freq_diff": 0.000958,
+        "exact_vs_freq_diff": 0.004162
+      },
+      {
+        "budget_hours": 40.0,
+        "n_trials": 35,
+        "frequency_mean_test_gain": 0.234647,
+        "greedy_mean_test_gain": 0.24503,
+        "exact_mean_test_gain": 0.248097,
+        "greedy_vs_freq_diff": 0.010383,
+        "exact_vs_freq_diff": 0.013449
+      }
+    ],
+    "by_role": [
+      {
+        "target_role": "Backend",
+        "n_trials": 15,
+        "frequency_mean_test_gain": 0.066409,
+        "greedy_mean_test_gain": 0.083567,
+        "exact_mean_test_gain": 0.089186
+      },
+      {
+        "target_role": "Data Analyst/BI",
+        "n_trials": 15,
+        "frequency_mean_test_gain": 0.281482,
+        "greedy_mean_test_gain": 0.286667,
+        "exact_mean_test_gain": 0.281482
+      },
+      {
+        "target_role": "Data Engineer",
+        "n_trials": 15,
+        "frequency_mean_test_gain": 0.137737,
+        "greedy_mean_test_gain": 0.13469,
+        "exact_mean_test_gain": 0.13469
+      },
+      {
+        "target_role": "Frontend",
+        "n_trials": 15,
+        "frequency_mean_test_gain": 0.123051,
+        "greedy_mean_test_gain": 0.140769,
+        "exact_mean_test_gain": 0.135196
+      },
+      {
+        "target_role": "Fullstack",
+        "n_trials": 15,
+        "frequency_mean_test_gain": 0.064582,
+        "greedy_mean_test_gain": 0.090546,
+        "exact_mean_test_gain": 0.094622
+      },
+      {
+        "target_role": "Mobile",
+        "n_trials": 15,
+        "frequency_mean_test_gain": 0.145167,
+        "greedy_mean_test_gain": 0.123587,
+        "exact_mean_test_gain": 0.139982
+      },
+      {
+        "target_role": "QA/Testing",
+        "n_trials": 15,
+        "frequency_mean_test_gain": 0.315946,
+        "greedy_mean_test_gain": 0.316616,
+        "exact_mean_test_gain": 0.315949
+      }
+    ],
+    "greedy_supported": true,
+    "exact_supported": true,
+    "supported": true
+  },
+  "ablations": {
+    "technical_skills_only": {
+      "n_trials": 105,
+      "total_constraint_violations": 0,
+      "overall_mean_test_gain": {
+        "frequency_baseline": 0.129064,
+        "greedy_gain_per_cost": 0.134203,
+        "exact_knapsack": 0.13437
+      },
+      "greedy_vs_frequency": {
+        "mean_diff": 0.00514,
+        "ci_95": [
+          0.002391,
+          0.007779
+        ],
+        "wilcoxon_p_value": 0.00042349,
+        "wins": 37,
+        "ties": 53,
+        "losses": 15
+      },
+      "exact_vs_frequency": {
+        "mean_diff": 0.005306,
+        "ci_95": [
+          0.002857,
+          0.00815
+        ],
+        "wilcoxon_p_value": 0.0001957,
+        "wins": 26,
+        "ties": 74,
+        "losses": 5
+      },
+      "exact_vs_greedy": {
+        "mean_diff": 0.000166,
+        "ci_95": [
+          -0.001465,
+          0.002101
+        ],
+        "wilcoxon_p_value": 0.92165623,
+        "wins": 15,
+        "ties": 72,
+        "losses": 18
+      },
+      "by_budget": [
+        {
+          "budget_hours": 12.0,
+          "n_trials": 35,
+          "frequency_mean_test_gain": 0.042265,
+          "greedy_mean_test_gain": 0.043543,
+          "exact_mean_test_gain": 0.042225,
+          "greedy_vs_freq_diff": 0.001278,
+          "exact_vs_freq_diff": -4e-05
+        },
+        {
+          "budget_hours": 24.0,
+          "n_trials": 35,
+          "frequency_mean_test_gain": 0.140549,
+          "greedy_mean_test_gain": 0.147528,
+          "exact_mean_test_gain": 0.148437,
+          "greedy_vs_freq_diff": 0.006979,
+          "exact_vs_freq_diff": 0.007888
+        },
+        {
+          "budget_hours": 40.0,
+          "n_trials": 35,
+          "frequency_mean_test_gain": 0.204377,
+          "greedy_mean_test_gain": 0.211538,
+          "exact_mean_test_gain": 0.212447,
+          "greedy_vs_freq_diff": 0.007161,
+          "exact_vs_freq_diff": 0.00807
+        }
+      ],
+      "by_role": [
+        {
+          "target_role": "Backend",
+          "n_trials": 15,
+          "frequency_mean_test_gain": 0.073192,
+          "greedy_mean_test_gain": 0.076846,
+          "exact_mean_test_gain": 0.086115
+        },
+        {
+          "target_role": "Data Analyst/BI",
+          "n_trials": 15,
+          "frequency_mean_test_gain": 0.277407,
+          "greedy_mean_test_gain": 0.277407,
+          "exact_mean_test_gain": 0.277407
+        },
+        {
+          "target_role": "Data Engineer",
+          "n_trials": 15,
+          "frequency_mean_test_gain": 0.135988,
+          "greedy_mean_test_gain": 0.132358,
+          "exact_mean_test_gain": 0.130285
+        },
+        {
+          "target_role": "Frontend",
+          "n_trials": 15,
+          "frequency_mean_test_gain": 0.126388,
+          "greedy_mean_test_gain": 0.13485,
+          "exact_mean_test_gain": 0.134835
+        },
+        {
+          "target_role": "Fullstack",
+          "n_trials": 15,
+          "frequency_mean_test_gain": 0.056547,
+          "greedy_mean_test_gain": 0.079841,
+          "exact_mean_test_gain": 0.075298
+        },
+        {
+          "target_role": "Mobile",
+          "n_trials": 15,
+          "frequency_mean_test_gain": 0.137796,
+          "greedy_mean_test_gain": 0.141994,
+          "exact_mean_test_gain": 0.140521
+        },
+        {
+          "target_role": "QA/Testing",
+          "n_trials": 15,
+          "frequency_mean_test_gain": 0.096127,
+          "greedy_mean_test_gain": 0.096127,
+          "exact_mean_test_gain": 0.096127
+        }
+      ],
+      "greedy_supported": true,
+      "exact_supported": true,
+      "supported": true
+    },
+    "cost_perturbation_25pct": {
+      "n_trials": 105,
+      "total_constraint_violations": 0,
+      "overall_mean_test_gain": {
+        "frequency_baseline": 0.164383,
+        "greedy_gain_per_cost": 0.173228,
+        "exact_knapsack": 0.1765
+      },
+      "greedy_vs_frequency": {
+        "mean_diff": 0.008845,
+        "ci_95": [
+          0.004522,
+          0.013354
+        ],
+        "wilcoxon_p_value": 0.00028295,
+        "wins": 43,
+        "ties": 49,
+        "losses": 13
+      },
+      "exact_vs_frequency": {
+        "mean_diff": 0.012117,
+        "ci_95": [
+          0.008354,
+          0.015662
+        ],
+        "wilcoxon_p_value": 8e-08,
+        "wins": 38,
+        "ties": 63,
+        "losses": 4
+      },
+      "exact_vs_greedy": {
+        "mean_diff": 0.003272,
+        "ci_95": [
+          0.000913,
+          0.006254
+        ],
+        "wilcoxon_p_value": 0.05748212,
+        "wins": 11,
+        "ties": 87,
+        "losses": 7
+      },
+      "by_budget": [
+        {
+          "budget_hours": 12.0,
+          "n_trials": 35,
+          "frequency_mean_test_gain": 0.076223,
+          "greedy_mean_test_gain": 0.075662,
+          "exact_mean_test_gain": 0.075676,
+          "greedy_vs_freq_diff": -0.000562,
+          "exact_vs_freq_diff": -0.000547
+        },
+        {
+          "budget_hours": 24.0,
+          "n_trials": 35,
+          "frequency_mean_test_gain": 0.178221,
+          "greedy_mean_test_gain": 0.190733,
+          "exact_mean_test_gain": 0.193439,
+          "greedy_vs_freq_diff": 0.012512,
+          "exact_vs_freq_diff": 0.015218
+        },
+        {
+          "budget_hours": 40.0,
+          "n_trials": 35,
+          "frequency_mean_test_gain": 0.238705,
+          "greedy_mean_test_gain": 0.253288,
+          "exact_mean_test_gain": 0.260384,
+          "greedy_vs_freq_diff": 0.014584,
+          "exact_vs_freq_diff": 0.021679
+        }
+      ],
+      "by_role": [
+        {
+          "target_role": "Backend",
+          "n_trials": 15,
+          "frequency_mean_test_gain": 0.072648,
+          "greedy_mean_test_gain": 0.093214,
+          "exact_mean_test_gain": 0.093214
+        },
+        {
+          "target_role": "Data Analyst/BI",
+          "n_trials": 15,
+          "frequency_mean_test_gain": 0.28037,
+          "greedy_mean_test_gain": 0.283333,
+          "exact_mean_test_gain": 0.28037
+        },
+        {
+          "target_role": "Data Engineer",
+          "n_trials": 15,
+          "frequency_mean_test_gain": 0.13503,
+          "greedy_mean_test_gain": 0.138938,
+          "exact_mean_test_gain": 0.140513
+        },
+        {
+          "target_role": "Frontend",
+          "n_trials": 15,
+          "frequency_mean_test_gain": 0.130562,
+          "greedy_mean_test_gain": 0.151221,
+          "exact_mean_test_gain": 0.150647
+        },
+        {
+          "target_role": "Fullstack",
+          "n_trials": 15,
+          "frequency_mean_test_gain": 0.068271,
+          "greedy_mean_test_gain": 0.094345,
+          "exact_mean_test_gain": 0.094345
+        },
+        {
+          "target_role": "Mobile",
+          "n_trials": 15,
+          "frequency_mean_test_gain": 0.148011,
+          "greedy_mean_test_gain": 0.136124,
+          "exact_mean_test_gain": 0.158055
+        },
+        {
+          "target_role": "QA/Testing",
+          "n_trials": 15,
+          "frequency_mean_test_gain": 0.315788,
+          "greedy_mean_test_gain": 0.315418,
+          "exact_mean_test_gain": 0.318352
+        }
+      ],
+      "greedy_supported": true,
+      "exact_supported": true,
+      "supported": true
+    }
+  }
+}

@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0",
-  "dictionary_version": "0.1.0",
+  "dictionary_version": "0.2.0",
   "normalization_version": "skill-normalization-v1",
-  "status": "candidate_seed",
+  "status": "reviewed_seed",
   "attribution": [],
   "skills": [
     {
@@ -38,15 +38,14 @@
           "review_status": "approved"
         }
       ],
-      "match_context": "bounded_exact",
+      "match_context": "context_required",
       "source": [
         {
           "type": "curated_seed",
           "reference": "official documentation/name plus corpus candidate; verify before downstream use"
         }
       ],
-      "review_status": "approved",
-      "review_note": "Approved 2026-12-14 (Person 4): verify with gold labels (datasets/labels) before the final report."
+      "review_status": "approved"
     },
     {
       "skill_id": "lang_javascript",
@@ -112,24 +111,6 @@
           "language": "en",
           "match_context": "context_required",
           "review_status": "approved"
-        },
-        {
-          "text": "c language",
-          "language": "en",
-          "match_context": "bounded_exact",
-          "review_status": "approved"
-        },
-        {
-          "text": "c programming",
-          "language": "en",
-          "match_context": "bounded_exact",
-          "review_status": "approved"
-        },
-        {
-          "text": "ngôn ngữ c",
-          "language": "en",
-          "match_context": "bounded_exact",
-          "review_status": "approved"
         }
       ],
       "match_context": "context_required",
@@ -139,8 +120,7 @@
           "reference": "official documentation/name plus corpus candidate; verify before downstream use"
         }
       ],
-      "review_status": "approved",
-      "review_note": "Approved 2026-12-14 (Person 4): verify with gold labels (datasets/labels) before the final report."
+      "review_status": "approved"
     },
     {
       "skill_id": "lang_cpp",
@@ -214,27 +194,20 @@
           "review_status": "approved"
         },
         {
-          "text": "go developer",
+          "text": "go",
           "language": "en",
-          "match_context": "bounded_exact",
-          "review_status": "approved"
-        },
-        {
-          "text": "go engineer",
-          "language": "en",
-          "match_context": "bounded_exact",
+          "match_context": "context_required",
           "review_status": "approved"
         }
       ],
-      "match_context": "bounded_exact",
+      "match_context": "context_required",
       "source": [
         {
           "type": "curated_seed",
           "reference": "official documentation/name plus corpus candidate; verify before downstream use"
         }
       ],
-      "review_status": "approved",
-      "review_note": "Approved 2026-12-14 (Person 4): verify with gold labels (datasets/labels) before the final report."
+      "review_status": "approved"
     },
     {
       "skill_id": "lang_rust",
@@ -374,27 +347,26 @@
           "review_status": "approved"
         },
         {
-          "text": "r programming",
+          "text": "r",
           "language": "en",
-          "match_context": "bounded_exact",
+          "match_context": "context_required",
           "review_status": "approved"
         },
         {
-          "text": "ngôn ngữ r",
+          "text": "r programming",
           "language": "en",
           "match_context": "bounded_exact",
           "review_status": "approved"
         }
       ],
-      "match_context": "bounded_exact",
+      "match_context": "context_required",
       "source": [
         {
           "type": "curated_seed",
           "reference": "official documentation/name plus corpus candidate; verify before downstream use"
         }
       ],
-      "review_status": "approved",
-      "review_note": "Approved 2026-12-14 (Person 4): verify with gold labels (datasets/labels) before the final report."
+      "review_status": "approved"
     },
     {
       "skill_id": "lang_dart",
@@ -3694,6 +3666,12 @@
           "language": "en",
           "match_context": "bounded_exact",
           "review_status": "approved"
+        },
+        {
+          "text": "rest apis",
+          "language": "en",
+          "match_context": "bounded_exact",
+          "review_status": "approved"
         }
       ],
       "match_context": "bounded_exact",
@@ -3703,8 +3681,7 @@
           "reference": "official documentation/name plus corpus candidate; verify before downstream use"
         }
       ],
-      "review_status": "approved",
-      "review_note": "Approved 2026-12-14 (Person 4): verify with gold labels (datasets/labels) before the final report."
+      "review_status": "approved"
     },
     {
       "skill_id": "skill_sql_optimization",

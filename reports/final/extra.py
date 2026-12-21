@@ -13,8 +13,10 @@
     python reports/final/extra.py            # from the repository root
 """
 import json
+import os
 import re
 import sys
+from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
 import numpy as np
@@ -40,29 +42,54 @@ def role_diffs(res):
     return out
 
 
-def sensitivity(ctx):
+_CTX = None   # set before the pool starts; every worker inherits or rebuilds it
+
+
+def _init_worker():
+    global _CTX
+    _CTX = load_context()
+
+
+def _run_costs(assumptions):
+    return role_diffs(run_experiment(_CTX, assumptions=assumptions, n_boot=50))
+
+
+def alt_costs(ctx):
+    """H3 on the same profiles and splits with the second, independently written cost table (src/decision)."""
+    t = json.loads(Path("configs/skills/skill_learning_costs.v1.json").read_text())
+    a = {"schema_version": "1.0", "cost_version": t["cost_table_version"], "unit": "hours", "by_category": {},
+         "by_skill": {s["canonical_name"]: int(s["hours"]) for s in t["skills"] if s.get("hours")}}
+    d = role_diffs(run_experiment(ctx, assumptions=a, n_boot=50)); ph = holm([d[b][1] for b in BUDGETS])
+    return {"n_costed": len(a["by_skill"]),
+            "rows": [{"budget": b, "diff": d[b][0], "p": d[b][1], "p_holm": ph[i]} for i, b in enumerate(BUDGETS)]}
+
+
+def sensitivity(ctx, workers=max(1, (os.cpu_count() or 2) - 2)):
     base = load_cost_assumptions(DEFAULT_COSTS)
     skills = sorted(ctx.meta["skill_meta"])
     costs, _, _ = resolve_costs(skills, ctx.meta["skill_meta"], base)
-    run = lambda a: role_diffs(run_experiment(ctx, assumptions=a, n_boot=50))
-    ref = run(base)
-    rng = np.random.default_rng(SEED); draws = []
+    rng = np.random.default_rng(SEED); jobs = [base]
     for _ in range(N_DRAWS):
         f = np.exp(rng.uniform(np.log(0.5), np.log(2), len(costs)))
-        by_skill = {s: max(1, int(round(c * k))) for (s, c), k in zip(sorted(costs.items()), f)}
-        d = run({**base, "by_skill": by_skill})
-        ph = holm([d[b][1] for b in BUDGETS])
-        draws.append({b: {"diff": d[b][0], "p": d[b][1], "p_holm": ph[i]} for i, b in enumerate(BUDGETS)})
-    oat = []
+        jobs.append({**base, "by_skill": {s: max(1, int(round(c * k))) for (s, c), k in zip(sorted(costs.items()), f)}})
     cats = sorted({(ctx.meta["skill_meta"][s] or {}).get("category") for s in costs} - {None})
+    oat = []
     for cat in cats:
         n_sk = sum((ctx.meta["skill_meta"][s] or {}).get("category") == cat for s in costs)
         for k in (0.5, 2.0):
             bc = dict(base["by_category"]); bc[cat] = max(1, int(round(bc[cat] * k)))
             bs = {s: max(1, int(round(v * k))) if (ctx.meta["skill_meta"].get(s) or {}).get("category") == cat else v
                   for s, v in base["by_skill"].items()}
-            d = run({**base, "by_category": bc, "by_skill": bs})
-            oat.append({"category": cat, "n_skills": n_sk, "factor": k, **{str(b): d[b][0] for b in BUDGETS}})
+            jobs.append({**base, "by_category": bc, "by_skill": bs})
+            oat.append({"category": cat, "n_skills": n_sk, "factor": k})
+    with ProcessPoolExecutor(workers, initializer=_init_worker) as pool:
+        res = list(pool.map(_run_costs, jobs))
+    ref, draws = res[0], []
+    for d in res[1:N_DRAWS + 1]:
+        ph = holm([d[b][1] for b in BUDGETS])
+        draws.append({b: {"diff": d[b][0], "p": d[b][1], "p_holm": ph[i]} for i, b in enumerate(BUDGETS)})
+    for row, d in zip(oat, res[N_DRAWS + 1:]):
+        row.update({str(b): d[b][0] for b in BUDGETS})
     summ = []
     for b in BUDGETS:
         x = np.array([d[b]["diff"] for d in draws]); ph = np.array([d[b]["p_holm"] for d in draws])
@@ -113,11 +140,14 @@ def errors(df):
     top5 = [t["tool"] for t in tools[:5]]
     rescued = int(tl.str.contains("|".join(f"(?:{MISSING[k]})" for k in top5)).sum())
     by_role = (z.groupby("primary_role").size() / df.groupby("primary_role").size()).dropna()
-    samp = z.sample(60, random_state=SEED)[["jd_id", "source_id", "primary_role", "title", "cause", "jd_text"]].copy()
+    f = G / "err_sample.csv"
+    manual = pd.read_csv(f).set_index("jd_id")["manual"].dropna() if f.exists() else None
+    # The sample was read by hand once (60 JDs). When the dictionary changes, JDs that now have a skill
+    # drop out and the rest keep their hand label: still a random sample of today's zero-skill JDs.
+    pick = z[z.jd_id.isin(manual.index)] if manual is not None and len(manual) else z.sample(60, random_state=SEED)
+    samp = pick[["jd_id", "source_id", "primary_role", "title", "cause", "jd_text"]].copy()
     samp["tools"] = [", ".join(x) for x in z.loc[samp.index, "tools"]]
     samp["jd_text"] = samp.jd_text.str.slice(0, 600)
-    f = G / "err_sample.csv"
-    manual = pd.read_csv(f).set_index("jd_id")["manual"] if f.exists() else None
     if manual is not None:
         samp["manual"] = samp.jd_id.map(manual)
     samp.to_csv(f, index=False)
@@ -136,7 +166,8 @@ def errors(df):
 
 def main():
     ctx = load_context()
-    out = {"errors": errors(ctx.df)}
+    out = {"errors": errors(ctx.df), "alt_costs": alt_costs(ctx)}
+    print(out["alt_costs"])
     print(json.dumps(out["errors"], ensure_ascii=False)[:1500], flush=True)
     if "--errors-only" not in sys.argv:
         out["sensitivity"] = sensitivity(ctx)

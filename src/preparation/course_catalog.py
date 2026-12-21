@@ -15,6 +15,7 @@ from collections import Counter
 from datetime import datetime, timezone
 from pathlib import Path
 from urllib.parse import urlsplit, urlunsplit
+from .skill_dictionary import extract as extract_dictionary_skills, load as load_dictionary
 
 ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_ARCHIVE = ROOT / "docs/reference/Lumina_AI.zip"
@@ -113,17 +114,7 @@ def prepare(archive: Path, out: Path, dictionary_path: Path) -> dict:
             continue
         seen[url] = row
 
-    dictionary = json.loads(dictionary_path.read_text(encoding="utf-8"))
-    skills = dictionary.get("skills", [])
-    alias_index: dict[str, list[dict]] = {}
-    for skill in skills:
-        if skill.get("review_status") != "approved":
-            continue
-        aliases = [skill.get("canonical_name", "")]
-        aliases += [a.get("text", "") for a in skill.get("aliases", []) if a.get("review_status") == "approved"]
-        for alias in aliases:
-            if len(alias.strip()) >= 3:
-                alias_index.setdefault(alias.casefold(), []).append(skill)
+    dictionary, _ = load_dictionary(dictionary_path)
 
     out.mkdir(parents=True, exist_ok=True)
     course_rows = []
@@ -167,14 +158,12 @@ def prepare(archive: Path, out: Path, dictionary_path: Path) -> dict:
         # Conservative lexical suggestions; reviewers must approve mappings.
         for outcome_no, outcome in enumerate(outcomes):
             text = str(outcome)
-            for alias, candidates in alias_index.items():
-                for m in re.finditer(r"(?<![\w])" + re.escape(alias) + r"(?![\w])", text, re.I):
-                    for skill in candidates:
-                        mapping_rows.append({"course_id": course_id, "skill_id": skill["skill_id"],
-                            "canonical_name": skill["canonical_name"], "evidence_field": "learning_outcomes",
-                            "evidence_index": outcome_no, "evidence_text": text, "matched_alias": m.group(),
-                            "mapping_relation": "teaches_candidate", "method": "literal_dictionary_v1",
-                            "dictionary_version": dictionary.get("dictionary_version"), "review_status": "candidate"})
+            for hit in extract_dictionary_skills(text, 'learning_outcomes', dictionary_path):
+                mapping_rows.append({"course_id": course_id, "skill_id": hit["skill_id"],
+                    "canonical_name": hit["canonical_name"], "evidence_field": "learning_outcomes",
+                    "evidence_index": outcome_no, "evidence_text": text, "matched_alias": hit['quote'],
+                    "mapping_relation": "teaches_candidate", "method": "literal_dictionary_v1",
+                    "dictionary_version": dictionary.get("dictionary_version"), "review_status": "candidate"})
 
     with (out / "courses.csv").open("w", encoding="utf-8-sig", newline="") as fh:
         writer = csv.DictWriter(fh, fieldnames=CSV_FIELDS); writer.writeheader(); writer.writerows(course_rows)
@@ -185,7 +174,7 @@ def prepare(archive: Path, out: Path, dictionary_path: Path) -> dict:
     with (out / "course_provenance.csv").open("w", encoding="utf-8-sig", newline="") as fh:
         writer = csv.DictWriter(fh, fieldnames=provenance_fields); writer.writeheader(); writer.writerows(provenance_rows)
 
-    inventory = {"archive": str(archive.relative_to(ROOT)), "archive_sha256": sha256(archive_bytes),
+    inventory = {"archive": str(archive), "archive_sha256": sha256(archive_bytes),
         "catalogs": {"merged": len(catalog), "master": len(master), "detail": len(details)},
         "catalog_member_sha256": source_hashes, "selected_raw_rows": len(selected), "duplicate_url_rows_removed": dup_count,
         "prepared_courses": len(course_rows), "course_types": dict(Counter(r.get("course_type") for r in seen.values())),

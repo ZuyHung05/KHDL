@@ -1,0 +1,30 @@
+{
+  "dictionary_version": "0.2.0",
+  "old_jds": 4467,
+  "new_jds": 4467,
+  "same_jd_ids": true,
+  "skill_counts": {
+    "Java": {
+      "before": 726,
+      "after": 766
+    },
+    "C": {
+      "before": 0,
+      "after": 59
+    },
+    "Go": {
+      "before": 0,
+      "after": 197
+    },
+    "R": {
+      "before": 0,
+      "after": 49
+    },
+    "REST API": {
+      "before": 0,
+      "after": 492
+    }
+  },
+  "new_dataset_sha256": "9f2ffd0745afc358c0713568781283b23ade66b0de3346aabef7891e19cb222b",
+  "note": "Automated lexical evidence; not human verified labels."
+}
