@@ -1,38 +1,26 @@
-/* Shared design tokens and base rules for every page (/, /story, /research, /label).
+/* Shared design tokens and base rules for every page (/, /app, /story, /research, /label, /review).
    Pages keep only their own component styles; colours, type and focus live here.
    Text tokens meet WCAG 2.2 AA (>= 4.5:1) on both surfaces in light and dark mode. */
 :root {
   color-scheme: light;
   --surface-1:#ffffff;            /* card / chart surface */
-  --surface-2:#f9f9f9;            /* page plane + wells */
-  --ink-1:#191919;                /* primary text            16.8:1 */
-  --ink-2:#5e5e5e;                /* secondary text           6.4:1 */
-  --ink-3:#707070;                /* tertiary text / captions 4.7:1 */
-  --line:#e7e7e7; --axis:#c2c2c2; --border:rgba(11,11,11,0.10);
+  --surface-2:#f3f6fb;            /* tinted bands, wells */
+  --ink-1:#14213d;                /* primary text: pen ink */
+  --ink-2:#4a5872;                /* secondary text */
+  --ink-3:#5f6d87;                /* captions */
+  --line:#e0e6f0; --axis:#b9c4d6; --border:#d5deeb;
+  --mark:#ffe45c; --mark-ink:#14213d;   /* highlighter: a skill the reader has */
   /* categorical series, fixed order (charts only - never text) */
   --s1:#257de0; --s2:#f47230; --s3:#00b894; --s4:#f2a600; --s5:#ee7fac; --s6:#008a17; --s7:#6a4ce2;
   --muted-bar:#c2c2c2;
-  --action:#1d6ac4;               /* filled buttons, white text 5.4:1 */
-  --link:#1d6ac4;                 /* link / accent text       5.1:1 */
+  --action:#1c56c5;               /* filled buttons, white text */
+  --link:#1c56c5;                 /* link / accent text */
   --good:#006c10; --good-bg:#0aac23; --good-soft:#e7f8ec;
   --warn:#f18a59; --warn-ink:#b54a14;  /* --warn for marks, --warn-ink for text */
   --serious:#c93031; --serious-soft:#fbe9e9;
   --hero:36px; --radius:14px;
-  --shadow:0 1px 2px rgba(11,11,11,.06),0 10px 28px -22px rgba(11,11,11,.22);
-  --font:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-}
-@media (prefers-color-scheme: dark) {
-  :root:where(:not([data-theme="light"])) {
-    color-scheme: dark;
-    --surface-1:#191919; --surface-2:#0b0b0b;
-    --ink-1:#efefef; --ink-2:#a8a8a8; --ink-3:#8a8a8a;
-    --line:#303030; --axis:#474747; --border:rgba(255,255,255,0.10);
-    --s1:#338ced; --s2:#e76624; --s3:#00a888; --s4:#d28e05; --s5:#e24d8b; --s6:#0aac23; --s7:#9887ef;
-    --muted-bar:#474747; --action:#1d6ac4; --link:#5aa0f0;
-    --good:#53c556; --good-soft:#12301a; --warn:#f47d4e; --warn-ink:#f89a6e;
-    --serious:#eb6263; --serious-soft:#3a1414;
-    --shadow:0 1px 2px rgba(0,0,0,.4),0 12px 32px -24px rgba(0,0,0,.8);
-  }
+  --shadow:0 1px 2px rgba(20,33,61,.05);
+  --font:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
 }
 :root[data-theme="dark"] {
   color-scheme: dark;
@@ -42,8 +30,8 @@
   --s1:#338ced; --s2:#e76624; --s3:#00a888; --s4:#d28e05; --s5:#e24d8b; --s6:#0aac23; --s7:#9887ef;
   --muted-bar:#474747; --action:#1d6ac4; --link:#5aa0f0;
   --good:#53c556; --good-soft:#12301a; --warn:#f47d4e; --warn-ink:#f89a6e;
-  --serious:#eb6263; --serious-soft:#3a1414;
-  --shadow:0 1px 2px rgba(0,0,0,.4),0 12px 32px -24px rgba(0,0,0,.8);
+  --serious:#eb6263; --serious-soft:#3a1414; --mark:#6b5a00; --mark-ink:#fff6c2;
+  --shadow:none;
 }
 
 /* keyboard focus: visible on every interactive element (pages may refine it) */
@@ -62,4 +50,25 @@
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration:.01ms !important; animation-iteration-count:1 !important;
     transition-duration:.01ms !important; scroll-behavior:auto !important; }
+}
+
+button, input, select, textarea { font-family:inherit; }
+
+/* ---- shared site header and buttons ---- */
+.site { background:var(--surface-1); border-bottom:1px solid var(--line); margin:0; padding:0; display:block;
+  position:sticky; top:0; z-index:30; }
+.site-in { max-width:1120px; margin:0 auto; padding:0 24px; height:64px; display:flex; align-items:center; gap:28px; }
+.logo { display:flex; align-items:center; gap:10px; font-weight:700; font-size:17px; color:var(--ink-1); text-decoration:none; letter-spacing:-.01em; }
+.logo img { width:28px; height:28px; }
+.site nav { display:flex; gap:4px; margin-left:auto; align-items:center; }
+.site nav a { color:var(--ink-2); text-decoration:none; font-size:15px; font-weight:500; padding:8px 12px; border-radius:8px; white-space:nowrap; }
+.site nav a:hover { color:var(--ink-1); background:var(--surface-2); }
+.site nav a[aria-current=page] { color:var(--action); font-weight:600; }
+.site .theme { appearance:none; border:0; background:none; color:var(--ink-2); width:40px; height:40px; border-radius:8px; font-size:17px; cursor:pointer; }
+.site .theme:hover { background:var(--surface-2); color:var(--ink-1); }
+@media (max-width:720px) {
+  .site-in { height:auto; padding:10px 16px 6px; flex-wrap:wrap; gap:0 12px; }
+  .site nav { order:3; width:100%; margin:0 -10px; overflow-x:auto; }
+  .site nav a { padding:8px 9px; font-size:14px; }
+  .site .theme { margin-left:auto; }
 }

@@ -162,14 +162,9 @@ def skill_trend(df: pd.DataFrame, market: pd.DataFrame | None, *, source: str = 
         "rising": [series(s) for s in rising], "falling": [series(s) for s in falling],
         "emerging": [{"skill": s, "counts": [per_year[yr]["counts"].get(s, 0) for yr in years]} for s in emerging],
         "unstable": [series(s) for s in unstable],
-        "takeaway": (f"Số kỹ năng mỗi tin tăng từ {_vf(spj[0], 2)} ({first}) lên {_vf(spj[-1], 2)} ({last}), nên tỷ lệ tin "
-                     "nhắc gần như kỹ năng nào cũng 'tăng'. Tính theo tỷ trọng trong mọi lần nhắc kỹ năng: "
-                     f"{', '.join(moves)} "
-                     f"(so {early[0]}–{early[1]} với {late[0]}–{late[1]}). "
-                     f"Chỉ giữ kỹ năng đổi cùng chiều qua gần như mọi năm; "
-                     + (f"{len(unstable)} kỹ năng đổi mạnh nhưng không đều (như {unstable[0]}) được tách riêng vì có thể "
-                        "do cách thu thập từng năm, không phải thị trường. " if unstable else "")
-                     + f"Chỉ dùng một nguồn ({source}) để không lẫn thay đổi do trộn nguồn."),
+        "takeaway": (f"Đến {last}, mỗi tin nêu trung bình {_vf(spj[-1], 1)} kỹ năng. So với hai năm đầu, "
+                     f"{', '.join(moves)}. Chỉ liệt kê kỹ năng đổi cùng chiều qua gần như mọi năm, tính trên một nguồn duy nhất "
+                     f"({source.title()}) để các năm so được với nhau."),
     }
 
 
@@ -196,8 +191,7 @@ def source_density(df: pd.DataFrame, labels: dict[str, str] | None = None) -> di
         "available": True, "n": int(len(df)), "sources": rows, "skew": _r(c.skew(), 2), "over_30": int((c > 30).sum()),
         "takeaway": (f"{worst['label']}: {worst['zero_share']:.0%} tin không trích được kỹ năng nào (trung vị "
                      f"{_vf(worst['median'], 0)}), trong khi nguồn tốt nhất có trung vị {_vf(rows[-1]['median'], 0)}. "
-                     "Chênh lệch này đến từ văn bản (tiếng Việt, đã biến đổi) và độ phủ của từ điển, không phải thị trường — "
-                     "đây là gốc của bẫy coverage."),
+                     "Chênh lệch này đến từ văn bản (tiếng Việt, đã biến đổi) và độ phủ của từ điển, không phải thị trường."),
     }
 
 
@@ -434,9 +428,8 @@ def jd_clusters(df: pd.DataFrame, *, k: int | None = None, dims: int = 24, min_s
         "points": [{"x": _r(Z[i, 0], 3), "y": _r(Z[i, 1], 3), "c": int(labels[i])}
                    for i in np.random.default_rng(seed).choice(len(Z), size=min(1500, len(Z)), replace=False)],
         "takeaway": (f"Gom {_n(len(d))} JD (≥{min_skills} kỹ năng) thành {k} cụm chỉ dựa trên kỹ năng: NMI với nhãn nghề chỉ "
-                     f"{_vf(nmi, 2)}, {pure}/{k} cụm có một nghề chiếm ≥{purity_ok:.0%}. Cụm tách theo <i>bộ công nghệ</i> "
-                     f"(như {stack_hint}) hơn là theo nghề: cùng một nghề dùng nhiều stack, và cùng một stack phục vụ nhiều nghề. "
-                     f"Vì vậy cụm chỉ gợi ý được nghề cho {_n(unk_ok)}/{_n(unk)} JD 'unknown' — không dùng để thay nhãn."),
+                     f"{_vf(nmi, 2)}, {pure}/{k} cụm có một nghề chiếm ≥{purity_ok:.0%}. Cụm tách theo bộ công nghệ "
+                     f"(như {stack_hint}) hơn là theo nghề: cùng một nghề dùng nhiều stack, và cùng một stack phục vụ nhiều nghề."),
     }
 
 

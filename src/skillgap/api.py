@@ -4,14 +4,14 @@ A thin, read-only API over the same pure computation as the offline pipeline. It
 the corpus + role profiles once at startup, serves an interactive dashboard at ``/``,
 and handles per-user queries (their own skills / target role / what-if additions) by
 calling the exact same functions as ``run.py`` — ``family_fit``, ``gap`` and ``whatif``.
-No data is written, no pipeline is re-run per request, and no credentials live here:
-it is public and stateless.
+No data is written and no pipeline is re-run per request. The only outside call is the optional
+free-text profile reader (``profile_llm``), whose key stays in the server environment.
 
 Run locally from the repo root (this starts FE + BE in one process):
 
     uvicorn src.skillgap.api:app --reload --port 8000
 
-Then open http://127.0.0.1:8000/ (live dashboard) or http://127.0.0.1:8000/docs (API).
+Then open http://127.0.0.1:8000/ (landing page), /app (the tool) or http://127.0.0.1:8000/docs (API).
 
 Configuration is via environment variables (offsets the defaults in ``mining.loader``):
 
@@ -19,6 +19,7 @@ Configuration is via environment variables (offsets the defaults in ``mining.loa
 """
 from __future__ import annotations
 
+import logging
 import os
 from contextlib import asynccontextmanager
 from pathlib import Path
@@ -48,11 +49,15 @@ from .research import (
     load_mining,
 )
 from .optimizer import DEFAULT_COSTS, MAX_BUDGET_HOURS, load_cost_assumptions, plan_learning
-from . import labeling
+from . import labeling, review
 from .story import SOURCE_LABELS, build_story
 from . import insights
+from . import profile_llm
+from .profile_text import MAX_CHARS, parse_profile
 from .whatif import simulate_whatif
 
+
+log = logging.getLogger(__name__)
 
 _SKILLS_EXAMPLE = ["Python", "SQL", "Docker"]
 
@@ -66,6 +71,13 @@ class UserSkills(BaseModel):
         description="Canonical skill names or dictionary aliases. Unrecognized strings are returned separately, never silently dropped.",
         examples=[_SKILLS_EXAMPLE],
     )
+
+
+class ProfileText(BaseModel):
+    """A self-description or pasted CV in plain language (Vietnamese or English)."""
+
+    text: str = Field(min_length=1, max_length=MAX_CHARS)
+    local_only: bool = Field(default=False, description="Read with the built-in rules; send nothing to the hosted LLM.")
 
 
 class GapRequest(UserSkills):
@@ -112,6 +124,17 @@ class LabelRecord(BaseModel):
     other_skills: list[str] = Field(default_factory=list, description="Skills not in the dictionary (free text).")
     role: str = "unknown"
     note: str = ""
+
+
+class ReviewRecord(BaseModel):
+    """Verdicts on every candidate of one JD (pooled review for H1)."""
+
+    jd_id: str
+    accepted: list[str] = Field(default_factory=list)
+    rejected: list[str] = Field(default_factory=list)
+    unsure: list[str] = Field(default_factory=list)
+    added: list[str] = Field(default_factory=list, description="Dictionary skills in the text that were not candidates.")
+    seconds: float | None = Field(default=None, ge=0)
 
 
 # --------------------------------------------------------------------------- #
@@ -175,6 +198,7 @@ def create_app(context: SkillGapContext | None = None, label_dir: Path | None = 
     app.state.load_error = None
     _labels_dir = label_dir or _env_path("SKILLGAP_LABEL_DIR", labeling.LABEL_DIR)
     batch_path, labels_path = _labels_dir / "batch.json", _labels_dir / "gold_labels.jsonl"
+    pool_path, decisions_path = _labels_dir / review.POOL_PATH.name, _labels_dir / review.DECISIONS_PATH.name
 
     app.add_middleware(
         CORSMiddleware,
@@ -217,7 +241,24 @@ def create_app(context: SkillGapContext | None = None, label_dir: Path | None = 
             "role_avg_skills": {r: round(float(role_avg.get(r, 0.0)), 2) for r in catalog["roles_by_name"]},
             "skills": sorted(ctx.meta["skill_meta"].keys()),
             "aliases": ctx.alias_lookup,
+            "hosted_reader": bool(profile_llm.api_key()),
         }
+
+    @app.post("/api/profile")
+    def profile(req: ProfileText, ctx: SkillGapContext = Depends(get_context)) -> dict[str, Any]:
+        """Read skills, goal role and study time from free text. The text is not stored here.
+
+        ``reader`` says who read it: ``llm`` (Gemini, when a key is set) or ``rules`` (no key, the user
+        opted out, or the hosted call failed).
+        """
+        roles = set(ctx.taxonomy["roles_by_name"])
+        key = None if req.local_only else profile_llm.api_key()
+        if key:
+            try:
+                return {**profile_llm.read_profile(req.text, roles, list(ctx.meta["skill_meta"]), key), "reader": "llm"}
+            except profile_llm.ReaderError as e:
+                log.warning("hosted profile reader failed (%s); using rules", e)
+        return {**parse_profile(req.text, roles), "reader": "rules", "fallback": bool(key)}
 
     @app.post("/api/coverage")
     def coverage(req: UserSkills, ctx: SkillGapContext = Depends(get_context)) -> dict[str, Any]:
@@ -359,6 +400,46 @@ def create_app(context: SkillGapContext | None = None, label_dir: Path | None = 
             raise HTTPException(status_code=422, detail={"unknown_skills": bad, "role_ok": rec.role in roles})
         return labeling.append_label(rec.model_dump(), labels_path)
 
+    # ---- pooled review: accept / reject frozen candidates (see review.py) ----
+    def _pool_item(jd_id: str) -> dict[str, Any]:
+        for it in (review.load_pool(pool_path) or {}).get("items", []):
+            if it["jd_id"] == jd_id:
+                return it
+        raise HTTPException(status_code=404, detail="JD không thuộc danh sách duyệt.")
+
+    @app.get("/api/review/task")
+    def review_task(ctx: SkillGapContext = Depends(get_context)) -> dict[str, Any]:
+        pool = review.load_pool(pool_path)
+        if not pool:
+            raise HTTPException(status_code=404, detail="Chưa có danh sách duyệt. Chạy: python -m src.skillgap.review pool")
+        who = _batch()["annotators"][0]
+        done = {j for (j, a) in review.load_decisions(decisions_path) if a == who}
+        return {"annotator": who, "skills": sorted(ctx.meta["skill_meta"].keys()),
+                "items": [{"jd_id": i["jd_id"], "n": len(i["candidates"]), "done": i["jd_id"] in done} for i in pool["items"]]}
+
+    @app.get("/api/review/jd/{jd_id}")
+    def review_jd(jd_id: str, ctx: SkillGapContext = Depends(get_context)) -> dict[str, Any]:
+        """Candidates with their quotes. Which source proposed each one is never sent."""
+        it = _pool_item(jd_id)
+        row = ctx.df[ctx.df["jd_id"].astype(str) == jd_id]
+        if row.empty:
+            raise HTTPException(status_code=404, detail="Không tìm thấy JD.")
+        title = row.iloc[0].get("title")
+        prev = review.load_decisions(decisions_path).get((jd_id, _batch()["annotators"][0]))
+        return {"jd_id": jd_id, "title": None if pd.isna(title) else str(title), "text": labeling.jd_text(row.iloc[0]),
+                "candidates": [{"skill": c["skill"], "quotes": c["quotes"]} for c in it["candidates"]], "previous": prev}
+
+    @app.post("/api/review")
+    def review_save(rec: ReviewRecord, ctx: SkillGapContext = Depends(get_context)) -> dict[str, Any]:
+        it = _pool_item(rec.jd_id)
+        judged = [*rec.accepted, *rec.rejected, *rec.unsure]
+        names = {c["skill"] for c in it["candidates"]}
+        if len(judged) != len(set(judged)) or set(judged) != names:
+            raise HTTPException(status_code=422, detail="Mỗi kỹ năng cần đúng một lựa chọn.")
+        if any(s not in ctx.meta["skill_meta"] or s in names for s in rec.added):
+            raise HTTPException(status_code=422, detail="Kỹ năng thêm phải có trong từ điển và chưa có trong danh sách.")
+        return review.append_decision({**rec.model_dump(), "annotator": _batch()["annotators"][0]}, decisions_path)
+
     @app.get("/api/label/progress")
     def label_progress(ctx: SkillGapContext = Depends(get_context)) -> dict[str, Any]:
         """Progress per annotator and the live H1 / M03 / kappa evaluation."""
@@ -408,7 +489,7 @@ def create_app(context: SkillGapContext | None = None, label_dir: Path | None = 
         max_edges: int = 200,
         ctx: SkillGapContext = Depends(get_context),
     ) -> dict[str, Any]:
-        """Live *demo* co-occurrence graph (presentational, not the research artifact)."""
+        """Co-occurrence graph of the most mentioned skills, computed from the shared corpus."""
         return build_skill_graph_preview(
             ctx,
             family=family,
@@ -420,7 +501,7 @@ def create_app(context: SkillGapContext | None = None, label_dir: Path | None = 
 
     @app.get("/api/research/mining")
     def research_mining() -> dict[str, Any]:
-        """Người-2 artifacts (EDA / role profiles / H2) + pending research slots."""
+        """Role profiles and the held-out role-matching result shown on /research."""
         return load_mining()
 
     @app.middleware("http")
@@ -451,6 +532,22 @@ def create_app(context: SkillGapContext | None = None, label_dir: Path | None = 
         if page.is_file():
             return FileResponse(str(page))
         raise HTTPException(status_code=404, detail="label.html not found")
+
+    @app.get("/review")
+    def review_page():
+        """Accept / reject page for the pooled review."""
+        page = _static / "review.html"
+        if page.is_file():
+            return FileResponse(str(page))
+        raise HTTPException(status_code=404, detail="review.html not found")
+
+    @app.get("/app")
+    def app_page():
+        """The skill analysis tool; "/" is the landing page (static/index.html)."""
+        page = _static / "app.html"
+        if page.is_file():
+            return FileResponse(str(page))
+        raise HTTPException(status_code=404, detail="app.html not found")
 
     @app.get("/story")
     def story_page():

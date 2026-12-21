@@ -15,7 +15,37 @@ def normalize(s):return unicodedata.normalize('NFC',' '.join((s or '').split()))
 def _pattern(alias):
  suffix = r'(?![\w+#])' if alias.casefold() == 'c' else r'(?![\w])'
  return re.compile(r'(?<![\w+#])'+re.escape(alias)+suffix,re.I)
+# 0.3.0: ordinary English words that are also tool names. ``_NOT_AFTER`` rejects by the words that follow,
+# ``_NEEDS`` asks for a related term within 80 characters on the same line.
+_NOT_AFTER={
+ 'skill_excel':r'\s+(?:in|at|as|within|under|beyond|through|when|both|academically|professionally)\b',
+ 'fw_001':r'\s+(?:to|quickly|fast|promptly|appropriately|immediately|swiftly|calmly)\b',
+ 'fw_034':r'\s+(?:joy|ar|global|creativity|innovation|your|the|a|new)\b',
+ 'skill_git':r'(?:\.com|\.io|\s+(?:copilot|actions|profile|link|portfolio|account|stars?|pages))\b',
+ 'skill_oracle_database':r'\s*[-,]?\s*(?:cloud|erp|ebs|e-business|fusion|apex|netsuite|hcm|crm|financials?|certified|corporation|vietnam)\b',
+ 'fw_013':r"\s*(?:boot|cloud|data|security|party|festival|trip|season|holidays?|tour|event|bonus|gifts?|of\s|/\s*summer|-\s*summer|\d{4})",
+}
+# Accepted only when written with a capital: the lower-case word is a verb, a hand sketch or part of a URL.
+_CAPITAL={'skill_sap','skill_sketch','fw_034'}
+_NEEDS={
+ 'fw_089':r'\b(?:cmake|gcc|g\+\+|gdb|bazel|ninja|autotools|autoconf|makefiles?)\b',
+ 'fw_013':r'\b(?:java|hibernate|jpa|jsp|servlets?|struts|microservices?|mvc|j2ee|maven|kotlin|jakarta|quarkus)\b',
+ 'skill_oracle_database':r'\b(?:\w*sql\w*|postgres\w*|mongodb|mariadb|db2|databases?|db|cơ sở dữ liệu|csdl|rdbms|dbms|dba|hệ quản trị)\b',
+ 'skill_sketch':r'\b(?:figma|adobe|xd|photoshop|illustrator|zeplin|invision|axure|principle|prototyp\w*)\b',
+}
 def _context_ok(text,start,end,skill_id):
+ if skill_id=='skill_html':return text[max(0,start-1):start]!='.'  # page URLs ending in .html
+ if skill_id in _NOT_AFTER or skill_id in _NEEDS or skill_id in _CAPITAL:
+  quote=text[start:end]
+  if skill_id=='fw_001' and quote=='ReAct':return False  # the ReAct agent pattern, not the library
+  if skill_id in _CAPITAL and quote.islower():return False
+  if skill_id=='fw_034' and text[max(0,start-6):start].casefold()=='adobe ':return False
+  if skill_id=='skill_git' and text[max(0,start-5):start].casefold().endswith(('your ','http:','//','www.','@')):return False
+  if skill_id in _NOT_AFTER and re.match(_NOT_AFTER[skill_id],text[end:end+30],re.I):return False
+  if skill_id in _NEEDS:
+   near=text[max(0,start-80):start].rsplit('\n',1)[-1]+' | '+text[end:end+80].split('\n',1)[0]
+   return bool(re.search(_NEEDS[skill_id],near,re.I))
+  return True
  if skill_id=='lang_go' and re.match(r'\s+(?:to|beyond|live|through|ahead|back|home)\b',text[end:end+20],re.I):return False
  if skill_id=='lang_r_lang' and re.match(r'\s*&\s*d\b',text[end:end+10],re.I):return False
  sentence=re.split(r'[\n.!?;]',text[max(0,start-100):min(len(text),end+100)].casefold())

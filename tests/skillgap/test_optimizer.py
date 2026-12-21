@@ -16,6 +16,7 @@ import pytest
 
 from src.mining.loader import load_jds, load_role_taxonomy
 from src.skillgap.optimizer import (
+    TEAM_COSTS_V1,
     coverage,
     load_cost_assumptions,
     plan_learning,
@@ -115,7 +116,7 @@ def _toy(tmp_path: Path):
 def test_plan_learning_end_to_end(tmp_path: Path) -> None:
     df, meta = _toy(tmp_path)
     res = plan_learning(["SQL"], "Backend", df, meta["alias_lookup"], TAXONOMY, meta["skill_meta"],
-                        budget_hours=10, min_jds=1, assumptions=load_cost_assumptions())
+                        budget_hours=10, min_jds=1, assumptions=load_cost_assumptions(TEAM_COSTS_V1))
     assert res["status"] == "ok" and res["mode"] == "budget"
     plan = res["plan"]
     assert plan["total_hours"] <= 10
@@ -126,7 +127,8 @@ def test_plan_learning_end_to_end(tmp_path: Path) -> None:
 
     # user override makes Docker affordable
     res2 = plan_learning(["SQL"], "Backend", df, meta["alias_lookup"], TAXONOMY, meta["skill_meta"],
-                         budget_hours=10, cost_overrides={"docker": 4}, min_jds=1)
+                         budget_hours=10, cost_overrides={"docker": 4}, min_jds=1,
+                         assumptions=load_cost_assumptions(TEAM_COSTS_V1))
     assert {s["skill"] for s in res2["plan"]["skills"]} == {"Docker", "Git"}
     assert {s["skill"]: s["cost_source"] for s in res2["plan"]["skills"]}["Docker"] == "user"
 
@@ -140,3 +142,38 @@ def test_plan_learning_budget_zero_none_and_insufficient(tmp_path: Path) -> None
     assert ranking["mode"] == "coverage_only" and ranking["plan"] is None and ranking["candidates"]
     few = plan_learning(*args, budget_hours=24, min_jds=100)
     assert few["status"] == "insufficient_data" and few["plan"] is None
+
+
+def test_sourced_hours_are_rebuilt_from_the_course_table() -> None:
+    """Every hour in learning_hours.v2 must follow from the recorded courses (no hand-typed numbers)."""
+    import importlib.util
+    import json
+
+    path = Path(__file__).resolve().parents[2] / "scripts/build_learning_hours.py"
+    spec = importlib.util.spec_from_file_location("build_learning_hours", path)
+    b = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(b)
+    courses = pd.read_csv(b.COURSES, keep_default_na=False)
+    skills = json.loads(b.DICTIONARY.read_text(encoding="utf-8"))["skills"]
+    assert b.build(courses, {s["canonical_name"]: s["category"] for s in skills}) == json.loads(b.OUT.read_text(encoding="utf-8"))
+    assert courses["url"].str.startswith("https://www.coursera.org/learn/").all() and courses["url"].is_unique
+
+
+def test_course_selection_rule() -> None:
+    from scripts.build_learning_hours import select_courses
+
+    row = lambda title, sched="10 hours to complete", mods="3 modules", url="https://www.coursera.org/learn/": {  # noqa: E731
+        "title": title, "Schedule": sched, "Modules/Courses": mods, "URL": url + title.replace(" ", "-"),
+        "Level": "Beginner level", "Organization": "X"}
+    kept = select_courses([
+        row("Introduction to Docker"), row("Docker and Python"), row("Docker Lab", mods="1 module"),
+        row("Docker Track", sched="3 months (at 10 hours a week)"),
+        row("Docker Project", url="https://www.coursera.org/projects/")])
+    assert kept[["skill", "hours", "level"]].values.tolist() == [["Docker", 10, "Beginner"]]
+
+
+def test_hours_source_is_reported_per_skill() -> None:
+    a = load_cost_assumptions()
+    meta = {"Docker": {"category": "containerization"}, "Helm": {"category": "containerization"}, "Odoo": {"category": "other"}}
+    costs, src, unknown = resolve_costs(["Docker", "Helm", "Odoo"], meta, a)
+    assert src == {"Docker": "course:skill", "Helm": "course:category:containerization"} and unknown == ["Odoo"]

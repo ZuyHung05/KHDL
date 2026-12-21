@@ -3,70 +3,73 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Bảng dữ liệu cho giảng viên và analyst: khám phá nhu cầu theo nghề, hồ sơ vai trò, mạng kỹ năng, kết quả H1–H3 và chất lượng dữ liệu.">
-<meta name="theme-color" content="#1d6ac4">
+<meta name="description" content="Lọc nhu cầu tuyển dụng IT theo nghề, địa điểm và cấp độ; xem hồ sơ từng nghề, mạng kỹ năng và chất lượng dữ liệu.">
+<meta name="theme-color" content="#1c56c5">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Nghiên cứu — tuyển dụng IT Việt Nam">
-<meta property="og:description" content="Bảng dữ liệu cho giảng viên và analyst: khám phá nhu cầu theo nghề, hồ sơ vai trò, mạng kỹ năng, kết quả H1–H3 và chất lượng dữ liệu.">
+<meta property="og:title" content="Nghiên cứu · tuyển dụng IT Việt Nam">
+<meta property="og:description" content="Lọc nhu cầu tuyển dụng IT theo nghề, địa điểm và cấp độ; xem hồ sơ từng nghề, mạng kỹ năng và chất lượng dữ liệu.">
 <meta property="og:image" content="/og-image.png">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/base.css">
-<title>Nghiên cứu — tuyển dụng IT Việt Nam</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="/base.css?v=5">
+<title>Nghiên cứu · tuyển dụng IT Việt Nam</title>
 <style>
     * { box-sizing:border-box; }
   html,body { margin:0; }
   body { background:var(--surface-2); color:var(--ink-1); font-family:var(--font);
-    line-height:1.55; font-size:15px; padding:0 max(18px,env(safe-area-inset-left,0px)) 48px; }
-  .wrap { max-width:1080px; margin:0 auto; }
-  header { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; padding:22px 2px 6px; }
-  .brand .eyebrow { font-size:12px; font-weight:600; letter-spacing:.13em; text-transform:uppercase; color:var(--ink-2); margin:0 0 4px; }
-  .brand h1 { font-size:23px; line-height:1.15; margin:0; letter-spacing:-.02em; font-weight:700; }
-  .brand p { margin:8px 0 0; color:var(--ink-2); max-width:62ch; font-size:14px; }
+    line-height:1.55; font-size:15px; padding:0 0 56px; }
+  .wrap { max-width:1120px; margin:0 auto; padding:0 24px; }
+  .page-head { padding:44px 0 4px; }
+  .page-head h1 { font-size:clamp(28px,3.6vw,38px); line-height:1.2; letter-spacing:-.02em; margin:0; font-weight:700; text-wrap:balance; }
+  .page-head p { color:var(--ink-2); font-size:16px; max-width:64ch; margin:10px 0 0; }
   .controls { display:flex; align-items:center; gap:10px; }
   .btn { appearance:none; border:1px solid var(--border); background:var(--surface-1); color:var(--ink-1);
-    padding:8px 14px; border-radius:999px; font-size:13px; font-weight:600; cursor:pointer;
+    padding:10px 16px; border-radius:10px; font-size:15px; font-weight:600; cursor:pointer;
     transition:background .15s,border-color .15s; text-decoration:none; }
   .btn:hover { border-color:var(--ink-3); }
   .btn.primary { background:var(--action); color:#fff; border-color:transparent; }
   .btn.primary:hover { filter:brightness(1.06); }
 
   /* ---- tabs ---- */
-  .tabs { display:flex; gap:6px; flex-wrap:wrap; margin-top:18px; }
-  .tab { appearance:none; border:1px solid var(--border); background:var(--surface-1); color:var(--ink-2);
-    padding:8px 15px; border-radius:999px; font-size:13.5px; font-weight:600; cursor:pointer; }
-  .tab[aria-current="true"] { background:var(--action); color:#fff; border-color:transparent; }
+  .tabs { display:flex; gap:28px; overflow-x:auto; margin-top:28px; border-bottom:1px solid var(--border); }
+  .tab { appearance:none; border:0; border-bottom:2px solid transparent; margin-bottom:-1px; background:none; color:var(--ink-2);
+    padding:10px 0 12px; font-size:15px; font-weight:600; cursor:pointer; white-space:nowrap; }
+  .tab:hover { color:var(--ink-1); }
+  .tab[aria-current="true"] { color:var(--action); border-bottom-color:var(--action); }
 
   section.pane { display:none; }
   section.pane[aria-current="true"] { display:block; }
 
   .card { background:var(--surface-1); border:1px solid var(--border); border-radius:var(--radius);
-    padding:20px 22px; margin-top:18px; box-shadow:var(--shadow); }
-  .card h2 { margin:0 0 4px; font-size:16px; }
-  .card .sub { color:var(--ink-2); font-size:13.5px; margin:0 0 14px; }
-  .step-label { font-size:11.5px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--ink-2); margin:0 0 8px; }
+    padding:28px; margin-top:24px; box-shadow:var(--shadow); }
+  .card h2 { margin:0 0 6px; font-size:22px; letter-spacing:-.01em; }
+  .card .sub { color:var(--ink-2); font-size:15px; margin:0 0 20px; max-width:78ch; }
+  .step-label { font-size:14px; font-weight:600; color:var(--ink-2); margin:0 0 8px; }
   .err { color:var(--serious); min-height:20px; margin-top:10px; font-size:13.5px; }
   .row { display:flex; gap:12px; flex-wrap:wrap; align-items:flex-end; }
   .field { display:flex; flex-direction:column; gap:6px; min-width:170px; }
-  .field label { font-size:12px; font-weight:600; color:var(--ink-2); }
+  .field label { font-size:13px; font-weight:600; color:var(--ink-2); }
   select { background:var(--surface-1); color:var(--ink-1); border:1px solid var(--border);
     border-radius:10px; padding:8px 10px; font-size:14px; min-width:170px; }
 
   .kpis { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:12px; margin-top:6px; }
-  .kpi { background:var(--surface-2); border:1px solid var(--border); border-radius:12px; padding:14px 16px; }
-  .kpi .k { font-size:12px; color:var(--ink-2); text-transform:uppercase; letter-spacing:.05em; font-weight:600; }
+  .kpi { padding:14px 0; }
+  .kpi .k { font-size:14px; color:var(--ink-2); font-weight:500; }
   .kpi .v { font-size:26px; font-weight:700; letter-spacing:-.02em; margin-top:2px; }
-  .kpi .d { font-size:12.5px; color:var(--ink-2); margin-top:2px; }
+  .kpi .d { font-size:13px; color:var(--ink-2); margin-top:2px; }
 
   table { width:100%; border-collapse:collapse; font-size:13.5px; margin-top:6px; }
   th,td { text-align:left; padding:8px 10px; border-bottom:1px solid var(--line); vertical-align:middle; }
-  th { color:var(--ink-2); font-weight:600; font-size:12px; text-transform:uppercase; letter-spacing:.04em; }
+  th { color:var(--ink-2); font-weight:600; font-size:14px; }
   td.num, th.num { text-align:right; font-variant-numeric:tabular-nums; }
   .bar-cell { position:relative; min-width:120px; }
-  .bar-track { background:var(--surface-2); border:1px solid var(--line); border-radius:6px; height:14px; overflow:hidden; }
-  .bar-fill { height:100%; background:var(--s2); border-radius:6px 0 0 6px; }
+  .bar-track { background:var(--surface-2); border-radius:4px; height:14px; overflow:hidden; }
+  .bar-fill { height:100%; background:var(--s1); border-radius:4px; }
   .bar-val { margin-left:8px; font-variant-numeric:tabular-nums; }
 
-  .status { display:inline-block; font-size:11.5px; font-weight:700; padding:2px 9px; border-radius:999px; }
+  .status { display:inline-block; font-size:13px; font-weight:700; padding:2px 9px; border-radius:999px; }
   .status.ok { background:var(--good-soft); color:var(--good); }
   .status.missing { background:var(--serious-soft); color:var(--serious); }
   .status.pending { background:var(--surface-2); color:var(--ink-2); border:1px solid var(--line); }
@@ -76,73 +79,67 @@
   .muted { color:var(--ink-2); }
   .pair { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
   @media (max-width:720px){ .pair { grid-template-columns:1fr; } }
-  .tiny { font-size:12px; color:var(--ink-3); }
-  .note { font-size:12.5px; color:var(--ink-2); border-top:1px solid var(--line); padding-top:12px; margin-top:16px; }
+  .tiny { font-size:13px; color:var(--ink-3); }
+  .note { font-size:13px; color:var(--ink-2); border-top:1px solid var(--line); padding-top:12px; margin-top:16px; }
 
   /* ---- skill graph ---- */
   .row.align { align-items:center; }
-  .graph-stats { font-size:12.5px; color:var(--ink-2); margin-left:auto; }
-  .graph-legend { display:inline-flex; align-items:center; gap:7px; font-size:12.5px; color:var(--ink-1);
+  .graph-stats { font-size:13px; color:var(--ink-2); margin-left:auto; }
+  .graph-legend { display:inline-flex; align-items:center; gap:7px; font-size:13px; color:var(--ink-1);
     border:2px solid var(--line); border-radius:999px; padding:3px 11px; font-weight:600; margin-right:8px; }
   svg { width:100%; height:auto; display:block; background:var(--surface-1); border:1px solid var(--line);
     border-radius:12px; margin-top:10px; }
   .graph-node { cursor:pointer; outline:none; }
   .graph-node:focus-visible circle.graph-hit { stroke:var(--s1); stroke-width:2; }
   .graph-node:hover circle.graph-hit, .graph-node:focus circle.graph-hit { stroke:var(--ink-2); stroke-width:2; }
-  .graph-label { font-size:11.5px; font-weight:600; fill:var(--ink-2); text-anchor:middle; pointer-events:none;
+  .graph-label { font-size:13px; font-weight:600; fill:var(--ink-2); text-anchor:middle; pointer-events:none;
     font-variant-numeric:tabular-nums; }
   .graph-edge-hit { cursor:pointer; }
   .graph-edge-hit:focus-visible { stroke:var(--s1); stroke-width:2; }
   .graph-tip { position:fixed; z-index:50; pointer-events:none; opacity:0; transition:opacity .1s;
     background:var(--surface-1); color:var(--ink-1); border:1px solid var(--border); border-radius:10px;
-    box-shadow:var(--shadow); padding:8px 11px; font-size:12.5px; line-height:1.5; max-width:240px; }
+    box-shadow:var(--shadow); padding:8px 11px; font-size:13px; line-height:1.5; max-width:240px; }
   .graph-tip.show { opacity:1; }
   .graph-tip b { color:var(--ink-1); }
+  @media (max-width:560px) { table { display:block; overflow-x:auto; } .wrap { padding:0 16px; } .card, .chapter { padding:22px 18px; } .page-head { padding-top:28px; } }
 </style>
 </head>
 <body>
 <a class="skip-link" href="#main">Bỏ qua tới nội dung chính</a>
+<header class="site"><div class="site-in">
+  <a class="logo" href="/"><img src="/favicon.svg" alt="">Skill Gap</a>
+  <nav aria-label="Trang"><a href="/">Giới thiệu</a><a href="/app">Phân tích</a><a href="/story">Dữ liệu</a><a href="/research" aria-current="page">Nghiên cứu</a></nav>
+  <button class="theme" id="themeToggle" type="button" title="Đổi sáng/tối" aria-label="Đổi sáng/tối">◐</button>
+</div></header>
 <div class="wrap">
-  <header>
-    <div class="brand">
-      <p class="eyebrow">Skillgap · Phân tích nhu cầu tuyển dụng IT</p>
-      <h1>Đọc vị nhu cầu nhân sự IT bằng dữ liệu tuyển dụng thật</h1>
-      <p><span id="xTotal">…</span> tin tuyển dụng đã chuẩn hóa, sẵn sàng để khoan theo nhóm nghề, địa điểm và cấp độ —
-        thấy rõ kỹ năng nào đang lên ngôi, vai trò nào đang thiếu gì, và bằng chứng nghiên cứu H1–H3
-        khi các module bàn giao.</p>
-    </div>
-    <div class="controls">
-      <a class="btn" href="/">← Giao diện sinh viên</a>
-      <a class="btn" href="/story">Câu chuyện dữ liệu</a>
-      <button class="btn" id="themeToggle" title="Đổi sáng/tối" aria-label="Đổi sáng/tối">◐</button>
-    </div>
+  <header class="page-head">
+    <h1>Nhu cầu tuyển dụng IT, xem bằng dữ liệu</h1>
+    <p><span id="xTotal">…</span> tin tuyển dụng đã chuẩn hoá. Lọc theo nhóm nghề, địa điểm và cấp độ, xem hồ sơ từng nghề và kỹ năng nào hay đi cùng nhau.</p>
   </header>
   <main id="main">
 
   <div class="tabs" role="tablist">
     <button class="tab" role="tab" data-pane="explorer" aria-current="true" aria-selected="true">Khám phá thị trường</button>
-    <button class="tab" role="tab" aria-selected="false" data-pane="profiles">Hồ sơ vai trò</button>
+    <button class="tab" role="tab" aria-selected="false" data-pane="profiles">Hồ sơ từng nghề</button>
     <button class="tab" role="tab" aria-selected="false" data-pane="graph">Mạng kỹ năng</button>
-    <button class="tab" role="tab" aria-selected="false" data-pane="h2">H2 · Ghép nghề</button>
+    <button class="tab" role="tab" aria-selected="false" data-pane="match">Độ chính xác gợi ý nghề</button>
     <button class="tab" role="tab" aria-selected="false" data-pane="audit">Chất lượng dữ liệu</button>
-    <button class="tab" role="tab" aria-selected="false" data-pane="research">Kết quả đang chờ nhãn</button>
   </div>
 
   <section class="pane" role="tabpanel" id="pane-explorer" aria-current="true">
     <div class="card">
-      <h2>Khám phá nhu cầu theo lát cắt</h2>
-      <p class="sub">Chọn một tổ hợp nhóm nghề / vai trò / địa điểm / cấp độ để xem kỹ năng nào được tuyển dụng
-        đề cập nhiều nhất trong lát cắt đó.</p>
+      <h2>Kỹ năng nào được nhắc nhiều nhất?</h2>
+      <p class="sub">Chọn nhóm nghề, nghề, địa điểm hoặc cấp độ để xem kỹ năng được nhắc nhiều nhất trong các tin đó.</p>
       <div class="row">
         <div class="field"><label>Nhóm nghề</label><select id="fFamily"></select></div>
-        <div class="field"><label>Vai trò</label><select id="fRole"></select></div>
+        <div class="field"><label>Nghề</label><select id="fRole"></select></div>
         <div class="field"><label>Địa điểm</label><select id="fLocation"></select></div>
         <div class="field"><label>Cấp độ</label><select id="fSeniority"></select></div>
         <button class="btn primary" id="applyExplore">Áp dụng bộ lọc</button>
       </div>
       <div class="kpis" id="xKpis"></div>
       <table>
-        <thead><tr><th>#</th><th>Kỹ năng</th><th class="num">JD đề cập</th><th class="num">Độ phủ</th>
+        <thead><tr><th>#</th><th>Kỹ năng</th><th class="num">Số tin nhắc</th><th class="num">Tỷ lệ tin</th>
           <th>Mức độ phổ biến</th></tr></thead>
         <tbody id="xBody"></tbody>
       </table>
@@ -151,55 +148,46 @@
 
   <section class="pane" role="tabpanel" id="pane-profiles">
     <div class="card">
-      <h2>Hồ sơ vai trò trực tuyến</h2>
-      <p class="sub">Chọn một vai trò để xem kỹ năng lõi của nó theo dữ liệu tuyển dụng — độ phủ và độ đặc trưng
-        (TF-IDF) so với thị trường.</p>
+      <h2>Mỗi nghề cần những kỹ năng gì?</h2>
+      <p class="sub">Tỷ lệ tin cho biết kỹ năng phổ biến đến đâu trong nghề. Độ đặc trưng (TF-IDF) càng cao thì kỹ năng càng riêng của nghề đó.</p>
       <div class="row">
-        <div class="field"><label>Vai trò</label><select id="pRole"></select></div>
+        <div class="field"><label>Nghề</label><select id="pRole"></select></div>
       </div>
       <div class="kpis" id="pKpis"></div>
-      <table id="pTable"><thead><tr><th>#</th><th>Kỹ năng</th><th class="num">JD đề cập</th>
-        <th class="num">Độ phủ</th><th class="num">TF-IDF</th></tr></thead><tbody></tbody></table>
+      <table id="pTable"><thead><tr><th>#</th><th>Kỹ năng</th><th class="num">Số tin nhắc</th>
+        <th class="num">Tỷ lệ tin</th><th class="num">Độ đặc trưng</th></tr></thead><tbody></tbody></table>
     </div>
   </section>
 
   <section class="pane" role="tabpanel" id="pane-graph">
     <div class="card" id="graphCard"><h2>Mạng kỹ năng</h2>
-      <p class="sub">Xem kỹ năng nào hay đi cùng nhau và cộng đồng kỹ năng hình thành như thế nào. Sắp ra mắt.</p></div>
+      <p class="sub">Đang tải…</p></div>
   </section>
 
-  <section class="pane" role="tabpanel" id="pane-h2">
-    <div class="card" id="h2Card"><h2>H2 · Độ tin cậy khi gợi ý vai trò</h2>
+  <section class="pane" role="tabpanel" id="pane-match">
+    <div class="card" id="matchCard"><h2>Từ kỹ năng, đoán đúng nghề được bao nhiêu?</h2>
       <p class="sub">Đang tải…</p></div>
   </section>
 
   <section class="pane" role="tabpanel" id="pane-audit">
-    <div class="card" id="auditCard"><h2>Chất lượng dữ liệu & phân loại vai trò</h2>
+    <div class="card" id="auditCard"><h2>Chất lượng dữ liệu</h2>
       <p class="sub">Đang tải…</p></div>
   </section>
 
-  <section class="pane" role="tabpanel" id="pane-research">
-    <div class="card" id="researchCard"><h2>Kết quả nghiên cứu H1 · luật kết hợp · mạng kỹ năng · H3</h2>
-      <p class="sub">Mỗi mục dưới đây mở ra khi module tương ứng bàn giao file dữ liệu — số liệu luôn là kết quả
-        thật, không phải mẫu dựng sẵn.</p>
-      <div id="researchBody">Đang tải…</div></div>
-  </section>
-
   </main>
-  <footer class="note">Skillgap — dữ liệu tuyển dụng IT Việt Nam. Nguồn: bộ JD hợp lệ dùng chung;
-    kết quả nghiên cứu H1–H3 thuộc về các module chuyên trách và được hiển thị nguyên bản.</footer>
+  <footer class="note">Mọi con số tính từ cùng một kho tin tuyển dụng IT Việt Nam, gom từ nhiều nguồn công khai. Tỷ lệ phản ánh các tin đã thu thập, không phải toàn thị trường.</footer>
 </div>
 
 <script>
 (function () {
   // ---- theme ----
-  var stored=null; try { stored=localStorage.getItem("skg.theme"); } catch(e){}
+  var stored=null; try { stored=localStorage.getItem("skg.theme.v2"); } catch(e){}
   if (stored==="dark"||stored==="light") document.documentElement.dataset.theme=stored;
   document.getElementById("themeToggle").addEventListener("click",function(){
     var cur=document.documentElement.dataset.theme==="dark"?"dark":"light";
     var next=cur==="dark"?"light":"dark";
     document.documentElement.dataset.theme=next;
-    try{localStorage.setItem("skg.theme",next);}catch(e){}
+    try{localStorage.setItem("skg.theme.v2",next);}catch(e){}
   });
 
   // ---- tabs ----
@@ -227,12 +215,10 @@
   function clear(id){ document.getElementById(id).innerHTML=""; }
   function fillSelect(id,vals,placeholder){
     var sel=document.getElementById(id); sel.innerHTML="";
-    var o=document.createElement("option"); o.value=""; o.textContent=placeholder||"— tất cả —"; sel.appendChild(o);
+    var o=document.createElement("option"); o.value=""; o.textContent=placeholder||"Tất cả"; sel.appendChild(o);
     (vals||[]).forEach(function(v){ var x=document.createElement("option"); x.value=v; x.textContent=v; sel.appendChild(x); });
   }
   function kpi(k,v,d){ return '<div class="kpi"><div class="k">'+esc(k)+'</div><div class="v">'+v+'</div>'+(d?'<div class="d">'+esc(d)+'</div>':'')+'</div>'; }
-  function statusOk(){ return '<span class="status ok">đủ mẫu</span>'; }
-  function statusMissing(){ return '<span class="status missing">thiếu mẫu</span>'; }
 
   // ---- data ----
   function get(path){ return fetch(path).then(function(r){ if(!r.ok) return r.text().then(function(t){ throw new Error("HTTP "+r.status+" · "+t.slice(0,120)); }); return r.json(); }); }
@@ -241,32 +227,20 @@
     document.head.appendChild(s);
   }
   function renderGraphInto(container, data, subtitle){
-    if(!data){ container.innerHTML='<h2>Mạng kỹ năng</h2><div class="slot muted">Chưa có dữ liệu để vẽ mạng lưới kỹ năng.</div>'; return; }
+    if(!data||!data.nodes||!data.nodes.length){ container.innerHTML='<h2>Mạng kỹ năng</h2><p class="sub">Không đủ tin để vẽ.</p>'; return; }
     try {
-      container.innerHTML='<h2>Mạng kỹ năng</h2><p class="sub">'+(subtitle||'Bấm vào nút hoặc cạnh để xem chi tiết · bảng bên dưới là góc nhìn đầy đủ.')+'</p>';
+      container.innerHTML='<h2>Mạng kỹ năng</h2><p class="sub">'+subtitle+'</p>';
       var host=document.createElement("div"); container.appendChild(host);
       window.SkillGraph.render(host, data);
     } catch(ex){ container.innerHTML='<h2>Mạng kỹ năng</h2><div class="err">'+esc(ex.message)+'</div>'; }
   }
 
-  // live preview: co-occurrence drawn from the shared corpus, clearly labeled demo
-  function buildGraphPreview(container){
-    container.innerHTML='<h2>Mạng kỹ năng</h2><p class="sub">Đang tải bản xem trước…</p>';
+  function drawGraph(c){
+    c.innerHTML='<h2>Mạng kỹ năng</h2><p class="sub">Đang tải…</p>';
     get("/api/research/graph-preview").then(function(g){
-      if(typeof window.SkillGraph === "undefined"){
-        loadScript("skillgraph.js", function(){ doGraphPreview(container, g); }); return;
-      }
-      doGraphPreview(container, g);
-    }).catch(function(e){ container.innerHTML='<div class="err">'+esc(e.message)+'</div>'; });
-  }
-  function doGraphPreview(container, g){
-    if(!g || !g.nodes || !g.nodes.length){
-      container.innerHTML='<h2>Mạng kỹ năng</h2><div class="slot muted">Chưa đủ dữ liệu để vẽ mạng lưới kỹ năng.</div>';
-      return;
-    }
-    var subtitle='Bản xem trước: kỹ năng thường xuất hiện chung trong một tin tuyển dụng — màu theo nhóm nghề. '+
-      'Kết quả nghiên cứu chính thức (H2/graph) sẽ thay thế bản này khi module khai phá bàn giao.';
-    renderGraphInto(container, g, subtitle);
+      var draw=function(){ renderGraphInto(c, g, 'Hai kỹ năng được nối khi hay xuất hiện trong cùng một tin; chấm càng to, càng nhiều tin nhắc tới. Rê chuột vào chấm hoặc đường nối để xem số tin.'); };
+      if(typeof window.SkillGraph==="undefined") loadScript("skillgraph.js", draw); else draw();
+    }).catch(function(e){ c.innerHTML='<div class="err">'+esc(e.message)+'</div>'; });
   }
 
   var LOAD={
@@ -274,75 +248,51 @@
     explorer:function(){
       get("/api/research/facets").then(function(f){
         var xt=document.getElementById("xTotal"); if(xt) xt.textContent=num(f.family_counts?Object.values(f.family_counts).reduce(function(a,b){return a+b;},0):0);
-        fillSelect("fFamily",f.family,"— nhóm nghề —");
-        fillSelect("fRole",f.role,"— vai trò —");
-        fillSelect("fLocation",f.location,"— địa điểm —");
-        fillSelect("fSeniority",f.seniority,"— cấp độ —");
+        fillSelect("fFamily",f.family,"Tất cả nhóm nghề");
+        fillSelect("fRole",f.role,"Tất cả nghề");
+        fillSelect("fLocation",f.location,"Mọi địa điểm");
+        fillSelect("fSeniority",f.seniority,"Mọi cấp độ");
         runExplore();
         document.getElementById("applyExplore").addEventListener("click",runExplore);
       }).catch(function(e){ clear("xKpis"); dumpErr("xBody",e); });
     },
-    // ---- role profiles (Người 2 artifact: role_profiles.json) ----
+    // ---- role profiles ----
     profiles:function(){
       get("/api/research/mining").then(function(m){
         var rp=m.role_profiles || {};
-        if(!rp.available){
-          document.getElementById("pKpis").innerHTML='';
-          var tb=document.querySelector("#pTable tbody"); if(tb) tb.innerHTML='';
-          var kp=document.getElementById("pKpis");
-          kp.insertAdjacentHTML("beforeend",'<div class="slot" style="grid-column:1/-1;margin-top:4px"><b>Sắp ra mắt</b> — hồ sơ kỹ năng từng vai trò sẽ hiển thị tại đây.</div>');
-          return;
-        }
+        if(!rp.available) throw new Error("Thiếu dữ liệu hồ sơ nghề.");
         var prof=rp.data||{};
         var roles=Object.keys(prof).filter(function(r){ return prof[r] && prof[r].data_status==="sufficient"; });
-        fillSelect("pRole",roles,"");
+        fillSelect("pRole",roles); document.getElementById("pRole").remove(0);
         var sel=document.getElementById("pRole");
         sel.addEventListener("change",function(){ renderProfile(prof); });
         if(roles.length) sel.value=roles[0];
         renderProfile(prof);
       }).catch(function(e){ dumpErr("pTable",e); });
     },
-    // ---- H2 (Người 2 artifact) ----
-    h2:function(){ renderArtifactCard("h2Card", function(a){ return renderH2(a.h2); }); },
-    // ---- skill graph (Người 2 artifact when present, else live demo preview) ----
-    graph:function(){
-      var c=document.getElementById("graphCard");
-      get("/api/research/mining").then(function(m){
-        var g=(m.pending||{}).skill_graph||{};
-        if(g.available){
-          if(typeof window.SkillGraph === "undefined"){ loadScript("skillgraph.js", function(){
-            renderGraphInto(c, g.data, ""); }); return; }
-          renderGraphInto(c, g.data, "");
-          return;
-        }
-        // no research artifact yet -> live presentational preview from the corpus
-        return buildGraphPreview(c);
-      }).catch(function(e){
-        // even if mining failed, still try the live preview
-        return buildGraphPreview(c);
-      });
+    match:function(){
+      var c=document.getElementById("matchCard");
+      get("/api/research/mining").then(function(m){ renderMatch(c, m.role_match); })
+        .catch(function(e){ c.innerHTML='<div class="err">'+esc(e.message)+'</div>'; });
     },
-    // ---- audit / provenance ----
-    audit:function(){ renderAudit(); },
-    // ---- pending research slots ----
-    research:function(){ renderResearchSlots(); }
+    graph:function(){ drawGraph(document.getElementById("graphCard")); },
+    audit:function(){ renderAudit(); }
   };
 
   // ---- explorer render ----
   function runExplore(){
     var p=new URLSearchParams();
-    ["fFamily","fRole","fLocation","fSeniority"].forEach(function(id){
-      var v=document.getElementById(id).value; if(v) p.set(id,v);
+    [["fFamily","family"],["fRole","role"],["fLocation","location"],["fSeniority","seniority"]].forEach(function(x){
+      var v=document.getElementById(x[0]).value; if(v) p.set(x[1],v);
     });
     p.set("top_n","20");
     get("/api/research/explorer?"+p.toString()).then(function(d){
       var m=d.meta;
       clear("xKpis");
       var host=document.getElementById("xKpis");
-      host.innerHTML = kpi("JD hợp lệ",num(m.n_total)) + kpi("JD có kỹ năng",num(m.n_with_skills)) +
-        kpi("Thiếu kỹ năng",pct(m.missing_skill_pct/100));
+      host.innerHTML = kpi("Số tin",num(m.n_total)) + kpi("Tin có nêu kỹ năng",num(m.n_with_skills));
       var tb=document.getElementById("xBody"); clear("xBody");
-      if(!d.top_skills.length){ tb.innerHTML='<tr><td colspan="5" class="muted">Không có JD trong lát cắt này.</td></tr>'; return; }
+      if(!d.top_skills.length){ tb.innerHTML='<tr><td colspan="5" class="muted">Không có tin nào khớp bộ lọc.</td></tr>'; return; }
       var max=Math.max.apply(null,d.top_skills.map(function(s){return s.coverage;}))||1;
       d.top_skills.forEach(function(s,i){
         var tr=document.createElement("tr");
@@ -358,11 +308,10 @@
     var role=document.getElementById("pRole").value; if(!role||!prof||!prof[role]) return;
     var p=prof[role];
     document.getElementById("pKpis").innerHTML =
-      kpi("JD hợp lệ",num(p.n_total)) + kpi("JD có kỹ năng",num(p.n_with_skills)) +
-      (p.data_status==="sufficient"?statusOk():statusMissing());
+      kpi("Số tin",num(p.n_total)) + kpi("Tin có nêu kỹ năng",num(p.n_with_skills));
     var tb=document.querySelector("#pTable tbody"); tb.innerHTML="";
     var top=p.top_skills||[];
-    if(!top.length){ tb.innerHTML='<tr><td colspan="5" class="muted">Không có kỹ năng cho vai trò này.</td></tr>'; return; }
+    if(!top.length){ tb.innerHTML='<tr><td colspan="5" class="muted">Không có kỹ năng cho nghề này.</td></tr>'; return; }
     top.forEach(function(s,i){
       var tr=document.createElement("tr");
       tr.innerHTML='<td>'+(i+1)+'</td><td>'+esc(s.skill)+'</td><td class="num">'+num(s.jd_count)+
@@ -371,37 +320,14 @@
     });
   }
 
-  // ---- H2 artifact render ----
-  function renderArtifactCard(cardId, renderFn){
-    get("/api/research/mining").then(function(m){
-      renderFn(m);
-    }).catch(function(e){
-      document.getElementById(cardId).innerHTML='<h2>Artifact mining</h2><p class="sub">Không tải được.</p><div class="err">'+esc(e.message)+'</div>';
-    });
-  }
-  function renderH2(m){
-    var c=document.getElementById("h2Card"); clear("h2Card");
-    if(!m.h2 || !m.h2.available){
-      c.innerHTML='<h2>H2 · Độ tin cậy khi gợi ý vai trò</h2><div class="slot"><b>Sắp ra mắt</b> — kết quả đánh giá độ tin cậy của gợi ý vai trò sẽ hiển thị tại đây.</div>';
-      return;
-    }
-    var h=m.h2.data;
-    c.innerHTML='<h2>H2 · Ghép nghề</h2><p class="sub">'+esc((h.hypothesis||""))+' · '+esc((h.h2_status||""))+' – '+esc((h.note||""))+'</p>';
-    var metrics=[];
-    function rows(name,obj){
-      var tr='<tr><td>'+esc(name)+'</td>';
-      ["ndcg_3","ndcg_5","recall_3","recall_5"].forEach(function(k){
-        var v=obj && obj[k]; tr+='<td class="num">'+ (v? (v.mean!=null? (Math.round(v.mean*1000)/1000)+" · "+esc((v.ci_95||["",""]).join("–")) : "—") : "—")+'</td>';
-      });
-      return tr+'</tr>';
-    }
-    if(h.metrics){
-      metrics+= '<table><thead><tr><th>Phương pháp</th><th class="num">NDCG@3</th><th class="num">NDCG@5</th><th class="num">Recall@3</th><th class="num">Recall@5</th></tr></thead><tbody>'
-        + (h.metrics.baseline_overlap? rows("Baseline (overlap)", h.metrics.baseline_overlap):"")
-        + (h.metrics.weighted_structural? rows("Weighted structural", h.metrics.weighted_structural):"")
-        + '</tbody></table>';
-    }
-    c.insertAdjacentHTML("beforeend", metrics);
+  // ---- role matching on held-out job ads ----
+  function renderMatch(c, h){
+    c.innerHTML='<h2>Từ kỹ năng, đoán đúng nghề được bao nhiêu?</h2>';
+    if(!h||!h.metrics) return;
+    var M=h.metrics;
+    c.insertAdjacentHTML("beforeend",'<p class="sub">Lấy '+num(h.n_queries)+' tin không dùng khi xây hồ sơ nghề, chỉ đưa cho hệ thống danh sách kỹ năng, rồi xem nghề đúng đứng thứ mấy trong '+num(h.n_roles)+' nghề.</p>'
+      +'<div class="kpis">'+kpi("Đúng ngay vị trí đầu",pct(M.r1.struct))+kpi("Nằm trong 3 nghề đầu",pct(M.r3.struct))+kpi("Nằm trong 5 nghề đầu",pct(M.r5.struct))+'</div>'
+      +'<p class="note">Đáp án là nghề do bộ quy tắc gán từ tiêu đề và mô tả tin, không phải do người gán.</p>');
   }
 
   // ---- audit / provenance ----
@@ -409,57 +335,19 @@
     var c=document.getElementById("auditCard"); clear("auditCard");
     get("/api/research/provenance").then(function(p){
       var d=p.dataset, r=p.role_audit||{};
-      c.innerHTML = '<h2>Chất lượng dữ liệu & phân loại vai trò</h2><p class="sub">Độ tin cậy của dữ liệu đầu vào và độ chính xác khi tự xác định vai trò của từng tin tuyển dụng.</p>';
-      var k='<div class="kpis">'
-        + kpi("JD hợp lệ",num(d.total_eligible_jds)) + kpi("JD có kỹ năng",num(d.jds_with_skills)) + kpi("Min JD/vai trò",num(d.min_jds))
-        + kpi("Từ điển",esc(d.dictionary_version)) + '</div>';
-      c.insertAdjacentHTML("beforeend", k);
-      if(r.confidence_distribution){
-        var cd=r.confidence_distribution;
-        var rows=Object.keys(cd).map(function(k){ return {k:k,v:cd[k]}; });
-        var tbl='<table><thead><tr><th>Hạng mục</th><th>Phân loại vai trò</th></tr></thead><tbody>'
-          + rows.map(function(r){ return '<tr><td>'+esc(r.k)+'</td><td class="num">'+num(r.v)+'</td></tr>'; }).join('')
-          + '</tbody></table>';
-        c.insertAdjacentHTML("beforeend", tbl);
-      } else {
-        c.insertAdjacentHTML("beforeend", '<div class="slot muted">Số liệu kiểm định phân loại vai trò sẽ xuất hiện tại đây.</div>');
-      }
+      var known=(r.total_jds||0)-(r.unknown_role_jds||0);
+      c.innerHTML = '<h2>Chất lượng dữ liệu</h2><p class="sub">Không phải tin nào cũng nêu rõ kỹ năng và nghề. Mỗi phép tính chỉ dùng những tin có đủ thông tin nó cần.</p>'
+        + '<div class="kpis">' + kpi("Tổng số tin",num(d.total_eligible_jds))
+        + kpi("Có nêu kỹ năng",num(d.jds_with_skills),pct(d.jds_with_skills/d.total_eligible_jds)+" số tin")
+        + (r.total_jds?kpi("Xác định được nghề",num(known),pct(known/r.total_jds)+" số tin"):"") + '</div>';
+      var NAMES={high_heuristic:"Tiêu đề và nội dung cùng chỉ một nghề",title_heuristic:"Tiêu đề chỉ rõ một nghề",body_only_heuristic:"Nội dung chỉ rõ một nghề",
+        generic_title_only:"Tiêu đề chung chung, như “Developer”",ambiguous_role:"Khớp nhiều nghề cùng nhóm",ambiguous_family:"Khớp nhiều nhóm nghề",insufficient_evidence:"Không đủ thông tin để xếp nghề"};
+      var cd=r.confidence_distribution||{}, keys=Object.keys(NAMES).filter(function(k){ return cd[k]; });
+      if(keys.length) c.insertAdjacentHTML("beforeend",'<table><thead><tr><th>Nghề của tin được xác định thế nào</th><th class="num">Số tin</th><th class="num">Tỷ lệ</th></tr></thead><tbody>'
+        + keys.map(function(k){ return '<tr><td>'+NAMES[k]+'</td><td class="num">'+num(cd[k])+'</td><td class="num">'+pct(cd[k]/r.total_jds)+'</td></tr>'; }).join('')+'</tbody></table>');
     }).catch(function(e){ c.innerHTML='<div class="err">'+esc(e.message)+'</div>'; });
   }
 
-  // ---- pending research slots ----
-  function renderResearchSlots(){
-    var c=document.getElementById("researchBody"); clear("researchBody");
-    get("/api/research/mining").then(function(m){
-      var pend=m.pending||{};
-      var order=["h1","association","skill_graph","h3"];
-      var html=order.map(function(key){
-        var s=pend[key];
-        if(!s) return "";
-        var st = s.available
-          ? '<span class="status ok">Đã sẵn sàng</span>'
-          : '<span class="status pending">sắp ra mắt</span>';
-        var body = (s.available && key==="h3" && s.data && s.data.by_budget) ? renderH3(s.data) : s.available
-          ? '<pre class="tiny" style="white-space:pre-wrap;margin:10px 0 0;max-height:220px;overflow:auto">'+esc(JSON.stringify(s.data,null,2).slice(0,1800))+'</pre>'
-          : '<div class="muted">Nội dung phân tích đang được xử lý và sẽ xuất hiện tại đây khi hoàn tất.</div>';
-        return '<div class="card"><h2>'+esc(s.title)+' '+st+'</h2>'+body+'</div>';
-      }).join('');
-      c.innerHTML = html || 'Chưa có mục nào.';
-    }).catch(function(e){ c.innerHTML='<div class="err">'+esc(e.message)+'</div>'; });
-  }
-
-  function renderH3(d){
-    function pp(x){ return (x>=0?"+":"")+(x*100).toFixed(2).replace(".",","); }
-    var VERD={supported:'<span class="status ok">ủng hộ</span>',not_supported:'<span class="status pending">không ủng hộ</span>',inconclusive:'<span class="status pending">chưa kết luận</span>'};
-    var h='<p class="sub">'+esc(d.n_roles+" role · "+d.n_profiles+" hồ sơ mô phỏng · tách held-out theo duplicate cluster · "+d.total_violations+" vi phạm ngân sách. Giờ học là giả định ("+(d.design&&d.design.cost_version||"")+").")+'</p>';
-    h+='<table><thead><tr><th>Ngân sách</th><th class="num">Frequency</th><th class="num">Greedy</th><th class="num">Exact</th><th>Exact − Frequency (CI 95%)</th><th>H3</th></tr></thead><tbody>';
-    d.by_budget.forEach(function(r){
-      var m=r.methods, x=r.vs_frequency.exact;
-      h+='<tr><td>'+r.budget+'h</td><td class="num">'+pp(m.frequency.mean_heldout_gain)+'</td><td class="num">'+pp(m.greedy.mean_heldout_gain)+'</td><td class="num"><b>'+pp(m.exact.mean_heldout_gain)+'</b></td><td>'+pp(x.mean_diff)+' ['+pp(x.ci95[0])+', '+pp(x.ci95[1])+']</td><td>'+(VERD[r.h3_verdict]||esc(r.h3_verdict))+'</td></tr>';
-    });
-    h+='</tbody></table><p class="sub" style="margin-top:10px">Đơn vị: điểm % coverage tăng trên JD held-out. Báo cáo đầy đủ + ablation chi phí đồng đều: <code>reports/evaluation/H3_REPORT.md</code>.</p>';
-    return h;
-  }
   function dumpErr(id,e){ document.getElementById(id).innerHTML='<tr><td colspan="5" class="err">'+esc(e.message)+'</td></tr>'; }
   // start: default tab already explorer-open
   document.querySelectorAll("section.pane[aria-current='true']").forEach(function(p){ if(!p.dataset.loaded){ p.dataset.loaded="1"; LOAD[p.id.replace("pane-","")](); } });

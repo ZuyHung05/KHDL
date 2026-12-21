@@ -100,16 +100,12 @@ def source_bias(df: pd.DataFrame, *, top_roles: int = 10) -> dict[str, Any]:
         "share_from_dominant": _r(1 - counts_wo.get(r, 0) / counts_all[r]) if counts_all.get(r) else 0.0,
     } for r in counts_all.head(top_roles).index]
 
-    top_all = counts_all.index[0] if len(counts_all) else None
-    top_wo = counts_wo.index[0] if len(counts_wo) else None
     dom_share = sources.iloc[0] / sources.sum() if len(sources) else 0
-    if top_all and top_wo and top_all != top_wo:
-        takeaway = (f"{dom_share:.0%} JD có nghề rõ đến từ một nguồn duy nhất: {SOURCE_LABELS.get(dominant, dominant)}. "
-                    f"Bỏ nguồn này, nghề nhiều tin nhất đổi từ {top_all} sang {top_wo}: thứ hạng nghề phản ánh "
-                    "cách lấy mẫu nhiều hơn là thị trường.")
-    else:
-        takeaway = (f"{dom_share:.0%} JD có nghề rõ đến từ {SOURCE_LABELS.get(dominant, dominant)}; "
-                    f"{top_all} vẫn dẫn đầu khi bỏ nguồn này.")
+    shares = [s["share_from_dominant"] for s in shift]
+    takeaway = f"{dom_share:.0%} tin có nghề rõ đến từ một nguồn: {SOURCE_LABELS.get(dominant, dominant)}."
+    if shares:
+        takeaway += (f" Tỷ lệ này khác nhau nhiều theo nghề, từ {min(shares):.0%} đến {max(shares):.0%}, nên số tin mỗi nghề "
+                     "phản ánh cách thu thập nhiều hơn là quy mô tuyển dụng.")
     return {
         "n": int(len(known)),
         "sources": [{"source_id": s, "label": SOURCE_LABELS.get(s, s), "n": int(c)} for s, c in sources.items()],
@@ -137,9 +133,8 @@ def funnel(df: pd.DataFrame) -> dict[str, Any]:
     return {
         "n": int(len(df)),
         "steps": [{"label": l, "n": int(v), "share": _r(v / max(len(df), 1))} for l, v in steps],
-        "takeaway": (f"Từ {_vn(len(df))} JD hợp lệ chỉ còn {_vn(last)} JD ({last / max(len(df), 1):.0%}) vừa có kỹ năng, "
-                     "vừa có nghề, vừa ghi rõ là vị trí cho người mới — lượng bằng chứng thật sự dành cho sinh viên "
-                     "nhỏ hơn nhiều so với con số tổng."),
+        "takeaway": (f"Trong {_vn(len(df))} tin, có {_vn(last)} tin ({last / max(len(df), 1):.0%}) vừa nêu kỹ năng, "
+                     "vừa rõ nghề, vừa ghi rõ là vị trí cho người mới."),
     }
 
 
@@ -244,7 +239,7 @@ def _load_h3(path: Path = H3_PATH) -> dict[str, Any] | None:
 
 def diminishing(h3: dict[str, Any] | None) -> dict[str, Any]:
     if not h3 or not h3.get("by_budget"):
-        return {"available": False, "takeaway": "Chưa có kết quả H3 (chạy `make h3`)."}
+        return {"available": False, "takeaway": "Không có số liệu cho mục này."}
     pts = [(0, 0.0)] + [(r["budget"], r["methods"]["exact"]["mean_heldout_gain"]) for r in h3["by_budget"]]
     segs = []
     for (b0, g0), (b1, g1) in zip(pts, pts[1:]):
@@ -257,7 +252,7 @@ def diminishing(h3: dict[str, Any] | None) -> dict[str, Any]:
     if segs[0] is not peak:
         note = (f" Khoảng 0–{segs[0]['to']} giờ thấp hơn vì nhiều kỹ năng đáng học cần hơn {segs[0]['to']} giờ "
                 "nên chưa học trọn được.")
-    takeaway = (f"Mỗi giờ học đem lại nhiều coverage nhất ở khoảng {peak['from']}–{peak['to']} giờ "
+    takeaway = (f"Mỗi giờ học đem lại thêm nhiều mức đáp ứng nhất ở khoảng {peak['from']}–{peak['to']} giờ "
                 f"({_vf(peak['per_hour'] * 100)} điểm %/giờ); đến {last['from']}–{last['to']} giờ chỉ còn "
                 f"{_vf(last['per_hour'] * 100)}" + (f" (giảm ~{ratio:.0f} lần)" if ratio and ratio >= 1.5 else "") +
                 "." + note + " Sau vài chục giờ, nên chuyển sang kỹ năng đặc trưng hoặc làm dự án.")
@@ -284,16 +279,18 @@ def metric_caveat(df: pd.DataFrame, h3: dict[str, Any] | None) -> dict[str, Any]
         # Spearman = Pearson on ranks (no scipy dependency)
         corr = round(float(s["avg_skills"].rank().corr(s["gain_24h"].rank())), 2)
     if not pts:
-        return {"available": False, "points": [], "takeaway": "Chưa có kết quả H3 theo role."}
-    lo, hi = pts[0], pts[-1]
+        return {"available": False, "points": [], "takeaway": "Không có số liệu cho mục này."}
+    best, worst = max(pts, key=lambda p: p["gain_24h"]), min(pts, key=lambda p: p["gain_24h"])
     return {
         "available": True,
         "points": pts,
         "spearman": corr,
-        "takeaway": (f"{lo['role']} chỉ có trung bình {_vf(lo['avg_skills'], 1)} kỹ năng/JD nên 24 giờ học đã 'phủ' "
-                     f"+{lo['gain_24h'] * 100:.0f}%; {hi['role']} có {_vf(hi['avg_skills'], 1)} kỹ năng/JD nên chỉ "
-                     f"+{hi['gain_24h'] * 100:.0f}%" + (f" (Spearman ρ = {_vf(corr)})" if corr is not None else "") +
-                     ". Coverage cao có thể chỉ vì từ điển nhận ra ít kỹ năng của nghề đó, không phải nghề 'dễ vào'."),
+        "takeaway": (f"Sau cùng 24 giờ học, {best['role']} ({_vf(best['avg_skills'], 1)} kỹ năng/JD) tăng "
+                     f"+{best['gain_24h'] * 100:.0f}%, còn {worst['role']} ({_vf(worst['avg_skills'], 1)} kỹ năng/JD) tăng "
+                     f"+{worst['gain_24h'] * 100:.0f}%." +
+                     (f" Tính trên {len(pts)} nghề, tương quan giữa số kỹ năng mỗi JD và mức tăng là "
+                      f"Spearman ρ = {_vf(corr)}." if corr is not None else "") +
+                     " Mức đáp ứng cao có thể chỉ vì từ điển nhận ra ít kỹ năng của nghề đó, không phải nghề 'dễ vào'."),
     }
 
 

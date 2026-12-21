@@ -8,10 +8,7 @@ own H1 / H3. So this layer is split into two kinds of data:
 * ``explorer`` — a *presentational* aggregation over the shared ``SkillGapContext.df``
   (filters by family / role / location / seniority). It feeds off the exact same
   cleaned corpus the Task 1-3 API uses, so it exposes market numbers, not research.
-* ``mining`` / ``pending`` — loads the artifacts the other members drop into
-  ``reports/mining`` and ``reports/evaluation``. When a file is present it is served
-  as-is; when absent the FE shows an honest "chưa có dữ liệu từ module Người X" slot
-  so a section lights up the moment the artifact is produced — never fabricated.
+* ``mining`` — role profiles and the held-out role-matching result of the final report, served as-is.
 
 No data is written. All reads are cached per-load.
 """
@@ -27,39 +24,6 @@ from .context import SkillGapContext
 
 # Expected artifact filenames (owner -> file path, all read-only).
 _REPORTS_ROOT = None  # resolved lazily against the repo root
-
-MINING_ARTIFACTS: dict[str, Any] = {
-    "role_profiles": {"owner": "Người 2", "desc": "Top kỹ năng & mức cầu theo vai trò (TF-IDF)."},
-    "h2": {"owner": "Người 2", "desc": "Thực nghiệm H2 · role matching (NDCG/Recall)."},
-    "eda": {"owner": "Người 2", "desc": "EDA · phân bố JD, độ bao phủ kỹ năng."},
-}
-PENDING_SLOTS: dict[str, Any] = {
-    "h1": {
-        "owner": "Người 1",
-        "file": "h1_results.json",
-        "dir": "mining",
-        "title": "H1 · Context + chuẩn hoá có trích xuất kỹ năng tốt hơn keyword baseline? (F1)",
-    },
-    "association": {
-        "owner": "Người 2",
-        "file": "association_rules.json",
-        "dir": "mining",
-        "title": "Association rules · kỹ năng xuất hiện cùng nhau (support/confidence/lift)",
-    },
-    "skill_graph": {
-        "owner": "Người 2",
-        "file": "skill_graph.json",
-        "dir": "mining",
-        "title": "Skill co-occurrence graph · communities / PageRank",
-    },
-    "h3": {
-        "owner": "Người 3 / Người 4",
-        "file": "h3_results.json",
-        "dir": "evaluation",
-        "title": "H3 · Chọn kỹ năng theo ngân sách giờ có hơn chọn theo tần suất? (held-out coverage gain)",
-    },
-}
-
 
 def _reports_root() -> Path:
     global _REPORTS_ROOT
@@ -320,30 +284,13 @@ def build_skill_graph_preview(
 
 
 # --------------------------------------------------------------------------- #
-# Mining artifacts + pending slots
+# Artifacts of the offline runs
 # --------------------------------------------------------------------------- #
 def load_mining() -> dict[str, Any]:
-    base = _reports_root() / "mining"
-    out: dict[str, Any] = {}
-    files = {
-        "role_profiles": "role_profiles.json",
-        "h2": "h2_results.json",
-        "eda_summary": "eda_summary.json",
+    profiles = _reports_root() / "mining" / "role_profiles.json"
+    # same numbers as the final report (reports/final/analysis.py)
+    stats = _read_json(_reports_root() / "final" / "gen" / "stats.json") or {}
+    return {
+        "role_profiles": {"available": profiles.exists(), "data": _read_json(profiles)},
+        "role_match": stats.get("h2"),
     }
-    for key, fname in files.items():
-        p = base / fname
-        out[key] = {"available": p.exists(), "path": str(p), "data": _read_json(p) if p.exists() else None}
-
-    # pending research slots keyed to files that may not exist yet
-    pending = {}
-    for key, spec in PENDING_SLOTS.items():
-        p = _reports_root() / spec["dir"] / spec["file"]
-        pending[key] = {
-            "owner": spec["owner"],
-            "title": spec["title"],
-            "available": p.exists(),
-            "expected_file": str(p),
-            "data": _read_json(p) if p.exists() else None,
-        }
-    out["pending"] = pending
-    return out

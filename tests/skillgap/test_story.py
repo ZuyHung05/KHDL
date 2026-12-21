@@ -44,7 +44,7 @@ def test_source_bias_ranking_changes_without_dominant_source(ctx) -> None:
     assert shift["Data Engineer"]["rank_all"] == 1 and shift["Data Engineer"]["rank_without"] is None
     assert shift["Backend"]["rank_without"] == 1
     assert shift["Data Engineer"]["share_from_dominant"] == 1.0
-    assert "Backend" in sb["takeaway"]
+    assert "từ 0% đến 100%" in sb["takeaway"]
 
 
 def test_funnel_is_monotone_and_counts_entry_level(ctx) -> None:
@@ -85,4 +85,7 @@ def test_story_endpoint_and_page(ctx) -> None:
     with TestClient(create_app(context=ctx)) as c:
         body = c.get("/api/story").json()
         assert set(body) >= {"source_bias", "funnel", "completeness", "core_vs_niche", "skill_pairs"}
-        assert c.get("/story").status_code == 200
+        for page in ("/", "/app", "/story", "/research"):
+            r = c.get(page)
+            assert r.status_code == 200 and 'class="site"' in r.text, page
+        assert "analyzeBtn" in c.get("/app").text and "analyzeBtn" not in c.get("/").text

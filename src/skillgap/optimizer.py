@@ -44,7 +44,8 @@ import pandas as pd
 from ..mining.loader import ROOT, canonicalize_user_skills
 from .gap import select_cohort
 
-DEFAULT_COSTS = ROOT / "configs/skills/learning_cost_assumptions.v1.json"
+DEFAULT_COSTS = ROOT / "configs/skills/learning_hours.v2.json"          # median course durations
+TEAM_COSTS_V1 = ROOT / "configs/skills/learning_cost_assumptions.v1.json"  # former team estimate, kept for comparison
 METHODS = ("frequency", "greedy", "exact")
 MAX_BUDGET_HOURS = 2000
 _SCALE = 10**9  # integer gains for deterministic DP tie-breaking
@@ -60,7 +61,16 @@ def load_cost_assumptions(path: Path = DEFAULT_COSTS) -> dict[str, Any]:
         "status": data.get("status", "assumption_unverified"),
         "by_category": {k: int(v) for k, v in (data.get("by_category") or {}).items()},
         "by_skill": {k: int(v) for k, v in (data.get("by_skill") or {}).items()},
+        "origin": "course" if data.get("source") else "assumption",
+        "skill_source": data.get("skill_source") or {},
     }
+
+
+def _n_courses(skill: str, sources: dict[str, str], assumptions: dict[str, Any]) -> int | None:
+    """How many courses the hours of this skill rest on (None: category median or user value)."""
+    if sources.get(skill) != "course:skill":
+        return None
+    return (assumptions.get("skill_source") or {}).get(skill, {}).get("n_courses")
 
 
 def resolve_costs(
@@ -74,15 +84,16 @@ def resolve_costs(
     costs: dict[str, int] = {}
     sources: dict[str, str] = {}
     unknown: list[str] = []
+    origin = assumptions.get("origin", "assumption")
     for s in skills:
         if s in overrides:
             costs[s], sources[s] = int(overrides[s]), "user"
         elif s in assumptions["by_skill"]:
-            costs[s], sources[s] = assumptions["by_skill"][s], "assumption:skill"
+            costs[s], sources[s] = assumptions["by_skill"][s], f"{origin}:skill"
         else:
             cat = (skill_meta.get(s) or {}).get("category")
             if cat in assumptions["by_category"]:
-                costs[s], sources[s] = assumptions["by_category"][cat], f"assumption:category:{cat}"
+                costs[s], sources[s] = assumptions["by_category"][cat], f"{origin}:category:{cat}"
             else:
                 unknown.append(s)
     # a non-positive cost would let the optimizer take the skill "for free"
@@ -237,7 +248,7 @@ def plan_learning(
         warnings.append("user_skills_not_declared: chưa khai báo kỹ năng; kế hoạch tính từ coverage 0.")
     warnings.append("no_verified_prerequisites: chưa có quan hệ tiên quyết được kiểm chứng nên kết quả là một TẬP kỹ năng, không phải thứ tự học.")
     if assumptions.get("status") != "verified":
-        warnings.append(f"cost_is_assumption: số giờ lấy từ {assumptions.get('version')} ({assumptions.get('status')}); có thể ghi đè từng kỹ năng.")
+        warnings.append(f"cost_is_estimate: số giờ lấy từ {assumptions.get('version')} ({assumptions.get('status')}); có thể ghi đè từng kỹ năng.")
 
     base = {
         "target": target_label,
@@ -249,7 +260,7 @@ def plan_learning(
         "budget_hours": budget_hours,
         "cost_version": assumptions.get("version"),
         "method_version": "m09.v1",
-        "disclaimer": "Mức tăng là coverage theo chỉ số đã định nghĩa trên mẫu JD, không phải năng lực đã kiểm chứng hay xác suất trúng tuyển. Số giờ là giả định.",
+        "disclaimer": "Mức tăng là coverage theo chỉ số đã định nghĩa trên mẫu JD, không phải năng lực đã kiểm chứng hay xác suất trúng tuyển. Số giờ là thời lượng khóa học điển hình, không phải thời gian để thành thạo.",
     }
     if not sufficient:
         warnings.append(f"insufficient_data: cohort chỉ có {n_pos} JD có kỹ năng (< {min_jds}); không đưa ra kế hoạch.")
@@ -267,7 +278,7 @@ def plan_learning(
 
     cand_rows = sorted(
         ({"skill": s, "gain": round(gains[s], 4), "demand": round(demand.get(s, 0.0), 4),
-          "hours": costs.get(s), "cost_source": cost_src.get(s, "unknown"),
+          "hours": costs.get(s), "cost_source": cost_src.get(s, "unknown"), "n_courses": _n_courses(s, cost_src, assumptions),
           "gain_per_10h": round(gains[s] / costs[s] * 10, 4) if s in costs else None}
          for s in candidates),
         key=lambda r: -r["gain"],
@@ -287,7 +298,8 @@ def plan_learning(
     plan = {
         "method": "exact",
         "skills": [{"skill": s, "hours": costs[s], "gain": round(gains[s], 4),
-                    "cost_source": cost_src[s], "evidence_jd_ids": _evidence(cohort, s)} for s in
+                    "cost_source": cost_src[s], "n_courses": _n_courses(s, cost_src, assumptions),
+                    "evidence_jd_ids": _evidence(cohort, s)} for s in
                    sorted(chosen, key=lambda s: -gains[s])],
         "total_hours": sum(costs[s] for s in chosen),
         "coverage_before": round(cov_before, 4),

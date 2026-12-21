@@ -12,7 +12,7 @@ Design (fixed before looking at results):
 * profiles: synthetic users drawn from *train* JDs only — a random 2–4 skill subset of
   one JD's skills (a candidate who already meets part of a real posting); the held-out
   JDs are never seen when picking skills;
-* budgets: 8 / 16 / 24 / 40 / 80 hours; costs from ``learning_cost_assumptions.v1``;
+* budgets: 8 / 16 / 24 / 40 / 80 hours; costs from ``learning_hours.v2`` (course durations);
 * methods: ``frequency`` (baseline), ``gain_only`` (ablation: ignores cost when
   ordering), ``greedy`` (gain/cost), ``exact`` (0/1 knapsack DP);
 * metric: held-out coverage gain; paired difference vs. ``frequency`` with a
@@ -21,8 +21,8 @@ Design (fixed before looking at results):
   which shows how much of the advantage comes from the cost information.
 
 H3 is called *supported* at a budget when the CI lower bound of (exact − frequency)
-is > 0. The cost table is an assumption, so the conclusion is about the algorithm
-under that assumption, not about real learning time.
+is > 0. The hours are typical course durations, so the conclusion is about the algorithm
+under that table, not about the time a person needs to master a skill.
 
     python -m src.skillgap.h3_experiment            # writes reports/evaluation/
 """
@@ -205,7 +205,7 @@ def _chart(result: dict[str, Any], path: Path) -> None:
     ax.set_title(f"H3 · Mức tăng coverage held-out theo ngân sách ({result['n_roles']} role, {n} hồ sơ mô phỏng, CI 95%)",
                  fontsize=10.5, loc="left", color="#191919")
     ax.legend(frameon=False, fontsize=9, loc="upper left")
-    fig.text(0.01, 0.01, "Giờ học là giả định (learning_cost_assumptions.v1); coverage ≠ năng lực/xác suất trúng tuyển.",
+    fig.text(0.01, 0.01, "Giờ học: trung vị thời lượng khóa học (learning_hours.v2); coverage ≠ năng lực/xác suất trúng tuyển.",
              fontsize=7.5, color="#666666")
     fig.tight_layout(rect=(0, 0.03, 1, 1))
     fig.savefig(path)
@@ -223,7 +223,7 @@ def _markdown(result: dict[str, Any], uniform: dict[str, Any], per_role: list[di
         f"- Dữ liệu: {result['n_roles']} role đủ mẫu, {result['n_profiles']} hồ sơ mô phỏng (lấy từ JD train), "
         "tách train/held-out theo `duplicate_cluster_id`.",
         f"- Vi phạm ngân sách: **{result['total_violations']}** trên {result['n_records']} lần chọn.",
-        "- Giờ học là **giả định** (`learning_cost_assumptions.v1`), nên kết luận là về thuật toán dưới giả định đó.",
+        "- Giờ học là trung vị thời lượng công bố của khóa học (`learning_hours.v2`), không phải thời gian thành thạo.",
         "",
         "## Kết quả theo ngân sách (điểm % coverage held-out)",
         "",
@@ -257,7 +257,7 @@ def _markdown(result: dict[str, Any], uniform: dict[str, Any], per_role: list[di
         "## Giới hạn",
         "",
         "- Hồ sơ người dùng là mô phỏng từ JD, chưa phải hồ sơ sinh viên thật.",
-        "- Số giờ học theo loại kỹ năng là giả định của nhóm; chưa có nguồn kiểm chứng.",
+        "- Số giờ là độ dài khóa học, chưa đối chiếu với thời gian học thật; kỹ năng ít khóa học dùng trung vị của nhóm.",
         "- Chưa có dữ liệu tiên quyết được kiểm chứng nên không đánh giá dependency-aware optimization.",
         "- Coverage là độ bao phủ kỹ năng được nhắc trong JD, không phải năng lực hay xác suất trúng tuyển.",
         "",

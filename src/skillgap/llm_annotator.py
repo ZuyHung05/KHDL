@@ -120,15 +120,15 @@ class LLMConfig:
                    workers=int(e("SKILLGAP_LLM_WORKERS") or 4))
 
 
-def read_api_key(env_file: Path = ENV_FILE) -> str | None:
-    """``SKILLGAP_LLM_API_KEY`` from the environment, else from ``.env.local``. Never logged."""
-    key = os.environ.get(KEY_VAR, "").strip()
+def read_api_key(env_file: Path = ENV_FILE, name: str = KEY_VAR) -> str | None:
+    """The key ``name`` from the environment, else from ``.env.local``. Never logged."""
+    key = os.environ.get(name, "").strip()
     if key:
         return key
     try:
         for line in env_file.read_text(encoding="utf-8").splitlines():
-            name, sep, value = line.strip().partition("=")
-            if sep and name.strip().removeprefix("export ").strip() == KEY_VAR:
+            var, sep, value = line.strip().partition("=")
+            if sep and var.strip().removeprefix("export ").strip() == name:
                 return value.strip().strip("'\"") or None
     except OSError:
         pass

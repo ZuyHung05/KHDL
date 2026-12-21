@@ -24,17 +24,10 @@
   // Validated categorical slots (see research.html tokens) — light + dark.
   var SLOTS_LIGHT = ["#257de0", "#f47230", "#00b894", "#f2a600"];
   var SLOTS_DARK = ["#338ced", "#e76624", "#00a888", "#d28e05"];
-  var EDGE_BASE_DARK = "rgba(255,255,255,";   // append alpha
-  var EDGE_BASE_LIGHT = "rgba(0,0,0,";
 
-  function isDark() {
-    var dt = document.documentElement.dataset.theme;
-    if (dt === "light") return false;
-    if (dt === "dark") return true;
-    return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
-  }
+  // The site is light unless the reader switches it, whatever the OS setting.
+  function isDark() { return document.documentElement.dataset.theme === "dark"; }
   function slots() { return isDark() ? SLOTS_DARK : SLOTS_LIGHT; }
-  function edgeAlpha(alpha) { return (isDark() ? EDGE_BASE_DARK : EDGE_BASE_LIGHT) + alpha + ")"; }
   function escForStyle(s) { return String(s).replace(/&#39;/g, "'"); }
 
   // Fold communities to the validated 4 slots; anything past slot 3 -> "Other".
@@ -72,10 +65,10 @@
     activeSorted.forEach(function (cid, i) {
       if (i >= usedColorSlots) return; // folded into "Other" below, no own row/hue
       var color = slots()[i];
-      var label = nameOf[cid] != null ? nameOf[cid] : ("Community " + cid);
+      var label = nameOf[cid] != null ? nameOf[cid] : ("Nhóm " + (Number(cid) + 1));
       legend[cid] = { color: color, label: label };
     });
-    if (hasOther) legend.__other = { color: null, label: "Other" };
+    if (hasOther) legend.__other = { color: null, label: "Khác" };
 
     // ---- normalise weights: node radius, edge alpha ----
     var wMax = 0, prMax = 0;
@@ -93,38 +86,19 @@
 
     var index = {}; nodes.forEach(function (n, i) { index[n.id] = i; });
 
-    // ---- deterministic layout: community sectors on a ring ----
-    var W = 920, H = 560, R = Math.min(W, H) / 2 - 60, cx = W / 2, cy = H / 2;
-    var bucket = {}; activeSorted.forEach(function (cid) { bucket[cid] = []; });
-    var unpinned = [];
-    nodes.forEach(function (n) {
-      var bid = (n.community != null && bucket[n.community] != null) ? Number(n.community) : (-1);
-      if (bid >= 0) bucket[bid].push(n.id); else unpinned.push(n.id);
-    });
-    // angle span per pinned community; join point is the last bucket
-    var nBuckets = activeSorted.length;
-    var pts = {};
-    var total = Math.max(1, nodes.length);
-    activeSorted.forEach(function (cid, k) {
-      var frac = bucket[cid].length / total;
-      var start = (k / nBuckets) * 2 * Math.PI, end = ((k + 1) / nBuckets) * 2 * Math.PI;
-      var span = end - start;
-      bucket[cid].forEach(function (id, j) {
-        var t = span * (j + 0.5) / Math.max(1, bucket[cid].length);
-        var a = start + t;
-        pts[id] = [cx + R * Math.cos(a), cy + R * Math.sin(a)];
-      });
-    });
-    // unpinned (unknown community) spread evenly on an inner ring
-    var innerR = R * 0.62;
-    unpinned.forEach(function (id, j) {
-      var a = (j + 0.5) / Math.max(1, unpinned.length) * 2 * Math.PI;
-      pts[id] = [cx + innerR * Math.cos(a), cy + innerR * Math.sin(a)];
+    // ---- deterministic layout: every node gets the same arc, groups sit side by side ----
+    var W = 920, H = 760, R = 245, cx = W / 2, cy = H / 2;
+    var pts = {}, angle = {};
+    nodes.slice().sort(function (a, b) {
+      return numOr(a.community, 99) - numOr(b.community, 99) || numOr(b.weight, 0) - numOr(a.weight, 0);
+    }).forEach(function (n, j) {
+      var a = angle[n.id] = (j + 0.5) / nodes.length * 2 * Math.PI - Math.PI / 2;
+      pts[n.id] = [cx + R * Math.cos(a), cy + R * Math.sin(a)];
     });
 
     function radiusOf(n) {
       var w = numOr(n.weight, 0);
-      var base = Math.max(6, Math.sqrt(w / wMax) * 18);
+      var base = Math.max(5, Math.sqrt(w / wMax) * 15);
       // pagerank can nudge prominence; keep it modest so radius stays ~ weight
       var pr = numOr(n.pagerank, 0);
       if (prMax > 0) base += Math.sqrt(pr / prMax) * 3;
@@ -155,7 +129,7 @@
     var svg = document.createElementNS(svgNS, "svg");
     svg.setAttribute("viewBox", "0 0 " + W + " " + H);
     svg.setAttribute("role", "img");
-    svg.setAttribute("aria-label", "Skill co-occurrence graph");
+    svg.setAttribute("aria-label", "Mạng kỹ năng hay đi cùng nhau");
 
     // edges first (behind nodes), hairline text-ink weighted by alpha
     var edgeG = document.createElementNS(svgNS, "g");
@@ -165,7 +139,8 @@
       var line = document.createElementNS(svgNS, "line");
       line.setAttribute("x1", a[0]); line.setAttribute("y1", a[1]);
       line.setAttribute("x2", b[0]); line.setAttribute("y2", b[1]);
-      line.setAttribute("stroke", edgeAlpha(eAlpha(e.weight)));
+      line.setAttribute("stroke", "var(--ink-1)");
+      line.setAttribute("stroke-opacity", eAlpha(e.weight));
       line.setAttribute("stroke-width", "1");
       line.setAttribute("class", "graph-edge");
       // invisible wide hit line so a 1px edge is still hoverable (~24px target)
@@ -203,15 +178,15 @@
       g.appendChild(dot);
       g.appendChild(big);
       g.setAttribute("transform", "translate(" + p[0] + "," + p[1] + ")");
-      // selective direct label — only the biggest nodes by weight (never all)
-      if (numOr(n.weight, 0) >= wMax * 0.55) {
-        var t = document.createElementNS(svgNS, "text");
-        t.setAttribute("y", r + 14);
-        t.setAttribute("text-anchor", "middle");
-        t.setAttribute("class", "graph-label");
-        t.textContent = n.id;
-        g.appendChild(t);
-      }
+      // label along the radius, outside the ring, flipped on the left half so it never reads upside down
+      var t = document.createElementNS(svgNS, "text"), deg = angle[n.id] * 180 / Math.PI, left = Math.cos(angle[n.id]) < 0;
+      t.setAttribute("transform", "rotate(" + (left ? deg + 180 : deg) + ")");
+      t.setAttribute("x", (left ? -1 : 1) * (r + 7)); t.setAttribute("y", 4);
+      t.setAttribute("text-anchor", left ? "end" : "start");
+      t.setAttribute("style", "text-anchor:" + (left ? "end" : "start"));
+      t.setAttribute("class", "graph-label");
+      t.textContent = n.id;
+      g.appendChild(t);
       attachNodeTip(g, n);
       nodeG.appendChild(g);
     });
@@ -222,15 +197,15 @@
     // ---- table view twin (no value is hover/color-only) ----
     var table = document.createElement("table");
     var thead = document.createElement("thead");
-    thead.innerHTML = '<tr><th>Kỹ năng</th><th class="num">Cộng đồng</th><th class="num">Weight</th><th class="num">PageRank</th></tr>';
+    thead.innerHTML = '<tr><th>Kỹ năng</th><th class="num">Nhóm</th><th class="num">Số tin</th></tr>';
     table.appendChild(thead);
     var tbody = document.createElement("tbody");
     nodes.slice().sort(function (a, b) { return numOr(b.weight, 0) - numOr(a.weight, 0); }).forEach(function (n) {
       var tr = document.createElement("tr");
       var cid = n.community != null ? Number(n.community) : -1;
-      var commLabel = (cid >= 0 && legend[cid]) ? legend[cid].label : "Other";
+      var commLabel = (cid >= 0 && legend[cid]) ? legend[cid].label : "Khác";
       tr.innerHTML = "<td>" + escText(n.id) + "</td><td class='num'>" + escText(commLabel) +
-        "</td><td class='num'>" + numText(n.weight) + "</td><td class='num'>" + numText(n.pagerank) + "</td>";
+        "</td><td class='num'>" + numText(n.weight) + "</td>";
       tbody.appendChild(tr);
     });
     table.appendChild(tbody);
@@ -239,7 +214,7 @@
     // ---- legend + stats for print/forced-colors: also a plain text legend span
     var a11y = document.createElement("p");
     a11y.className = "tiny";
-    a11y.textContent = "Màu cộng đồng: " + Object.keys(legend).map(function (k) {
+    a11y.textContent = "Màu theo nhóm: " + Object.keys(legend).map(function (k) {
       return legend[k].label;
     }).join(", ");
     container.appendChild(a11y);
@@ -270,15 +245,13 @@
   function nodeRows(n) {
     var lines = [];
     if (n.id != null) lines.push("<b>" + escText(n.id) + "</b>");
-    if (n.weight != null) lines.push("weight: " + numText(n.weight));
-    if (n.pagerank != null) lines.push("PageRank: " + numText(n.pagerank));
-    if (n.community != null) lines.push("community: " + n.community);
+    if (n.weight != null) lines.push(numText(n.weight) + " tin nhắc tới");
     return lines.join("<br>");
   }
   function edgeTip(e) {
     var src = escText(e.source), tgt = escText(e.target);
     var s = "<b>" + src + " ↔ " + tgt + "</b>";
-    if (e.weight != null) s += "<br>weight: " + numText(e.weight);
+    if (e.weight != null) s += "<br>" + numText(e.weight) + " tin có cả hai";
     return s;
   }
 
@@ -302,7 +275,7 @@
     line.addEventListener("focus", function (ev) { moveTip(ev); tipOn(function (el) { el.innerHTML = edgeTip(e); }); });
     line.addEventListener("blur", tipOff);
     line.setAttribute("role", "img");
-    line.setAttribute("aria-label", "Cạnh " + e.source + " ↔ " + e.target);
+    line.setAttribute("aria-label", "Đi cùng nhau: " + e.source + " ↔ " + e.target);
   }
 
   function escText(s) { var d = document.createElement("div"); d.textContent = (s == null ? "" : String(s)); return d.innerHTML; }

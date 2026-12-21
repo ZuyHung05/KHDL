@@ -161,3 +161,38 @@ def test_insights_and_next_skills_endpoints(client: TestClient) -> None:
     assert r.status_code == 200
     out = r.json()
     assert out["user_skills"] == ["SQL"] and isinstance(out["skills"], list)
+
+
+def test_profile_text_endpoint(client: TestClient) -> None:
+    r = client.post("/api/profile", json={"text": "Mình biết SQL, muốn học Docker, muốn làm backend"})
+    assert r.status_code == 200
+    assert (r.json()["skills"], r.json()["learn"], r.json()["role"]) == (["SQL"], ["Docker"], "Backend")
+    assert client.post("/api/profile", json={"text": ""}).status_code == 422
+
+
+def test_profile_uses_hosted_reader_when_set_and_falls_back(client: TestClient, monkeypatch) -> None:
+    from src.skillgap import profile_llm
+    calls = []
+
+    def fake(text, roles, skills, key):
+        calls.append(text)
+        if "lỗi" in text:
+            raise profile_llm.ReaderError("HTTP 429")
+        return {"skills": ["SQL"], "learn": [], "excluded": [], "maybe": [], "role": None, "hours_per_week": None, "weeks": None}
+    monkeypatch.setattr(profile_llm, "api_key", lambda: "k")
+    monkeypatch.setattr(profile_llm, "read_profile", fake)
+    ask = lambda **kw: client.post("/api/profile", json=kw).json()  # noqa: E731
+    assert ask(text="biết SQL")["reader"] == "llm"
+    failed = ask(text="biết SQL, lỗi")
+    assert (failed["reader"], failed["fallback"], failed["skills"]) == ("rules", True, ["SQL"])
+    assert ask(text="biết SQL", local_only=True)["reader"] == "rules" and len(calls) == 2
+
+
+def test_public_pages_show_no_internal_codes_or_placeholders() -> None:
+    import re
+    static = Path(__file__).resolve().parents[2] / "src" / "skillgap" / "static"
+    for name in ("index", "app", "story", "research"):
+        text = re.sub(r"^\s*//.*$", "", (static / f"{name}.html").read_text(encoding="utf-8"), flags=re.M)
+        text = re.sub(r"<h[1-6]|</h[1-6]>|\"h[1-6]\"", "", text)
+        found = re.findall(r"\bH[1-3]\b|[Ss]ắp ra mắt|Đang chờ nhãn|[Bb]ản xem trước|bàn giao", text)
+        assert not found, (name, found)
