@@ -126,10 +126,10 @@ for k, (key, lab, off) in enumerate((("h3", "Khử trùng gốc", -1.6), ("h3_st
     a2.errorbar(b * (1 + off / 100 * 4), d, yerr=[d - lo, hi - d], fmt="o", ms=3.6, color=C[k], ecolor=C[k], elinewidth=1,
                 capsize=2, label=lab, mec="white", mew=0.5)
 a2.axhline(0, color=INK2, lw=0.6); a2.set_xscale("log"); a2.set_xticks([8, 16, 24, 40, 80], ["8", "16", "24", "40", "80"])
-a2.minorticks_off(); a2.set_xlabel("Ngân sách (giờ)"); a2.set_ylabel("Exact − Frequency (điểm %)")
+a2.minorticks_off(); a2.set_xlabel("Ngân sách (giờ)"); a2.set_ylabel("Tối ưu − Tần suất (điểm %)")
 a2.set_title("(b) Chênh lệch, CI 95% gom theo nghề"); a2.legend(loc="upper left"); a2.yaxis.grid(True); a2.set_axisbelow(True)
 rows = S["h3"]["rows"]; b = [r["budget"] for r in rows]
-for j, (m, lab) in enumerate((("frequency", "Frequency"), ("gain_only", "Gain"), ("greedy", "Greedy"), ("exact", "Exact (DP)"))):
+for j, (m, lab) in enumerate((("frequency", "Tần suất"), ("gain_only", "Lợi ích"), ("greedy", "Tham lam"), ("exact", "Tối ưu (DP)"))):
     a1.plot(b, [r[m] * 100 for r in rows], marker="o", ms=2.8, lw=1.3, color=[INK2, C[3], C[2], C[0]][j], label=lab,
             ls="--" if m == "frequency" else "-", mec="white", mew=0.4)
 a1.set_xscale("log"); a1.set_xticks([8, 16, 24, 40, 80], ["8", "16", "24", "40", "80"]); a1.minorticks_off()
@@ -139,7 +139,7 @@ save(fig, "h3")
 
 # 7. Next-skill: MRR and Hit@5 with CIs, two split keys -------------------------------------------
 NAMES = {"frequency": "Tần suất chung", "role_frequency": "Tần suất theo nghề", "cooccurrence": "Đồng xuất hiện",
-         "ppr": "PPR", "ppr_role": "PPR × nhu cầu nghề"}
+         "ppr": "PageRank", "ppr_role": "PageRank × nhu cầu"}
 ms = list(NAMES)
 fig, axs = plt.subplots(1, 2, figsize=(W2, 2.36), gridspec_kw={"wspace": 0.08}, sharey=True)
 for ax, met, title in ((axs[0], "hit5", "(a) Hit@5"), (axs[1], "mrr", "(b) MRR")):
@@ -218,7 +218,7 @@ if "sensitivity" in X:
         ax.plot([i + 0.3, i + 0.3], [r["oat_min"] * 100, r["oat_max"] * 100], color=C[2], lw=2.2, solid_capstyle="round",
                 label="Đổi từng nhóm ×0,5 / ×2" if i == 0 else None)
     ax.axhline(0, color=INK2, lw=0.6, ls=(0, (3, 2)))
-    ax.set_xticks(range(len(bs)), [f"{b} giờ" for b in bs]); ax.set_ylabel("Exact − Frequency (điểm %)")
+    ax.set_xticks(range(len(bs)), [f"{b} giờ" for b in bs]); ax.set_ylabel("Tối ưu − Tần suất (điểm %)")
     ax.yaxis.grid(True); ax.set_axisbelow(True)
     ax.legend(loc="upper left", handletextpad=0.4)
     save(fig, "sens")

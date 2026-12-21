@@ -48,13 +48,13 @@ def h3tab(key):
     return "\n".join(out)
 (G / "tab_h3.tex").write_text(
     "\\begin{tabular}{@{}r rrrr r cc r c@{}}\\toprule\n"
-    "& \\multicolumn{4}{c}{\\thead{$\\Delta C$ held-out (điểm \\%)}} & \\multicolumn{5}{c}{\\thead{Exact $-$ Frequency}} \\\\ \\cmidrule(lr){2-5}\\cmidrule(l){6-10}\n"
-    "\\thead{$B$ (giờ)} & \\thead{Freq.} & \\thead{Gain} & \\thead{Greedy} & \\thead{Exact} & \\thead{$\\bar d$} & \\thead{CI gom nghề} & \\thead{CI theo hồ sơ} & \\thead{$p_{\\text{Holm}}$} & \\thead{+/$-$} \\\\ \\midrule\n"
+    "& \\multicolumn{4}{c}{\\thead{$\\Delta C$ held-out (điểm \\%)}} & \\multicolumn{5}{c}{\\thead{Tối ưu $-$ Tần suất}} \\\\ \\cmidrule(lr){2-5}\\cmidrule(l){6-10}\n"
+    "\\thead{$B$ (giờ)} & \\thead{Tần suất} & \\thead{Lợi ích} & \\thead{Tham lam} & \\thead{Tối ưu} & \\thead{$\\bar d$} & \\thead{CI gom nghề} & \\thead{CI theo hồ sơ} & \\thead{$p_{\\text{Holm}}$} & \\thead{+/$-$} \\\\ \\midrule\n"
     + h3tab("h3") + "\n\\bottomrule\\end{tabular}\n")
 
 # next-skill
 NM = {"frequency": "Tần suất chung", "role_frequency": "Tần suất theo nghề", "cooccurrence": "Tổng đồng xuất hiện",
-      "ppr": "Personalized PageRank", "ppr_role": "PPR $\\times$ nhu cầu nghề"}
+      "ppr": "Personalized PageRank", "ppr_role": "PageRank $\\times$ nhu cầu nghề"}
 def nexttab(key):
     m = S[key]["methods"]; bh = max(v["hit5"] for v in m.values()); bm = max(v["mrr"] for v in m.values())
     b = lambda v, best, s: ("\\textbf{" + s + "}") if abs(v - best) < 1e-12 else s
@@ -77,16 +77,16 @@ def h2tab(key):
 def row(lab, a, b): return f"{lab} & {a} & {b} \\\\"
 rob = []
 for ra, rb in zip(S["h3"]["rows"], S["h3_strict"]["rows"]):
-    rob.append(row(f"H3, $B={ra['budget']}$: $\\bar d$ {{\\scriptsize[CI gom nghề]}}", f"{sg(ra['diff'])} {ci(ra['ci_role'])}", f"{sg(rb['diff'])} {ci(rb['ci_role'])}"))
+    rob.append(row(f"Kế hoạch học, $B={ra['budget']}$: $\\bar d$ {{\\scriptsize[CI gom nghề]}}", f"{sg(ra['diff'])} {ci(ra['ci_role'])}", f"{sg(rb['diff'])} {ci(rb['ci_role'])}"))
 rob.append("\\midrule")
-for key, lab in (("h2", "H2: Recall@1 (cấu trúc $-$ đếm)"), ):
+for key, lab in (("h2", "So khớp nghề: Recall@1 (cấu trúc $-$ đếm)"), ):
     rob.append(row(lab, f"{sg(S['h2']['metrics']['r1']['diff'],1)} {ci(S['h2']['metrics']['r1']['diff_ci'],1)}",
                    f"{sg(S['h2_strict']['metrics']['r1']['diff'],1)} {ci(S['h2_strict']['metrics']['r1']['diff_ci'],1)}"))
 rob.append("\\midrule")
 for base in ("role_frequency", "cooccurrence"):
     for met in ("hit5", "mrr"):
         a = S["next"]["paired"][f"{base}:{met}"]; b = S["next_strict"]["paired"][f"{base}:{met}"]
-        rob.append(row(f"Q4: PPR$\\times$nhu cầu $-$ {NM[base].lower()}, {'Hit@5' if met=='hit5' else 'MRR'}",
+        rob.append(row(f"Gợi ý: PageRank$\\times$nhu cầu $-$ {NM[base].lower()}, {'Hit@5' if met=='hit5' else 'MRR'}",
                        f"{sg(a['diff'],1)} {ci(a['ci'],1)}", f"{sg(b['diff'],1)} {ci(b['ci'],1)}"))
 (G / "tab_robust.tex").write_text(
     "\\begin{tabularx}{\\linewidth}{@{}L rr@{}}\\toprule\n\\thead{Đại lượng (điểm \\%)} & \\thead{Khử trùng gốc} & \\thead{Gộp JD gần trùng} \\\\ \\midrule\n"

@@ -45,20 +45,26 @@
 \begin{center}{\sffamily\Large\bfseries\color{navy} Tóm tắt}\end{center}
 \begin{keybox}{}
 \normalsize
-Chúng tôi xây dựng và đánh giá một hệ thống hỗ trợ quyết định học tập từ \Ncorpus{} tin tuyển dụng (JD) IT tại Việt Nam, thu từ 7 nguồn. Hệ thống trích xuất kỹ năng có bằng chứng, lập hồ sơ nhu cầu của 17 nghề và với mỗi người dùng tính độ phủ kỹ năng, khoảng trống, và tập kỹ năng nên học trong một ngân sách giờ. Chúng tôi chứng minh rằng với độ phủ trung bình theo JD, bài toán chọn kỹ năng quy về knapsack 0/1 và giải đúng tối ưu bằng quy hoạch động. Đánh giá held-out chia theo cụm trùng lặp, kiểm tra thêm bằng MinHash, và suy diễn bằng bootstrap gom theo nghề cùng kiểm định hoán vị có hiệu chỉnh Holm. Kết quả: (i) chọn theo lợi ích/chi phí vượt chọn theo tần suất có ý nghĩa ở 80 giờ ($+1{,}5$ điểm \%, $p_{\text{Holm}}=0{,}041$) nhưng chưa đủ bằng chứng ở ngân sách nhỏ, và lợi thế biến mất khi bỏ thông tin chi phí; (ii) so khớp nghề có cấu trúc tăng Recall@1 thêm 5,0 điểm trên nhãn thay thế; (iii) Personalized PageRank \emph{không} vượt baseline đồng xuất hiện. Phân tích thị trường cho thấy lương quảng cáo lệch phải mạnh ($\gamma_1=2{,}18$), CI/CD và Docker tăng tỷ trọng gấp 1,9--2,7 lần trong 2022--2026, và JD tách cụm theo bộ công nghệ hơn là theo nghề (NMI $=0{,}37$). Kiểm định H1 trên nhãn tay là hạn chế còn mở.
+Chúng tôi xây dựng và đánh giá một hệ thống hỗ trợ quyết định học tập từ \Ncorpus{} tin tuyển dụng (JD) IT tại Việt Nam, thu từ 7 nguồn. Hệ thống trích xuất kỹ năng có bằng chứng, lập hồ sơ nhu cầu của 17 nghề và với mỗi người dùng tính độ phủ kỹ năng, khoảng trống, và tập kỹ năng nên học trong một ngân sách giờ. Chúng tôi chứng minh rằng với độ phủ trung bình theo JD, bài toán chọn kỹ năng quy về knapsack 0/1 và giải đúng tối ưu bằng quy hoạch động. Đánh giá held-out chia theo cụm trùng lặp, kiểm tra thêm bằng MinHash, và suy diễn bằng bootstrap gom theo nghề cùng kiểm định hoán vị có hiệu chỉnh Holm. Kết quả: (i) chọn theo lợi ích/chi phí vượt chọn theo tần suất có ý nghĩa ở 80 giờ ($+1{,}5$ điểm \%, $p_{\text{Holm}}=0{,}041$) nhưng chưa đủ bằng chứng ở ngân sách nhỏ, và lợi thế biến mất khi bỏ thông tin chi phí; (ii) so khớp nghề có cấu trúc tăng Recall@1 thêm 5,0 điểm trên nhãn thay thế; (iii) Personalized PageRank \emph{không} vượt baseline đồng xuất hiện. Phân tích thị trường cho thấy lương quảng cáo lệch phải mạnh ($\gamma_1=2{,}18$), CI/CD và Docker tăng tỷ trọng gấp 1,9--2,7 lần trong 2022--2026, và JD tách cụm theo bộ công nghệ hơn là theo nghề (NMI $=0{,}37$). Đánh giá độ chính xác trích xuất trên nhãn tay là hạn chế còn mở.
 \par\smallskip
 \textbf{Từ khóa:} skill gap, trích xuất kỹ năng, knapsack, Personalized PageRank, đánh giá held-out, thị trường lao động IT.
 \end{keybox}
-\vspace{0.4cm}
+\vspace{2pt}
 \begin{center}\small
-\begin{tabular}{@{}cccc@{}}
+\begin{tabular}{@{}ccccc@{}}
 \toprule
-\thead{JD} & \thead{Kỹ năng chuẩn} & \thead{Nghề đủ mẫu} & \thead{Unit test} \\ \midrule
-\Ncorpus & 169 & 16 & 136/136 \\ \bottomrule
+\thead{JD} & \thead{Nguồn} & \thead{Kỹ năng chuẩn} & \thead{Nghề đủ mẫu} & \thead{Unit test} \\ \midrule
+\Ncorpus & 7 & 169 & 16 & 136/136 \\ \bottomrule
 \end{tabular}
 \end{center}
+\vspace{-2pt}
+\begin{center}
+\begin{minipage}[b]{0.493\linewidth}\centering\ui{\linewidth}{shots/p_gap.png}\\[1pt]{\small (a) Khoảng trống so với Backend}\end{minipage}\hfill
+\begin{minipage}[b]{0.493\linewidth}\centering\ui{\linewidth}{shots/p_plan.png}\\[1pt]{\small (b) Kế hoạch tối ưu cho 24 giờ}\end{minipage}
+\captionof{figure}{Hệ thống trên một hồ sơ thật (Java, SQL, Git $\to$ Backend). (a) Độ phủ hiện tại 13,4\% trên 824 JD và các kỹ năng thiếu theo tỷ lệ JD yêu cầu. (b) Tập kỹ năng tối ưu trong 24 giờ đưa độ phủ lên 20,5\%, kèm kiểm tra lại trên JD không dùng khi chọn. Chi tiết ở §\ref{sec:demo}.}\label{fig:teaser}
+\end{center}
 \newpage
-{\hypersetup{linkcolor=black}\tableofcontents}
+{\hypersetup{linkcolor=black}\linespread{0.97}\selectfont\tableofcontents}
 \newpage
 \input{part_a.tex}
 \input{part_b.tex}
@@ -66,7 +72,6 @@ Chúng tôi xây dựng và đánh giá một hệ thống hỗ trợ quyết đ
 \FloatBarrier
 \phantomsection\addcontentsline{toc}{section}{Tài liệu tham khảo}
 \input{refs.tex}
-\clearpage
 \appendix
 \section*{Phụ lục: Tái lập kết quả}\addcontentsline{toc}{section}{Phụ lục: Tái lập kết quả}
 Mọi số liệu, bảng và hình trong báo cáo được sinh từ mã nguồn; không có con số nào được nhập tay.
@@ -74,9 +79,9 @@ Mọi số liệu, bảng và hình trong báo cáo được sinh từ mã ngu�
 \begin{tabularx}{\linewidth}{@{}P{7.6cm}L@{}}
 \toprule
 \thead{Lệnh} & \thead{Sinh ra} \\ \midrule
-\code{python -m src.mining.run} & hồ sơ nghề, EDA, H2 gốc \\
-\code{python -m src.skillgap.h3\_experiment} & H3 và ablation chi phí \\
-\code{python -m src.skillgap.insights} & phân tích thị trường, Q4 \\
+\code{python -m src.mining.run} & hồ sơ nghề, EDA, so khớp nghề \\
+\code{python -m src.skillgap.h3\_experiment} & kế hoạch học theo ngân sách, thí nghiệm bỏ chi phí \\
+\code{python -m src.skillgap.insights} & phân tích thị trường, gợi ý kỹ năng tiếp theo \\
 \code{python reports/final/analysis.py} & thống kê của báo cáo (gen/stats.json) \\
 \code{python reports/final/extra.py} & độ nhạy chi phí, phân tích lỗi (gen/extra.json) \\
 \code{python reports/final/tables.py} & bảng và macro số (gen/*.tex) \\

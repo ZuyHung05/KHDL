@@ -1,4 +1,4 @@
-\usepackage[a4paper,left=3cm,right=2cm,top=2.5cm,bottom=2.5cm,headheight=15pt,footskip=1.1cm]{geometry}
+\usepackage[a4paper,left=2.5cm,right=2.5cm,top=2.3cm,bottom=2.4cm,headheight=14pt,footskip=1cm]{geometry}
 \usepackage{fontspec,unicode-math}
 \IfFontExistsTF{Times New Roman}{%
   \setmainfont{Times New Roman}[Ligatures=TeX]
@@ -20,9 +20,9 @@
 \renewcommand{\refname}{Tài liệu tham khảo}\renewcommand{\abstractname}{Tóm tắt}\renewcommand{\appendixname}{Phụ lục}
 \renewcommand{\proofname}{Chứng minh}
 \newtheorem{proposition}{Mệnh đề}\newtheorem{definition}{Định nghĩa}
-\setlength{\parindent}{1cm}\setlength{\parskip}{3pt plus 1pt}\linespread{1.2}
-\setlist{itemsep=2pt,topsep=3pt,leftmargin=1.5em}
-\renewcommand{\arraystretch}{1.22}\setlength{\tabcolsep}{5pt}
+\setlength{\parindent}{1.2em}\setlength{\parskip}{1pt plus 1pt}\linespread{1.13}\widowpenalty=10000\clubpenalty=10000
+\setlist{itemsep=1pt,topsep=2pt,parsep=0pt,leftmargin=1.5em}
+\renewcommand{\arraystretch}{1.15}\setlength{\tabcolsep}{5pt}
 \newcolumntype{L}{>{\raggedright\arraybackslash}X}
 \newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
 \newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
@@ -31,11 +31,11 @@
 \newcommand{\needspace}[1]{\par\penalty-100\begingroup\setlength{\dimen@}{#1}\dimen@ii\pagegoal\advance\dimen@ii-\pagetotal
   \ifdim\dimen@>\dimen@ii\ifdim\dimen@ii>\z@\vfil\fi\break\fi\endgroup}
 \renewcommand{\@seccntformat}[1]{\csname the#1\endcsname\hspace{0.6em}}
-\renewcommand\section{\needspace{9\baselineskip}\@startsection{section}{1}{\z@}{-3ex plus -1ex minus -.2ex}{1.6ex plus .2ex}{\color{navy}\sffamily\Large\bfseries}}
-\renewcommand\subsection{\needspace{6\baselineskip}\@startsection{subsection}{2}{\z@}{-2.4ex plus -1ex minus -.2ex}{1ex plus .2ex}{\color{navy}\sffamily\large\bfseries}}
+\renewcommand\section{\@startsection{section}{1}{\z@}{-2.6ex plus -.8ex minus -.3ex}{1.2ex plus .2ex}{\color{navy}\sffamily\large\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{-2ex plus -.6ex minus -.2ex}{.8ex plus .2ex}{\color{navy}\sffamily\normalsize\bfseries}}
 \renewcommand\subsubsection{\@startsection{subsubsection}{3}{\z@}{-1.8ex plus -.5ex}{.6ex}{\sffamily\normalsize\bfseries}}
-\renewcommand\paragraph{\@startsection{paragraph}{4}{\z@}{1.2ex plus .3ex}{-0.8em}{\sffamily\normalsize\bfseries}}
-\renewcommand*\l@section[2]{\addpenalty{-\@highpenalty}\vskip .55em plus 1pt
+\renewcommand\paragraph{\@startsection{paragraph}{4}{\z@}{.8ex plus .3ex}{-0.7em}{\sffamily\normalsize\bfseries}}
+\renewcommand*\l@section[2]{\addpenalty{-\@highpenalty}\vskip .3em plus 1pt
   {\sffamily\bfseries\color{navy}\@dottedtocline{1}{0em}{1.8em}{#1}{#2}}}
 \renewcommand*\l@subsection{\@dottedtocline{2}{1.8em}{2.6em}}
 \renewcommand*\l@subsubsection{\@dottedtocline{3}{4.4em}{3.2em}}
@@ -62,10 +62,16 @@
   {\sffamily\bfseries\small Thuật toán \thealgo.}~{\small #1}\vspace{3pt}\hrule height .4pt\vspace{2pt}\small
   \begin{enumerate}[label=\scriptsize\arabic*:,leftmargin=2.2em,itemsep=0pt,topsep=2pt]}%
   {\end{enumerate}\vspace{1pt}\hrule height .8pt\end{minipage}\par\medskip}
-\newcommand{\shot}[3]{\begin{figure}[H]\centering{\setlength{\fboxsep}{0pt}\setlength{\fboxrule}{0.4pt}\color{ink2!50}\fbox{\includegraphics[width=#1\linewidth]{#2}}}\caption{#3}\end{figure}}
-% --- float placement: fewer half-empty float pages, floats never drift past a barrier
-\renewcommand{\topfraction}{0.9}\renewcommand{\bottomfraction}{0.8}\renewcommand{\textfraction}{0.07}
-\renewcommand{\floatpagefraction}{0.72}\setcounter{topnumber}{3}\setcounter{bottomnumber}{2}\setcounter{totalnumber}{5}
+\newcommand{\ui}[2]{{\setlength{\fboxsep}{0pt}\setlength{\fboxrule}{0.4pt}\color{ink2!45}\fbox{\includegraphics[width=\dimexpr#1-0.8pt\relax]{#2}}}}
+% \sidefig{width of figure as fraction}{file}{caption+label}: figure left, caption right (saves vertical space)
+\newcommand{\sidefig}[3]{\begin{figure}[t]\centering\begin{minipage}[c]{#1\linewidth}\centering\includegraphics[width=\linewidth]{#2}\end{minipage}\hfill
+  \begin{minipage}[c]{\dimexpr0.97\linewidth-#1\linewidth\relax}\captionsetup{justification=raggedright}#3\end{minipage}\end{figure}}
+\newcommand{\takeaway}[1]{\par\smallskip\noindent\colorbox{accent!7}{\parbox{\dimexpr\linewidth-2\fboxsep}{\small\sffamily\textbf{\color{navy}Nhận xét.}~#1}}\par\smallskip}
+% --- float placement: floats go to the top of text pages; float-only pages must be nearly full
+\renewcommand{\topfraction}{0.88}\renewcommand{\bottomfraction}{0.6}\renewcommand{\textfraction}{0.1}
+\renewcommand{\floatpagefraction}{0.85}\setcounter{topnumber}{3}\setcounter{bottomnumber}{2}\setcounter{totalnumber}{5}
+\setlength{\textfloatsep}{10pt plus 3pt minus 3pt}\setlength{\floatsep}{8pt plus 2pt minus 2pt}\setlength{\intextsep}{8pt plus 2pt minus 2pt}
+\captionsetup[sub]{font=small,skip=2pt}
 \makeatletter
 \newcommand\FloatBarrier{\par\begingroup\let\@elt\relax\edef\@tempa{\@botlist\@deferlist\@dbldeferlist}%
   \def\@tempb{}\ifx\@tempa\@tempb\else\clearpage\fi\endgroup}

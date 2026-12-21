@@ -11,7 +11,7 @@
 /reports/person4/*.pdf
 /reports/person4/img/
 /reports/final/shots/*
-!/reports/final/shots/ui_*.png
+!/reports/final/shots/p_*.png
 /reports/final/gen/cache_*.json
 /reports/final/build.out
 /reports/final/*.aux

@@ -1,11 +1,11 @@
 %================================================================ 8
-\FloatBarrier
 \section{Dữ liệu input đầu vào}\label{sec:data}
 \subsection{Phân loại nguồn dữ liệu}
 Có bốn nhóm: (1) kỹ năng, nghề và số giờ do người dùng nhập; (2) kho JD dùng chung; (3) cấu hình tĩnh (từ điển, taxonomy, giả định chi phí); (4) dữ liệu trung gian sinh trong pipeline (kỹ năng trích xuất, hồ sơ nghề, đồ thị).
 
 \subsection{Dữ liệu do người dùng đưa vào}
-\begin{table}[H]\centering\small
+Người dùng cung cấp tối đa năm trường (Bảng~\ref{tab:userinput}). Tên kỹ năng được chuẩn hóa qua alias trước khi dùng; tên không nhận ra được báo lại cho người dùng thay vì bị bỏ qua im lặng.
+\begin{table}[t]\centering\small
 \caption{Các trường input lúc chạy.}\label{tab:userinput}
 \begin{tabularx}{\linewidth}{@{}P{2.7cm}P{3.1cm}L@{}}
 \toprule
@@ -20,21 +20,24 @@ Có bốn nhóm: (1) kỹ năng, nghề và số giờ do người dùng nhập;
 \end{table}
 
 \subsection{Kho JD}
-\begin{table}[H]\centering\small
+\begin{table}[t]\centering\small
 \caption{Nguồn dữ liệu sau khử trùng. Tỷ lệ ``rỗng'' là phần JD không trích được kỹ năng nào.}\label{tab:sources}
 \input{gen/tab_sources.tex}
 \end{table}
-Kho có \Ncorpus{} JD duy nhất (từ \Nraw{} bản ghi). Lương và năm đăng chỉ có ở hai nguồn công khai và được lưu ở bảng phụ \code{market\_fields.csv} (10.532 dòng). Hình~\ref{fig:corpus} cho thấy cơ cấu nghề phụ thuộc mạnh vào nguồn: Data Analyst/BI gần như chỉ đến từ một bộ dữ liệu chuyên ngành dữ liệu.
+Kho có \Ncorpus{} JD duy nhất (từ \Nraw{} bản ghi). Lương và năm đăng chỉ có ở hai nguồn công khai và được lưu ở bảng phụ \code{market\_fields.csv} (10.532 dòng) để không đổi schema dùng chung.
 
-\begin{figure}[!htbp]\centering
+Bảng~\ref{tab:sources} cho thấy kho \emph{không} phải một mẫu đồng nhất. Thứ nhất, một nguồn (Tinix) chiếm 60\% số JD, nên mọi thống kê gộp đều chủ yếu phản ánh nguồn này. Thứ hai, mật độ kỹ năng chênh lệch rất lớn giữa các nguồn: JD của IT Job Posting, viết phần lớn bằng tiếng Anh và liệt kê công nghệ, có trung vị 6 kỹ năng và chỉ 6\% rỗng; Data Job Analysis có trung vị 0 và 76\% rỗng vì văn bản đã bị rút gọn trước khi công bố (§\ref{sec:errors}). Thứ ba, hai nguồn do nhóm tự thu thập (TopCV, ITviec) chỉ đóng góp 2,4\%, do cơ chế chống bot giới hạn tốc độ thu. Hệ quả: so sánh giữa nghề luôn lẫn với so sánh giữa nguồn. Hình~\ref{fig:corpus} cho thấy điều đó rõ nhất ở Data Analyst/BI, nghề gần như chỉ đến từ một bộ dữ liệu chuyên ngành dữ liệu.
+
+\begin{figure}[t]\centering
 \includegraphics[width=\linewidth]{fig/corpus_roles.pdf}
 \caption{Số JD theo nghề, tô màu theo nguồn (chỉ \Nknown{} JD đã gán nghề; \Nunknown{} JD \code{unknown} không hiển thị). Cơ cấu nguồn khác nhau rõ giữa các nghề, nên mọi so sánh giữa nghề đều mang theo độ lệch nguồn.}\label{fig:corpus}
 \end{figure}
 
 \subsection{Cấu hình tĩnh}
-\begin{table}[H]\centering\small
+Ba tệp cấu hình (Bảng~\ref{tab:config}) đều có phiên bản, nên mỗi kết quả gắn với đúng phiên bản từ điển, taxonomy và bảng chi phí đã sinh ra nó.
+\begin{table}[t]\centering\small
 \caption{Cấu hình có phiên bản.}\label{tab:config}
-\begin{tabularx}{\linewidth}{@{}P{6.4cm}L@{}}
+\begin{tabularx}{\linewidth}{@{}P{7.2cm}L@{}}
 \toprule
 \thead{Tệp} & \thead{Vai trò} \\ \midrule
 \code{skill\_dictionary.v1.json} & 169 kỹ năng đã duyệt, 197 alias, luật ngữ cảnh \\
@@ -45,10 +48,11 @@ Taxonomy nghề v1.0.0 & 17 nghề, 5 nhóm nghề, biểu thức nhận diện 
 \end{table}
 
 \subsection{Chất lượng dữ liệu}\label{sec:quality}
-\begin{figure}[!htbp]\centering
+\begin{figure}[t]\centering
 \includegraphics[width=\linewidth]{fig/density.pdf}
 \caption{Số kỹ năng trích được mỗi JD theo nguồn (hộp: Q1--Q3; râu: P5--P95; hình thoi: trung bình). Độ chênh đến từ văn bản (tiếng Việt, đã biến đổi) và độ phủ của từ điển, không phải từ thị trường. Đây là nguồn sai lệch lớn nhất của chỉ số độ phủ.}\label{fig:density}
 \end{figure}
+Hình~\ref{fig:density} cho thấy phần lớn chênh lệch giữa các nguồn đến từ tỷ lệ JD rỗng (panel b, 6--76\%) hơn là từ số kỹ năng của JD có trích được. Nếu chỉ xét JD có ít nhất một kỹ năng, trung vị của Tinix tăng từ 2 lên 4, VietJobs từ 1 lên 3, TopCV từ 2 lên 4, và năm trên bảy nguồn nằm trong khoảng 3--5 kỹ năng; chỉ IT Job Posting (7) và Data Job Analysis (2) còn lệch rõ. Đây là lý do độ phủ được định nghĩa trên JD có ít nhất một kỹ năng (Định nghĩa~\ref{def:cov}) và mọi màn hình đều báo cỡ mẫu sau lọc.
 \begin{itemize}
 \item \textbf{Thiếu nghề}: \Pctunknown{} JD là \code{unknown}; mọi phân tích theo nghề chỉ dùng phần còn lại.
 \item \textbf{Thiếu kỹ năng}: \Pctzero{} JD không có kỹ năng nào. Tỷ lệ này \emph{không ngẫu nhiên} theo nguồn (Hình~\ref{fig:density}b), nên là thiếu dữ liệu kiểu MNAR.
@@ -56,18 +60,17 @@ Taxonomy nghề v1.0.0 & 17 nghề, 5 nhóm nghề, biểu thức nhận diện 
 \end{itemize}
 
 %================================================================ 9
-\FloatBarrier
 \section{Dự kiến kết quả}\label{sec:expected}
-Ngưỡng được chốt \emph{trước} khi chạy thí nghiệm, lấy từ đặc tả đề tài (Bảng~\ref{tab:targets}). Một kết quả không đạt vẫn được công bố cùng phân tích lỗi; đặc tả quy định rõ H3 ``không bắt buộc cải thiện để đạt yêu cầu báo cáo trung thực''.
-\begin{table}[H]\centering\small
+Ngưỡng được chốt \emph{trước} khi chạy thí nghiệm, lấy từ đặc tả đề tài (Bảng~\ref{tab:targets}). Một kết quả không đạt vẫn được công bố cùng phân tích lỗi; đặc tả quy định rõ phần lập kế hoạch học ``không bắt buộc cải thiện để đạt yêu cầu báo cáo trung thực''.
+\begin{table}[t]\centering\small
 \caption{Tiêu chí nghiệm thu đăng ký trước.}\label{tab:targets}
 \begin{tabularx}{\linewidth}{@{}LP{6.2cm}@{}}
 \toprule
 \thead{Tiêu chí} & \thead{Ngưỡng} \\ \midrule
-F1 trích xuất kỹ năng (H1) & $\ge0{,}80$ trên nhãn tay và hơn baseline từ khóa \\
+F1 trích xuất kỹ năng & $\ge0{,}80$ trên nhãn tay và hơn baseline từ khóa \\
 Macro-F1 gán nghề, nhóm đủ mẫu & $\ge0{,}80$ \\
-H2 & hơn baseline trên nhãn hồ sơ--nghề \emph{độc lập} \\
-H3 & cận dưới CI 95\% của (Exact $-$ Frequency) $>0$ \\
+So khớp nghề & hơn baseline trên nhãn hồ sơ--nghề \emph{độc lập} \\
+Kế hoạch học theo ngân sách & cận dưới CI 95\% của (Tối ưu $-$ Tần suất) $>0$ \\
 Truy vết nguồn & 100\% dòng có \code{jd\_id} và \code{source\_id} \\
 Kế hoạch vượt ngân sách & 0 \\
 Công thức độ phủ & 100\% unit test tình huống biên \\
@@ -80,16 +83,16 @@ Usability & 2 luồng E2E; tối thiểu 5 người thử \\
 \section{Cách đánh giá}\label{sec:evaldesign}
 \paragraph{a) Unit test.} 136 test pytest (76 phân tích kỹ năng, 48 chuẩn bị dữ liệu, 8 thu thập, 4 mining), gồm các tình huống biên của đặc tả: ngân sách bằng 0, kỹ năng đắt hơn ngân sách, chi phí không xác định, nhóm thiếu mẫu, và đối chiếu DP với vét cạn trên bài toán nhỏ.
 
-\paragraph{b) Thí nghiệm held-out.} Bảng~\ref{tab:design} tóm tắt thiết kế. Các hồ sơ H3 được sinh bằng cách lấy ngẫu nhiên một phần kỹ năng của một JD train (30 hồ sơ/nghề), mô phỏng người đã có một phần yêu cầu.
-\begin{table}[H]\centering\small
+\paragraph{b) Thí nghiệm held-out.} Bảng~\ref{tab:design} tóm tắt thiết kế. Các hồ sơ dùng để đánh giá kế hoạch học được sinh bằng cách lấy ngẫu nhiên một phần kỹ năng của một JD train (30 hồ sơ/nghề), mô phỏng người đã có một phần yêu cầu.
+\begin{table}[t]\centering\small
 \caption{Thiết kế thí nghiệm. Đơn vị suy diễn là đơn vị độc lập nhỏ nhất của dữ liệu.}\label{tab:design}
-\begin{tabularx}{\linewidth}{@{}P{1.0cm}P{3.0cm}P{2.6cm}P{2.1cm}L@{}}
+\begin{tabularx}{\linewidth}{@{}P{2.1cm}P{2.9cm}P{2.3cm}P{2.0cm}L@{}}
 \toprule
 \thead{} & \thead{Dữ liệu} & \thead{Baseline} & \thead{Metric} & \thead{Suy diễn} \\ \midrule
-H1 & 52 JD gán nhãn tay & khớp từ khóa, alias & P, R, F1 & bootstrap theo JD \\
-H2 & JD giữ lại (proxy) & đếm trùng~\eqref{eq:cov} & Recall@$k$, NDCG@5 & bootstrap ghép cặp theo truy vấn \\
-H3 & \NprofH{} hồ sơ $\times$ 5 ngân sách $\times$ 4 phương án & \code{frequency} & $\Delta C$ trên JD test & bootstrap gom theo nghề~\cite{cameron2008}; hoán vị dấu chính xác; Holm~\cite{holm1979} \\
-Q4 & \Nq{} truy vấn giấu 1 kỹ năng & 3 baseline đếm & Hit@5, MRR & bootstrap ghép cặp \\
+Trích xuất kỹ năng & 52 JD gán nhãn tay & khớp từ khóa, alias & P, R, F1 & bootstrap theo JD \\
+So khớp nghề & JD giữ lại (nhãn thay thế) & đếm trùng~\eqref{eq:cov} & Recall@$k$, NDCG@5 & bootstrap ghép cặp theo truy vấn \\
+Kế hoạch học & \NprofH{} hồ sơ $\times$ 5 ngân sách $\times$ 4 phương án & Tần suất & $\Delta C$ trên JD test & bootstrap gom theo nghề~\cite{cameron2008}; hoán vị dấu chính xác; Holm~\cite{holm1979} \\
+Gợi ý kỹ năng & \Nq{} truy vấn giấu 1 kỹ năng & 3 baseline đếm & Hit@5, MRR & bootstrap ghép cặp \\
 \bottomrule
 \end{tabularx}
 \end{table}
