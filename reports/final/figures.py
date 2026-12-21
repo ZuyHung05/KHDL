@@ -127,12 +127,12 @@ for k, (key, lab, off) in enumerate((("h3", "Khử trùng gốc", -1.6), ("h3_st
                 capsize=2, label=lab, mec="white", mew=0.5)
 a2.axhline(0, color=INK2, lw=0.6); a2.set_xscale("log"); a2.set_xticks([8, 16, 24, 40, 80], ["8", "16", "24", "40", "80"])
 a2.minorticks_off(); a2.set_xlabel("Ngân sách (giờ)"); a2.set_ylabel("Tối ưu − Tần suất (điểm %)")
-a2.set_title("(b) Chênh lệch, CI 95% gom theo nghề"); a2.legend(loc="upper left"); a2.yaxis.grid(True); a2.set_axisbelow(True)
+a2.set_title("(b) Chênh lệch, CI 95% gom theo nghề"); a2.set_ylim(top=4.0); a2.legend(loc="upper left"); a2.yaxis.grid(True); a2.set_axisbelow(True)
 rows = S["h3"]["rows"]; b = [r["budget"] for r in rows]
 for j, (m, lab) in enumerate((("frequency", "Tần suất"), ("gain_only", "Lợi ích"), ("greedy", "Tham lam"), ("exact", "Tối ưu (DP)"))):
     a1.plot(b, [r[m] * 100 for r in rows], marker="o", ms=2.8, lw=1.3, color=[INK2, C[3], C[2], C[0]][j], label=lab,
             ls="--" if m == "frequency" else "-", mec="white", mew=0.4)
-a1.set_xscale("log"); a1.set_xticks([8, 16, 24, 40, 80], ["8", "16", "24", "40", "80"]); a1.minorticks_off()
+a1.set_xticks([8, 16, 24, 40, 80], ["8", "16", "24", "40", "80"]); a1.minorticks_off()
 a1.set_xlabel("Ngân sách (giờ)"); a1.set_ylabel("Độ phủ tăng trên JD giữ lại (điểm %)")
 a1.set_title("(a) Mức tăng trung bình"); a1.legend(loc="upper left"); a1.yaxis.grid(True); a1.set_axisbelow(True)
 save(fig, "h3")
@@ -177,7 +177,8 @@ for c in set(p["c"] for p in pts):
     a1.scatter(xy[:, 0], xy[:, 1], s=2.2, color=col, lw=0, alpha=0.75 if c in top else 0.45, rasterized=True)
 a1.set_xticks([]); a1.set_yticks([]); a1.set_xlabel("SVD 1"); a1.set_ylabel("SVD 2")
 a1.set_title(f"(a) Chiếu 2 chiều, mẫu {vn(len(pts),0)} JD")
-ABBR = {"Amazon Web Services": "AWS", "Microsoft SQL Server": "SQL Server"}
+ABBR = {"Amazon Web Services": "AWS", "Microsoft SQL Server": "SQL Server", "Cisco Networking": "Cisco", "Windows Server": "Win Server",
+        "Microsoft Office": "MS Office", "Oracle Database": "Oracle"}
 lab = [" + ".join(ABBR.get(s, s) for s in c["top_skills"][:2]) for c in cs]
 y = np.arange(len(cs))[::-1]
 a2.barh(y, [c["purity"] * 100 for c in cs], color=[C[top.index(c["cluster"])] if c["cluster"] in top else "#c8c8c8" for c in cs], height=0.66)

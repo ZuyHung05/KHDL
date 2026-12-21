@@ -17,7 +17,7 @@ Người học công nghệ thông tin thường phải tự trả lời ba câu
 (i) Một kho \Ncorpus{} JD từ 7 nguồn, có truy vết, che thông tin cá nhân, kèm phân tích độ lệch giữa các nguồn;
 (ii) chứng minh rằng với độ phủ trung bình, bài toán chọn kỹ năng theo ngân sách quy về knapsack 0/1 và giải đúng tối ưu bằng quy hoạch động (Mệnh đề~\ref{prop:knap});
 (iii) một giao thức đánh giá held-out chống rò rỉ, gồm khử trùng gần đúng bằng MinHash, bootstrap gom cụm theo nghề, kiểm định hoán vị chính xác và hiệu chỉnh Holm;
-(iv) báo cáo cả các kết quả âm tính: PageRank \emph{không} vượt baseline mạnh nhất, và lợi thế của kế hoạch tối ưu biến mất khi bỏ giả định chi phí;
+(iv) báo cáo cả các kết quả âm tính: PageRank \emph{không} vượt baseline mạnh nhất, và lợi thế của kế hoạch tối ưu yếu đi khi thay giờ học ước lượng bằng thời lượng khóa học thật;
 (v) một ứng dụng web chạy được, mọi con số đều kèm trích dẫn JD gốc.
 
 %================================================================ 2
@@ -28,7 +28,7 @@ Người học công nghệ thông tin thường phải tự trả lời ba câu
 \toprule
 \thead{Hướng} & \thead{Công trình} & \thead{Đóng góp chính} & \thead{Đề tài khác ở đâu} \\ \midrule
 Trích xuất kỹ năng & SkillSpan~\cite{zhang2022skillspan} & Bộ nhãn đoạn kỹ năng cho JD tiếng Anh & JD song ngữ Việt--Anh; giữ vị trí ký tự làm bằng chứng \\
-Chuẩn hóa kỹ năng & ESCO~\cite{esco}, ESCOXLM-R~\cite{zhang2023escoxlmr} & Taxonomy và mô hình đa ngôn ngữ & Từ điển 169 kỹ năng IT duyệt tay, tất định, không cần GPU \\
+Chuẩn hóa kỹ năng & ESCO~\cite{esco}, ESCOXLM-R~\cite{zhang2023escoxlmr} & Taxonomy và mô hình đa ngôn ngữ & Từ điển 233 kỹ năng IT duyệt tay, tất định, không cần GPU \\
 Dữ liệu JD Việt Nam & VietJobs~\cite{vietjobs}, Tinix~\cite{tinix} & Công bố JD tiếng Việt & Ghép 7 nguồn và đo độ lệch nguồn thay vì coi là một mẫu \\
 Xếp hạng trên đồ thị & PageRank~\cite{page1999}, Topic-sensitive PR~\cite{haveliwala2002} & Độ quan trọng cá nhân hóa của nút & Áp dụng cho đồ thị kỹ năng; đánh giá như bài toán dự đoán liên kết~\cite{libennowell2007} \\
 Tối ưu có ràng buộc & Knapsack~\cite{martello1990} & Lời giải chính xác bằng DP & Gắn với độ phủ JD và kiểm chứng trên JD giữ lại \\
@@ -72,7 +72,7 @@ Khác với các công trình trích xuất kỹ năng, mục tiêu của đề 
 \end{tikzpicture}
 \caption{Kiến trúc tổng thể. Phần khoa học dữ liệu nằm ở bốn lớp tri thức (L1 dữ liệu chuẩn hóa, L2 quan hệ đồng xuất hiện, L3 hồ sơ nghề, L4 quyết định) và ở khối đánh giá; giao diện chỉ hiển thị kết quả.}\label{fig:arch}
 \end{figure}
-Toàn bộ pipeline \textbf{tất định}: không gọi mô hình ngôn ngữ lớn lúc chạy, cùng dữ liệu và cùng seed cho cùng kết quả đến từng chữ số. Lựa chọn này đánh đổi độ bao phủ ngữ nghĩa lấy khả năng tái lập và kiểm toán: mỗi kỹ năng trả về đều trỏ được tới một đoạn văn bản cụ thể.
+Toàn bộ pipeline phân tích JD và tính toán \textbf{tất định}: không gọi mô hình ngôn ngữ lớn (LLM chỉ là lựa chọn thêm để đọc lời tự kể của người dùng, §\ref{sec:userinput}), cùng dữ liệu và cùng seed cho cùng kết quả đến từng chữ số. Lựa chọn này đánh đổi độ bao phủ ngữ nghĩa lấy khả năng tái lập và kiểm toán: mỗi kỹ năng trả về đều trỏ được tới một đoạn văn bản cụ thể.
 
 %================================================================ 5
 \section{Thuật toán}\label{sec:algo}
@@ -87,7 +87,7 @@ Lấy trung bình \emph{theo JD} thay vì gộp mọi kỹ năng giúp mỗi tin
 
 \subsection{Trích xuất kỹ năng}
 \begin{algo}{Trích xuất kỹ năng có bằng chứng (tất định)}
-\item Chuẩn hóa Unicode NFC; với mỗi alias $a$ của kỹ năng $k$ trong từ điển (169 kỹ năng, 193 alias), tìm mọi lần xuất hiện có biên từ.
+\item Chuẩn hóa Unicode NFC; với mỗi alias $a$ của kỹ năng $k$ trong từ điển (233 kỹ năng, 355 alias), tìm mọi lần xuất hiện có biên từ.
 \item Sắp các đoạn khớp theo (vị trí đầu, $-$độ dài); duyệt và bỏ đoạn chồng lấn với đoạn đã giữ \hfill $\triangleright$ ưu tiên đoạn dài nhất
 \item \textbf{if} $a$ là alias mơ hồ (\textit{Java}, \textit{C}, \textit{Go}) \textbf{and} cửa sổ ngữ cảnh không thỏa luật của $k$ \textbf{then} bỏ
 \item Trả về $\{(k,\text{trường},\text{vị trí},\text{trích dẫn})\}$
@@ -162,6 +162,7 @@ Bảng~\ref{tab:components} liệt kê input và output của từng thành ph�
 Chuẩn bị dữ liệu & JD thô (crawl, parquet, CSV) & \code{eligible\_jds.csv}, manifest, checksum \\
 Trích xuất kỹ năng & \code{jd\_text}, từ điển & kỹ năng chuẩn, trường, vị trí, trích dẫn \\
 Gán nghề & tiêu đề, nhiệm vụ, yêu cầu & \code{primary\_role}, mức tin cậy, lý do \\
+\code{POST /api/profile} & đoạn văn hoặc CV & kỹ năng đang có, định học, chưa biết; nghề; giờ mỗi tuần, số tuần \\
 \code{POST /api/gap} & \code{skills}, \code{target} & \code{coverage}, \code{matched/missing\_skills} (nhu cầu, số JD, bằng chứng) \\
 \code{POST /api/whatif} & thêm \code{add} & \code{coverage\_before/after}, \code{marginal\_gain}, \code{per\_skill} \\
 \code{POST /api/plan} & \code{budget\_hours}, \code{costs} tùy chọn & \code{plan}, \code{methods} (train/held-out), \code{unknown\_cost\_skills} \\
@@ -175,7 +176,7 @@ Gán nghề & tiêu đề, nhiệm vụ, yêu cầu & \code{primary\_role}, mứ
 \begin{itemize}
 \item \textbf{Nhóm thiếu mẫu}: nghề có dưới 30 JD có kỹ năng trả về \code{insufficient\_data}, không tính độ phủ.
 \item \textbf{Kỹ năng lạ}: tên không có trong từ điển được trả lại trong \code{user\_skills\_unrecognized}, không bị bỏ im lặng.
-\item \textbf{Chi phí}: lấy từ \code{learning\_cost\_assumptions.v1} (trạng thái \code{assumption\_unverified}); người dùng có thể ghi đè từng kỹ năng.
+\item \textbf{Chi phí}: lấy từ \code{learning\_hours.v2} (trung vị thời lượng khóa học, §\ref{sec:hours}); người dùng có thể ghi đè từng kỹ năng.
 \item \textbf{Thứ tự học}: không đưa ra, vì chưa có quan hệ tiên quyết được kiểm chứng; kế hoạch là một \emph{tập}.
-\item \textbf{Trang phụ}: \code{/label} để gán nhãn tay (tự tính P/R/F1 khi đủ nhãn), \code{/research} hiển thị trạng thái từng giả thuyết, \code{/story} trình bày 13 phát hiện về thị trường.
+\item \textbf{Trang phụ}: \code{/label} để gán nhãn tay, \code{/review} để duyệt kỹ năng ứng viên, \code{/research} để lọc nhu cầu theo nghề, địa điểm, cấp độ, \code{/story} trình bày 12 phát hiện về thị trường.
 \end{itemize}

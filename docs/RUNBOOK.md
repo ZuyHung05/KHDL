@@ -33,7 +33,7 @@ Mỗi lần `prepare` tạo thư mục bất biến `data/curated/preparation/<r
 Release tổng hợp hiện có cho nhóm: `data/curated/preparation/share_20261128/` (10.125 JD; 4.467 phù hợp; 3.279 phù hợp và đã có nghề chính). Xem `manifest.json` cùng thư mục khi trao đổi tệp để kiểm tra phiên bản và checksum.
 
 ## Dataset chia sẻ cho nhóm
-[**datasets/eligible_jds.csv**](../datasets/eligible_jds.csv) là một tệp CSV UTF-8 có BOM, **14.999 JD duy nhất**: 4.467 JD từ release `share_20261128` (28/11/2026) và 10.532 JD IT nhập ngày 15/12/2026 từ hai bộ dữ liệu công khai (release `public_it_20261215`). Ngày 21/12/2026, cột `skills` và cờ `missing_skill_evidence` của toàn bộ kho được tính lại bằng từ điển `0.2.0` (`release_id` = `skills_v020_20261212_final` và `public_it_20261215_skills_v020`); nội dung JD không đổi. Mỗi dòng có `jd_id`, nguồn và URL gốc (nếu có), title, công ty, địa điểm, trạng thái Việt Nam/IT, nhóm nghề, nghề chính, mức chứng cứ gán nghề, kỹ năng và nội dung nhiệm vụ/yêu cầu/quyền lợi trong `jd_text`. Tất cả dòng đều có `eligibility_status=eligible`; **7.249 dòng có `primary_role=unknown`** nên chưa dùng làm nhãn nghề. Có 11.775 dòng `full_jd`, 1.757 `transformed_text` và 1.467 `partial_jd`; các trạng thái này đánh dấu chất lượng văn bản, không chứng minh HTML gốc đầy đủ.
+[**datasets/eligible_jds.csv**](../datasets/eligible_jds.csv) là một tệp CSV UTF-8 có BOM, **14.999 JD duy nhất**: 4.467 JD từ release `share_20261128` (28/11/2026) và 10.532 JD IT nhập ngày 15/12/2026 từ hai bộ dữ liệu công khai (release `public_it_20261215`). Ngày 21/12/2026, cột `skills` và cờ `missing_skill_evidence` của toàn bộ kho được tính lại bằng từ điển `0.3.0` (`release_id` = `skills_v030_20261221` và `public_it_20261215_skills_v030`); nội dung JD không đổi. Mỗi dòng có `jd_id`, nguồn và URL gốc (nếu có), title, công ty, địa điểm, trạng thái Việt Nam/IT, nhóm nghề, nghề chính, mức chứng cứ gán nghề, kỹ năng và nội dung nhiệm vụ/yêu cầu/quyền lợi trong `jd_text`. Tất cả dòng đều có `eligibility_status=eligible`; **7.249 dòng có `primary_role=unknown`** nên chưa dùng làm nhãn nghề. Có 11.775 dòng `full_jd`, 1.757 `transformed_text` và 1.467 `partial_jd`; các trạng thái này đánh dấu chất lượng văn bản, không chứng minh HTML gốc đầy đủ.
 
 Nguồn theo `source_id`: `tinix` 8.999, `it_job_posting` 2.076, `data_job_analysis` 1.757, `vietjobs` 1.533, `dpl_evaluation` 262, TopCV 262, ITviec 110. Email và số điện thoại trong nội dung được thay bằng nhãn giữ chỗ (`[email]`, `[số điện thoại]`) trước khi công bố — kể cả 194 email và 65 số điện thoại còn sót trong các dòng cũ, đã che ngày 15/12/2026. Đây là nhãn tự động phục vụ nghiên cứu, chưa phải ground truth; kiểm toán mẫu trước khi huấn luyện hoặc kết luận thị trường. Nội dung đến từ bên thứ ba; thành viên cần kiểm tra điều kiện sử dụng của từng nguồn trước khi tái phát hành ở nơi khác.
 
@@ -75,7 +75,8 @@ lệnh**:
 
 ```bash
 # Nạp corpus 14.999 JD lần đầu (1–2 phút), rồi mở:
-#   http://127.0.0.1:8000/   -> dashboard tương tác (gõ kỹ năng của bạn)
+#   http://127.0.0.1:8000/   -> trang giới thiệu
+#   http://127.0.0.1:8000/app -> dashboard tương tác (gõ kỹ năng của bạn)
 #   http://127.0.0.1:8000/story -> câu chuyện dữ liệu: 7 phát hiện về corpus (nguồn lệch, phễu JD cho
 #                                   người mới, trường còn thiếu, kỹ năng nền/đặc trưng, lợi ích biên theo giờ,
 #                                   bẫy của chỉ số coverage, cặp kỹ năng) — kết luận sinh từ số liệu
@@ -104,14 +105,31 @@ python -m src.skillgap.labeling evaluate           # H1 (keyword / alias / propo
 python -m src.mining.run --gold-roles datasets/labels/gold_roles.csv   # đưa nhãn nghề vào báo cáo M03 của Người 2
 ```
 
+### Duyệt kỹ năng có gợi ý (H1)
+
+Lần gán tự do đầu tiên (52 JD, một người) bỏ sót phần lớn kỹ năng nên không dùng để tính F1. Thay vào đó, trang
+`/review` đưa sẵn ứng viên cho 36 JD `test`, người duyệt chọn Đúng / Sai / Không chắc. Ứng viên gộp từ ba bộ trích xuất
+của H1, nhãn LLM và lần gán đầu; trang không cho biết ứng viên đến từ đâu. Khi báo cáo phải ghi rõ: một người duyệt,
+và recall chỉ tính trong phạm vi danh sách ứng viên cùng các kỹ năng người duyệt thêm.
+
+Kết quả hiện có (`review_decisions.jsonl`, 21/12/2026) vẫn còn ít nhất 10 lựa chọn sai rõ ràng nên **không dùng để
+kết luận H1**; xem mục Độ chính xác trích xuất kỹ năng trong báo cáo.
+
+```bash
+python -m src.skillgap.review pool       # tạo datasets/labels/review_pool.json (đóng băng khi đã bắt đầu duyệt)
+python -m src.skillgap.review evaluate   # -> reports/mining/h1_review_metrics.json
+```
+
 ### Lập kế hoạch học theo ngân sách (M09 · H3)
 
 `src/skillgap/optimizer.py` giải bài toán chọn tập kỹ năng làm coverage tăng nhiều nhất mà tổng giờ học
 không vượt ngân sách. Vì coverage `C(S,J+)` cộng tính theo kỹ năng, đây là bài toán knapsack 0/1 và được giải
 **chính xác** bằng quy hoạch động; hai baseline cùng ngân sách là chọn theo tần suất và greedy lợi ích/giờ. Mỗi
 kế hoạch được kiểm chứng trên JD held-out (tách theo `duplicate_cluster_id`). Số giờ mỗi kỹ năng lấy từ
-[`configs/skills/learning_cost_assumptions.v1.json`](../configs/skills/learning_cost_assumptions.v1.json) — **giả định của
-nhóm, chưa kiểm chứng**; người dùng ghi đè được từng kỹ năng. Kỹ năng không có ước lượng không bao giờ được coi là 0 giờ.
+[`configs/skills/learning_hours.v2.json`](../configs/skills/learning_hours.v2.json): trung vị thời lượng công bố của
+460 khóa học Coursera, từng khóa có tên và địa chỉ trong `learning_hours_courses.v2.csv`. Tạo lại bằng
+`python scripts/build_learning_hours.py`. Đó là độ dài khóa nhập môn, không phải thời gian để thành thạo, và **chờ nhóm
+duyệt**. Bảng ước lượng cũ (`learning_cost_assumptions.v1.json`) chỉ giữ để so sánh; dùng lại bằng `SKILLGAP_COSTS`. Người dùng ghi đè được từng kỹ năng. Kỹ năng không có ước lượng không bao giờ được coi là 0 giờ.
 Chưa có quan hệ tiên quyết được kiểm chứng nên kết quả là một tập, không phải thứ tự học.
 
 ```bash
@@ -127,6 +145,9 @@ Cấu hình qua biến môi trường: `SKILLGAP_DATASET`, `SKILLGAP_DICTIONARY`
 
 Dùng để đo trích xuất kỹ năng khi chưa có nhãn người. Đây là nhãn tham chiếu do LLM tạo,
 không phải ground truth: F1 tính ra là độ khớp với tham chiếu LLM.
+
+Kết quả trong báo cáo (`reports/mining/h1_llm_metrics.json`) đo trên từ điển 0.2.0. **Đừng chạy lại `evaluate-llm` trên 0.3.0 rồi ghi đè**:
+luật của 0.3.0 được viết sau khi đã xem lỗi của chính các JD này, và nhãn chỉ có 169 kỹ năng cũ.
 
 1. `cp .env.example .env.local` rồi điền `SKILLGAP_LLM_API_KEY` (file đã bị git bỏ qua).
    Script chỉ đọc biến này và luôn gửi tới `SKILLGAP_LLM_BASE_URL`; không dùng biến `ANTHROPIC_*`.

@@ -1,6 +1,6 @@
 """Two robustness analyses for the report -> gen/extra.json.
 
-1. Cost sensitivity of H3. The learning-cost table is an assumption, so we perturb it and
+1. Cost sensitivity of H3. The learning hours are typical course lengths, not a fact about a learner, so we perturb them and
    re-run the H3 experiment on the *same* profiles and splits:
    * random: every skill's cost is multiplied by its own factor drawn log-uniformly from
      [0.5, 2] (rounded, >= 1 h), 200 draws;
@@ -26,7 +26,7 @@ sys.path.insert(0, "reports/final")
 from analysis import holm, sign_flip_p  # noqa: E402
 from src.skillgap.context import load_context  # noqa: E402
 from src.skillgap.h3_experiment import run_experiment  # noqa: E402
-from src.skillgap.optimizer import DEFAULT_COSTS, load_cost_assumptions, resolve_costs  # noqa: E402
+from src.skillgap.optimizer import DEFAULT_COSTS, TEAM_COSTS_V1, load_cost_assumptions, resolve_costs  # noqa: E402
 
 G = Path("reports/final/gen"); SEED = 4930; N_DRAWS = 200
 BUDGETS = (8, 16, 24, 40, 80)
@@ -64,6 +64,13 @@ def alt_costs(ctx):
             "rows": [{"budget": b, "diff": d[b][0], "p": d[b][1], "p_holm": ph[i]} for i, b in enumerate(BUDGETS)]}
 
 
+def team_costs_v1(ctx):
+    """H3 with the team's former estimate (hours guessed per category), kept for comparison."""
+    d = role_diffs(run_experiment(ctx, assumptions=load_cost_assumptions(TEAM_COSTS_V1), n_boot=50))
+    ph = holm([d[b][1] for b in BUDGETS])
+    return {"rows": [{"budget": b, "diff": d[b][0], "p": d[b][1], "p_holm": ph[i]} for i, b in enumerate(BUDGETS)]}
+
+
 def sensitivity(ctx, workers=max(1, (os.cpu_count() or 2) - 2)):
     base = load_cost_assumptions(DEFAULT_COSTS)
     skills = sorted(ctx.meta["skill_meta"])
@@ -77,7 +84,7 @@ def sensitivity(ctx, workers=max(1, (os.cpu_count() or 2) - 2)):
     for cat in cats:
         n_sk = sum((ctx.meta["skill_meta"][s] or {}).get("category") == cat for s in costs)
         for k in (0.5, 2.0):
-            bc = dict(base["by_category"]); bc[cat] = max(1, int(round(bc[cat] * k)))
+            bc = {c: max(1, int(round(v * k))) if c == cat else v for c, v in base["by_category"].items()}
             bs = {s: max(1, int(round(v * k))) if (ctx.meta["skill_meta"].get(s) or {}).get("category") == cat else v
                   for s, v in base["by_skill"].items()}
             jobs.append({**base, "by_category": bc, "by_skill": bs})
@@ -105,14 +112,10 @@ def sensitivity(ctx, workers=max(1, (os.cpu_count() or 2) - 2)):
 # ---------- error analysis -------------------------------------------------------------------
 OUT_SCOPE = r"camera|graphic|đồ h[oọ]a|đồ ho[ạa]|illustrat|animation|video|quay dựng|telesale|\bsales\b|kinh doanh|kế toán|" \
             r"marketing|revit|autocad|kết cấu|structural|xây dựng|cơ khí|\bbim\b|phiên dịch|communicator|content|công trình"
-MISSING = {  # tools named in JDs that the approved dictionary has no entry for
-    "Excel": r"\bexcel\b", "MS Office": r"\b(ms |microsoft )?office\b", "Power BI": r"power ?bi",
-    "Tableau": r"tableau", "ETL": r"\betl\b", "Machine learning": r"machine learning|\bml\b|học máy",
-    "Deep learning": r"deep learning", "Spark (bare)": r"(?<!apache )\bspark\b", "HTML/CSS": r"\bhtml\b|\bcss\b",
-    "Photoshop": r"photoshop", "Illustrator": r"illustrator", "Premiere/After Effects": r"premiere|after effects?",
-    "AutoCAD/Revit": r"autocad|revit", "ERP/SAP": r"\berp\b|\bsap\b", "CRM": r"\bcrm\b", "Cisco/CCNA": r"cisco|ccna",
-    "VMware": r"vmware", "Firewall": r"firewall|tường lửa", "Windows Server/AD": r"windows server|active directory",
-    "WordPress/Magento": r"wordpress|magento", "SEO": r"\bseo\b",
+MISSING = {  # names in JDs that dictionary 0.3.0 has no entry for (or rejects without context)
+    "ETL": r"\betl\b", "Machine learning": r"machine learning|\bml\b|học máy",
+    "Deep learning": r"deep learning", "Spark (bare)": r"(?<!apache )\bspark\b", "Revit": r"\brevit\b",
+    "ERP": r"\berp\b", "CRM": r"\bcrm\b", "Firewall": r"firewall|tường lửa", "SEO": r"\bseo\b",
 }
 GENERIC_IT = r"mạng|network|server|máy chủ|máy tính|phần cứng|hardware|máy in|hệ thống|thiết bị"
 CAUSES = ["short", "out_of_scope", "missing_tool", "generic_it", "no_tool"]
@@ -166,7 +169,7 @@ def errors(df):
 
 def main():
     ctx = load_context()
-    out = {"errors": errors(ctx.df), "alt_costs": alt_costs(ctx)}
+    out = {"errors": errors(ctx.df), "alt_costs": alt_costs(ctx), "team_v1": team_costs_v1(ctx)}
     print(out["alt_costs"])
     print(json.dumps(out["errors"], ensure_ascii=False)[:1500], flush=True)
     if "--errors-only" not in sys.argv:

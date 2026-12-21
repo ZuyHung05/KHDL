@@ -8,8 +8,7 @@
 /logs/
 # Reports: the published results are tracked; scratch and rebuilt artefacts are not
 /reports/skillgap/
-/reports/person4/*.pdf
-/reports/person4/img/
+/reports/person4/
 /reports/final/shots/*
 !/reports/final/shots/p_*.png
 /reports/final/gen/cache_*.json
@@ -33,3 +32,11 @@ htmlcov/
 /reports/final/*.fdb_latexmk
 /reports/final/*.fls
 /reports/final/BaoCao_KHDL_latex/
+# Working notes and superseded drafts, kept locally only
+/docs/CLEANUP_*.md
+/docs/reference/nguondatagithub.txt
+/docs/reference/slide-presentation.html
+# Editor and assistant state
+.claude/
+.vscode/
+.idea/

@@ -116,10 +116,16 @@ hn = {"keyword": "So khớp từ khóa", "alias": "Thêm alias", "proposed": "Đ
                 f"{ci3([float(r['f1_ci95_lo']), float(r['f1_ci95_hi'])])} & {f(float(r['macro_f1']),3)} \\\\" for k, r in hr.items())
     + "\n\\bottomrule\\end{tabular}\n")
 if "alt_costs" in X:
+    def alt(rows): return " & ".join(sg(r["diff"]) for r in rows), " & ".join(pv(r["p_holm"]) for r in rows)
+    main = [{"budget": r["budget"], "diff": r["diff"], "p_holm": r["p_holm"]} for r in S["h3"]["rows"]]
+    lines = []
+    for lab, rows in (("Khóa học (bảng chính)", main), ("Nhóm ước lượng theo loại", X["team_v1"]["rows"]),
+                      ("Nhóm ước lượng từng kỹ năng", X["alt_costs"]["rows"])):
+        d, p = alt(rows)
+        lines.append(f"{lab} & $\\bar d$ & {d} \\\\\n & $p_{{\\text{{Holm}}}}$ & {p} \\\\")
     (G / "tab_alt.tex").write_text(
-        "\\begin{tabular}{@{}l" + "r" * 5 + "@{}}\\toprule\n\\thead{$B$ (giờ)} & " + " & ".join(str(r["budget"]) for r in X["alt_costs"]["rows"])
-        + " \\\\ \\midrule\n$\\bar d$ (điểm \\%) & " + " & ".join(sg(r["diff"]) for r in X["alt_costs"]["rows"])
-        + " \\\\\n$p_{\\text{Holm}}$ & " + " & ".join(pv(r["p_holm"]) for r in X["alt_costs"]["rows"]) + " \\\\ \\bottomrule\\end{tabular}\n")
+        "\\begin{tabular}{@{}ll" + "r" * 5 + "@{}}\\toprule\n\\thead{Bảng giờ học} & & " + " & ".join(f"{r['budget']} giờ" for r in main)
+        + " \\\\ \\midrule\n" + "\n".join(lines) + " \\bottomrule\\end{tabular}\n")
 E = X["errors"]
 CN = {"short": "Văn bản bị cắt ngắn ($<$400 ký tự)", "out_of_scope": "Việc ngoài phần mềm (theo tiêu đề)",
       "missing_tool": "Có tên công cụ nhưng thiếu trong từ điển", "generic_it": "Việc IT mô tả chung, không nêu công cụ",
