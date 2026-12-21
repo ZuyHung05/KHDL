@@ -460,7 +460,7 @@ def main(argv: list[str] | None = None) -> int:
     s = sub.add_parser("sample", help="create datasets/labels/batch.json")
     s.add_argument("--n", type=int, default=120)
     s.add_argument("--overlap", type=int, default=30)
-    s.add_argument("--annotators", default="nguoi1,nguoi2,nguoi3,nguoi4")
+    s.add_argument("--annotators", default="nguoi1,nguoi4")
     s.add_argument("--force", action="store_true", help="overwrite an existing batch")
     e = sub.add_parser("evaluate", help="write H1 / M03 / kappa reports")
     e.add_argument("--out-dir", type=Path, default=ROOT / "reports")

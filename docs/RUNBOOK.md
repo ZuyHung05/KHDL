@@ -91,8 +91,8 @@ role, từ điển kỹ năng cho autocomplete), `POST /api/coverage` `{skills}`
 
 ### Bộ nhãn tay cho H1 / M03 (gold set)
 
-`datasets/labels/batch.json` giao **120 JD** (phân tầng theo nghề × nguồn) cho 4 người; **30 JD chung** được cả
-4 người gán để đo Cohen's kappa. ~30% JD thuộc `dev` (được dùng khi chỉnh quy tắc), phần còn lại là `test`
+`datasets/labels/batch.json` giao **120 JD** (phân tầng theo nghề × nguồn) cho 2 người (`nguoi1`, `nguoi4`, mỗi người 75 JD); **30 JD chung** được cả
+2 người gán để đo Cohen's kappa. ~30% JD thuộc `dev` (được dùng khi chỉnh quy tắc), phần còn lại là `test`
 (đóng băng, dùng để báo cáo). Gán nhãn **mù** tại `http://127.0.0.1:8000/label`: trang chỉ hiện tiêu đề và đúng
 đoạn văn bản mà bộ trích xuất đọc, không hiện kỹ năng/nghề do hệ thống gán. Nhãn được ghi nối tiếp vào
 `datasets/labels/gold_labels.jsonl` — commit file này để cả nhóm dùng chung.
