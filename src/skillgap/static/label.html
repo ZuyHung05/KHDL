@@ -3,224 +3,352 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Công cụ gán nhãn mù kỹ năng và nghề cho bộ đánh giá H1/M03.">
+<meta name="description" content="Công cụ gán nhãn mù kỹ năng và nghề cho bộ đánh giá trích xuất kỹ năng.">
 <meta name="theme-color" content="#1d6ac4">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Gán nhãn JD — bộ gold H1 / M03">
-<meta property="og:description" content="Công cụ gán nhãn mù kỹ năng và nghề cho bộ đánh giá H1/M03.">
+<meta property="og:title" content="Gán nhãn JD">
+<meta property="og:description" content="Công cụ gán nhãn mù kỹ năng và nghề cho bộ đánh giá trích xuất kỹ năng.">
 <meta property="og:image" content="/og-image.png">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/base.css">
-<title>Gán nhãn JD — bộ gold H1 / M03</title>
+<title>Gán nhãn JD</title>
 <style>
-  :root { --bg:var(--surface-2); --card:var(--surface-1); --ink:var(--ink-1); --ink2:var(--ink-2); --ink3:var(--ink-3); --bad:var(--serious); }
-  * { box-sizing:border-box; } body { margin:0; background:var(--bg); color:var(--ink); font:14.5px/1.55 var(--font); }
-  header { display:flex; gap:12px; align-items:center; flex-wrap:wrap; padding:12px 18px; border-bottom:1px solid var(--line); background:var(--card); position:sticky; top:0; z-index:2; }
-  header h1 { font-size:16px; margin:0 12px 0 0; }
+  * { box-sizing:border-box; }
+  body { margin:0; height:100vh; height:100dvh; display:flex; flex-direction:column; background:var(--surface-2); color:var(--ink-1); font:14.5px/1.55 var(--font); }
   select, input, textarea, button { font:inherit; color:inherit; }
-  select, input[type=text], textarea { border:1px solid var(--border); border-radius:8px; padding:7px 10px; background:var(--card); }
-  .btn { border:1px solid var(--border); background:var(--card); border-radius:999px; padding:7px 14px; font-weight:600; cursor:pointer; }
-  .btn.primary { background:var(--action); color:#fff; border-color:transparent; }
+  select, input[type=text], textarea { border:1px solid var(--border); border-radius:8px; padding:7px 10px; background:var(--surface-1); }
+  .btn { border:1px solid var(--border); background:var(--surface-1); border-radius:999px; padding:7px 14px; font-weight:600; cursor:pointer; white-space:nowrap; }
+  .btn.primary { background:var(--action); color:#fff; border-color:transparent; padding:9px 20px; }
   .btn:disabled { opacity:.45; cursor:not-allowed; }
-  .muted { color:var(--ink2); font-size:13px; }
-  main { display:grid; grid-template-columns:200px minmax(0,1fr) 360px; gap:16px; padding:16px 18px; }
-  @media (max-width:1100px) {
-    main { grid-template-columns:minmax(0,1fr) 320px; }
-    main .queue { grid-column:1 / -1; max-height:92px; display:flex; flex-wrap:wrap; gap:2px; }
-    main .queue button { width:auto; gap:4px; }
-    .jdtext { max-height:calc(100vh - 300px); }
+  .muted { color:var(--ink-2); font-size:13px; }
+  header, footer { flex:none; display:flex; gap:10px; align-items:center; padding:9px 16px; background:var(--surface-1); }
+  header { border-bottom:1px solid var(--line); flex-wrap:wrap; }
+  footer { border-top:1px solid var(--line); }
+  header h1 { font-size:15px; margin:0; } header a { color:var(--link); font-size:13px; margin-left:auto; }
+  .bar { height:3px; background:var(--line); flex:none; } .bar i { display:block; height:100%; width:0; background:var(--good-bg); }
+  main { flex:1; min-height:0; display:grid; grid-template-columns:minmax(0,1fr) 340px; }
+  .doc { overflow:auto; padding:16px 20px 40px; background:var(--surface-1); }
+  .side { overflow:auto; padding:14px 16px 24px; border-left:1px solid var(--line); }
+  @media (max-width:760px) {
+    main { grid-template-columns:1fr; grid-template-rows:minmax(0,1.15fr) minmax(0,1fr); }
+    .side { border-left:0; border-top:1px solid var(--line); }
   }
-  @media (max-width:700px) { main { grid-template-columns:1fr; } .jdtext { max-height:50vh; } }
-  .card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:14px; }
-  .queue { max-height:calc(100vh - 110px); overflow:auto; padding:6px; }
-  .queue button { display:flex; justify-content:space-between; width:100%; border:none; background:none; text-align:left; padding:6px 8px; border-radius:6px; cursor:pointer; font-size:12.5px; font-variant-numeric:tabular-nums; }
-  .queue button.cur { background:var(--bg); font-weight:700; }
-  .queue .ok { color:var(--good); }
-  .jdtext { white-space:pre-wrap; font-size:14px; max-height:calc(100vh - 190px); overflow:auto; margin-top:8px; }
-  h2 { font-size:17px; margin:0; }
-  .lab { font-size:11.5px; font-weight:700; letter-spacing:.07em; text-transform:uppercase; color:var(--ink2); margin:14px 0 6px; }
-  .lab:first-child { margin-top:0; }
-  .chips { display:flex; flex-wrap:wrap; gap:6px; min-height:30px; }
-  .chip { display:inline-flex; align-items:center; gap:4px; border:1px solid var(--border); border-radius:999px; padding:2px 4px 2px 10px; font-size:12.5px; font-weight:600; background:var(--bg); }
-  .chip button { border:none; background:none; cursor:pointer; color:var(--ink2); font-size:15px; line-height:1; }
-  .row { display:flex; gap:8px; } .row input { flex:1; min-width:0; }
-  details { margin-top:10px; font-size:13px; } summary { cursor:pointer; font-weight:600; color:var(--ink2); }
-  details li { margin:3px 0; }
-  .msg { min-height:20px; font-size:13px; margin-top:8px; } .msg.err { color:var(--bad); } .msg.ok { color:var(--good); }
-  .tag { font-size:11px; font-weight:700; border-radius:999px; padding:1px 8px; background:var(--good-soft); color:var(--good); margin-left:6px; }
-  table { width:100%; border-collapse:collapse; font-size:12.5px; } td,th { padding:4px 6px; border-bottom:1px solid var(--line); text-align:right; font-variant-numeric:tabular-nums; }
-  td:first-child,th:first-child { text-align:left; } th { color:var(--ink2); font-size:11px; text-transform:uppercase; }
+  h2 { font-size:18px; line-height:1.35; margin:0 0 2px; }
+  .jd { white-space:pre-wrap; overflow-wrap:anywhere; font-size:15px; line-height:1.75; margin-top:12px; max-width:74ch; }
+  .jd .w { cursor:pointer; border-radius:4px; }
+  .jd .w:hover { background:var(--line); }
+  .jd .on { background:var(--action); color:#fff; }
+  .jd .out { background:var(--good-soft); color:var(--good); box-shadow:inset 0 -2px var(--good); }
+  .lab { font-weight:700; margin:16px 0 6px; } .lab:first-child { margin-top:0; }
+  .lab span { font-weight:400; color:var(--ink-2); font-size:13px; }
+  .chips { display:flex; flex-wrap:wrap; gap:6px; }
+  .chip { border:0; border-radius:999px; padding:4px 11px; font-size:13px; font-weight:600; background:var(--action); color:#fff; cursor:pointer; }
+  .chip.out { background:var(--good-soft); color:var(--good); }
+  .find { position:relative; margin-top:8px; } .find input { width:100%; }
+  .sug { position:absolute; left:0; right:0; top:100%; margin-top:4px; background:var(--surface-1); border:1px solid var(--border); border-radius:10px; box-shadow:var(--shadow); z-index:5; overflow:hidden; }
+  .sug div { padding:7px 11px; cursor:pointer; } .sug div[aria-selected=true] { background:var(--surface-2); font-weight:600; }
+  .roles { display:flex; flex-wrap:wrap; gap:6px; }
+  .roles button { border:1px solid var(--border); background:var(--surface-1); border-radius:8px; padding:5px 10px; font-size:13px; cursor:pointer; }
+  .roles button:hover { border-color:var(--axis); }
+  .roles button[aria-checked=true] { background:var(--action); color:#fff; border-color:transparent; font-weight:600; }
+  .roles.need { outline:2px solid var(--serious); outline-offset:5px; border-radius:6px; }
+  textarea { width:100%; resize:vertical; }
+  details { margin-top:14px; font-size:13px; } summary { cursor:pointer; font-weight:600; color:var(--ink-2); } details ul { padding-left:18px; } details li { margin:4px 0; }
+  kbd { font:600 12px var(--font); border:1px solid var(--border); border-bottom-width:2px; border-radius:5px; padding:0 5px; background:var(--surface-1); }
+  .msg { flex:1; min-width:0; font-size:13px; color:var(--ink-2); } .msg.err { color:var(--serious); font-weight:600; } .msg.ok { color:var(--good); }
+  .pop { position:fixed; z-index:10; max-width:300px; background:var(--surface-1); border:1px solid var(--border); border-radius:12px; box-shadow:var(--shadow); padding:11px; font-size:13px; }
+  .pop p { margin:0 0 8px; overflow-wrap:anywhere; } .pop .row { display:flex; gap:6px; flex-wrap:wrap; } .pop .btn { padding:4px 11px; font-size:13px; }
+  [hidden] { display:none !important; }
 </style>
 </head>
 <body>
 <header>
-  <h1>Gán nhãn JD (gold set)</h1>
-  <label class="muted">Người gán <select id="who"></select></label>
+  <h1>Gán nhãn JD</h1>
+  <select id="who" aria-label="Người gán"></select>
+  <select id="jump" aria-label="Chuyển tới JD" hidden></select>
   <span class="muted" id="prog"></span>
-  <span style="flex:1"></span>
-  <button class="btn" id="prev">← Trước</button>
-  <button class="btn" id="next">Sau →</button>
-  <a class="btn" href="/research" style="text-decoration:none">Nghiên cứu</a>
+  <a href="/research">Nghiên cứu</a>
 </header>
+<div class="bar" aria-hidden="true"><i id="bar"></i></div>
 <main>
-  <nav class="card queue" id="queue" aria-label="Danh sách JD"></nav>
-  <section class="card">
-    <h2 id="title">—</h2>
+  <section class="doc" id="doc" aria-label="Nội dung JD">
+    <h2 id="title">Chọn người gán ở góc trên</h2>
     <div class="muted" id="meta"></div>
-    <div class="jdtext" id="text">Chọn người gán ở góc trên.</div>
+    <div class="jd" id="text"></div>
   </section>
-  <aside class="card">
-    <div class="lab">Kỹ năng được yêu cầu (trong từ điển)</div>
+  <aside class="side" id="side" aria-label="Nhãn" hidden>
+    <div class="lab">Kỹ năng <span>bấm vào chữ trong JD để chọn</span></div>
     <div class="chips" id="skills"></div>
-    <div class="row" style="margin-top:6px"><input type="text" id="skillIn" list="vocab" placeholder="Gõ tên kỹ năng, Enter"></div>
-    <datalist id="vocab"></datalist>
-    <div class="lab">Kỹ năng ngoài từ điển</div>
-    <div class="chips" id="others"></div>
-    <div class="row" style="margin-top:6px"><input type="text" id="otherIn" placeholder="VD: tiếng Anh, Figma…, Enter"></div>
-    <div class="lab">Nghề chính</div>
-    <select id="role" style="width:100%"></select>
-    <label class="lab" for="note">Ghi chú (tuỳ chọn)</label>
-    <textarea id="note" rows="2" style="width:100%"></textarea>
-    <div style="margin-top:12px"><button class="btn primary" id="save">Lưu & sang JD tiếp (Ctrl+Enter)</button></div>
-    <div class="msg" id="msg"></div>
+    <div class="find">
+      <input type="text" id="find" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="sug" aria-label="Tìm kỹ năng" placeholder="Hoặc gõ tên kỹ năng, Enter">
+      <div class="sug" id="sug" role="listbox" hidden></div>
+    </div>
+    <div class="lab" id="roleLab">Nghề chính</div>
+    <div class="roles" id="roles" role="radiogroup" aria-labelledby="roleLab"></div>
+    <details id="noteBox"><summary>Ghi chú</summary><textarea id="note" rows="2" aria-label="Ghi chú" style="margin-top:6px"></textarea></details>
     <details>
-      <summary>Hướng dẫn gán nhãn</summary>
+      <summary>Quy tắc và phím tắt</summary>
       <ul>
-        <li>Chỉ đánh dấu kỹ năng <b>JD yêu cầu hoặc nhắc tới như yêu cầu/ưu tiên</b>; bỏ qua tên công nghệ nằm trong phần giới thiệu công ty.</li>
-        <li><b>Java ≠ JavaScript</b>; “Spring” chỉ chọn Spring Boot nếu JD ghi rõ. Không chắc → không chọn, ghi chú.</li>
-        <li>Đừng suy luận: JD ghi “React” thì <b>không</b> tự thêm JavaScript.</li>
-        <li>Nghề: theo nội dung công việc, không chỉ tiêu đề. Lẫn 2 nghề → <i>ambiguous</i>; không đủ thông tin → <i>unknown</i>.</li>
-        <li>Làm độc lập, không xem nhãn của người khác. JD có nhãn <span class="tag">chung</span> được cả nhóm gán để đo độ đồng thuận.</li>
+        <li>Chọn kỹ năng JD <b>yêu cầu hoặc ưu tiên</b>. Bỏ qua công nghệ chỉ nằm trong phần giới thiệu công ty.</li>
+        <li>Không suy luận: JD ghi React thì không tự thêm JavaScript. Không chắc thì bỏ qua.</li>
+        <li>Mỗi kỹ năng chỉ cần bấm một lần, dù JD nhắc nhiều lần.</li>
+        <li>Cụm nhiều từ ngoài từ điển: bôi đen cả cụm.</li>
+        <li>Nghề: xét theo nội dung công việc. Lẫn hai nghề chọn “Lẫn nhiều nghề”.</li>
+        <li>Làm độc lập, không xem nhãn của người khác.</li>
+        <li><kbd>Enter</kbd> lưu và sang JD tiếp · <kbd>/</kbd> tìm kỹ năng · <kbd>Z</kbd> hoàn tác · <kbd>←</kbd> <kbd>→</kbd> chuyển JD</li>
       </ul>
-    </details>
-    <details id="evalBox">
-      <summary>Tiến độ & kết quả tạm thời</summary>
-      <div id="eval" class="muted">…</div>
     </details>
   </aside>
 </main>
+<footer id="foot" hidden>
+  <button class="btn" id="prev" aria-label="JD trước">←</button>
+  <button class="btn" id="next" aria-label="JD sau">→</button>
+  <div class="msg" id="msg" role="status"></div>
+  <button class="btn primary" id="save">Lưu, sang JD tiếp</button>
+</footer>
+<div class="pop" id="pop" role="dialog" aria-label="Chữ chưa có trong từ điển" hidden></div>
 <script>
 (function () {
   "use strict";
   var $ = function (id) { return document.getElementById(id); };
-  var task = null, idx = 0, skills = [], others = [], vocabSet = {};
+  var ROLE_TEXT = { ambiguous: "Lẫn nhiều nghề", unknown: "Không đủ thông tin" };
+  var task = null, idx = 0, text = "", st = null, history = [], ready = false, saving = false, emptyOk = false, seq = 0, active = 0;
+
   function el(t, a, kids) { var n = document.createElement(t); if (a) for (var k in a) n.setAttribute(k, a[k]);
     (kids || []).forEach(function (c) { n.appendChild(typeof c === "string" ? document.createTextNode(c) : c); }); return n; }
   function msg(t, cls) { $("msg").textContent = t || ""; $("msg").className = "msg " + (cls || ""); }
-  function get(u) { return fetch(u).then(function (r) { return r.ok ? r.json() : r.json().then(function (e) { throw new Error(typeof e.detail === "string" ? e.detail : JSON.stringify(e.detail)); }); }); }
+  function api(u, opt) { return fetch(u, opt).then(function (r) { return r.json().catch(function () { return {}; }).then(function (d) {
+    if (!r.ok) throw new Error(typeof d.detail === "string" ? d.detail : JSON.stringify(d.detail || r.status)); return d; }); }).catch(function (e) {
+    if (e.message !== "loading") throw e;
+    $("title").textContent = "Đang nạp dữ liệu, chờ khoảng 1 phút…";   /* the server answers 503 "loading" while it starts */
+    return new Promise(function (ok) { setTimeout(ok, 2000); }).then(function () { return api(u, opt); }); }); }
+  function norm(s) { return s.normalize("NFC").toLowerCase().replace(/\s+/g, " ").trim(); }
+  function lookup(s) { var k = norm(s); return Object.prototype.hasOwnProperty.call(task.aliases, k) ? task.aliases[k] : null; }
+  function word(c) { return !!c && /[\p{L}\p{N}_]/u.test(c); }
 
-  function chips(id, list) {
-    var w = $(id); w.textContent = "";
-    list.forEach(function (s, i) {
-      var b = el("button", { "aria-label": "Bỏ " + s, title: "Bỏ" }, ["×"]);
-      b.onclick = function () { list.splice(i, 1); chips(id, list); };
-      w.appendChild(el("span", { class: "chip" }, [s, b]));
+  /* ---------- drafts: unfinished work survives a reload ---------- */
+  function draftKey() { return "skg.draft." + task.annotator + "." + task.items[idx].jd_id; }
+  function draft(v) { try { if (v === undefined) return JSON.parse(localStorage.getItem(draftKey()));
+    if (v === null) localStorage.removeItem(draftKey()); else localStorage.setItem(draftKey(), JSON.stringify(v)); } catch (e) {} return null; }
+
+  /* ---------- state ---------- */
+  function change(fn) {
+    if (!ready) return;
+    history.push(JSON.stringify(st)); fn(); emptyOk = false; draft(st); render();
+  }
+  function toggleSkill(s) {
+    var had = st.skills.indexOf(s) >= 0;
+    change(function () { if (had) st.skills = st.skills.filter(function (x) { return x !== s; }); else st.skills.push(s); });
+    msg(had ? "Đã bỏ " + s : "Đã chọn " + s);
+  }
+  function toggleOther(s) {
+    var k = norm(s), had = st.others.some(function (x) { return norm(x) === k; });
+    change(function () { if (had) st.others = st.others.filter(function (x) { return norm(x) !== k; }); else st.others.push(s); });
+    msg(had ? "Đã bỏ " + s : "Đã thêm " + s + " (ngoài từ điển)");
+  }
+  function undo() { if (!ready || !history.length) return; st = JSON.parse(history.pop()); emptyOk = false; draft(st); $("note").value = st.note; render(); msg("Đã hoàn tác"); }
+
+  /* ---------- JD text: every word looks the same until the annotator picks it ---------- */
+  function drawText() {
+    var box = $("text"), re = /[\p{L}\p{N}_]+[+#]*/gu, last = 0, m; box.textContent = "";
+    while ((m = re.exec(text))) {
+      if (m.index > last) box.appendChild(document.createTextNode(text.slice(last, m.index)));
+      box.appendChild(el("span", { class: "w", "data-o": m.index }, [m[0]]));
+      last = m.index + m[0].length;
+    }
+    box.appendChild(document.createTextNode(text.slice(last)));
+  }
+  /* longest dictionary name or alias around [a,b), on word boundaries */
+  function resolve(a, b) {
+    var best = null;
+    for (var i = a; i >= Math.max(0, a - 40); i--) {
+      if (word(text[i]) && word(text[i - 1])) continue;
+      for (var j = b; j <= Math.min(text.length, b + 40); j++) {
+        if ((word(text[j - 1]) && word(text[j])) || /[+#]/.test(text[j] || "")) continue;
+        if (best && j - i <= best.len) continue;
+        var part = text.slice(i, j); if (/^\s|\s$|\n/.test(part)) continue;
+        var s = lookup(part); if (s) best = { skill: s, len: j - i };
+      }
+    }
+    return best && best.skill;
+  }
+  function paint() {
+    var spans = $("text").querySelectorAll(".w"), outs = st.others.map(norm), low = text.toLowerCase();
+    var hits = [];
+    outs.forEach(function (o) { var p = -1; while (o && (p = low.indexOf(o, p + 1)) >= 0) if (!word(low[p - 1]) && !word(low[p + o.length])) hits.push([p, p + o.length]); });
+    spans.forEach(function (n) {
+      var o = +n.dataset.o, e = o + n.textContent.length;
+      var s = st.skills.length ? resolve(o, e) : null;
+      n.classList.toggle("on", !!s && st.skills.indexOf(s) >= 0);
+      n.classList.toggle("out", hits.some(function (h) { return o >= h[0] && e <= h[1]; }));
     });
   }
-  function canon(raw) {
-    var k = raw.trim().toLowerCase(); if (!k) return null;
-    for (var s in vocabSet) if (s.toLowerCase() === k) return s;
-    return null;
+  function closePop() { $("pop").hidden = true; }
+  function askOther(phrase, x, y) {
+    var p = $("pop"), has = st.others.some(function (s) { return norm(s) === norm(phrase); }); p.textContent = "";
+    p.appendChild(el("p", {}, [has ? "Đã thêm “" + phrase + "” ngoài từ điển." : "“" + phrase + "” chưa có trong từ điển."]));
+    var add = el("button", { class: "btn" }, [has ? "Bỏ" : "Thêm ngoài từ điển"]), find = el("button", { class: "btn" }, ["Tìm tên khác"]);
+    add.onclick = function () { closePop(); toggleOther(phrase); };
+    find.onclick = function () { closePop(); $("find").value = phrase; suggest(); $("find").focus(); };
+    p.appendChild(el("div", { class: "row" }, [add, find])); p.hidden = false;
+    p.style.left = Math.max(8, Math.min(x, innerWidth - p.offsetWidth - 8)) + "px";
+    p.style.top = (y + 16 + p.offsetHeight > innerHeight ? y - p.offsetHeight - 12 : y + 16) + "px";
   }
-  $("skillIn").addEventListener("keydown", function (e) {
-    if (e.key !== "Enter") return; e.preventDefault();
-    var c = canon(this.value);
-    if (!c) { msg("“" + this.value + "” không có trong từ điển — thêm ở ô 'ngoài từ điển' nếu đúng là kỹ năng.", "err"); return; }
-    if (skills.indexOf(c) < 0) skills.push(c); this.value = ""; msg(""); chips("skills", skills);
+  $("text").addEventListener("mouseup", function (e) {
+    if (!ready || e.button) return;
+    var sel = getSelection(), picked = sel.isCollapsed ? "" : sel.toString().replace(/\s+/g, " ").trim();
+    if (picked) {
+      if (picked.length > 60) { msg("Cụm bôi đen quá dài. Chỉ chọn tên kỹ năng.", "err"); return; }
+      var s = lookup(picked); sel.removeAllRanges();
+      if (s) { closePop(); toggleSkill(s); } else askOther(picked, e.clientX, e.clientY);
+      return;
+    }
+    var n = e.target.closest(".w"); if (!n) { closePop(); return; }
+    var o = +n.dataset.o, hit = resolve(o, o + n.textContent.length);
+    if (hit) { closePop(); toggleSkill(hit); } else askOther(n.textContent, e.clientX, e.clientY);
   });
-  $("otherIn").addEventListener("keydown", function (e) {
-    if (e.key !== "Enter") return; e.preventDefault();
-    var v = this.value.trim(); if (!v) return;
-    if (canon(v)) { msg("“" + v + "” có trong từ điển — đã thêm vào ô trên.", "ok"); if (skills.indexOf(canon(v)) < 0) skills.push(canon(v)); chips("skills", skills); }
-    else if (others.indexOf(v) < 0) { others.push(v); chips("others", others); }
-    this.value = "";
+  document.addEventListener("mousedown", function (e) { if (!e.target.closest("#pop")) closePop(); });
+  $("doc").addEventListener("scroll", closePop);
+
+  /* ---------- search ---------- */
+  function matches() {
+    var q = norm($("find").value); if (!q) return [];
+    var exact = lookup(q), out = exact ? [exact] : [];
+    [0, 1].forEach(function (pass) { task.skills.forEach(function (s) {
+      var p = norm(s).indexOf(q); if ((pass ? p > 0 : p === 0) && out.indexOf(s) < 0) out.push(s); }); });
+    return out.slice(0, 6);
+  }
+  function suggest(keep) {
+    var q = $("find").value.trim(), box = $("sug"), list = matches().map(function (s) { return { s: s }; });
+    if (q && !lookup(q)) list.push({ s: q, out: true });
+    if (!keep) active = 0;
+    active = Math.max(0, Math.min(active, list.length - 1)); box.textContent = ""; box.hidden = !list.length;
+    $("find").setAttribute("aria-expanded", String(!!list.length));
+    if (list.length) $("find").setAttribute("aria-activedescendant", "opt" + active); else $("find").removeAttribute("aria-activedescendant");
+    list.forEach(function (it, i) {
+      var d = el("div", { role: "option", id: "opt" + i, "aria-selected": String(i === active) }, [it.out ? "Thêm “" + it.s + "” ngoài từ điển" : it.s + (st.skills.indexOf(it.s) >= 0 ? " (đã chọn)" : "")]);
+      d.onmousedown = function (e) { e.preventDefault(); choose(it); }; box.appendChild(d);
+    });
+    return list;
+  }
+  function choose(it) {
+    $("find").value = ""; suggest();
+    var on = it.out ? st.others.some(function (x) { return norm(x) === norm(it.s); }) : st.skills.indexOf(it.s) >= 0;
+    if (on) msg(it.s + " đã được chọn"); else if (it.out) toggleOther(it.s); else toggleSkill(it.s);
+  }
+  $("find").addEventListener("input", function () { suggest(); });
+  $("find").addEventListener("blur", function () { $("sug").hidden = true; this.setAttribute("aria-expanded", "false"); });
+  $("find").addEventListener("keydown", function (e) {
+    if (e.isComposing) return;
+    if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); active += e.key === "ArrowDown" ? 1 : -1; suggest(true); }
+    else if (e.key === "Enter" && !e.ctrlKey && !e.metaKey) { e.preventDefault(); var l = suggest(true); if (ready && l.length) choose(l[active]); }
+    else if (e.key === "Escape") { this.value = ""; suggest(); this.blur(); }
   });
 
-  function renderQueue() {
-    var q = $("queue"); q.textContent = "";
-    var done = task.items.filter(function (x) { return x.done; }).length;
-    $("prog").textContent = done + " / " + task.items.length + " JD đã gán";
-    task.items.forEach(function (it, i) {
-      var b = el("button", { class: i === idx ? "cur" : "" }, [(i + 1) + ". " + it.jd_id.slice(0, 10) + (it.shared ? " ★" : ""), el("span", { class: "ok" }, [it.done ? "✓" : ""])]);
-      b.onclick = function () { open(i); };
-      q.appendChild(b);
+  /* ---------- panel ---------- */
+  function render() {
+    [["skills", toggleSkill, ""], ["others", toggleOther, " out"]].forEach(function (g, i) {
+      if (!i) $("skills").textContent = "";
+      st[g[0]].forEach(function (s) {
+        var b = el("button", { class: "chip" + g[2], title: "Bấm để bỏ", "aria-label": "Bỏ " + s }, [s + " ×"]);
+        b.onclick = function () { g[1](s); }; $("skills").appendChild(b);
+      });
     });
+    if (!st.skills.length && !st.others.length) $("skills").appendChild(el("span", { class: "muted" }, ["Chưa chọn kỹ năng nào"]));
+    $("roles").querySelectorAll("button").forEach(function (b, i) {
+      var on = b.dataset.r === st.role; b.setAttribute("aria-checked", String(on)); b.tabIndex = on || (!st.role && !i) ? 0 : -1; });
+    if (st.role) $("roles").classList.remove("need");
+    paint();
   }
-  function open(i) {
-    idx = Math.max(0, Math.min(task.items.length - 1, i));
-    var it = task.items[idx];
-    renderQueue();
+  function setRole(r) { change(function () { st.role = r; }); msg(""); }
+  $("roles").addEventListener("keydown", function (e) {
+    var d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]; if (!d) return;
+    e.preventDefault(); e.stopPropagation();
+    var bs = [].slice.call(this.querySelectorAll("button")), n = bs[(bs.indexOf(document.activeElement) + d + bs.length) % bs.length];
+    setRole(n.dataset.r); n.focus();
+  });
+  $("note").addEventListener("input", function () { if (!ready) return; st.note = this.value; draft(st); });
+
+  /* ---------- queue ---------- */
+  function progress() {
+    var done = task.items.filter(function (x) { return x.done; }).length, sh = task.items.filter(function (x) { return x.shared; });
+    var shDone = sh.filter(function (x) { return x.done; }).length;
+    $("prog").textContent = "Đã gán " + done + "/" + task.items.length + (shDone < sh.length ? ", JD chung " + shDone + "/" + sh.length : "");
+    $("bar").style.width = 100 * done / task.items.length + "%";
+    var j = $("jump"); j.textContent = "";
+    task.items.forEach(function (it, i) { j.appendChild(el("option", { value: i }, ["JD " + (i + 1) + (it.shared ? " (chung)" : "") + (it.done ? " ✓" : "")])); });
+    j.value = idx; j.hidden = false;
     $("prev").disabled = idx === 0; $("next").disabled = idx === task.items.length - 1;
-    get("/api/label/jd/" + encodeURIComponent(it.jd_id) + "?annotator=" + encodeURIComponent(task.annotator)).then(function (d) {
+  }
+  function open(i, note) {
+    if (i < 0 || i >= task.items.length) return;
+    idx = i; ready = false; closePop(); progress();
+    var it = task.items[idx], me = ++seq;
+    api("/api/label/jd/" + encodeURIComponent(it.jd_id) + "?annotator=" + encodeURIComponent(task.annotator)).then(function (d) {
+      if (me !== seq) return;
+      var p = d.previous, dr = draft();
+      text = d.text || ""; history = []; emptyOk = false;
+      st = dr && dr.skills && dr.others ? dr : { skills: p ? p.skills.slice() : [], others: p ? p.other_skills.slice() : [], role: p ? p.role : null, note: p ? p.note : "" };
       $("title").textContent = d.title || "(không có tiêu đề)";
-      $("meta").textContent = "JD " + (idx + 1) + "/" + task.items.length + " · " + d.jd_id + (it.shared ? " · JD chung (cả nhóm gán)" : "");
-      $("text").textContent = d.text || "(trống)";
-      $("text").scrollTop = 0;
-      var p = d.previous || {};
-      skills = (p.skills || []).slice(); others = (p.other_skills || []).slice();
-      $("role").value = p.role || "unknown"; $("note").value = p.note || "";
-      chips("skills", skills); chips("others", others);
-      msg(d.previous ? "Đã gán trước đó — sửa rồi lưu để ghi đè." : "");
-      $("skillIn").focus();
-    }).catch(function (e) { msg(e.message, "err"); });
+      $("meta").textContent = "JD " + (idx + 1) + "/" + task.items.length + (it.shared ? ", JD chung cả nhóm cùng gán" : "");
+      $("note").value = st.note || ""; $("noteBox").open = !!st.note; $("find").value = ""; suggest();
+      drawText(); ready = true; render(); $("doc").scrollTop = 0; $("side").scrollTop = 0;
+      msg(note || (dr ? "Đã khôi phục phần đang làm dở" : p ? "JD này đã gán. Sửa rồi lưu để ghi đè." : ""), note ? "ok" : "");
+    }).catch(function (e) { if (me === seq) { text = ""; $("text").textContent = ""; $("title").textContent = "Không mở được JD"; msg(e.message, "err"); } });
   }
   function save() {
-    var it = task.items[idx];
-    var body = { jd_id: it.jd_id, annotator: task.annotator, skills: skills, other_skills: others, role: $("role").value, note: $("note").value };
-    fetch("/api/label", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) })
-      .then(function (r) { if (!r.ok) return r.text().then(function (t) { throw new Error(t); }); return r.json(); })
+    if (!ready || saving) return;
+    if (!st.role) { $("roles").classList.add("need"); $("roles").scrollIntoView({ block: "nearest" }); msg("Chọn nghề chính trước khi lưu", "err"); return; }
+    if (!st.skills.length && !st.others.length && !emptyOk) { emptyOk = true; msg("Chưa có kỹ năng nào. Nhấn lưu lần nữa nếu JD thật sự không yêu cầu.", "err"); return; }
+    var it = task.items[idx], key = draftKey(); saving = true; $("save").disabled = true;
+    api("/api/label", { method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ jd_id: it.jd_id, annotator: task.annotator, skills: st.skills, other_skills: st.others, role: st.role, note: st.note || "" }) })
       .then(function () {
-        it.done = true; msg("Đã lưu.", "ok");
-        var nxt = task.items.findIndex(function (x, j) { return j > idx && !x.done; });
-        if (nxt < 0) nxt = task.items.findIndex(function (x) { return !x.done; });
-        if (nxt >= 0) open(nxt); else { renderQueue(); msg("Xong toàn bộ JD được giao. Cảm ơn!", "ok"); }
-      }).catch(function (e) { msg("Lỗi lưu: " + e.message, "err"); });
+        it.done = true; try { localStorage.removeItem(key); } catch (e) {}
+        if (task.items[idx] !== it) { progress(); return; }
+        var n = task.items.findIndex(function (x, j) { return j > idx && !x.done; });
+        if (n < 0) n = task.items.findIndex(function (x) { return !x.done; });
+        if (n >= 0) open(n, "Đã lưu JD " + (idx + 1)); else { progress(); msg("Bạn đã gán xong toàn bộ JD được giao", "ok"); }
+      }).catch(function (e) { msg("Chưa lưu được: " + e.message, "err"); })
+      .then(function () { saving = false; $("save").disabled = false; });
   }
   $("save").onclick = save;
-  document.addEventListener("keydown", function (e) { if (e.key === "Enter" && (e.ctrlKey || e.metaKey) && task) { e.preventDefault(); save(); } });
   $("prev").onclick = function () { open(idx - 1); };
   $("next").onclick = function () { open(idx + 1); };
+  $("jump").onchange = function () { open(+this.value); this.blur(); };
+  /* a mouse click must not leave focus on a button, or Enter would press it again instead of saving */
+  document.addEventListener("click", function (e) { var b = e.target.closest("button, summary"); if (b && e.detail > 0) b.blur(); });
+  document.addEventListener("keydown", function (e) {
+    if (!task || e.isComposing || e.repeat) return;
+    if (e.key === "Escape") { closePop(); return; }
+    if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) { e.preventDefault(); save(); return; }
+    if (e.ctrlKey || e.metaKey || e.altKey || (document.activeElement && document.activeElement !== document.body)) return;
+    if (e.key === "Enter") { e.preventDefault(); save(); }
+    else if (e.key === "/") { e.preventDefault(); $("find").focus(); }
+    else if (e.key === "z" || e.key === "Z") undo();
+    else if (e.key === "ArrowLeft") open(idx - 1);
+    else if (e.key === "ArrowRight") open(idx + 1);
+  });
 
   function load(who) {
     try { localStorage.setItem("skg.annotator", who); } catch (e) {}
-    get("/api/label/task?annotator=" + encodeURIComponent(who)).then(function (t) {
-      task = t; vocabSet = {};
-      var dl = $("vocab"); dl.textContent = "";
-      t.skills.forEach(function (s) { vocabSet[s] = 1; dl.appendChild(el("option", { value: s })); });
-      var r = $("role"); r.textContent = "";
-      t.roles.forEach(function (x) { r.appendChild(el("option", { value: x }, [x])); });
+    api("/api/label/task?annotator=" + encodeURIComponent(who)).then(function (t) {
+      task = t;
+      var r = $("roles"); r.textContent = "";
+      t.roles.forEach(function (x) { var b = el("button", { role: "radio", "data-r": x }, [ROLE_TEXT[x] || x]); b.onclick = function () { setRole(x); }; r.appendChild(b); });
+      $("side").hidden = $("foot").hidden = false;
       var first = t.items.findIndex(function (x) { return !x.done; });
       open(first < 0 ? 0 : first);
-    }).catch(function (e) { $("text").textContent = e.message; });
+    }).catch(function (e) { $("title").textContent = e.message; });
   }
-
-  $("evalBox").addEventListener("toggle", function () {
-    if (!this.open) return;
-    get("/api/label/progress").then(function (p) {
-      var box = $("eval"); box.textContent = "";
-      var t = el("table", {}, [el("tr", {}, [el("th", {}, ["Người gán"]), el("th", {}, ["Đã gán"])])]);
-      Object.keys(p.progress).forEach(function (a) { t.appendChild(el("tr", {}, [el("td", {}, [a]), el("td", {}, [p.progress[a].done + "/" + p.progress[a].total])])); });
-      box.appendChild(t);
-      var ev = p.evaluation;
-      if (ev.status !== "evaluated") { box.appendChild(el("p", {}, ["Chưa có nhãn."])); return; }
-      var m = ev.h1.all.methods, m2 = el("table", {}, [el("tr", {}, ["Extractor", "P", "R", "F1"].map(function (h) { return el("th", {}, [h]); }))]);
-      ["keyword", "alias", "proposed"].forEach(function (k) { m2.appendChild(el("tr", {}, [k, m[k].precision, m[k].recall, m[k].f1].map(function (v) { return el("td", {}, [String(v)]); }))); });
-      box.appendChild(el("p", {}, ["H1 (tạm, " + ev.h1.all.n_jds + " JD, chưa phải kết luận):"])); box.appendChild(m2);
-      box.appendChild(el("p", {}, ["M03 macro F1: " + (ev.m03.macro_f1 == null ? "—" : ev.m03.macro_f1) +
-        " · kappa nghề: " + (ev.agreement.role_kappa == null ? "—" : ev.agreement.role_kappa) +
-        " · kappa kỹ năng: " + (ev.agreement.skill_kappa == null ? "—" : ev.agreement.skill_kappa)]));
-    }).catch(function (e) { $("eval").textContent = e.message; });
-  });
-
-  // annotator list from the batch (try a dummy name to read the allowed list)
-  get("/api/label/progress").then(function (p) {
-    var sel = $("who"); sel.appendChild(el("option", { value: "" }, ["— chọn —"]));
-    Object.keys(p.progress).forEach(function (a) { sel.appendChild(el("option", { value: a }, [a])); });
+  api("/api/label/annotators").then(function (p) {
+    var sel = $("who"); sel.appendChild(el("option", { value: "" }, ["Chọn người gán"]));
+    p.annotators.forEach(function (a) { sel.appendChild(el("option", { value: a }, [a.replace(/^nguoi(\d+)$/, "Người $1")])); });
     var saved = new URLSearchParams(location.search).get("annotator");
     try { saved = saved || localStorage.getItem("skg.annotator"); } catch (e) {}
-    sel.onchange = function () { if (sel.value) load(sel.value); };
-    if (saved && p.progress[saved]) { sel.value = saved; load(saved); }
-  }).catch(function (e) { $("text").textContent = e.message; });
+    sel.onchange = function () { if (sel.value) load(sel.value); sel.blur(); };
+    if (p.annotators.indexOf(saved) >= 0) { sel.value = saved; load(saved); }
+  }).catch(function (e) { $("title").textContent = e.message; });
 })();
 </script>
 </body>

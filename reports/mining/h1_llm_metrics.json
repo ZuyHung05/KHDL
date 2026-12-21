@@ -1,0 +1,836 @@
+{
+  "status": "evaluated",
+  "reference": {
+    "label_name": "Gold-LLM Reference (nhãn tham chiếu do LLM tạo)",
+    "annotation_origin": "llm",
+    "model": "claude-opus-5-5",
+    "prompt_version": "in-session-v1",
+    "passes": 1,
+    "dataset_sha256": "63854f4db5360f6f16546fc8fed62bde58290bfb0f4950356823b156a3549789",
+    "dictionary_version": "0.1.0",
+    "reference_rule": "skills marked in the single pass; ambiguous mentions are uncertain and excluded from scoring",
+    "pass_agreement": null,
+    "created_at": "2026-12-21T08:26:44+00:00"
+  },
+  "caveat": "Nhãn do mô hình ngôn ngữ tạo, không phải nhãn chuyên gia hay ground truth. F1 tính trên tập này là độ khớp với tham chiếu LLM, không phải độ chính xác đã được kiểm chứng.",
+  "hypothesis": "H1: context rules + normalization (proposed) extract skills better than a keyword baseline.",
+  "labeled_jds": 52,
+  "stale_jds_skipped": [],
+  "uncertain_labels_excluded": 26,
+  "primary_metric": "micro F1 on the frozen test split (in-dictionary skills), vs. LLM reference",
+  "seed": 4930,
+  "n_boot": 2000,
+  "test": {
+    "n_jds": 36,
+    "methods": {
+      "keyword": {
+        "precision": 0.9188,
+        "recall": 0.808,
+        "f1": 0.8599,
+        "tp": 181,
+        "fp": 16,
+        "fn": 43,
+        "macro_f1": 0.8347,
+        "top_errors": [
+          {
+            "skill": "Amazon Web Services",
+            "fp": 0,
+            "fn": 8
+          },
+          {
+            "skill": "REST API",
+            "fp": 0,
+            "fn": 6
+          },
+          {
+            "skill": "Make",
+            "fp": 6,
+            "fn": 0
+          },
+          {
+            "skill": "Go",
+            "fp": 3,
+            "fn": 1
+          },
+          {
+            "skill": "Google Cloud Platform",
+            "fp": 0,
+            "fn": 4
+          },
+          {
+            "skill": "Microsoft Azure",
+            "fp": 0,
+            "fn": 4
+          },
+          {
+            "skill": "SQL",
+            "fp": 3,
+            "fn": 0
+          },
+          {
+            "skill": "Oracle Database",
+            "fp": 0,
+            "fn": 3
+          }
+        ]
+      },
+      "alias": {
+        "precision": 0.9395,
+        "recall": 0.9018,
+        "f1": 0.9203,
+        "tp": 202,
+        "fp": 13,
+        "fn": 22,
+        "macro_f1": 0.8787,
+        "top_errors": [
+          {
+            "skill": "Make",
+            "fp": 6,
+            "fn": 0
+          },
+          {
+            "skill": "SQL",
+            "fp": 3,
+            "fn": 0
+          },
+          {
+            "skill": "Oracle Database",
+            "fp": 0,
+            "fn": 3
+          },
+          {
+            "skill": "REST API",
+            "fp": 0,
+            "fn": 3
+          },
+          {
+            "skill": "C",
+            "fp": 3,
+            "fn": 0
+          },
+          {
+            "skill": "Apache Kafka",
+            "fp": 0,
+            "fn": 3
+          },
+          {
+            "skill": "R",
+            "fp": 0,
+            "fn": 3
+          },
+          {
+            "skill": "Amazon Web Services",
+            "fp": 0,
+            "fn": 2
+          }
+        ]
+      },
+      "proposed": {
+        "precision": 0.9615,
+        "recall": 0.8929,
+        "f1": 0.9259,
+        "tp": 200,
+        "fp": 8,
+        "fn": 24,
+        "macro_f1": 0.8726,
+        "top_errors": [
+          {
+            "skill": "Make",
+            "fp": 6,
+            "fn": 0
+          },
+          {
+            "skill": "Oracle Database",
+            "fp": 0,
+            "fn": 3
+          },
+          {
+            "skill": "REST API",
+            "fp": 0,
+            "fn": 3
+          },
+          {
+            "skill": "Apache Kafka",
+            "fp": 0,
+            "fn": 3
+          },
+          {
+            "skill": "R",
+            "fp": 0,
+            "fn": 3
+          },
+          {
+            "skill": "Amazon Web Services",
+            "fp": 0,
+            "fn": 2
+          },
+          {
+            "skill": "React",
+            "fp": 1,
+            "fn": 1
+          },
+          {
+            "skill": "C",
+            "fp": 0,
+            "fn": 2
+          }
+        ]
+      }
+    }
+  },
+  "all": {
+    "n_jds": 52,
+    "methods": {
+      "keyword": {
+        "precision": 0.9266,
+        "recall": 0.8006,
+        "f1": 0.859,
+        "tp": 265,
+        "fp": 21,
+        "fn": 66,
+        "macro_f1": 0.826,
+        "top_errors": [
+          {
+            "skill": "Amazon Web Services",
+            "fp": 0,
+            "fn": 12
+          },
+          {
+            "skill": "REST API",
+            "fp": 0,
+            "fn": 9
+          },
+          {
+            "skill": "Microsoft Azure",
+            "fp": 0,
+            "fn": 7
+          },
+          {
+            "skill": "Make",
+            "fp": 7,
+            "fn": 0
+          },
+          {
+            "skill": "Google Cloud Platform",
+            "fp": 0,
+            "fn": 6
+          },
+          {
+            "skill": "Oracle Database",
+            "fp": 0,
+            "fn": 5
+          },
+          {
+            "skill": "Go",
+            "fp": 4,
+            "fn": 1
+          },
+          {
+            "skill": "React",
+            "fp": 2,
+            "fn": 2
+          }
+        ]
+      },
+      "alias": {
+        "precision": 0.946,
+        "recall": 0.9003,
+        "f1": 0.9226,
+        "tp": 298,
+        "fp": 17,
+        "fn": 33,
+        "macro_f1": 0.8599,
+        "top_errors": [
+          {
+            "skill": "Make",
+            "fp": 7,
+            "fn": 0
+          },
+          {
+            "skill": "Oracle Database",
+            "fp": 0,
+            "fn": 5
+          },
+          {
+            "skill": "React",
+            "fp": 2,
+            "fn": 2
+          },
+          {
+            "skill": "REST API",
+            "fp": 0,
+            "fn": 4
+          },
+          {
+            "skill": "C",
+            "fp": 4,
+            "fn": 0
+          },
+          {
+            "skill": "SQL",
+            "fp": 3,
+            "fn": 0
+          },
+          {
+            "skill": "Apache Kafka",
+            "fp": 0,
+            "fn": 3
+          },
+          {
+            "skill": "R",
+            "fp": 0,
+            "fn": 3
+          }
+        ]
+      },
+      "proposed": {
+        "precision": 0.9673,
+        "recall": 0.8943,
+        "f1": 0.9294,
+        "tp": 296,
+        "fp": 10,
+        "fn": 35,
+        "macro_f1": 0.8561,
+        "top_errors": [
+          {
+            "skill": "Make",
+            "fp": 7,
+            "fn": 0
+          },
+          {
+            "skill": "Oracle Database",
+            "fp": 0,
+            "fn": 5
+          },
+          {
+            "skill": "REST API",
+            "fp": 0,
+            "fn": 4
+          },
+          {
+            "skill": "Apache Kafka",
+            "fp": 0,
+            "fn": 3
+          },
+          {
+            "skill": "React",
+            "fp": 1,
+            "fn": 2
+          },
+          {
+            "skill": "R",
+            "fp": 0,
+            "fn": 3
+          },
+          {
+            "skill": "Amazon Web Services",
+            "fp": 0,
+            "fn": 2
+          },
+          {
+            "skill": "Next.js",
+            "fp": 0,
+            "fn": 2
+          }
+        ]
+      }
+    }
+  },
+  "bootstrap_ci95_f1": {
+    "keyword": [
+      0.823,
+      0.8948
+    ],
+    "alias": [
+      0.8882,
+      0.9461
+    ],
+    "proposed": [
+      0.8972,
+      0.9493
+    ]
+  },
+  "bootstrap_ci95_f1_diff": {
+    "proposed_minus_keyword": [
+      0.0318,
+      0.0971
+    ],
+    "proposed_minus_alias": [
+      -0.0062,
+      0.0166
+    ]
+  },
+  "verdict": "supported",
+  "n_errors_test": {
+    "keyword": {
+      "FP": 16,
+      "FN": 43
+    },
+    "alias": {
+      "FP": 13,
+      "FN": 22
+    },
+    "proposed": {
+      "FN": 24,
+      "FP": 8
+    }
+  },
+  "error_examples": {
+    "keyword": [
+      {
+        "jd_id": "5923572425dcea9eb52a448006438db8f086548583f7047cf60b86d5a3e355ee",
+        "type": "FN",
+        "skill": "Spring Boot",
+        "context": "Springboot"
+      },
+      {
+        "jd_id": "08328bc8424afa091d92290e10b506a56a9928c9c658d281fbbe6c11c9cf8ca2",
+        "type": "FP",
+        "skill": "Go",
+        "context": ""
+      },
+      {
+        "jd_id": "itviec:38bf72d95c35c6fc96bbbc9892d28b2316b4dcd1b18c920ade780b85a30ea8c1",
+        "type": "FN",
+        "skill": "Amazon Web Services",
+        "context": "AWS"
+      },
+      {
+        "jd_id": "itviec:38bf72d95c35c6fc96bbbc9892d28b2316b4dcd1b18c920ade780b85a30ea8c1",
+        "type": "FN",
+        "skill": "Google Cloud Platform",
+        "context": "Google Cloud"
+      },
+      {
+        "jd_id": "itviec:38bf72d95c35c6fc96bbbc9892d28b2316b4dcd1b18c920ade780b85a30ea8c1",
+        "type": "FN",
+        "skill": "Microsoft Azure",
+        "context": "Azure"
+      },
+      {
+        "jd_id": "734ab66cdab991b71059c7de30f8181087dba6fb18d462be220981561b9a19f7",
+        "type": "FP",
+        "skill": "Make",
+        "context": "…with our career development program and model, which are essential to make sure that all our software developers keep improving continuously. On…"
+      },
+      {
+        "jd_id": "2d7df7eff34af5239512e534e61d99efd2b30237d2c2f6e04701c234a6bd08c5",
+        "type": "FN",
+        "skill": "CI/CD",
+        "context": "Continuous Integration / Continuous Deployment"
+      },
+      {
+        "jd_id": "2d7df7eff34af5239512e534e61d99efd2b30237d2c2f6e04701c234a6bd08c5",
+        "type": "FN",
+        "skill": "Microsoft SQL Server",
+        "context": "MS SQL Server"
+      },
+      {
+        "jd_id": "dc43cbabd7552753d9ba4ab43947a83a93e2146248cbd5380700eb5b55e6c0a7",
+        "type": "FP",
+        "skill": "C",
+        "context": "…at least the last 2 consecutive years. Technical Skills: - Expert in C#, .NET, .NET Core, Core, Entity Framework Core, LINQ - Expert in Rela…"
+      },
+      {
+        "jd_id": "dc43cbabd7552753d9ba4ab43947a83a93e2146248cbd5380700eb5b55e6c0a7",
+        "type": "FN",
+        "skill": "Apache Kafka",
+        "context": "Kafka"
+      },
+      {
+        "jd_id": "39c49125bbc32898d51184c710d73febfae3faa55b8217e8e045959159be638f",
+        "type": "FN",
+        "skill": "Amazon Web Services",
+        "context": "AWS"
+      },
+      {
+        "jd_id": "39c49125bbc32898d51184c710d73febfae3faa55b8217e8e045959159be638f",
+        "type": "FN",
+        "skill": "REST API",
+        "context": "restful API"
+      },
+      {
+        "jd_id": "5aefde227f435831a5a9a7d222e1ec11c226c88262551c0f4183c8fcbabcf7f2",
+        "type": "FN",
+        "skill": "Argo CD",
+        "context": "ArgoCD"
+      },
+      {
+        "jd_id": "6d24e3d73cabf6d9439ed7b4075bdb9432944f240e5002da66ebde9d95f3f21a",
+        "type": "FN",
+        "skill": "Go",
+        "context": "Golang"
+      },
+      {
+        "jd_id": "0255645e6ddd86eed6e859c3cbe27461cc789eb4afc7be0e3045d9bcb4a18b79",
+        "type": "FN",
+        "skill": "Amazon Web Services",
+        "context": "AWS"
+      },
+      {
+        "jd_id": "0255645e6ddd86eed6e859c3cbe27461cc789eb4afc7be0e3045d9bcb4a18b79",
+        "type": "FN",
+        "skill": "REST API",
+        "context": "RESTful API"
+      },
+      {
+        "jd_id": "0255645e6ddd86eed6e859c3cbe27461cc789eb4afc7be0e3045d9bcb4a18b79",
+        "type": "FN",
+        "skill": "React",
+        "context": "ReactJS"
+      },
+      {
+        "jd_id": "c2d7a983b911a96e8dfb5ebffc827a579c87c5a4e8890bb26ad578195533e58f",
+        "type": "FN",
+        "skill": "REST API",
+        "context": "RESTful"
+      },
+      {
+        "jd_id": "88fdd46e5c48b980f1a16fc4e48bd23cca8c0338f0067e0ee6b7d7d5dd3fb1f6",
+        "type": "FP",
+        "skill": "C",
+        "context": "…(e.g., TensorFlow, PyTorch) and one programming language (Python and C# preferred). • Knowledge of Big Data processing tools like Hadoop and…"
+      },
+      {
+        "jd_id": "d94d6053f6a27124abca919d35bf3eea1265b7bf00e1815d07de035f85b0ed4c",
+        "type": "FP",
+        "skill": "Make",
+        "context": "…reate them. Together we turn ideas into reality, working every day to make the world of tomorrow a better place. Do you have high standards whe…"
+      },
+      {
+        "jd_id": "064e1252704906029a490633eb8b2a09e42196af0e8c02e78ea8276cececf055",
+        "type": "FP",
+        "skill": "Go",
+        "context": ""
+      },
+      {
+        "jd_id": "064e1252704906029a490633eb8b2a09e42196af0e8c02e78ea8276cececf055",
+        "type": "FN",
+        "skill": "Next.js",
+        "context": "NextJS"
+      },
+      {
+        "jd_id": "064e1252704906029a490633eb8b2a09e42196af0e8c02e78ea8276cececf055",
+        "type": "FN",
+        "skill": "PostgreSQL",
+        "context": "Postgres"
+      },
+      {
+        "jd_id": "a21e9ff6a6af89e6f514f9415c14edbf31b1c5f88e8c1e5fe392d68fa6c3256b",
+        "type": "FN",
+        "skill": "Microsoft Azure",
+        "context": "Azure"
+      },
+      {
+        "jd_id": "c92065df433017a6f20f491ce41de377113839a2d39d9ba896e1684592b6667a",
+        "type": "FP",
+        "skill": "Make",
+        "context": "…you! The objective? Learn about you, understand your motivations, and make sure we have the right job for you! Interviews (the average number o…"
+      }
+    ],
+    "alias": [
+      {
+        "jd_id": "5923572425dcea9eb52a448006438db8f086548583f7047cf60b86d5a3e355ee",
+        "type": "FP",
+        "skill": "SQL",
+        "context": "…ụng thành thạo một trong các hệ quản trị cơ sở dữ liệu Mysql, Oracle, Sql server Thành thạo, hiểu biết sâu rộng Java Core. Có kinh nghiệm sử dụ…"
+      },
+      {
+        "jd_id": "5923572425dcea9eb52a448006438db8f086548583f7047cf60b86d5a3e355ee",
+        "type": "FN",
+        "skill": "Oracle Database",
+        "context": "Oracle"
+      },
+      {
+        "jd_id": "734ab66cdab991b71059c7de30f8181087dba6fb18d462be220981561b9a19f7",
+        "type": "FP",
+        "skill": "SQL",
+        "context": "…e work with SharePoint, Microsoft Dynamics CRM, Salesforce, Microsoft SQL-server, Sitecore, Oracle and Weblogic to name just a few. We are loo…"
+      },
+      {
+        "jd_id": "2d7df7eff34af5239512e534e61d99efd2b30237d2c2f6e04701c234a6bd08c5",
+        "type": "FP",
+        "skill": "SQL",
+        "context": "…Kinh nghiệm làm việc với một trong các hệ thống CSDL như: Oracle, MS SQL Server, MySQL, PostgreSQL … - Kinh nghiệm xây dựng các ứng dụng trên…"
+      },
+      {
+        "jd_id": "2d7df7eff34af5239512e534e61d99efd2b30237d2c2f6e04701c234a6bd08c5",
+        "type": "FN",
+        "skill": "Microservices",
+        "context": "Microservice"
+      },
+      {
+        "jd_id": "2d7df7eff34af5239512e534e61d99efd2b30237d2c2f6e04701c234a6bd08c5",
+        "type": "FN",
+        "skill": "Oracle Database",
+        "context": "Oracle"
+      },
+      {
+        "jd_id": "dc43cbabd7552753d9ba4ab43947a83a93e2146248cbd5380700eb5b55e6c0a7",
+        "type": "FP",
+        "skill": "C",
+        "context": "…at least the last 2 consecutive years. Technical Skills: - Expert in C#, .NET, .NET Core, Core, Entity Framework Core, LINQ - Expert in Rela…"
+      },
+      {
+        "jd_id": "dc43cbabd7552753d9ba4ab43947a83a93e2146248cbd5380700eb5b55e6c0a7",
+        "type": "FN",
+        "skill": "Apache Kafka",
+        "context": "Kafka"
+      },
+      {
+        "jd_id": "39c49125bbc32898d51184c710d73febfae3faa55b8217e8e045959159be638f",
+        "type": "FN",
+        "skill": "SQL optimization",
+        "context": "SQL optimization"
+      },
+      {
+        "jd_id": "c9c378e357e2cf8d6d120ec1c8da8ac1d67e56385a7d76042464b25a9c88d2ca",
+        "type": "FP",
+        "skill": "C",
+        "context": "…MBBANK ĐỊA ĐIỂM: Hà Nội MỨC LƯƠNG: 20tr-50tr ₫/tháng KỸ NĂNG: PYTHON, C++, Tensorflow, Kubernetes, ONNX --- MÔ TẢ CÔNG VIỆC --- MB là một tr…"
+      },
+      {
+        "jd_id": "2ad54e3063253365c871719fbc459f156e711d03a45fa7b9e561d869635afbdc",
+        "type": "FP",
+        "skill": "Make",
+        "context": "…ing and updating models; - Working closely with software engineers to make the right trade-offs between model performance and engineering requir…"
+      },
+      {
+        "jd_id": "a7f5d20901e5c991e53a073234a9cf95600404425b2e4f56c8270b2be5e3c2ca",
+        "type": "FN",
+        "skill": "R",
+        "context": "Python, R"
+      },
+      {
+        "jd_id": "topcv:470aef598484906b0e59e933569aa2df8f1bb0059e913b00131ba20f6725d81d",
+        "type": "FP",
+        "skill": "React",
+        "context": "…ity. Core Expertise Agentic AI architectures: Planner–Executor loops, ReAct-style agents, multi-agent systems, goal decomposition, task orchestra…"
+      },
+      {
+        "jd_id": "0255645e6ddd86eed6e859c3cbe27461cc789eb4afc7be0e3045d9bcb4a18b79",
+        "type": "FN",
+        "skill": "React",
+        "context": "ReactJS"
+      },
+      {
+        "jd_id": "69eb3e9fa5efb9d86592be6013403c7f38ece1c34b7b72063c669b560ecb18a1",
+        "type": "FP",
+        "skill": "Make",
+        "context": "…, innovation and flexibility. Find out more about the applications we make possible for smartphones, tablets, wearables, AR/VR, smart homes and…"
+      },
+      {
+        "jd_id": "c2d7a983b911a96e8dfb5ebffc827a579c87c5a4e8890bb26ad578195533e58f",
+        "type": "FN",
+        "skill": "Apache Kafka",
+        "context": "Kafka"
+      },
+      {
+        "jd_id": "c2d7a983b911a96e8dfb5ebffc827a579c87c5a4e8890bb26ad578195533e58f",
+        "type": "FN",
+        "skill": "REST API",
+        "context": "RESTful"
+      },
+      {
+        "jd_id": "88fdd46e5c48b980f1a16fc4e48bd23cca8c0338f0067e0ee6b7d7d5dd3fb1f6",
+        "type": "FP",
+        "skill": "C",
+        "context": "…(e.g., TensorFlow, PyTorch) and one programming language (Python and C# preferred). • Knowledge of Big Data processing tools like Hadoop and…"
+      },
+      {
+        "jd_id": "88fdd46e5c48b980f1a16fc4e48bd23cca8c0338f0067e0ee6b7d7d5dd3fb1f6",
+        "type": "FN",
+        "skill": "Apache Spark",
+        "context": "Spark"
+      },
+      {
+        "jd_id": "88fdd46e5c48b980f1a16fc4e48bd23cca8c0338f0067e0ee6b7d7d5dd3fb1f6",
+        "type": "FN",
+        "skill": "Hadoop MapReduce",
+        "context": "MapReduce"
+      },
+      {
+        "jd_id": "064e1252704906029a490633eb8b2a09e42196af0e8c02e78ea8276cececf055",
+        "type": "FN",
+        "skill": "Next.js",
+        "context": "NextJS"
+      },
+      {
+        "jd_id": "86201fcac62560c89eb4cba28883f20b03238b9a7768addb6dad944fd23b988d",
+        "type": "FN",
+        "skill": "R",
+        "context": "Python/R/SAS"
+      },
+      {
+        "jd_id": "c92065df433017a6f20f491ce41de377113839a2d39d9ba896e1684592b6667a",
+        "type": "FP",
+        "skill": "Make",
+        "context": "…you! The objective? Learn about you, understand your motivations, and make sure we have the right job for you! Interviews (the average number o…"
+      },
+      {
+        "jd_id": "9d39518aebaf1fa5f69babb98d847117406172781f6998e16445d66cf4d71361",
+        "type": "FP",
+        "skill": "Make",
+        "context": "…tion of medium to complex application - Solve technical conflicts and make rationale decision between technical choices - Adhere to the coding s…"
+      },
+      {
+        "jd_id": "9d39518aebaf1fa5f69babb98d847117406172781f6998e16445d66cf4d71361",
+        "type": "FN",
+        "skill": "Amazon Web Services",
+        "context": "Amazon"
+      }
+    ],
+    "proposed": [
+      {
+        "jd_id": "5923572425dcea9eb52a448006438db8f086548583f7047cf60b86d5a3e355ee",
+        "type": "FN",
+        "skill": "Oracle Database",
+        "context": "Oracle"
+      },
+      {
+        "jd_id": "5923572425dcea9eb52a448006438db8f086548583f7047cf60b86d5a3e355ee",
+        "type": "FN",
+        "skill": "REST API",
+        "context": "Restful"
+      },
+      {
+        "jd_id": "5923572425dcea9eb52a448006438db8f086548583f7047cf60b86d5a3e355ee",
+        "type": "FN",
+        "skill": "Spring Boot",
+        "context": "Springboot"
+      },
+      {
+        "jd_id": "734ab66cdab991b71059c7de30f8181087dba6fb18d462be220981561b9a19f7",
+        "type": "FP",
+        "skill": "Make",
+        "context": "…with our career development program and model, which are essential to make sure that all our software developers keep improving continuously. On…"
+      },
+      {
+        "jd_id": "2d7df7eff34af5239512e534e61d99efd2b30237d2c2f6e04701c234a6bd08c5",
+        "type": "FN",
+        "skill": "Microservices",
+        "context": "Microservice"
+      },
+      {
+        "jd_id": "2d7df7eff34af5239512e534e61d99efd2b30237d2c2f6e04701c234a6bd08c5",
+        "type": "FN",
+        "skill": "Oracle Database",
+        "context": "Oracle"
+      },
+      {
+        "jd_id": "dc43cbabd7552753d9ba4ab43947a83a93e2146248cbd5380700eb5b55e6c0a7",
+        "type": "FN",
+        "skill": "Apache Kafka",
+        "context": "Kafka"
+      },
+      {
+        "jd_id": "39c49125bbc32898d51184c710d73febfae3faa55b8217e8e045959159be638f",
+        "type": "FN",
+        "skill": "SQL optimization",
+        "context": "SQL optimization"
+      },
+      {
+        "jd_id": "5aefde227f435831a5a9a7d222e1ec11c226c88262551c0f4183c8fcbabcf7f2",
+        "type": "FN",
+        "skill": "Argo CD",
+        "context": "ArgoCD"
+      },
+      {
+        "jd_id": "90c70c1dc1643d5c96ab83ae41ad21fde6fbbaf2e19802419bd7c45ef5e5f829",
+        "type": "FN",
+        "skill": "R",
+        "context": "SQL, R, SAS"
+      },
+      {
+        "jd_id": "topcv:470aef598484906b0e59e933569aa2df8f1bb0059e913b00131ba20f6725d81d",
+        "type": "FP",
+        "skill": "React",
+        "context": "…ity. Core Expertise Agentic AI architectures: Planner–Executor loops, ReAct-style agents, multi-agent systems, goal decomposition, task orchestra…"
+      },
+      {
+        "jd_id": "0255645e6ddd86eed6e859c3cbe27461cc789eb4afc7be0e3045d9bcb4a18b79",
+        "type": "FN",
+        "skill": "Amazon Web Services",
+        "context": "AWS"
+      },
+      {
+        "jd_id": "0255645e6ddd86eed6e859c3cbe27461cc789eb4afc7be0e3045d9bcb4a18b79",
+        "type": "FN",
+        "skill": "React",
+        "context": "ReactJS"
+      },
+      {
+        "jd_id": "69eb3e9fa5efb9d86592be6013403c7f38ece1c34b7b72063c669b560ecb18a1",
+        "type": "FP",
+        "skill": "Make",
+        "context": "…, innovation and flexibility. Find out more about the applications we make possible for smartphones, tablets, wearables, AR/VR, smart homes and…"
+      },
+      {
+        "jd_id": "69eb3e9fa5efb9d86592be6013403c7f38ece1c34b7b72063c669b560ecb18a1",
+        "type": "FN",
+        "skill": "C",
+        "context": "C, C#, C++"
+      },
+      {
+        "jd_id": "c2d7a983b911a96e8dfb5ebffc827a579c87c5a4e8890bb26ad578195533e58f",
+        "type": "FN",
+        "skill": "Apache Kafka",
+        "context": "Kafka"
+      },
+      {
+        "jd_id": "c2d7a983b911a96e8dfb5ebffc827a579c87c5a4e8890bb26ad578195533e58f",
+        "type": "FN",
+        "skill": "REST API",
+        "context": "RESTful"
+      },
+      {
+        "jd_id": "d94d6053f6a27124abca919d35bf3eea1265b7bf00e1815d07de035f85b0ed4c",
+        "type": "FP",
+        "skill": "Make",
+        "context": "…reate them. Together we turn ideas into reality, working every day to make the world of tomorrow a better place. Do you have high standards whe…"
+      },
+      {
+        "jd_id": "topcv:948f20f822766cbfac4831e6ac5742beaf40a838c5eadab1ac6b4b03f8489d20",
+        "type": "FN",
+        "skill": "REST API",
+        "context": "REST API"
+      },
+      {
+        "jd_id": "064e1252704906029a490633eb8b2a09e42196af0e8c02e78ea8276cececf055",
+        "type": "FN",
+        "skill": "Apache Kafka",
+        "context": "KAFKA"
+      },
+      {
+        "jd_id": "86201fcac62560c89eb4cba28883f20b03238b9a7768addb6dad944fd23b988d",
+        "type": "FN",
+        "skill": "Oracle Database",
+        "context": "Oracle"
+      },
+      {
+        "jd_id": "86201fcac62560c89eb4cba28883f20b03238b9a7768addb6dad944fd23b988d",
+        "type": "FN",
+        "skill": "R",
+        "context": "Python/R/SAS"
+      },
+      {
+        "jd_id": "c92065df433017a6f20f491ce41de377113839a2d39d9ba896e1684592b6667a",
+        "type": "FP",
+        "skill": "Make",
+        "context": "…you! The objective? Learn about you, understand your motivations, and make sure we have the right job for you! Interviews (the average number o…"
+      },
+      {
+        "jd_id": "9d39518aebaf1fa5f69babb98d847117406172781f6998e16445d66cf4d71361",
+        "type": "FP",
+        "skill": "Make",
+        "context": "…tion of medium to complex application - Solve technical conflicts and make rationale decision between technical choices - Adhere to the coding s…"
+      },
+      {
+        "jd_id": "9d39518aebaf1fa5f69babb98d847117406172781f6998e16445d66cf4d71361",
+        "type": "FN",
+        "skill": "Amazon Web Services",
+        "context": "Amazon"
+      }
+    ]
+  }
+}

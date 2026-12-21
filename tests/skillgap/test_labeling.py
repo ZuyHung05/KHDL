@@ -77,6 +77,8 @@ def test_label_api_roundtrip(tmp_path: Path) -> None:
     (lab / "batch.json").write_text(json.dumps(b), encoding="utf-8")
     with TestClient(create_app(context=ctx, label_dir=lab)) as c:
         task = c.get("/api/label/task", params={"annotator": "a"}).json()
+        assert c.get("/api/label/annotators").json() == {"annotators": ["a", "b"]}
+        assert task["aliases"]["postgres"] == "PostgreSQL"
         jid = task["items"][0]["jd_id"]
         view = c.get(f"/api/label/jd/{jid}", params={"annotator": "a"}).json()
         assert "Python" in view["text"] and "skills" not in view and "primary_role" not in view   # blind

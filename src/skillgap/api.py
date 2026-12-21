@@ -311,6 +311,11 @@ def create_app(context: SkillGapContext | None = None, label_dir: Path | None = 
             raise HTTPException(status_code=404, detail="Chưa có batch. Chạy: python -m src.skillgap.labeling sample")
         return b
 
+    @app.get("/api/label/annotators")
+    def label_annotators() -> dict[str, Any]:
+        """Names only: opening the page must not run (or show) the evaluation."""
+        return {"annotators": _batch()["annotators"]}
+
     @app.get("/api/label/task")
     def label_task(annotator: str, ctx: SkillGapContext = Depends(get_context)) -> dict[str, Any]:
         """The annotator's queue with done flags, plus the vocabularies for the form."""
@@ -323,6 +328,8 @@ def create_app(context: SkillGapContext | None = None, label_dir: Path | None = 
             "annotator": annotator,
             "items": [{"jd_id": j, "done": j in done, "shared": j in b["shared"]} for j in ids],
             "skills": sorted(ctx.meta["skill_meta"].keys()),
+            # resolves a word the annotator clicked; the page never marks matches beforehand
+            "aliases": ctx.alias_lookup,
             "roles": sorted(ctx.taxonomy["roles_by_name"].keys()) + list(labeling.NON_ROLES),
         }
 

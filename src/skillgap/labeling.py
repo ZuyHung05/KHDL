@@ -17,6 +17,9 @@ Workflow
      of F1(proposed) − F1(keyword) over JDs;
    * M03: ``evaluate_role_predictions`` (Người 2) on the adjudicated roles;
    * agreement: Cohen's kappa for roles and for skills (JD × skill decisions).
+4. ``evaluate-llm`` — the same H1 scores against the *LLM-generated reference*
+   (``llm_annotator`` → ``llm_reference``), skills only. Those F1 values measure agreement
+   with an LLM reference, not verified accuracy.
 
 Labels live in ``datasets/labels/`` (tracked in Git so the team shares them):
 ``batch.json`` and an append-only ``gold_labels.jsonl`` (latest record per
@@ -214,19 +217,39 @@ def _bootstrap_diff(rows: list[tuple[dict, dict]], n_boot: int, seed: int) -> tu
     return round(float(lo), 4), round(float(hi), 4)
 
 
-def evaluate(df: pd.DataFrame, labels: dict[tuple[str, str], dict[str, Any]], *,
-             batch: dict[str, Any] | None = None, dictionary_path: Path = DEFAULT_DICTIONARY,
-             n_boot: int = 2000, seed: int = 4930) -> dict[str, Any]:
-    gold = adjudicate(labels)
-    if not gold:
-        return {"status": "pending_human_labels", "labeled_jds": 0}
-    split = (batch or {}).get("split") or {}
-    rows = df.assign(jd_id=df["jd_id"].astype(str)).drop_duplicates("jd_id").set_index("jd_id")
-    extractors, vocab = build_extractors(dictionary_path)
+def _bootstrap_f1(rows: list[dict], n_boot: int, seed: int) -> tuple[float, float]:
+    """Bootstrap over JDs of one extractor's micro-F1."""
+    rng = np.random.default_rng(seed)
+    arr = np.array([[x["tp"], x["fp"], x["fn"]] for x in rows], dtype=float)
+    s = arr[rng.integers(0, len(rows), size=(n_boot, len(rows)))].sum(axis=1)
+    f1 = np.where(s.sum(axis=1) > 0, 2 * s[:, 0] / np.maximum(2 * s[:, 0] + s[:, 1] + s[:, 2], 1e-12), 0.0)
+    lo, hi = np.percentile(f1, [2.5, 97.5])
+    return round(float(lo), 4), round(float(hi), 4)
 
+
+def _snippet(text: str, patterns: list[re.Pattern], width: int = 70) -> str:
+    for p in patterns:
+        m = p.search(text)
+        if m:
+            a, b = max(0, m.start() - width), min(len(text), m.end() + width)
+            return ("…" if a else "") + " ".join(text[a:b].split()) + ("…" if b < len(text) else "")
+    return ""
+
+
+def score_extractors(gold: dict[str, dict[str, Any]], rows: pd.DataFrame, split: dict[str, str], *,
+                     dictionary_path: Path = DEFAULT_DICTIONARY, n_boot: int = 2000, seed: int = 4930,
+                     n_examples: int = 0) -> dict[str, Any]:
+    """H1 scores of keyword / alias / proposed against ``gold`` (jd_id -> {"skills", optional
+    "uncertain", optional "evidence"}). Skills in ``uncertain`` are left out of scoring on both
+    sides. ``rows`` is the dataset indexed by jd_id. Shared by human gold and the LLM reference."""
+    extractors, vocab = build_extractors(dictionary_path)
     per_method: dict[str, dict[str, Any]] = {}
     per_jd: dict[str, dict[str, dict]] = {m: {} for m in extractors}
-    gaps = Counter()
+    errors: dict[str, list[dict[str, str]]] = {m: [] for m in extractors}
+    patterns: dict[str, list[re.Pattern]] = defaultdict(list)
+    if n_examples:
+        for pat, skill, _a in load_skill_dictionary(dictionary_path)[1]:
+            patterns[skill["canonical_name"]].append(pat)
     for subset in ("test", "all"):
         jids = [j for j in gold if j in rows.index and (subset == "all" or split.get(j, split_of(j)) == "test")]
         res = {}
@@ -234,8 +257,10 @@ def evaluate(df: pd.DataFrame, labels: dict[tuple[str, str], dict[str, Any]], *,
             tp = fp = fne = 0
             per_skill: dict[str, list[int]] = defaultdict(lambda: [0, 0, 0])
             for j in jids:
-                g = gold[j]["skills"] & vocab
-                pred = fn(jd_text(rows.loc[j]))
+                unc = set(gold[j].get("uncertain") or ())
+                g = (set(gold[j]["skills"]) & vocab) - unc
+                text = jd_text(rows.loc[j])
+                pred = fn(text) - unc
                 a, b, c = len(pred & g), len(pred - g), len(g - pred)
                 tp, fp, fne = tp + a, fp + b, fne + c
                 for s in pred & g:
@@ -246,6 +271,12 @@ def evaluate(df: pd.DataFrame, labels: dict[tuple[str, str], dict[str, Any]], *,
                     per_skill[s][2] += 1
                 if subset == "test":
                     per_jd[m][j] = {"tp": a, "fp": b, "fn": c}
+                    if n_examples:
+                        ev = gold[j].get("evidence") or {}
+                        errors[m] += [{"jd_id": j, "type": "FP", "skill": s, "context": _snippet(text, patterns[s])}
+                                      for s in sorted(pred - g)]
+                        errors[m] += [{"jd_id": j, "type": "FN", "skill": s, "context": ev.get(s) or ""}
+                                      for s in sorted(g - pred)]
             macro = [prf(*v)["f1"] for v in per_skill.values() if v[0] + v[2] > 0]
             worst = sorted(((s, v) for s, v in per_skill.items() if v[1] + v[2] > 0),
                            key=lambda kv: -(kv[1][1] + kv[1][2]))[:8]
@@ -253,20 +284,45 @@ def evaluate(df: pd.DataFrame, labels: dict[tuple[str, str], dict[str, Any]], *,
                       "macro_f1": round(float(np.mean(macro)), 4) if macro else None,
                       "top_errors": [{"skill": s, "fp": v[1], "fn": v[2]} for s, v in worst]}
         per_method[subset] = {"n_jds": len(jids), "methods": res}
-    for j, g in gold.items():
-        gaps.update(g["other_skills"])
 
     test_ids = list(per_jd["proposed"])
-    ci = {}
+    ci: dict[str, tuple[float, float]] = {}
+    f1_ci: dict[str, tuple[float, float]] = {}
     if len(test_ids) >= 5:
         for base in ("keyword", "alias"):
             ci[f"proposed_minus_{base}"] = _bootstrap_diff(
                 [(per_jd[base][j], per_jd["proposed"][j]) for j in test_ids], n_boot, seed)
-    t = per_method["test"]["methods"]
+        for m in extractors:
+            f1_ci[m] = _bootstrap_f1([per_jd[m][j] for j in test_ids], n_boot, seed)
     h1_ci = ci.get("proposed_minus_keyword")
     verdict = ("insufficient_data" if len(test_ids) < 30 else
                "supported" if h1_ci and h1_ci[0] > 0 else
                "not_supported" if h1_ci and h1_ci[1] < 0 else "inconclusive")
+    out = {"per_method": per_method, "bootstrap_ci95_f1_diff": ci, "bootstrap_ci95_f1": f1_ci, "verdict": verdict}
+    if n_examples:
+        rng = np.random.default_rng(seed)
+        out["error_examples"] = {
+            m: [e[i] for i in sorted(rng.choice(len(e), size=min(n_examples, len(e)), replace=False))] if e else []
+            for m, e in errors.items()}
+        out["n_errors"] = {m: Counter(x["type"] for x in e) for m, e in errors.items()}
+    return out
+
+
+def evaluate(df: pd.DataFrame, labels: dict[tuple[str, str], dict[str, Any]], *,
+             batch: dict[str, Any] | None = None, dictionary_path: Path = DEFAULT_DICTIONARY,
+             n_boot: int = 2000, seed: int = 4930) -> dict[str, Any]:
+    gold = adjudicate(labels)
+    if not gold:
+        return {"status": "pending_human_labels", "labeled_jds": 0}
+    split = (batch or {}).get("split") or {}
+    rows = df.assign(jd_id=df["jd_id"].astype(str)).drop_duplicates("jd_id").set_index("jd_id")
+
+    scores = score_extractors(gold, rows, split, dictionary_path=dictionary_path, n_boot=n_boot, seed=seed)
+    per_method, ci, verdict = scores["per_method"], scores["bootstrap_ci95_f1_diff"], scores["verdict"]
+    t = per_method["test"]["methods"]
+    gaps = Counter()
+    for j, g in gold.items():
+        gaps.update(g["other_skills"])
 
     # M03 via Người 2's evaluator (adjudicated, non-ambiguous roles only)
     role_rows = [{"jd_id": j, "manual_role": g["role"], "primary_role": str(rows.loc[j, "primary_role"])}
@@ -304,6 +360,92 @@ def evaluate(df: pd.DataFrame, labels: dict[tuple[str, str], dict[str, Any]], *,
     }
 
 
+def evaluate_llm_reference(df: pd.DataFrame, reference: dict[str, dict[str, Any]], *,
+                           manifest: dict[str, Any] | None = None, batch: dict[str, Any] | None = None,
+                           dictionary_path: Path = DEFAULT_DICTIONARY, n_boot: int = 2000, seed: int = 4930,
+                           n_examples: int = 25) -> dict[str, Any]:
+    """H1 against the LLM reference (skills only; roles are not scored here). JDs whose text
+    changed since they were annotated (hash mismatch) are skipped."""
+    from .llm_annotator import sha256
+
+    if not reference:
+        return {"status": "pending_llm_reference", "labeled_jds": 0}
+    rows = df.assign(jd_id=df["jd_id"].astype(str)).drop_duplicates("jd_id").set_index("jd_id")
+    split = (batch or {}).get("split") or {}
+    stale = [j for j, r in reference.items() if j in rows.index and r.get("text_sha256") != sha256(jd_text(rows.loc[j]))]
+    gold = {j: {"skills": set(r["skills"]), "uncertain": set(r.get("uncertain_skills") or ()),
+                "evidence": r.get("evidence") or {}}
+            for j, r in reference.items() if j in rows.index and j not in stale}
+    sc = score_extractors(gold, rows, {**{j: r["split"] for j, r in reference.items() if r.get("split")}, **split},
+                          dictionary_path=dictionary_path, n_boot=n_boot, seed=seed, n_examples=n_examples)
+    m = manifest or {}
+    return {
+        "status": "evaluated",
+        "reference": {k: m.get(k) for k in ("label_name", "annotation_origin", "model", "prompt_version", "passes",
+                                             "dataset_sha256", "dictionary_version", "reference_rule",
+                                             "pass_agreement", "created_at")},
+        "caveat": m.get("caveat") or ("F1 here is agreement with an LLM-generated reference, "
+                                      "not verified extraction accuracy."),
+        "hypothesis": "H1: context rules + normalization (proposed) extract skills better than a keyword baseline.",
+        "labeled_jds": len(gold), "stale_jds_skipped": stale,
+        "uncertain_labels_excluded": sum(len(g["uncertain"]) for g in gold.values()),
+        "primary_metric": "micro F1 on the frozen test split (in-dictionary skills), vs. LLM reference",
+        "seed": seed, "n_boot": n_boot,
+        "test": sc["per_method"]["test"], "all": sc["per_method"]["all"],
+        "bootstrap_ci95_f1": sc["bootstrap_ci95_f1"], "bootstrap_ci95_f1_diff": sc["bootstrap_ci95_f1_diff"],
+        "verdict": sc["verdict"], "n_errors_test": sc.get("n_errors"), "error_examples": sc.get("error_examples"),
+    }
+
+
+def write_llm_outputs(res: dict[str, Any], out_dir: Path) -> list[Path]:
+    """h1_llm_metrics.json, a P/R/F1 table (csv), FP/FN examples (csv) and an F1 chart (png)."""
+    out_dir.mkdir(parents=True, exist_ok=True)
+    paths = [out_dir / "h1_llm_metrics.json", out_dir / "h1_llm_table.csv", out_dir / "h1_llm_errors.csv",
+             out_dir / "h1_llm_f1.png"]
+    paths[0].write_text(json.dumps(res, ensure_ascii=False, indent=2, default=dict), encoding="utf-8")
+    t = res["test"]["methods"]
+    ci = res["bootstrap_ci95_f1"]
+    table = pd.DataFrame([{"method": k, "precision": v["precision"], "recall": v["recall"], "f1": v["f1"],
+                           "f1_ci95_lo": (ci.get(k) or (None, None))[0], "f1_ci95_hi": (ci.get(k) or (None, None))[1],
+                           "macro_f1": v["macro_f1"], "tp": v["tp"], "fp": v["fp"], "fn": v["fn"],
+                           "n_jds_test": res["test"]["n_jds"]} for k, v in t.items()])
+    table.to_csv(paths[1], index=False, encoding="utf-8-sig")
+    ex = [dict(e, method=m) for m, es in (res.get("error_examples") or {}).items() for e in es]
+    pd.DataFrame(ex, columns=["method", "jd_id", "type", "skill", "context"]).to_csv(paths[2], index=False, encoding="utf-8-sig")
+
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+
+    names = {"keyword": "Từ khoá", "alias": "Bí danh", "proposed": "Đề xuất"}
+    fig, ax = plt.subplots(figsize=(6.4, 3.2), dpi=200)
+    x = np.arange(len(t))
+    w = 0.26
+    colors = ("#9fb3c8", "#5b7fa6", "#1f4e79")
+    for i, (metric, label) in enumerate((("precision", "Precision"), ("recall", "Recall"), ("f1", "F1"))):
+        vals = [t[k][metric] for k in t]
+        bars = ax.bar(x + (i - 1) * w, vals, w - 0.03, label=label, color=colors[i])
+        if metric == "f1" and ci:
+            lo = [vals[n] - ci[k][0] for n, k in enumerate(t)]
+            hi = [ci[k][1] - vals[n] for n, k in enumerate(t)]
+            ax.errorbar(x + w, vals, yerr=[lo, hi], fmt="none", ecolor="#222", capsize=3, lw=1)
+        for b, v in zip(bars, vals):
+            ax.text(b.get_x() + b.get_width() / 2, 0.02, f"{v:.2f}".replace(".", ","), ha="center", va="bottom",
+                    fontsize=7, color="white" if i else "#1b1b1b")
+    ax.set_xticks(x, [names.get(k, k) for k in t])
+    ax.set_ylim(0, 1)
+    ax.set_ylabel("so với nhãn tham chiếu LLM")
+    ax.spines[["top", "right"]].set_visible(False)
+    ax.grid(axis="y", color="#e5e5e5", lw=0.6)
+    ax.set_axisbelow(True)
+    ax.legend(frameon=False, ncol=3, fontsize=8, loc="upper left")
+    ax.set_title(f"Trích xuất kỹ năng trên {res['test']['n_jds']} JD tập test (CI 95% cho F1)", fontsize=9)
+    fig.tight_layout()
+    fig.savefig(paths[3])
+    plt.close(fig)
+    return paths
+
+
 # --------------------------------------------------------------------------- #
 # CLI
 # --------------------------------------------------------------------------- #
@@ -322,7 +464,9 @@ def main(argv: list[str] | None = None) -> int:
     s.add_argument("--force", action="store_true", help="overwrite an existing batch")
     e = sub.add_parser("evaluate", help="write H1 / M03 / kappa reports")
     e.add_argument("--out-dir", type=Path, default=ROOT / "reports")
-    for p in (s, e):
+    el = sub.add_parser("evaluate-llm", help="H1 vs. the LLM reference (datasets/labels/llm_gold_reference.jsonl)")
+    el.add_argument("--out-dir", type=Path, default=ROOT / "reports" / "mining")
+    for p in (s, e, el):
         p.add_argument("--input", type=Path, default=DEFAULT_DATASET)
     args = ap.parse_args(argv)
 
@@ -336,6 +480,26 @@ def main(argv: list[str] | None = None) -> int:
         BATCH_PATH.write_text(json.dumps(b, ensure_ascii=False, indent=2), encoding="utf-8")
         print(f"batch: {b['n']} JD, {b['overlap']} shared, per annotator: "
               + ", ".join(f"{a}={len(v)}" for a, v in b["assignments"].items()))
+        return 0
+
+    if args.cmd == "evaluate-llm":
+        from .llm_reference import MANIFEST_PATH, load_reference
+
+        ref = load_reference()
+        manifest = json.loads(MANIFEST_PATH.read_text(encoding="utf-8")) if MANIFEST_PATH.is_file() else None
+        res = evaluate_llm_reference(df, ref, manifest=manifest, batch=load_batch())
+        if res["status"] != "evaluated":
+            print("Chưa có nhãn tham chiếu LLM (chạy llm_annotator rồi llm_reference).")
+            return 0
+        paths = write_llm_outputs(res, args.out_dir)
+        t = res["test"]
+        print(f"JD có nhãn LLM: {res['labeled_jds']} (test {t['n_jds']}); bỏ {res['uncertain_labels_excluded']} nhãn không chắc")
+        for m, v in t["methods"].items():
+            print(f"  {m:9s} P={v['precision']:.3f} R={v['recall']:.3f} F1={v['f1']:.3f} "
+                  f"CI={res['bootstrap_ci95_f1'].get(m)} macroF1={v['macro_f1']}")
+        print(f"  CI(proposed-keyword)={res['bootstrap_ci95_f1_diff'].get('proposed_minus_keyword')} -> {res['verdict']}")
+        print("  (độ khớp so với nhãn tham chiếu LLM, không phải độ chính xác đã kiểm chứng)")
+        print("-> " + ", ".join(str(p.relative_to(ROOT)) for p in paths))
         return 0
 
     res = evaluate(df, load_labels(), batch=load_batch())

@@ -123,6 +123,19 @@ Cấu hình qua biến môi trường: `SKILLGAP_DATASET`, `SKILLGAP_DICTIONARY`
 `SKILLGAP_TAXONOMY`, `SKILLGAP_MIN_JDS`, `SKILLGAP_COSTS`. API không ghi dữ liệu, không cần đăng nhập;
 để public chỉ an toàn cho demo — khoá CORS/auth nếu đưa ra khỏi máy local.
 
+## Nhãn tham chiếu do LLM tạo cho H1
+
+Dùng để đo trích xuất kỹ năng khi chưa có nhãn người. Đây là nhãn tham chiếu do LLM tạo,
+không phải ground truth: F1 tính ra là độ khớp với tham chiếu LLM.
+
+1. `cp .env.example .env.local` rồi điền `SKILLGAP_LLM_API_KEY` (file đã bị git bỏ qua).
+   Script chỉ đọc biến này và luôn gửi tới `SKILLGAP_LLM_BASE_URL`; không dùng biến `ANTHROPIC_*`.
+2. `python -m src.skillgap.llm_annotator --limit 3` để thử, rồi chạy lại không có `--limit`
+   (120 JD × 2 lượt). Chạy lại cùng lệnh sẽ chỉ gọi các JD còn thiếu hoặc lỗi.
+3. `python -m src.skillgap.llm_reference` → `datasets/labels/llm_gold_reference.jsonl` + manifest.
+4. `python -m src.skillgap.labeling evaluate-llm` → `reports/mining/h1_llm_metrics.json`,
+   `h1_llm_table.csv`, `h1_llm_errors.csv`, `h1_llm_f1.png`.
+
 ## Lịch GitHub Actions
 
 Workflow [monthly-job-crawl.yml](../.github/workflows/monthly-job-crawl.yml) chạy **09:17 ngày 1 hằng tháng giờ Việt Nam**, hoặc chạy thủ công bằng `workflow_dispatch`. Nó dùng một phiên Chrome ẩn, dừng nguồn khi gặp Cloudflare, chạy cùng pipeline preparation trên snapshot tháng và lưu `summary.json`. Nếu có JD phù hợp mới, workflow cập nhật `datasets/eligible_jds.csv` và push bằng `GITHUB_TOKEN` (cần quyền ghi nhánh trong cấu hình repository). Artifact JD đầy đủ của tháng chỉ được tải lên khi repository private; GitHub artifact hết hạn tối đa sau 90 ngày. Lịch chỉ hoạt động khi workflow nằm trên default branch. Nếu toàn bộ nguồn bị chặn hoặc không tải được JD, run báo lỗi và không cập nhật CSV.
