@@ -40,3 +40,6 @@ htmlcov/
 .claude/
 .vscode/
 .idea/
+
+# nhãn bạc 9 MB, tạo lại bằng reports/final/ml_skill_ner/silver.py
+reports/final/ml_skill_ner/silver.jsonl

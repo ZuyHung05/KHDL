@@ -3,6 +3,7 @@ import json
 from pathlib import Path
 import numpy as np
 import matplotlib as mpl
+import matplotlib.ticker
 mpl.use("pdf")
 import matplotlib.pyplot as plt
 from matplotlib.colors import LinearSegmentedColormap
@@ -25,7 +26,13 @@ SRC = {"tinix": "Tinix (HF)", "it_job_posting": "IT Job Posting", "data_job_anal
 SRC_ORDER = ["tinix", "it_job_posting", "data_job_analysis", "vietjobs", "dpl_evaluation", "topcv", "itviec"]
 SRC_C = dict(zip(SRC_ORDER, C))
 vn = lambda x, d=1: f"{x:,.{d}f}".replace(",", "X").replace(".", ",").replace("X", ".")
-def save(fig, name): fig.savefig(FIG / f"{name}.pdf"); plt.close(fig); print("fig", name)
+class _Comma(mpl.ticker.ScalarFormatter):          # dấu thập phân kiểu Việt: 0,5 thay vì 0.5
+    def __call__(self, x, pos=None): return super().__call__(x, pos).replace(".", ",")
+def save(fig, name):
+    for ax in fig.axes:
+        for axis in (ax.xaxis, ax.yaxis):
+            if type(axis.get_major_formatter()) is mpl.ticker.ScalarFormatter: axis.set_major_formatter(_Comma())
+    fig.savefig(FIG / f"{name}.pdf"); plt.close(fig); print("fig", name)
 
 corp = S["corpus"]; ins = S["insights"]
 
@@ -39,7 +46,7 @@ for s in SRC_ORDER:
     left += v
 for i, t in enumerate(left): ax.text(t + 8, i, vn(t, 0), va="center", fontsize=8.2, color=INK2)
 ax.invert_yaxis(); ax.set_xlabel("Số JD"); ax.xaxis.grid(True); ax.set_axisbelow(True)
-ax.legend(ncol=4, loc="lower right", bbox_to_anchor=(1.0, 0.02), handlelength=1, columnspacing=1)
+ax.legend(ncol=7, loc="lower left", bbox_to_anchor=(-0.02, 1.0), handlelength=0.9, columnspacing=0.9, handletextpad=0.35, fontsize=7.8)
 ax.tick_params(axis="y", length=0)
 save(fig, "corpus_roles")
 
@@ -78,7 +85,7 @@ save(fig, "salary")
 
 # 4. Trend: share of mentions, rising vs falling (small multiples) ---------------------------------
 tr = ins["trend"]; yrs = tr["years"]
-fig, axs = plt.subplots(1, 3, figsize=(W2, 2.83), gridspec_kw={"wspace": 0.55, "width_ratios": [1, 1, 0.72]})
+fig, axs = plt.subplots(1, 3, figsize=(W2, 2.83), gridspec_kw={"wspace": 0.85, "width_ratios": [1, 1, 0.8]})
 for ax, key, title in ((axs[0], "rising", "(a) Tăng nhất quán"), (axs[1], "falling", "(b) Giảm nhất quán")):
     ends = []
     for j, s_ in enumerate(tr[key][:5]):
@@ -92,12 +99,12 @@ for ax, key, title in ((axs[0], "rising", "(a) Tăng nhất quán"), (axs[1], "f
         ax.plot([yrs[-1] + 0.08, yrs[-1] + 0.3], [e[0], yy], color=e[2], lw=0.5)
         ax.text(yrs[-1] + 0.35, yy, e[1], fontsize=7.4, va="center", color=INK)
     ax.set_ylim(lo, max(hi, prev + gap / 2))
-    ax.set_title(title); ax.set_xticks(yrs, [f"'{str(y)[2:]}" for y in yrs]); ax.set_xlim(yrs[0] - 0.3, yrs[-1] + 2.6)
+    ax.set_title(title); ax.set_xticks(yrs, [f"'{str(y)[2:]}" if y % 2 == 0 else "" for y in yrs]); ax.set_xlim(yrs[0] - 0.3, yrs[-1] + 2.6)
     ax.yaxis.grid(True); ax.set_axisbelow(True); ax.spines["bottom"].set_bounds(yrs[0], yrs[-1])
 axs[0].set_ylabel("% trong mọi lần nhắc kỹ năng")
 a = axs[2]; a.bar(yrs, tr["skills_per_jd"], color=C[6], width=0.62)
-for x, v, n in zip(yrs, tr["skills_per_jd"], tr["jds"]): a.text(x, v + 0.12, vn(v, 1), ha="center", fontsize=7.7)
-a.set_title("(c) Kỹ năng / JD"); a.set_xticks(yrs, [f"'{str(y)[2:]}" for y in yrs]); a.set_ylim(0, max(tr["skills_per_jd"]) * 1.2)
+for x, v, n in zip(yrs, tr["skills_per_jd"], tr["jds"]): a.text(x, v + 0.12, vn(v, 1), ha="center", fontsize=7)
+a.set_title("(c) Kỹ năng / JD"); a.set_xticks(yrs, [f"'{str(y)[2:]}" if y % 2 == 0 else "" for y in yrs]); a.set_ylim(0, max(tr["skills_per_jd"]) * 1.2)
 save(fig, "trend")
 
 # 5. Heatmap role x skill ----------------------------------------------------------------------
@@ -241,7 +248,31 @@ a1.xaxis.set_major_formatter(mpl.ticker.FuncFormatter(lambda x, _: vn(x, 0)))
 tl = E["tools"][:10]
 a2.barh(range(len(tl)), [t["zero"] for t in tl], color=C[6], height=0.62)
 for i, t in enumerate(tl): a2.text(t["zero"] + 8, i, vn(t["zero"], 0), va="center", fontsize=7.6, color=INK2)
-a2.set_yticks(range(len(tl)), [t["tool"] for t in tl]); a2.invert_yaxis()
+a2.set_yticks(range(len(tl)), [{"Spark (bare)": "Spark (đứng riêng)"}.get(t["tool"], t["tool"]) for t in tl]); a2.invert_yaxis()
 a2.set_xlabel("Số JD rỗng có nêu công cụ"); a2.set_title("(b) Công cụ chưa có trong từ điển")
 a2.set_xlim(0, max(t["zero"] for t in tl) * 1.2)
 save(fig, "errors")
+
+# 13. Dictionary vs ML skill extraction: F1 with 95% CI on two label sets ---------------------------
+ML = json.loads((D / "gen/cache_ml.json").read_text())
+order = [("keyword", "Từ khóa"), ("alias", "Thêm alias"), ("proposed", "Đề xuất (alias + ngữ cảnh)"),
+         ("jobbert_dict", "JobBERT, tên theo từ điển"), ("jobbert_emb", "JobBERT, tên theo embedding"),
+         ("trained_dict", "Mô hình tự huấn luyện, tên theo từ điển"), ("trained_emb", "Mô hình tự huấn luyện, tên theo embedding"),
+         ("union", "Hợp: đề xuất + mô hình tự huấn luyện")]
+fig, ax = plt.subplots(figsize=(W2, 3.1))
+y = np.arange(len(order))[::-1]
+for k, (lab, col, dy) in enumerate((("human", C[0], 0.17), ("llm", C[1], -0.17))):
+    m = ML[lab]["methods"]
+    f = np.array([m[o]["f1"] for o, _ in order]); lo = np.array([m[o]["f1_ci"][0] for o, _ in order]); hi = np.array([m[o]["f1_ci"][1] for o, _ in order])
+    ax.errorbar(f, y + dy, xerr=[f - lo, hi - f], fmt="o", ms=4.2, color=col, elinewidth=1.1, capsize=2,
+                label=("Nhãn người lần 4 (%d JD)" if lab == "human" else "Nhãn tham chiếu LLM (%d JD)") % ML[lab]["n_jds"])
+    for xi, yi in zip(hi, y + dy): ax.text(xi + 0.002, yi, vn(f[list(y + dy).index(yi)], 3), va="center", fontsize=7.4, color=col)
+ax.axhspan(4.5, 7.5, color="#f3f3f3", zorder=0)
+ax.axvline(ML["human"]["methods"]["proposed"]["f1"], color=C[0], lw=0.6, ls=":")
+ax.axvline(ML["llm"]["methods"]["proposed"]["f1"], color=C[1], lw=0.6, ls=":")
+ax.set_yticks(y); ax.set_yticklabels([l for _, l in order])
+ax.set_xlim(0.76, 0.995); ax.xaxis.set_major_formatter(mpl.ticker.FuncFormatter(lambda v, _: vn(v, 3))); ax.set_xlabel("F1 (CI 95%, bootstrap theo JD)")
+ax.text(0.763, 7.25, "Từ điển", fontsize=8, color=INK2, va="center"); ax.text(0.763, 4.25, "ML", fontsize=8, color=INK2, va="center")
+ax.legend(loc="lower left", bbox_to_anchor=(0, 1.0), ncol=2, handletextpad=0.3, columnspacing=1.5)
+ax.grid(axis="x"); ax.set_axisbelow(True)
+save(fig, "ml_compare")

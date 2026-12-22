@@ -1,11 +1,7 @@
 %================================================================ 8
+\enlargethispage{3\baselineskip}
 \section{Dữ liệu input đầu vào}\label{sec:data}
-\subsection{Phân loại nguồn dữ liệu}
-Có bốn nhóm: (1) kỹ năng, nghề và số giờ do người dùng nhập; (2) kho JD dùng chung; (3) cấu hình tĩnh (từ điển, taxonomy, bảng giờ học); (4) dữ liệu trung gian sinh trong pipeline (kỹ năng trích xuất, hồ sơ nghề, đồ thị).
-
-\subsection{Dữ liệu do người dùng đưa vào}\label{sec:userinput}
-Người dùng viết vài câu về mình hoặc dán phần kỹ năng trong CV, ví dụ ``đã học Java, SQL, muốn học Docker, muốn làm backend, mỗi tuần 6 giờ trong 4 tuần''. Endpoint \code{/api/profile} đọc đoạn này theo hai cách. Mặc định là bộ luật: kỹ năng được nhận bằng đúng bộ trích xuất đã dùng cho JD, rồi tách thành \emph{đang có}, \emph{định học} và \emph{chưa biết} theo cụm từ đứng trước; nghề và quỹ thời gian được nhận theo mẫu câu. Kết quả được điền vào năm trường ở Bảng~\ref{tab:userinput} để người dùng xem và sửa. Bộ luật hiểu sai các câu phức tạp (phủ định kép, kỹ năng của người khác, phân vân giữa hai nghề), nên khi máy chủ có API key, đoạn văn được gửi cho một LLM nhỏ (Gemini Flash-Lite); email, số điện thoại và liên kết được che trước khi gửi, và người dùng có thể chọn không gửi. LLM chỉ chuyển câu chữ thành các trường input: tên kỹ năng phải có trong từ điển và kèm trích dẫn nằm trong đoạn văn, nghề phải thuộc taxonomy. Độ phủ và kế hoạch học không dùng LLM. Nếu lời gọi lỗi, hệ thống quay về bộ luật. Độ chính xác của cả hai cách chưa được đo trên hồ sơ của người dùng thật. Tên kỹ năng được chuẩn hóa qua alias trước khi dùng; tên không nhận ra được báo lại cho người dùng thay vì bị bỏ qua im lặng.
-\begin{table}[t]\centering\small
+\begin{table}[!b]\centering\small
 \caption{Các trường input lúc chạy.}\label{tab:userinput}
 \begin{tabularx}{\linewidth}{@{}P{2.7cm}P{3.1cm}L@{}}
 \toprule
@@ -18,6 +14,12 @@ Người dùng viết vài câu về mình hoặc dán phần kỹ năng trong C
 \bottomrule
 \end{tabularx}
 \end{table}
+\subsection{Phân loại nguồn dữ liệu}
+Có bốn nhóm: (1) kỹ năng, nghề và số giờ do người dùng nhập; (2) kho JD dùng chung; (3) cấu hình tĩnh (từ điển, taxonomy, bảng giờ học); (4) dữ liệu trung gian sinh trong pipeline (kỹ năng trích xuất, hồ sơ nghề, đồ thị).
+
+\subsection{Dữ liệu do người dùng đưa vào}\label{sec:userinput}
+Người dùng viết vài câu về mình hoặc dán phần kỹ năng trong CV, ví dụ ``đã học Java, SQL, muốn học Docker, muốn làm backend, mỗi tuần 6 giờ trong 4 tuần''. Endpoint \code{/api/profile} đọc đoạn này theo hai cách. Mặc định là bộ luật: kỹ năng được nhận bằng đúng bộ trích xuất đã dùng cho JD, rồi tách thành \emph{đang có}, \emph{định học} và \emph{chưa biết} theo cụm từ đứng trước; nghề và quỹ thời gian được nhận theo mẫu câu. Kết quả được điền vào năm trường ở Bảng~\ref{tab:userinput} để người dùng xem và sửa. Bộ luật hiểu sai các câu phức tạp (phủ định kép, kỹ năng của người khác, phân vân giữa hai nghề), nên khi máy chủ có API key, đoạn văn được gửi cho một LLM nhỏ (Gemini Flash-Lite); email, số điện thoại và liên kết được che trước khi gửi, và người dùng có thể chọn không gửi. LLM chỉ chuyển câu chữ thành các trường input: tên kỹ năng phải có trong từ điển và kèm trích dẫn nằm trong đoạn văn, nghề phải thuộc taxonomy. Độ phủ và kế hoạch học không dùng LLM. Nếu lời gọi lỗi, hệ thống quay về bộ luật. Độ chính xác của cả hai cách chưa được đo trên hồ sơ của người dùng thật. Tên kỹ năng được chuẩn hóa qua alias trước khi dùng; tên không nhận ra được báo lại cho người dùng thay vì bị bỏ qua im lặng.
+
 
 \subsection{Kho JD}
 \begin{table}[t]\centering\small
@@ -26,7 +28,7 @@ Người dùng viết vài câu về mình hoặc dán phần kỹ năng trong C
 \end{table}
 Kho có \Ncorpus{} JD duy nhất (từ \Nraw{} bản ghi). Lương và năm đăng chỉ có ở hai nguồn công khai và được lưu ở bảng phụ \code{market\_fields.csv} (10.532 dòng) để không đổi schema dùng chung.
 
-Bảng~\ref{tab:sources} cho thấy kho \emph{không} phải một mẫu đồng nhất. Thứ nhất, một nguồn (Tinix) chiếm 60\% số JD, nên mọi thống kê gộp đều chủ yếu phản ánh nguồn này. Thứ hai, mật độ kỹ năng chênh lệch rất lớn giữa các nguồn: JD của IT Job Posting, viết phần lớn bằng tiếng Anh và liệt kê công nghệ, có trung vị 8 kỹ năng và chỉ 4\% rỗng; Data Job Analysis có trung vị 0 và 72\% rỗng vì văn bản đã bị rút gọn trước khi công bố (§\ref{sec:errors}). Thứ ba, hai nguồn do nhóm tự thu thập (TopCV, ITviec) chỉ đóng góp 2,4\%, do cơ chế chống bot giới hạn tốc độ thu. Hệ quả: so sánh giữa nghề luôn lẫn với so sánh giữa nguồn. Hình~\ref{fig:corpus} cho thấy điều đó rõ nhất ở Data Analyst/BI, nghề gần như chỉ đến từ một bộ dữ liệu chuyên ngành dữ liệu.
+Bảng~\ref{tab:sources} cho thấy kho \emph{không} phải một mẫu đồng nhất. Một nguồn (Tinix) chiếm 60\% số JD, nên mọi thống kê gộp đều chủ yếu phản ánh nguồn này. Mật độ kỹ năng cũng chênh lệch rất lớn giữa các nguồn: JD của IT Job Posting, viết phần lớn bằng tiếng Anh và liệt kê công nghệ, có trung vị 8 kỹ năng và chỉ 4\% rỗng; Data Job Analysis có trung vị 0 và 72\% rỗng vì văn bản đã bị rút gọn trước khi công bố (§\ref{sec:errors}). Hai nguồn do nhóm tự thu thập (TopCV, ITviec) chỉ đóng góp 2,4\%, do cơ chế chống bot giới hạn tốc độ thu. Vì vậy so sánh giữa nghề luôn lẫn với so sánh giữa nguồn. Hình~\ref{fig:corpus} cho thấy điều đó rõ nhất ở Data Analyst/BI, nghề gần như chỉ đến từ một bộ dữ liệu chuyên ngành dữ liệu.
 
 \begin{figure}[t]\centering
 \includegraphics[width=\linewidth]{fig/corpus_roles.pdf}
@@ -62,7 +64,7 @@ Hình~\ref{fig:density} cho thấy phần lớn chênh lệch giữa các nguồ
 \paragraph{Số giờ học lấy từ đâu.}\phantomsection\label{sec:hours}
 Bộ tối ưu cần số giờ học của từng kỹ năng. Bản đầu của đề tài dùng số do nhóm tự ước lượng; bản này thay bằng thời lượng mà các khóa học thật công bố, lấy từ một bản chụp 6.645 trang Coursera~\cite{coursera}. Quy tắc gồm bốn bước: (1)~chỉ giữ khóa học đơn có ghi tổng số giờ và có ít nhất hai module; (2)~chỉ giữ khóa có tên nêu \emph{đúng một} kỹ năng, nhận diện bằng chính bộ trích xuất của đề tài, còn lại 460 khóa; (3)~giờ của kỹ năng là trung vị trên các khóa mức nhập môn, hoặc trên mọi khóa nếu có dưới ba khóa nhập môn; (4)~kỹ năng có dưới ba khóa dùng trung vị của nhóm kỹ năng. Quy tắc được đặt trước khi xem số giờ, trừ điều kiện ``ít nhất hai module'', thêm vào sau khi thấy lẫn các trang chỉ có một bài học nhưng \emph{trước} khi chạy thí nghiệm. Tên và địa chỉ của từng khóa được lưu kèm mã nguồn.
 
-Kết quả: 35 kỹ năng có số riêng (Python 16 giờ từ các khóa nhập môn, Java 13, Docker 9, Kubernetes 8), phần còn lại theo nhóm (thư viện 10, cơ sở dữ liệu 15). Hai giới hạn cần nhớ khi đọc. Thứ nhất, đây là \emph{độ dài một khóa nhập môn}, không phải thời gian để thành thạo. Thứ hai, chỉ 35 trên 233 kỹ năng có đủ khóa học, nên giữa các kỹ năng cùng nhóm phần lớn không có khác biệt về giờ. Bảng này chưa được cả nhóm duyệt.
+Kết quả: 35 kỹ năng có số riêng (Python 16 giờ từ các khóa nhập môn, Java 13, Docker 9, Kubernetes 8), phần còn lại theo nhóm (thư viện 10, cơ sở dữ liệu 15). Đây là \emph{độ dài một khóa nhập môn}, không phải thời gian để thành thạo, và chỉ 35 trên 233 kỹ năng có đủ khóa học, nên giữa các kỹ năng cùng nhóm phần lớn không có khác biệt về giờ. Bảng này chưa được cả nhóm duyệt.
 
 %================================================================ 9
 \section{Dự kiến kết quả}\label{sec:expected}
@@ -86,7 +88,7 @@ Usability & 2 luồng E2E; tối thiểu 5 người thử \\
 
 %================================================================ 10
 \section{Cách đánh giá}\label{sec:evaldesign}
-\paragraph{a) Unit test.} 204 test pytest (122 phân tích kỹ năng, 16 tối ưu và đồ thị kỹ năng, 54 chuẩn bị dữ liệu, 8 thu thập, 4 mining), gồm các tình huống biên của đặc tả: ngân sách bằng 0, kỹ năng đắt hơn ngân sách, chi phí không xác định, nhóm thiếu mẫu, và đối chiếu DP với vét cạn trên bài toán nhỏ.
+\paragraph{a) Unit test.} 215 test pytest (126 phân tích kỹ năng, 16 tối ưu và đồ thị kỹ năng, 61 chuẩn bị dữ liệu, 8 thu thập, 4 mining), gồm các tình huống biên của đặc tả: ngân sách bằng 0, kỹ năng đắt hơn ngân sách, chi phí không xác định, nhóm thiếu mẫu, và đối chiếu DP với vét cạn trên bài toán nhỏ.
 
 \paragraph{b) Thí nghiệm held-out.} Bảng~\ref{tab:design} tóm tắt thiết kế. Các hồ sơ dùng để đánh giá kế hoạch học được sinh bằng cách lấy ngẫu nhiên một phần kỹ năng của một JD train (30 hồ sơ/nghề), mô phỏng người đã có một phần yêu cầu.
 \begin{table}[t]\centering\small
@@ -94,7 +96,7 @@ Usability & 2 luồng E2E; tối thiểu 5 người thử \\
 \begin{tabularx}{\linewidth}{@{}P{2.1cm}P{2.9cm}P{2.3cm}P{2.0cm}L@{}}
 \toprule
 \thead{} & \thead{Dữ liệu} & \thead{Baseline} & \thead{Metric} & \thead{Suy diễn} \\ \midrule
-Trích xuất kỹ năng & nhãn LLM của 52 JD (36 test); nhãn người không đạt chất lượng, chỉ báo cáo kèm & khớp từ khóa, alias & P, R, F1 & bootstrap theo JD \\
+Trích xuất kỹ năng & nhãn người lần 4 trên 36 JD test (một người gán, có câu kiểm tra); nhãn LLM của 52 JD & khớp từ khóa, alias & P, R, F1 & bootstrap theo JD \\
 So khớp nghề & JD giữ lại (nhãn thay thế) & đếm trùng~\eqref{eq:cov} & Recall@$k$, NDCG@5 & bootstrap ghép cặp theo truy vấn \\
 Kế hoạch học & \NprofH{} hồ sơ $\times$ 5 ngân sách $\times$ 4 phương án & Tần suất & $\Delta C$ trên JD test & bootstrap gom theo nghề~\cite{cameron2008}; hoán vị dấu chính xác; Holm~\cite{holm1979} \\
 Gợi ý kỹ năng & \Nq{} truy vấn giấu 1 kỹ năng & 3 baseline đếm & Hit@5, MRR & bootstrap ghép cặp \\

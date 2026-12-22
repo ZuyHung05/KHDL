@@ -17,7 +17,6 @@ M = {"Ncorpus": n(N), "Nraw": n(cp["raw"]), "Nunknown": n(cp["unknown"]), "Nknow
      "NprofH": n(S["h3"]["n_profiles"]), "NrecH": n(S["h3"]["n_records"]), "Nviol": n(S["h3"]["violations"]),
      "Nq": n(S["next"]["n_queries"]), "NqS": n(S["next_strict"]["n_queries"]),
      "NhTwo": n(S["h2"]["n_queries"]), "NhTwoRoles": n(S["h2"]["n_roles"])}
-(G / "numbers.tex").write_text("".join(f"\\newcommand{{\\{k}}}{{{v}}}\n" for k, v in M.items()))
 
 # sources
 LAB = {"tinix": ("Tinix (Hugging Face)~\\cite{tinix}", "CC BY-NC 4.0; năm 2022--26, lương"),
@@ -82,6 +81,41 @@ rob.append("\\midrule")
 for key, lab in (("h2", "So khớp nghề: Recall@1 (cấu trúc $-$ đếm)"), ):
     rob.append(row(lab, f"{sg(S['h2']['metrics']['r1']['diff'],1)} {ci(S['h2']['metrics']['r1']['diff_ci'],1)}",
                    f"{sg(S['h2_strict']['metrics']['r1']['diff'],1)} {ci(S['h2_strict']['metrics']['r1']['diff_ci'],1)}"))
+import numpy as np
+SP = json.loads((G / "cache_splits.json").read_text())   # splits.py: 20 lần chia tập
+def spread(k): return np.array([x["diff"] * 100 for x in SP if x["kind"] == k])
+for k, lab in (("orig", "SpOrig"), ("strict", "SpStrict")):
+    d = spread(k); M[lab + "Mean"] = f(d.mean(), 1); M[lab + "Min"] = f(d.min(), 1); M[lab + "Max"] = f(d.max(), 1)
+M["SpN"] = str(len(spread("orig"))); M["SpPos"] = str(int((spread("orig") > 0).sum()))
+rob.append(row(f"So khớp nghề: Recall@1, trung bình {M['SpN']} lần chia {{\\scriptsize[thấp nhất; cao nhất]}}",
+               f"{sg(spread('orig').mean()/100,1)} [{f(spread('orig').min(),1)};\\,{f(spread('orig').max(),1)}]",
+               f"{sg(spread('strict').mean()/100,1)} [{f(spread('strict').min(),1)};\\,{f(spread('strict').max(),1)}]"))
+W = {8: "Eight", 16: "Sixteen", 24: "TwentyFour", 40: "Forty", 80: "Eighty"}
+def neg(s): return "0{,}00" if s == "-0{,}00" else s.replace("-", "$-$")
+S2 = json.loads((G / "cache_splits2.json").read_text())   # splits2.py: 20 lần chia cho kế hoạch học và gợi ý
+def sel(**k): return [x for x in S2 if all(x.get(a) == b for a, b in k.items())]
+rows2 = []
+for b in (8, 16, 24, 40, 80):
+    cells = []
+    for k in ("orig", "strict"):
+        xs = sel(exp="h3", kind=k, budget=b); d = np.array([x["diff"] * 100 for x in xs])
+        cells.append(f"{sg(d.mean()/100)} [{neg(f(d.min(),2))};\\,{neg(f(d.max(),2))}] & {int((d > 1e-9).sum())} & {sum(x['p_holm'] < .05 for x in xs)}")
+        if k == "orig": M[f"PlanMean{W[b]}"] = f(d.mean(), 2); M[f"PlanPos{W[b]}"] = str(int((d > 1e-9).sum())); M[f"PlanSig{W[b]}"] = str(sum(x["p_holm"] < .05 for x in xs))
+    rows2.append(f"$B={b}$ & " + " & ".join(cells) + " \\\\")
+rows2.append("\\midrule")
+for m, lab in (("cooccurrence:hit5", "PageRank $-$ đồng xuất hiện, Hit@5"), ("cooccurrence:mrr", "PageRank $-$ đồng xuất hiện, MRR")):
+    cells = []
+    for k in ("orig", "strict"):
+        d = np.array([x["diff"] * 100 for x in sel(exp="next", kind=k, metric=m)])
+        cells.append(f"{sg(d.mean()/100,1)} [{neg(f(d.min(),1))};\\,{neg(f(d.max(),1))}] & {int((d > 0).sum())} & ")
+        if k == "orig": M["Nx" + ("Hit" if "hit" in m else "Mrr") + "Mean"] = neg(f(d.mean(), 1)); M["Nx" + ("Hit" if "hit" in m else "Mrr") + "Pos"] = str(int((d > 0).sum()))
+    rows2.append(f"{lab} & " + " & ".join(cells) + " \\\\")
+(G / "tab_splits.tex").write_text(
+    "\\begin{tabular}{@{}l rcc rcc@{}}\\toprule\n & \\multicolumn{3}{c}{\\thead{Khử trùng gốc}} & \\multicolumn{3}{c}{\\thead{Gộp JD gần trùng}} \\\\\n"
+    "\\cmidrule(lr){2-4}\\cmidrule(l){5-7}\n & \\thead{TB [thấp; cao]} & \\thead{$>0$} & \\thead{Holm} & \\thead{TB [thấp; cao]} & \\thead{$>0$} & \\thead{Holm} \\\\ \\midrule\n"
+    + "\n".join(rows2) + "\n\\bottomrule\\end{tabular}\n")
+BF = json.loads((G / "cache_benefits_cover.json").read_text())
+M["BenJD"] = str(BF["jds_changed"]); M["BenPairs"] = n(BF["pairs"][0] - BF["pairs"][1])
 rob.append("\\midrule")
 for base in ("role_frequency", "cooccurrence"):
     for met in ("hit5", "mrr"):
@@ -91,6 +125,7 @@ for base in ("role_frequency", "cooccurrence"):
 (G / "tab_robust.tex").write_text(
     "\\begin{tabularx}{\\linewidth}{@{}L rr@{}}\\toprule\n\\thead{Đại lượng (điểm \\%)} & \\thead{Khử trùng gốc} & \\thead{Gộp JD gần trùng} \\\\ \\midrule\n"
     + "\n".join(rob) + "\n\\bottomrule\\end{tabularx}\n")
+(G / "numbers.tex").write_text("".join(f"\\newcommand{{\\{k}}}{{{v}}}\n" for k, v in M.items()))
 print(json.dumps(M, ensure_ascii=False))
 
 # ---- extra: cost sensitivity + error analysis (gen/extra.json from extra.py) ----
@@ -115,6 +150,54 @@ hn = {"keyword": "So khớp từ khóa", "alias": "Thêm alias", "proposed": "Đ
     + "\n".join(f"{hn[k]} & {f(float(r['precision']),3)} & {f(float(r['recall']),3)} & {f(float(r['f1']),3)} & "
                 f"{ci3([float(r['f1_ci95_lo']), float(r['f1_ci95_hi'])])} & {f(float(r['macro_f1']),3)} \\\\" for k, r in hr.items())
     + "\n\\bottomrule\\end{tabular}\n")
+# lần gán nhãn thứ tư: một người, có câu kiểm tra và câu hỏi lại (reports/mining/check_metrics.json; src/skillgap/check.py)
+CK = json.loads(open("reports/mining/check_metrics.json", encoding="utf-8").read())
+cs, cq, cr = CK["skills"], CK["quality"], CK["roles"]
+(G / "tab_check.tex").write_text(
+    "\\begin{tabular}{@{}l rrr c@{}}\\toprule\n\\thead{Phương pháp} & \\thead{P} & \\thead{R} & \\thead{F1} & \\thead{CI 95\\%} \\\\ \\midrule\n"
+    + "\n".join(f"{hn[k]} & {f(v['precision'],3)} & {f(v['recall'],3)} & {f(v['f1'],3)} & {ci3(cs['bootstrap_ci95_f1'][k])} \\\\"
+                for k, v in cs["test"]["methods"].items())
+    + "\n\\bottomrule\\end{tabular}\n")
+CKM = {"ChkJD": str(cs["jds_complete"]), "ChkPropFone": f(cs["test"]["methods"]["proposed"]["f1"], 3),
+          "ChkPropP": f(cs["test"]["methods"]["proposed"]["precision"], 3), "ChkPropR": f(cs["test"]["methods"]["proposed"]["recall"], 3),
+          "ChkKwFone": f(cs["test"]["methods"]["keyword"]["f1"], 3), "ChkAlFone": f(cs["test"]["methods"]["alias"]["f1"], 3),
+          "ChkDiffKw": ci3(cs["bootstrap_ci95_f1_diff"]["proposed_minus_keyword"]),
+          "ChkDiffAl": ci3(cs["bootstrap_ci95_f1_diff"]["proposed_minus_alias"]),
+          "ChkLlmFone": f(cs["llm_reference_vs_human"]["f1"], 3), "ChkLlmP": f(cs["llm_reference_vs_human"]["precision"], 3),
+          "ChkLlmR": f(cs["llm_reference_vs_human"]["recall"], 3),
+          "ChkTrapS": f"{cq['skill']['traps_caught']}/{cq['skill']['traps_answered']}",
+          "ChkTrapSci": ci3(cq["skill"]["trap_catch_ci95"]), "ChkKappaS": f(cq["skill"]["repeat_kappa"], 2),
+          "ChkAgreeS": f"{round(cq['skill']['repeat_agreement'] * cq['skill']['repeats_answered'])}/{cq['skill']['repeats_answered']}",
+          "ChkTrapR": f"{cq['role']['traps_caught']}/{cq['role']['traps_answered']}",
+          "ChkRoleOk": str(round(cr["accuracy"] * cr["judged"])), "ChkRoleN": str(cr["judged"]),
+          "ChkRoleUnsure": str(cr["unsure"]), "ChkRoleCi": ci3(cr["accuracy_ci95"]),
+          "ChkTotal": str(CK["total"])}
+with open(G / "numbers.tex", "a") as fh:
+    fh.write("".join(f"\\newcommand{{\\{k}}}{{{v}}}\n" for k, v in CKM.items()))
+# từ điển so với mô hình học máy (ml_skill_ner/compare.py -> gen/cache_ml.json)
+ML = json.loads((G / "cache_ml.json").read_text())
+mlh, mll = ML["human"]["methods"], ML["llm"]["methods"]
+mln = [("keyword", "Từ khóa"), ("alias", "Thêm alias"), ("proposed", "\\textbf{Đề xuất}"),
+       ("jobbert_dict", "JobBERT + từ điển"), ("jobbert_emb", "JobBERT + embedding"),
+       ("trained_dict", "Tự huấn luyện + từ điển"), ("trained_emb", "Tự huấn luyện + embedding"),
+       ("union", "Hợp đề xuất và tự huấn luyện")]
+def mlrow(k, lab):
+    h, l = mlh[k], mll[k]
+    d = "--" if k == "proposed" else f"{sg(round(h['diff_vs_proposed'], 3), 1)} {ci(h['diff_ci'], 1)}"
+    return f"{lab} & {f(h['precision'],3)} & {f(h['recall'],3)} & {f(h['f1'],3)} & {d} & {f(l['f1'],3)} \\\\"
+rows = [mlrow(k, lab) for k, lab in mln]
+(G / "tab_ml.tex").write_text(
+    "\\begin{tabular}{@{}l rrr c r@{}}\\toprule\n"
+    "& \\multicolumn{4}{c}{Nhãn người lần 4 (" + str(ML["human"]["n_jds"]) + " JD)} & LLM (" + str(ML["llm"]["n_jds"]) + " JD)\\\\\n"
+    "\\cmidrule(lr){2-5}\\cmidrule(l){6-6}\n"
+    "\\thead{Phương pháp} & \\thead{P} & \\thead{R} & \\thead{F1} & \\thead{$\\Delta$F1 so với đề xuất (điểm), CI 95\\%} & \\thead{F1}\\\\ \\midrule\n"
+    + "\n".join(rows[:3]) + "\n\\midrule\n" + "\n".join(rows[3:]) + "\n\\bottomrule\\end{tabular}\n")
+with open(G / "numbers.tex", "a") as fh:
+    fh.write("".join(f"\\newcommand{{\\{k}}}{{{v}}}\n" for k, v in {
+        "MlNovelH": str(ML["human"]["correct_found_only_by_trained"]), "MlNovelL": str(ML["llm"]["correct_found_only_by_trained"]),
+        "MlTrEmbH": f(mlh["trained_emb"]["f1"], 3), "MlTrEmbDiff": ci(mlh["trained_emb"]["diff_ci"], 1),
+        "MlTrDictDiff": ci(mlh["trained_dict"]["diff_ci"], 1), "MlJbDictDiff": ci(mlh["jobbert_dict"]["diff_ci"], 1),
+        "MlUnionDiff": ci(mlh["union"]["diff_ci"], 1)}.items()))
 if "alt_costs" in X:
     def alt(rows): return " & ".join(sg(r["diff"]) for r in rows), " & ".join(pv(r["p_holm"]) for r in rows)
     main = [{"budget": r["budget"], "diff": r["diff"], "p_holm": r["p_holm"]} for r in S["h3"]["rows"]]

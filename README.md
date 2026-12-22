@@ -17,7 +17,7 @@ Phân tích 14.999 tin tuyển dụng IT tại Việt Nam, chỉ ra kỹ năng c
 
 </div>
 
-| 14.999 | 7 | 233 | 17 | 204 |
+| 14.999 | 7 | 233 | 17 | 215 |
 |:---:|:---:|:---:|:---:|:---:|
 | tin tuyển dụng IT | nguồn dữ liệu | kỹ năng chuẩn hoá | nghề | kiểm thử tự động |
 
@@ -118,6 +118,7 @@ Mở <http://127.0.0.1:8000>. Lần đầu server cần 1–2 phút để nạp 
 | `/app` | Phân tích hồ sơ: mức đáp ứng, kỹ năng thiếu, kế hoạch học, thử bật tắt từng kỹ năng |
 | `/story` | 12 phát hiện về thị trường tuyển dụng |
 | `/research` | Lọc theo nghề, địa điểm, cấp độ; hồ sơ nghề; mạng kỹ năng |
+| `/check` | Trang gán nhãn Có / Không để kiểm tra phần trích kỹ năng |
 | `/docs` | Tài liệu API |
 
 <details>
@@ -142,9 +143,34 @@ So hai cách đọc trên các câu mẫu: `python scripts/check_profile_reader.
 | Câu hỏi | Kết quả | Kết luận |
 |---|---|---|
 | Từ kỹ năng, đoán đúng nghề được bao nhiêu? | Đúng ngay vị trí đầu 58,2%, trong 3 nghề đầu 87,8%; hơn cách đếm kỹ năng trùng 6,3 điểm [4,0; 9,0] | Có tín hiệu; đáp án do bộ quy tắc gán, chưa phải người |
-| Trích xuất kỹ năng có khớp không? | F1 0,936 so với nhãn tham chiếu do LLM tạo; khớp từ khoá đạt 0,860 (từ điển 0.2.0) | Chưa kiểm định bằng nhãn người |
+| Trích xuất kỹ năng có khớp không? | F1 0,949 trên nhãn người của 34 tin; hơn khớp từ khoá 5,7 đến 11,0 điểm | Một người gán, có câu kiểm tra cài sẵn; cần thêm người thứ hai |
+| Nghề do quy tắc gán có đúng không? | Đúng 94/94 tin đã kiểm tra [0,961; 1] | 6 tin người gán không chắc, không tính |
 | Kế hoạch tối ưu có hơn chọn kỹ năng phổ biến nhất? | +1,07 điểm ở 80 giờ [0,24; 2,05]; không khác ở 8–40 giờ | Chỉ có lợi khi quỹ giờ lớn, chưa qua hiệu chỉnh đa so sánh (p = 0,154) |
 | Gợi ý bằng PageRank có hơn đếm đồng xuất hiện? | Hit@5 0,438 so với 0,434 | Không hơn; chỉ dùng để giải thích gợi ý |
+
+### Trích kỹ năng qua nhiều lớp lọc
+
+Một đoạn chữ chỉ thành kỹ năng khi qua đủ ba lớp trong [`skill_dictionary.py`](src/preparation/skill_dictionary.py):
+
+1. **Khớp tên gọi.** So với mọi tên gọi đã duyệt của 233 kỹ năng, có ranh giới từ (`Java` không khớp `JavaScript`).
+2. **Giải quyết chồng lấn.** Hai tên gọi đè lên nhau thì giữ đoạn dài hơn (`Spring Boot` thắng `Spring`).
+3. **Luật ngữ cảnh.** Tên trùng với từ thường (`Go`, `R`, `C`, `Excel`) chỉ được nhận khi câu xung quanh hợp nghĩa. Ví dụ
+   `Go` phải đi cùng "lập trình", "golang" hoặc tên một ngôn ngữ khác, nên "Lập trình Go, Python" cho ra Go còn
+   "let us go to work" thì không.
+
+Chúng tôi đã thử thêm một mô hình học máy làm lớp tìm kỹ năng bị bỏ sót: một mô hình tiếng Anh dùng sẵn (JobBERT) và một
+mô hình tiếng Việt huấn luyện từ 28.282 đoạn văn mà từ điển đã gán (multilingual-e5-small, 2 epoch trên GPU).
+Kết quả trên cùng 34 tin có nhãn người:
+
+| Cách trích | F1 | Chênh so với từ điển, điểm [CI 95%] |
+|---|---:|---:|
+| Từ điển + luật ngữ cảnh (đang dùng) | **0,949** | |
+| JobBERT | 0,896 | −5,3 [−8,0; −3,3] |
+| Mô hình tiếng Việt tự huấn luyện | 0,936 | −1,3 [−3,1; +0,5] |
+| Từ điển gộp thêm mô hình tiếng Việt | 0,949 | −0,1 [−1,5; +1,3] |
+
+Thêm lớp mô hình chỉ tìm thêm được 5 kỹ năng đúng trên 34 tin và F1 không tăng, trong khi phải chạy thêm một mô hình
+470 MB. Vì vậy pipeline giữ ba lớp trên; mã và kết quả so sánh nằm ở [`reports/final/ml_skill_ner/`](reports/final/ml_skill_ner/).
 
 **Giới hạn cần biết.** 25% tin không trích được kỹ năng nào, phần lớn vì văn bản nguồn bị cắt hoặc tin chỉ mô tả công việc
 bằng lời. 60% kho đến từ một nguồn, nên số tin mỗi nghề không phản ánh quy mô tuyển dụng. Số giờ học là độ dài khoá nhập
@@ -160,7 +186,7 @@ flowchart LR
     P --> D[(14.999 tin)]
   end
   subgraph analysis [Phân tích]
-    D --> E[Trích xuất kỹ năng<br/>từ điển 233 mục]
+    D --> E[Trích xuất kỹ năng<br/>tên gọi, chồng lấn, ngữ cảnh]
     E --> M[Khai phá<br/>xu hướng, lương, mạng kỹ năng]
     E --> G[Khoảng trống kỹ năng<br/>kèm trích đoạn tin]
     G --> O[Tối ưu học tập<br/>knapsack theo giờ]
@@ -177,22 +203,24 @@ flowchart LR
 | Thư mục | Nội dung |
 |---|---|
 | `crawlers/`, `src/collection/` | Thu thập TopCV, ITviec |
-| `src/preparation/` | Chuẩn hoá, khử trùng, gán nghề, xuất bộ dữ liệu chung |
-| `src/mining/` | Trích xuất kỹ năng, thống kê, luật kết hợp, ghép nghề |
+| `src/preparation/` | Chuẩn hoá, khử trùng, gán nghề, từ điển và trích kỹ năng, kiểm tra trôi dữ liệu |
+| `src/mining/` | Thống kê, luật kết hợp, ghép nghề |
 | `src/skillgap/` | Khoảng trống kỹ năng, kế hoạch học, phân tích thị trường, API và web |
 | `src/decision/` | Bản cài đặt độc lập của phần tối ưu, dùng để đối chiếu |
 | `configs/`, `datasets/` | Từ điển kỹ năng, phân loại nghề, giờ học; bộ tin dùng chung |
 | `reports/` | Kết quả thực nghiệm và mã nguồn báo cáo LaTeX |
-| `tests/` | 204 kiểm thử offline, chạy trên GitHub Actions |
+| `tests/` | 215 kiểm thử offline, chạy trên GitHub Actions |
 
 ## Tái lập kết quả
 
 ```bash
-make test                                   # 204 kiểm thử
+make test                                   # 215 kiểm thử
 make h3                                     # so sánh kế hoạch học theo ngân sách giờ
 python -m src.skillgap.insights             # phân tích thị trường, gợi ý kỹ năng tiếp theo
 python reports/final/analysis.py            # bootstrap, kiểm định hoán vị, hiệu chỉnh Holm
 python reports/final/extra.py               # độ nhạy chi phí, phân tích lỗi
+python -m src.skillgap.check evaluate       # chấm phần trích kỹ năng trên nhãn từ trang /check
+python reports/final/ml_skill_ner/compare.py   # so từ điển với hai mô hình học máy
 python reports/final/tables.py && python reports/final/figures.py
 cd reports/final && xelatex BaoCao_KHDL.tex # biên dịch báo cáo, chạy 2 lần
 ```
