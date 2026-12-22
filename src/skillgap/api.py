@@ -49,7 +49,7 @@ from .research import (
     load_mining,
 )
 from .optimizer import DEFAULT_COSTS, MAX_BUDGET_HOURS, load_cost_assumptions, plan_learning
-from . import labeling, review
+from . import check, labeling, review
 from .story import SOURCE_LABELS, build_story
 from . import insights
 from . import profile_llm
@@ -126,6 +126,15 @@ class LabelRecord(BaseModel):
     note: str = ""
 
 
+class CheckRecord(BaseModel):
+    """One Có / Không / Không chắc answer on the single-annotator check page."""
+
+    id: str
+    answer: Literal["yes", "no", "unsure"]
+    role: str | None = Field(default=None, description="Correct role when a role question is answered no.")
+    seconds: float | None = Field(default=None, ge=0)
+
+
 class ReviewRecord(BaseModel):
     """Verdicts on every candidate of one JD (pooled review for H1)."""
 
@@ -199,6 +208,7 @@ def create_app(context: SkillGapContext | None = None, label_dir: Path | None = 
     _labels_dir = label_dir or _env_path("SKILLGAP_LABEL_DIR", labeling.LABEL_DIR)
     batch_path, labels_path = _labels_dir / "batch.json", _labels_dir / "gold_labels.jsonl"
     pool_path, decisions_path = _labels_dir / review.POOL_PATH.name, _labels_dir / review.DECISIONS_PATH.name
+    check_pool_path, check_dec_path = _labels_dir / check.POOL_PATH.name, _labels_dir / check.DECISIONS_PATH.name
 
     app.add_middleware(
         CORSMiddleware,
@@ -440,6 +450,33 @@ def create_app(context: SkillGapContext | None = None, label_dir: Path | None = 
             raise HTTPException(status_code=422, detail="Kỹ năng thêm phải có trong từ điển và chưa có trong danh sách.")
         return review.append_decision({**rec.model_dump(), "annotator": _batch()["annotators"][0]}, decisions_path)
 
+    # ---- single-annotator Có / Không check with traps and repeats (see check.py) ----
+    def _check_pool() -> dict[str, Any]:
+        pool = check.load_pool(check_pool_path)
+        if not pool:
+            raise HTTPException(status_code=404, detail="Chưa có danh sách câu hỏi. Chạy: python -m src.skillgap.check pool")
+        return pool
+
+    @app.get("/api/check/task")
+    def check_task() -> dict[str, Any]:
+        """Every question in order. Trap and repeat flags, sources and expected answers are never sent."""
+        pool = _check_pool()
+        dec = check.load_decisions(check_dec_path)
+        return {"roles": pool["roles"], "items": [check.public(i) for i in pool["items"]],
+                "answers": {k: {"answer": v["answer"], "role": v.get("role")} for k, v in dec.items()}}
+
+    @app.post("/api/check")
+    def check_save(rec: CheckRecord) -> dict[str, Any]:
+        pool = _check_pool()
+        item = next((i for i in pool["items"] if i["id"] == rec.id), None)
+        if item is None:
+            raise HTTPException(status_code=404, detail="Câu hỏi không có trong danh sách.")
+        if item["kind"] == "role" and rec.answer == "no" and rec.role not in pool["roles"]:
+            raise HTTPException(status_code=422, detail="Chọn nghề đúng cho tin này.")
+        out = check.append_decision({**rec.model_dump(), "role": rec.role if item["kind"] == "role" else None},
+                                    check_dec_path)
+        return {"saved": out["id"], "answered": len(check.load_decisions(check_dec_path)), "total": len(pool["items"])}
+
     @app.get("/api/label/progress")
     def label_progress(ctx: SkillGapContext = Depends(get_context)) -> dict[str, Any]:
         """Progress per annotator and the live H1 / M03 / kappa evaluation."""
@@ -532,6 +569,14 @@ def create_app(context: SkillGapContext | None = None, label_dir: Path | None = 
         if page.is_file():
             return FileResponse(str(page))
         raise HTTPException(status_code=404, detail="label.html not found")
+
+    @app.get("/check")
+    def check_page():
+        """One question at a time: Có / Không / Không chắc."""
+        page = _static / "check.html"
+        if page.is_file():
+            return FileResponse(str(page))
+        raise HTTPException(status_code=404, detail="check.html not found")
 
     @app.get("/review")
     def review_page():

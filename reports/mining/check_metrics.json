@@ -1,0 +1,254 @@
+{
+  "status": "evaluated",
+  "annotators": 1,
+  "answered": 468,
+  "total": 468,
+  "quality": {
+    "skill": {
+      "traps_answered": 29,
+      "traps_caught": 24,
+      "trap_catch_rate": 0.828,
+      "trap_catch_ci95": [
+        0.655,
+        0.924
+      ],
+      "repeats_answered": 29,
+      "repeat_agreement": 0.897,
+      "repeat_kappa": 0.649,
+      "yes_rate_real": 0.931,
+      "usable": true
+    },
+    "role": {
+      "traps_answered": 10,
+      "traps_caught": 8,
+      "trap_catch_rate": 0.8,
+      "trap_catch_ci95": [
+        0.49,
+        0.943
+      ],
+      "repeats_answered": 10,
+      "repeat_agreement": 1.0,
+      "repeat_kappa": 1.0,
+      "yes_rate_real": 0.94,
+      "usable": true
+    }
+  },
+  "quality_rule": "Nhãn dùng được khi bắt được ít nhất 80% câu kiểm tra và kappa hai lần trả lời ít nhất 0,6.",
+  "skills": {
+    "jds_complete": 34,
+    "jds_total": 34,
+    "stale_jds_skipped": [],
+    "test": {
+      "n_jds": 34,
+      "methods": {
+        "keyword": {
+          "precision": 0.9552,
+          "recall": 0.7889,
+          "f1": 0.8641,
+          "tp": 213,
+          "fp": 10,
+          "fn": 57,
+          "macro_f1": 0.8266,
+          "top_errors": [
+            {
+              "skill": "Amazon Web Services",
+              "fp": 0,
+              "fn": 7
+            },
+            {
+              "skill": "Oracle Database",
+              "fp": 0,
+              "fn": 6
+            },
+            {
+              "skill": "Make",
+              "fp": 6,
+              "fn": 0
+            },
+            {
+              "skill": "REST API",
+              "fp": 0,
+              "fn": 6
+            },
+            {
+              "skill": "Google Cloud Platform",
+              "fp": 0,
+              "fn": 4
+            },
+            {
+              "skill": "Microsoft Azure",
+              "fp": 0,
+              "fn": 4
+            },
+            {
+              "skill": "CI/CD",
+              "fp": 0,
+              "fn": 3
+            },
+            {
+              "skill": "Apache Kafka",
+              "fp": 0,
+              "fn": 3
+            }
+          ]
+        },
+        "alias": {
+          "precision": 0.962,
+          "recall": 0.937,
+          "f1": 0.9493,
+          "tp": 253,
+          "fp": 10,
+          "fn": 17,
+          "macro_f1": 0.9224,
+          "top_errors": [
+            {
+              "skill": "Make",
+              "fp": 6,
+              "fn": 0
+            },
+            {
+              "skill": ".NET Framework",
+              "fp": 0,
+              "fn": 3
+            },
+            {
+              "skill": "C",
+              "fp": 0,
+              "fn": 3
+            },
+            {
+              "skill": "Go",
+              "fp": 2,
+              "fn": 0
+            },
+            {
+              "skill": "Android SDK",
+              "fp": 0,
+              "fn": 2
+            },
+            {
+              "skill": "React",
+              "fp": 1,
+              "fn": 0
+            },
+            {
+              "skill": "Elasticsearch",
+              "fp": 0,
+              "fn": 1
+            },
+            {
+              "skill": "Amazon Web Services",
+              "fp": 0,
+              "fn": 1
+            }
+          ]
+        },
+        "proposed": {
+          "precision": 1.0,
+          "recall": 0.9037,
+          "f1": 0.9494,
+          "tp": 244,
+          "fp": 0,
+          "fn": 26,
+          "macro_f1": 0.9056,
+          "top_errors": [
+            {
+              "skill": "C",
+              "fp": 0,
+              "fn": 5
+            },
+            {
+              "skill": ".NET Framework",
+              "fp": 0,
+              "fn": 3
+            },
+            {
+              "skill": "Oracle Database",
+              "fp": 0,
+              "fn": 2
+            },
+            {
+              "skill": "SQL",
+              "fp": 0,
+              "fn": 2
+            },
+            {
+              "skill": "Android SDK",
+              "fp": 0,
+              "fn": 2
+            },
+            {
+              "skill": "Git",
+              "fp": 0,
+              "fn": 1
+            },
+            {
+              "skill": "Elasticsearch",
+              "fp": 0,
+              "fn": 1
+            },
+            {
+              "skill": "Amazon Web Services",
+              "fp": 0,
+              "fn": 1
+            }
+          ]
+        }
+      }
+    },
+    "bootstrap_ci95_f1": {
+      "keyword": [
+        0.8372,
+        0.8904
+      ],
+      "alias": [
+        0.9286,
+        0.9667
+      ],
+      "proposed": [
+        0.9284,
+        0.9675
+      ]
+    },
+    "bootstrap_ci95_f1_diff": {
+      "proposed_minus_keyword": [
+        0.0572,
+        0.11
+      ],
+      "proposed_minus_alias": [
+        -0.0131,
+        0.0151
+      ]
+    },
+    "verdict": "supported",
+    "caveat": "Một người gán; recall chỉ tính trong danh sách ứng viên.",
+    "llm_reference_vs_human": {
+      "precision": 0.995,
+      "recall": 0.815,
+      "f1": 0.896
+    }
+  },
+  "roles": {
+    "answered": 100,
+    "judged": 94,
+    "unsure": 6,
+    "accuracy": 1.0,
+    "accuracy_ci95": [
+      0.961,
+      1.0
+    ],
+    "by_confidence": {
+      "title_heuristic": {
+        "correct": 68,
+        "n": 68,
+        "accuracy": 1.0
+      },
+      "high_heuristic": {
+        "correct": 26,
+        "n": 26,
+        "accuracy": 1.0
+      }
+    },
+    "corrections": []
+  }
+}

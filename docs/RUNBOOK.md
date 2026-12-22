@@ -161,4 +161,11 @@ luật của 0.3.0 được viết sau khi đã xem lỗi của chính các JD n
 
 Workflow [monthly-job-crawl.yml](../.github/workflows/monthly-job-crawl.yml) chạy **09:17 ngày 1 hằng tháng giờ Việt Nam**, hoặc chạy thủ công bằng `workflow_dispatch`. Nó dùng một phiên Chrome ẩn, dừng nguồn khi gặp Cloudflare, chạy cùng pipeline preparation trên snapshot tháng và lưu `summary.json`. Nếu có JD phù hợp mới, workflow cập nhật `datasets/eligible_jds.csv` và push bằng `GITHUB_TOKEN` (cần quyền ghi nhánh trong cấu hình repository). Artifact JD đầy đủ của tháng chỉ được tải lên khi repository private; GitHub artifact hết hạn tối đa sau 90 ngày. Lịch chỉ hoạt động khi workflow nằm trên default branch. Nếu toàn bộ nguồn bị chặn hoặc không tải được JD, run báo lỗi và không cập nhật CSV.
 
+Trước khi gộp, workflow chạy `src.preparation.drift_check` để so đợt crawl với mốc trong `configs/drift_baseline.json`. Mỗi nguồn được so với mốc của chính nguồn đó trên bốn chỉ số máy tự tính được, không cần nhãn người: tỉ lệ tin không có kỹ năng, số kỹ năng trung bình mỗi tin, tỉ lệ tin không rõ nghề, tỉ lệ tin có văn bản quá ngắn, cùng độ lệch phân bố kỹ năng phổ biến. Lệch quá sai số lấy mẫu thì chỉ cảnh báo trong phần tóm tắt của run. Dấu hiệu bộ tách hoặc bộ trích hỏng (từ 60% tin không có kỹ năng, từ 50% tin quá ngắn, hoặc số kỹ năng mỗi tin giảm còn dưới 40% mốc) thì run dừng và không cập nhật CSV. Báo cáo nằm trong artifact `drift_report.json`. Khi cố ý đổi từ điển hoặc dữ liệu, tạo lại mốc:
+
+```bash
+.venv/bin/python -m src.preparation.drift_check --build-baseline \
+  --input datasets/eligible_jds.csv --baseline configs/drift_baseline.json
+```
+
 Chưa bật LLM tự động. Code phân loại Gemini cũ và checkpoint gắn với pipeline đã bỏ không còn trong luồng hiện hành. Muốn gán nhãn `unknown` bằng LLM về sau cần kho lưu riêng, khóa API, hạn mức token và kiểm toán nhãn.

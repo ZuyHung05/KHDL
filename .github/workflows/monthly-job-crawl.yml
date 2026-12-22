@@ -33,12 +33,24 @@ jobs:
             --out-dir "data/monthly_crawl/${GITHUB_RUN_ID}" \
             --pages-per-role 2 --pages-per-query 3 \
             --details-per-role-source 15 --delay 2
-      - name: Merge eligible JDs into shared CSV
+      - name: Export public view of this month's eligible JDs
         run: |
           RUN_DIR="data/monthly_crawl/${GITHUB_RUN_ID}"
           python -m src.preparation.public_export \
             --input "$RUN_DIR/prepared/jds_eligible.csv" \
             --out "$RUN_DIR/eligible_public.csv"
+      - name: Check drift against the shared dataset baseline
+        # Blocks the merge when the parser or extractor looks broken (many empty JDs or skills);
+        # smaller shifts only warn in the run summary.
+        run: |
+          RUN_DIR="data/monthly_crawl/${GITHUB_RUN_ID}"
+          python -m src.preparation.drift_check \
+            --input "$RUN_DIR/eligible_public.csv" \
+            --baseline configs/drift_baseline.json \
+            --report "$RUN_DIR/drift_report.json" --strict
+      - name: Merge eligible JDs into shared CSV
+        run: |
+          RUN_DIR="data/monthly_crawl/${GITHUB_RUN_ID}"
           python -m src.preparation.merge_public_dataset \
             --base datasets/eligible_jds.csv \
             --incoming "$RUN_DIR/eligible_public.csv" \
@@ -62,6 +74,7 @@ jobs:
           path: |
             data/monthly_crawl/${{ github.run_id }}/plan.json
             data/monthly_crawl/${{ github.run_id }}/summary.json
+            data/monthly_crawl/${{ github.run_id }}/drift_report.json
           if-no-files-found: warn
           retention-days: 90
       - name: Upload full JD snapshot for private repositories only
