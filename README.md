@@ -11,7 +11,7 @@ Phân tích 14.999 tin tuyển dụng IT tại Việt Nam, chỉ ra kỹ năng c
 ![FastAPI](https://img.shields.io/badge/FastAPI-009688?logo=fastapi&logoColor=white)
 [![License: MIT](https://img.shields.io/badge/code-MIT-5e5e5e)](LICENSE)
 
-[**Chạy thử**](#chạy-thử) · [**Báo cáo PDF**](reports/final/BaoCao_KHDL.pdf) · [**Kết quả**](#kết-quả-đánh-giá) · [**Kiến trúc**](#kiến-trúc) · [**Vận hành**](docs/RUNBOOK.md)
+[**Chạy thử**](#chạy-thử) · [**Kết quả**](#kết-quả-đánh-giá) · [**Kiến trúc**](#kiến-trúc) · [**Vận hành**](docs/RUNBOOK.md)
 
 <img src="docs/assets/landing.png" width="860" alt="Trang giới thiệu Skill Gap, bên phải là một tin tuyển dụng thật với các kỹ năng được đánh dấu">
 
@@ -174,7 +174,7 @@ Thêm lớp mô hình chỉ tìm thêm được 5 kỹ năng đúng trên 34 tin
 
 **Giới hạn cần biết.** 25% tin không trích được kỹ năng nào, phần lớn vì văn bản nguồn bị cắt hoặc tin chỉ mô tả công việc
 bằng lời. 60% kho đến từ một nguồn, nên số tin mỗi nghề không phản ánh quy mô tuyển dụng. Số giờ học là độ dài khoá nhập
-môn, không phải thời gian để thành thạo. Phân tích đầy đủ có trong [báo cáo](reports/final/BaoCao_KHDL.pdf).
+môn, không phải thời gian để thành thạo. Phân tích đầy đủ có trong báo cáo LaTeX ở [`reports/final/`](reports/final/BaoCao_KHDL.tex) (biên dịch theo mục [Tái lập kết quả](#tái-lập-kết-quả)).
 
 ## Kiến trúc
 

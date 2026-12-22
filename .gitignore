@@ -43,3 +43,6 @@ htmlcov/
 
 # nhãn bạc 9 MB, tạo lại bằng reports/final/ml_skill_ner/silver.py
 reports/final/ml_skill_ner/silver.jsonl
+# Báo cáo PDF và slide chỉ giữ trên máy, không đưa lên repo
+/reports/final/BaoCao_KHDL.pdf
+/slides/
