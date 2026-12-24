@@ -88,7 +88,7 @@ Usability & 2 luồng E2E; tối thiểu 5 người thử \\
 
 %================================================================ 10
 \section{Cách đánh giá}\label{sec:evaldesign}
-\paragraph{a) Unit test.} 215 test pytest (126 phân tích kỹ năng, 16 tối ưu và đồ thị kỹ năng, 61 chuẩn bị dữ liệu, 8 thu thập, 4 mining), gồm các tình huống biên của đặc tả: ngân sách bằng 0, kỹ năng đắt hơn ngân sách, chi phí không xác định, nhóm thiếu mẫu, và đối chiếu DP với vét cạn trên bài toán nhỏ.
+\paragraph{a) Unit test.} 216 test pytest (127 phân tích kỹ năng, 16 tối ưu và đồ thị kỹ năng, 61 chuẩn bị dữ liệu, 8 thu thập, 4 mining), gồm các tình huống biên của đặc tả: ngân sách bằng 0, kỹ năng đắt hơn ngân sách, chi phí không xác định, nhóm thiếu mẫu, và đối chiếu DP với vét cạn trên bài toán nhỏ.
 
 \paragraph{b) Thí nghiệm held-out.} Bảng~\ref{tab:design} tóm tắt thiết kế. Các hồ sơ dùng để đánh giá kế hoạch học được sinh bằng cách lấy ngẫu nhiên một phần kỹ năng của một JD train (30 hồ sơ/nghề), mô phỏng người đã có một phần yêu cầu.
 \begin{table}[t]\centering\small
@@ -96,7 +96,7 @@ Usability & 2 luồng E2E; tối thiểu 5 người thử \\
 \begin{tabularx}{\linewidth}{@{}P{2.1cm}P{2.9cm}P{2.3cm}P{2.0cm}L@{}}
 \toprule
 \thead{} & \thead{Dữ liệu} & \thead{Baseline} & \thead{Metric} & \thead{Suy diễn} \\ \midrule
-Trích xuất kỹ năng & nhãn người lần 4 trên 36 JD test (một người gán, có câu kiểm tra); nhãn LLM của 52 JD & khớp từ khóa, alias & P, R, F1 & bootstrap theo JD \\
+Trích xuất kỹ năng & nhãn người lần 4 trên 36 JD test (có câu kiểm tra); 200 JD giữ lại do người khác gán độc lập; nhãn LLM của 52 JD & khớp từ khóa, alias & P, R, F1 & bootstrap theo JD \\
 So khớp nghề & JD giữ lại (nhãn thay thế) & đếm trùng~\eqref{eq:cov} & Recall@$k$, NDCG@5 & bootstrap ghép cặp theo truy vấn \\
 Kế hoạch học & \NprofH{} hồ sơ $\times$ 5 ngân sách $\times$ 4 phương án & Tần suất & $\Delta C$ trên JD test & bootstrap gom theo nghề~\cite{cameron2008}; hoán vị dấu chính xác; Holm~\cite{holm1979} \\
 Gợi ý kỹ năng & \Nq{} truy vấn giấu 1 kỹ năng & 3 baseline đếm & Hit@5, MRR & bootstrap ghép cặp \\

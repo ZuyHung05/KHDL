@@ -226,3 +226,22 @@ with open(G / "numbers.tex", "a") as fh:
                  "LenZero": n(E["len_median"]["zero"]), "LenOther": n(E["len_median"]["other"]),
                  "NDraws": str(X.get("sensitivity", {}).get("n_draws", 0))}.items():
         fh.write(f"\\newcommand{{\\{k}}}{{{v}}}\n")
+
+# 200 JD do Nguyễn Duy Hưng gán độc lập (reports/mining/b200_metrics.json; src/skillgap/b200.py)
+BB = json.loads(open("reports/mining/b200_metrics.json", encoding="utf-8").read())
+bs, br = BB["skills"], BB["roles"]
+(G / "tab_b200.tex").write_text(
+    "\\begin{tabular}{@{}l rrr c r@{}}\\toprule\n\\thead{Phương pháp} & \\thead{P} & \\thead{R} & \\thead{F1} & \\thead{CI 95\\%} & \\thead{Macro-F1} \\\\ \\midrule\n"
+    + "\n".join(f"{hn[k]} & {f(v['precision'],3)} & {f(v['recall'],3)} & {f(v['f1'],3)} & {ci3(bs['bootstrap_ci95_f1'][k])} & {f(v['macro_f1'],3)} \\\\"
+                for k, v in bs["methods"].items())
+    + "\n\\bottomrule\\end{tabular}\n")
+BBM = {"BbJD": str(BB["jds_found"]), "BbSkills": n(BB["skills_labeled"]),
+       "BbPropFone": f(bs["methods"]["proposed"]["f1"], 3), "BbPropP": f(bs["methods"]["proposed"]["precision"], 3),
+       "BbPropR": f(bs["methods"]["proposed"]["recall"], 3), "BbKwFone": f(bs["methods"]["keyword"]["f1"], 3),
+       "BbDiffKw": ci3(bs["bootstrap_ci95_f1_diff"]["proposed_minus_keyword"]),
+       "BbDiffAl": ci3(bs["bootstrap_ci95_f1_diff"]["proposed_minus_alias"]),
+       "BbPropCi": ci3(bs["bootstrap_ci95_f1"]["proposed"]), "BbExact": str(bs["jds_equal_to_proposed"]),
+       "BbRoleOk": str(br["assigned_correct"]), "BbRoleN": str(br["assigned"]), "BbRoleCi": ci3(br["assigned_accuracy_ci95"]),
+       "BbRoleUnk": str(br["rule_unknown"]), "BbRoleMacro": f(br["macro_f1"], 3), "BbRoleAll": f(br["overall_accuracy"], 3)}
+with open(G / "numbers.tex", "a") as fh:
+    fh.write("".join(f"\\newcommand{{\\{k}}}{{{v}}}\n" for k, v in BBM.items()))

@@ -17,7 +17,7 @@ Phân tích 14.999 tin tuyển dụng IT tại Việt Nam, chỉ ra kỹ năng c
 
 </div>
 
-| 14.999 | 7 | 233 | 17 | 215 |
+| 14.999 | 7 | 233 | 17 | 216 |
 |:---:|:---:|:---:|:---:|:---:|
 | tin tuyển dụng IT | nguồn dữ liệu | kỹ năng chuẩn hoá | nghề | kiểm thử tự động |
 
@@ -143,8 +143,8 @@ So hai cách đọc trên các câu mẫu: `python scripts/check_profile_reader.
 | Câu hỏi | Kết quả | Kết luận |
 |---|---|---|
 | Từ kỹ năng, đoán đúng nghề được bao nhiêu? | Đúng ngay vị trí đầu 58,2%, trong 3 nghề đầu 87,8%; hơn cách đếm kỹ năng trùng 6,3 điểm [4,0; 9,0] | Có tín hiệu; đáp án do bộ quy tắc gán, chưa phải người |
-| Trích xuất kỹ năng có khớp không? | F1 0,949 trên nhãn người của 34 tin; hơn khớp từ khoá 5,7 đến 11,0 điểm | Một người gán, có câu kiểm tra cài sẵn; cần thêm người thứ hai |
-| Nghề do quy tắc gán có đúng không? | Đúng 94/94 tin đã kiểm tra [0,961; 1] | 6 tin người gán không chắc, không tính |
+| Trích xuất kỹ năng có khớp không? | F1 0,971 [0,961; 0,979] trên 200 tin gán độc lập, chưa dùng khi sửa từ điển; hơn khớp từ khoá 9,1 đến 12,4 điểm. Trên 34 tin có câu kiểm tra: 0,949 | Mỗi tin một người gán; chưa đo được độ đồng thuận giữa hai người |
+| Nghề do quy tắc gán có đúng không? | Đúng 157/164 tin quy tắc đã gán nghề [0,915; 0,979]; 94/94 ở lần kiểm tra trước | 36/200 tin bị để `unknown`; tính cả chúng, macro-F1 là 0,836 |
 | Kế hoạch tối ưu có hơn chọn kỹ năng phổ biến nhất? | +1,07 điểm ở 80 giờ [0,24; 2,05]; không khác ở 8–40 giờ | Chỉ có lợi khi quỹ giờ lớn, chưa qua hiệu chỉnh đa so sánh (p = 0,154) |
 | Gợi ý bằng PageRank có hơn đếm đồng xuất hiện? | Hit@5 0,438 so với 0,434 | Không hơn; chỉ dùng để giải thích gợi ý |
 
@@ -209,17 +209,18 @@ flowchart LR
 | `src/decision/` | Bản cài đặt độc lập của phần tối ưu, dùng để đối chiếu |
 | `configs/`, `datasets/` | Từ điển kỹ năng, phân loại nghề, giờ học; bộ tin dùng chung |
 | `reports/` | Kết quả thực nghiệm và mã nguồn báo cáo LaTeX |
-| `tests/` | 215 kiểm thử offline, chạy trên GitHub Actions |
+| `tests/` | 216 kiểm thử offline, chạy trên GitHub Actions |
 
 ## Tái lập kết quả
 
 ```bash
-make test                                   # 215 kiểm thử
+make test                                   # 216 kiểm thử
 make h3                                     # so sánh kế hoạch học theo ngân sách giờ
 python -m src.skillgap.insights             # phân tích thị trường, gợi ý kỹ năng tiếp theo
 python reports/final/analysis.py            # bootstrap, kiểm định hoán vị, hiệu chỉnh Holm
 python reports/final/extra.py               # độ nhạy chi phí, phân tích lỗi
 python -m src.skillgap.check evaluate       # chấm phần trích kỹ năng trên nhãn từ trang /check
+python -m src.skillgap.b200                  # chấm trên 200 tin do Nguyễn Duy Hưng gán độc lập
 python reports/final/ml_skill_ner/compare.py   # so từ điển với hai mô hình học máy
 python reports/final/tables.py && python reports/final/figures.py
 cd reports/final && xelatex BaoCao_KHDL.tex # biên dịch báo cáo, chạy 2 lần

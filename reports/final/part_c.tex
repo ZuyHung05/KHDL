@@ -1,20 +1,20 @@
 %================================================================ 12
 \section{Thực nghiệm}\label{sec:results}
 \subsection{Tổng hợp theo tiêu chí}
-Bảng~\ref{tab:summary} đối chiếu kết quả với các tiêu chí đã đăng ký trước (Bảng~\ref{tab:targets}). Ba tiêu chí kỹ thuật đạt; so khớp nghề ở mức thăm dò, kế hoạch học theo ngân sách đạt một phần, gợi ý kỹ năng bằng PageRank âm tính; trích xuất kỹ năng đạt ngưỡng trên nhãn người lần 4 (một người gán, qua kiểm tra chất lượng đặt trước nhưng sát ngưỡng); gán nghề mới đo được độ chính xác trên JD đã có nghề, chưa đo được macro-F1; usability chưa đo. Các mục con dưới đây trình bày từng phần.
+Bảng~\ref{tab:summary} đối chiếu kết quả với các tiêu chí đã đăng ký trước (Bảng~\ref{tab:targets}). Ba tiêu chí kỹ thuật đạt; so khớp nghề ở mức thăm dò, kế hoạch học theo ngân sách đạt một phần, gợi ý kỹ năng bằng PageRank âm tính; trích xuất kỹ năng đạt ngưỡng trên \BbJD{} JD giữ lại do một người gán độc lập, và trên nhãn lần 4 (chỉ qua kiểm tra chất lượng nhờ một câu được sửa); gán nghề đo được cả độ chính xác lẫn macro-F1 trên 200 JD, nhưng mẫu không đại diện phân bố nghề; usability chưa đo. Các mục con dưới đây trình bày từng phần.
 \begin{table}[t]\centering\small
 \caption{Kết quả so với tiêu chí đăng ký trước (Bảng~\ref{tab:targets}). ``Thăm dò'': chạy được nhưng chưa có loại nhãn mà đặc tả yêu cầu để kết luận.}\label{tab:summary}
 \rowcolors{2}{rowg}{white}
 \begin{tabularx}{\linewidth}{@{}P{3.3cm}P{4.4cm}P{1.75cm}L@{}}
 \toprule
 \thead{Tiêu chí} & \thead{Kết quả} & \thead{Trạng thái} & \thead{Ghi chú} \\ \midrule
-F1 trích xuất kỹ năng & \ChkPropFone{} trên nhãn người lần 4 (\ChkJD{} JD test); hơn từ khóa, CI chênh \ChkDiffKw & \ok & một người gán, sát ngưỡng chất lượng; từ điển 0.3.0 được sửa trên chính các JD này nên số lạc quan (§\ref{sec:h1}) \\
-Gán nghề & đúng \ChkRoleOk/\ChkRoleN{} JD đã có nghề, CI \ChkRoleCi & \partl & chưa đo macro-F1: \Pctunknown{} JD là \code{unknown} không nằm trong mẫu \\
+F1 trích xuất kỹ năng & \BbPropFone{} trên \BbJD{} JD giữ lại do một người gán độc lập; hơn từ khóa, CI chênh \BbDiffKw; lần 4: \ChkPropFone{} (\ChkJD{} JD) & \ok & mỗi JD một người gán; lần 4 lạc quan vì từ điển 0.3.0 sửa trên chính các JD đó (§\ref{sec:h1}) \\
+Gán nghề & đúng \BbRoleOk/\BbRoleN{} JD đã có nghề (CI \BbRoleCi); tính cả \code{unknown}: macro-F1 \BbRoleMacro & \partl & \BbRoleUnk/\BbJD{} JD bị để \code{unknown}; mẫu không đại diện phân bố nghề \\
 So khớp nghề & Recall@1 $+6{,}3$ điểm, CI [4,0;\,9,0]; trung bình \SpN{} lần chia $+\SpOrigMean$ & \expl & nhãn là nghề do quy tắc gán, không độc lập \\
 Kế hoạch học theo ngân sách & cách chia chính: CI gom nghề $>0$ chỉ ở $B=80$, $p_\text{Holm}=0{,}154$; \SpN{} lần chia: hơn tần suất ở mọi lần với $B\ge40$ & \partl & hiệu ứng nhỏ ($\le1$ điểm); Holm có ý nghĩa ở $B=80$ trong \PlanSigEighty/\SpN{} lần chia \\
 Gợi ý kỹ năng bằng PageRank & không hơn baseline mạnh nhất & \no & kết quả âm tính, giữ lại vì giải thích được \\
 Vượt ngân sách & \Nviol/\NrecH{} lần chọn & \ok & \\
-Unit test & 215/215 & \ok & gồm đối chiếu DP với vét cạn \\
+Unit test & 216/216 & \ok & gồm đối chiếu DP với vét cạn \\
 Truy vết nguồn & 100\% dòng có \code{jd\_id}, \code{source\_id} & \ok & \\
 Usability & chưa thử với người dùng & \no & \\
 \bottomrule
@@ -22,7 +22,7 @@ Usability & chưa thử với người dùng & \no & \\
 \end{table}
 
 \subsection{Độ chính xác trích xuất kỹ năng}\label{sec:h1}
-Đặc tả cấm dùng đầu ra của chính hệ thống hay của mô hình ngôn ngữ làm ground truth, nên chúng tôi chọn 52 JD từ một mẫu phân tầng theo nguồn và nghề (36 JD test) và gán nhãn người bốn lần. Ba lần đầu không đạt chất lượng; lần 4 có cơ chế tự đo chất lượng người gán và qua được ngưỡng đặt trước, nên là phép đo chính (cuối mục này). Trước đó chúng tôi dùng một phép đo yếu hơn: \emph{độ khớp với nhãn tham chiếu do LLM tạo}. Mô hình Claude Opus 5.5 đọc cùng 52 JD này và ghi kỹ năng kèm trích dẫn nguyên văn; mọi trích dẫn được kiểm tra tự động là có trong JD, và 26 trường hợp mơ hồ bị loại khỏi phép tính. Bảng~\ref{tab:h1} cho kết quả trên 36 JD thuộc tập test.
+Đặc tả cấm dùng đầu ra của chính hệ thống hay của mô hình ngôn ngữ làm ground truth, nên chúng tôi chọn 52 JD từ một mẫu phân tầng theo nguồn và nghề (36 JD test) và gán nhãn người bốn lần. Ba lần đầu không đạt chất lượng; lần 4 có cơ chế tự đo chất lượng người gán và chỉ qua ngưỡng đặt trước nhờ một câu trả lời được sửa. Phép đo chính vì vậy là \BbJD{} JD giữ lại do một thành viên khác gán độc lập (cuối mục này). Trước đó chúng tôi dùng một phép đo yếu hơn: \emph{độ khớp với nhãn tham chiếu do LLM tạo}. Mô hình Claude Opus 5.5 đọc cùng 52 JD này và ghi kỹ năng kèm trích dẫn nguyên văn; mọi trích dẫn được kiểm tra tự động là có trong JD, và 26 trường hợp mơ hồ bị loại khỏi phép tính. Bảng~\ref{tab:h1} cho kết quả trên 36 JD thuộc tập test.
 \begin{table}[t]\centering\small
 \caption{Trích xuất kỹ năng: độ khớp với nhãn tham chiếu do LLM tạo (36 JD test, micro P/R/F1, bootstrap theo JD). Đây \emph{không} phải độ chính xác so với nhãn người.}\label{tab:h1}
 \input{gen/tab_h1.tex}
@@ -37,7 +37,7 @@ Theo lần 3, F1 là 0,880 (từ khóa), 0,923 (alias) và 0,905 (đề xuất).
 
 \paragraph{Lần 4: trả lời Có/Không có câu kiểm tra.} Ba lần đầu cho thấy người duyệt dễ chọn Đúng theo quán tính, và với một người gán thì không đo được độ đồng thuận. Lần 4 (\code{/check}, \code{src/skillgap/check.py}) hỏi từng câu một: ``chữ tô màu có phải kỹ năng X mà tin yêu cầu không?'', kèm câu trích. Trong \ChkTotal{} câu có hai loại câu mà người gán không phân biệt được với câu thật: \emph{câu kiểm tra} có đáp án chắc chắn là Không (hỏi tên một kỹ năng khác với chữ được tô, hoặc gắn sai nghề cho một tiêu đề rõ ràng), và \emph{câu hỏi lại} một câu đã gặp, cách ít nhất 40 câu. Quy tắc đặt trước khi gán: nhãn dùng được nếu bắt được ít nhất 80\% câu kiểm tra và kappa giữa hai lần trả lời ít nhất 0,6.
 
-Phần kỹ năng bắt được \ChkTrapS{} câu kiểm tra (CI 95\% \ChkTrapSci) và trả lời giống nhau ở \ChkAgreeS{} câu hỏi lại (kappa \ChkKappaS), tức là qua ngưỡng nhưng sát. Khác lần 3, người gán đã loại đúng các lỗi đã biết: ``go public'', ``go-live'', ``ReAct'', và mọi trường hợp động từ ``make''. Vẫn có lựa chọn đáng ngờ (loại R trong ``Python/R/SAS'', chọn Không chắc cho ``Golang''), và thời gian trả lời trung vị chỉ 1,5 giây mỗi câu. Chúng tôi giữ nguyên các lựa chọn.
+Phần kỹ năng bắt được \ChkTrapS{} câu kiểm tra (CI 95\% \ChkTrapSci) và trả lời giống nhau ở \ChkAgreeS{} câu hỏi lại (kappa \ChkKappaS), tính theo câu trả lời cuối cùng. Có 4 câu được trả lời hai lần, mỗi lần sửa cách lần đầu 1 đến 7 giây; một trong số đó là câu kiểm tra, đổi từ Có sang Không. Nếu chỉ tính câu trả lời đầu tiên, tỷ lệ bắt câu kiểm tra là 23/29 (79,3\%), dưới ngưỡng 80\%. Vì vậy chúng tôi coi nhãn lần 4 là đạt ngưỡng sát sao và phụ thuộc vào một lần sửa, không phải bằng chứng chính. Khác lần 3, người gán đã loại đúng các lỗi đã biết: ``go public'', ``go-live'', ``ReAct'', và mọi trường hợp động từ ``make''. Vẫn có lựa chọn đáng ngờ (loại R trong ``Python/R/SAS'', chọn Không chắc cho ``Golang''), và thời gian trả lời trung vị chỉ 1,5 giây mỗi câu. Chúng tôi giữ nguyên các lựa chọn.
 \begin{table}[t]\centering\small
 \caption{Trích xuất kỹ năng trên nhãn người lần 4 (\ChkJD{} JD test có ứng viên, một người gán; câu Không chắc bị loại ở cả hai phía; recall chỉ tính trong danh sách ứng viên).}\label{tab:check}
 \input{gen/tab_check.tex}
@@ -47,12 +47,22 @@ Trên nhãn này (Bảng~\ref{tab:check}), phương pháp đề xuất đạt F1
 
 \paragraph{Gán nghề.} Cùng trang hỏi ``tin này thuộc nghề X?'' cho 100 JD lấy ngẫu nhiên trong số JD đã được quy tắc gán nghề. Người gán chọn Có cho \ChkRoleOk/\ChkRoleN{} JD có trả lời rõ (\ChkRoleUnsure{} JD Không chắc), CI 95\% \ChkRoleCi, và bắt được \ChkTrapR{} câu kiểm tra (hai câu bỏ sót được trả lời Không chắc, không phải Có). Kết quả này chỉ nói rằng \emph{khi quy tắc đã gán nghề thì nghề đó thường đúng}; nó không đo được JD bị bỏ thành \code{unknown} (\Pctunknown{} kho dữ liệu), nên chưa thay được macro-F1 đã đăng ký.
 
+\paragraph{Nhãn người độc lập trên 200 JD.} Lần 4 chỉ hỏi về các ứng viên có sẵn, nên recall chỉ tính trong danh sách đó, và từ điển 0.3.0 đã được sửa trên chính các JD này. Để có phép đo không vướng hai điểm đó, thành viên Nguyễn Duy Hưng gán thêm \BbJD{} JD khác (\code{datasets/labels/b200\_labels.jsonl}, \code{src/skillgap/b200.py}). Người gán đọc cả tin, tự ghi mọi kỹ năng và nghề, không xem gợi ý của từ điển. Việc gán làm ngoài trang của hệ thống và được nộp thành một file, nên mọi dòng có cùng mốc giờ và không có thời gian gán từng tin để kiểm tra; không có câu kiểm tra cài sẵn như lần 4. Không JD nào trùng 52 JD dùng để sửa từ điển, nên đây là tập giữ lại thật. Tổng cộng có \BbSkills{} kỹ năng, tất cả đều là tên chuẩn có trong từ điển; kỹ năng ngoài từ điển được ghi riêng và không tính vào phép chấm.
+\begin{table}[t]\centering\small
+\caption{Trích xuất kỹ năng trên \BbJD{} JD do một người gán độc lập, không xem gợi ý (recall tính trên mọi kỹ năng người gán ghi; CI 95\% bootstrap theo JD, $B=2.000$).}\label{tab:b200}
+\input{gen/tab_b200.tex}
+\end{table}
+
+Trên tập này (Bảng~\ref{tab:b200}), phương pháp đề xuất đạt F1 \BbPropFone{} (CI \BbPropCi; P \BbPropP, R \BbPropR). Nó hơn so khớp từ khóa (CI chênh \BbDiffKw) và lần này hơn cả phương án alias (CI chênh \BbDiffAl), nhờ lớp ngữ cảnh loại được phần lớn kết quả sai. Đây là kết quả cùng hướng với lần 4 nhưng trên mẫu lớn gấp khoảng sáu lần và không bị lạc quan vì sửa từ điển trên chính dữ liệu đo. Ở \BbExact/\BbJD{} JD, tập kỹ năng người gán trùng hẳn với đầu ra của từ điển; điều này khớp với precision gần 1, vì phần lớn JD chỉ ghi tên kỹ năng rõ ràng. Lỗi bỏ sót nhiều nhất là C (9 lần, phần lớn trong cụm ``C/C++'' hay ``C or C++'' mà luật ngữ cảnh của C chặn), SQL optimization (7, mô tả bằng lời như ``tối ưu truy vấn'') và Microservices (5, viết số ít ``Microservice'' nên không khớp tên gọi).
+
+Cùng tập này cho phép đo gán nghề có tính cả JD \code{unknown}. Quy tắc đọc tiêu đề gán nghề cho \BbRoleN/\BbJD{} JD và đúng ở \BbRoleOk{} JD (CI 95\% \BbRoleCi), thấp hơn một chút so với lần 4 (\ChkRoleOk/\ChkRoleN) nhưng hai khoảng tin cậy chồng nhau. \BbRoleUnk{} JD còn lại bị để \code{unknown} dù người gán xác định được nghề, nhiều nhất là ERP/SAP (9) và System/Network/IT Support (8). Tính cả các JD này là sai, độ chính xác chung là \BbRoleAll{} và macro-F1 theo nghề là \BbRoleMacro. Người gán tự chọn 200 JD với nhiều nghề, nên phân bố nghề không đại diện cho kho dữ liệu và macro-F1 này chỉ là ước lượng cho mẫu.
+
 \paragraph{So với mô hình học máy.} Chúng tôi so từ điển với hai mô hình gán nhãn chuỗi. Mỗi token $x_t$ của một đoạn văn nhận một nhãn $y_t\in\{\mathrm{B},\mathrm{I},\mathrm{O}\}$ (bắt đầu, bên trong, ngoài kỹ năng); bộ mã hóa Transformer cho vector ngữ cảnh $h_t$ và
 \begin{equation}\label{eq:bio}
 p(y_t\mid x)=\operatorname{softmax}(W h_t+b),\qquad
 \mathcal{L}=-\frac{1}{T}\sum_{t=1}^{T}\log p(y^{*}_t\mid x).
 \end{equation}
-(a) \emph{JobBERT} \code{jjzha/jobbert\_knowledge\_extraction}, đã huấn luyện sẵn trên SkillSpan~\cite{zhang2022skillspan} (JD tiếng Anh, nhãn người); (b) mô hình \emph{tự huấn luyện} từ multilingual-e5-small~\cite{wang2024e5} (118 triệu tham số, đa ngôn ngữ). Vì không có nhãn người đủ lớn cho tiếng Việt, mô hình (b) học theo kiểu giám sát yếu~\cite{ratner2017}: nhãn $y^*$ là \emph{nhãn bạc} lấy từ vị trí từ điển khớp kỹ năng trên 28.282 đoạn của 6.166 JD, sau khi loại 52 JD đánh giá và các JD gần trùng với chúng để tránh rò rỉ. Chia theo JD được 25.484 đoạn huấn luyện và 2.798 đoạn kiểm tra; 2 epoch trên một GPU mất 2,6 phút, F1 đoạn trên tập kiểm tra nhãn bạc đạt 0,979.
+(a) \emph{JobBERT} \code{jjzha/jobbert\_knowledge\_extraction}, đã huấn luyện sẵn trên SkillSpan~\cite{zhang2022skillspan} (JD tiếng Anh, nhãn người); (b) mô hình \emph{tự huấn luyện} từ multilingual-e5-small~\cite{wang2024e5} (118 triệu tham số, đa ngôn ngữ). Vì không có nhãn người đủ lớn cho tiếng Việt, mô hình (b) học theo kiểu giám sát yếu~\cite{ratner2017}: nhãn $y^*$ là \emph{nhãn bạc} lấy từ vị trí từ điển khớp kỹ năng trên 28.282 đoạn của 6.166 JD, sau khi loại 52 JD đánh giá và các JD gần trùng với chúng để tránh rò rỉ. Chia theo JD được 25.484 đoạn huấn luyện và 2.798 đoạn kiểm tra; 2 epoch trên một GPU mất 2,6 phút, F1 mức token so với nhãn bạc trên tập kiểm tra đạt 0,979 (mức token, không phải mức đoạn kỹ năng).
 
 Mô hình chỉ trả về đoạn chữ, nên cần thêm bước đặt tên chuẩn: hoặc chạy lại từ điển trên đoạn đó, hoặc lấy mục từ điển $k$ có embedding gần nhất,
 \begin{equation}\label{eq:name}
@@ -70,7 +80,7 @@ với ngưỡng $\tau$ chọn trên 16 JD dev của nhãn LLM ($\tau=0{,}92$ cho
 
 Theo Hình~\ref{fig:ml} và Bảng~\ref{tab:ml}, JobBERT kém từ điển rõ rệt (CI $\Delta$ \MlJbDictDiff{} điểm): precision cao nhưng recall thấp, vì mô hình học trên JD tiếng Anh và bỏ sót phần lớn kỹ năng trong câu tiếng Việt. Mô hình tự huấn luyện đạt F1 \MlTrEmbH{}, sát từ điển (CI \MlTrEmbDiff{} điểm) nhưng không vượt: học từ nhãn bạc thì mô hình chủ yếu tái tạo chính từ điển, và từ điển là trần của nó. Gộp hai nguồn cũng không thêm gì (CI \MlUnionDiff): trên nhãn người, mô hình chỉ tìm thêm \MlNovelH{} kỹ năng đúng mà từ điển bỏ sót. Vì thế hệ thống giữ từ điển, vốn chạy lại ra đúng kết quả và luôn chỉ được câu gốc; mô hình học máy phù hợp hơn với vai trò đề xuất mục mới cho từ điển. Mã và dữ liệu ở \code{reports/final/ml\_skill\_ner/}.
 
-Vì vậy giả thuyết về trích xuất kỹ năng có bằng chứng ủng hộ trên nhãn người, với giới hạn là một người gán và chất lượng nhãn sát ngưỡng. Cần ít nhất một người gán thứ hai để đo độ đồng thuận (§\ref{sec:threats}). Phân tích lỗi ở §\ref{sec:errors} cho một góc nhìn gián tiếp về độ phủ (recall): phần bỏ sót còn lại chủ yếu là văn bản bị cắt và các việc IT được mô tả bằng lời.
+Vì vậy giả thuyết về trích xuất kỹ năng có bằng chứng ủng hộ trên hai bộ nhãn người: lần 4 và \BbJD{} JD giữ lại. Giới hạn là mỗi JD chỉ có một người gán, nên chưa đo được độ đồng thuận; cần cho hai người gán chung một tập JD (§\ref{sec:threats}). Phân tích lỗi ở §\ref{sec:errors} cho một góc nhìn gián tiếp về độ phủ (recall): phần bỏ sót còn lại chủ yếu là văn bản bị cắt và các việc IT được mô tả bằng lời.
 
 \subsection{So khớp nghề (thăm dò)}\label{sec:h2}
 \NhTwo{} JD giữ lại (chia theo cụm trùng, 20\%) thuộc \NhTwoRoles{} nghề đủ mẫu được dùng làm truy vấn. ``Đáp án'' là nghề mà bộ quy tắc gán cho chính JD đó, chủ yếu dựa vào \emph{tiêu đề}, trong khi bộ so khớp chỉ nhìn \emph{kỹ năng}; hai nguồn tín hiệu khác nhau nên phép thử không vòng tròn, nhưng nhãn vẫn có nhiễu.
@@ -201,7 +211,7 @@ Bốn phát hiện:
 
 \subsection{Mối đe dọa tính hợp lệ}\label{sec:threats}
 \paragraph{Hợp lệ cấu trúc (construct).}
-(1) Nhãn người chỉ do một người gán, qua kiểm tra chất lượng nhưng sát ngưỡng (§\ref{sec:h1}); chưa có người gán thứ hai để đo độ đồng thuận, và độ chính xác gán nghề chưa tính được phần JD \code{unknown}. Từ điển 0.3.0 đã sửa lỗi nhận nhầm động từ ``make'' thành công cụ Make (còn 15 JD có kỹ năng này), nhưng 64 kỹ năng mới và các luật ngữ cảnh mới chưa được người độc lập kiểm tra.
+(1) Mỗi JD chỉ có một người gán: lần 4 chỉ qua kiểm tra chất lượng nhờ một câu được sửa (23/29 câu kiểm tra theo lần trả lời đầu, dưới ngưỡng 80\%), và \BbJD{} JD giữ lại do một người khác gán không trùng JD nào (§\ref{sec:h1}); vì vậy chưa đo được độ đồng thuận giữa người gán. Macro-F1 gán nghề (\BbRoleMacro) tính trên mẫu do người gán tự chọn, không đại diện phân bố nghề. Từ điển 0.3.0 đã sửa lỗi nhận nhầm động từ ``make'' thành công cụ Make (còn 15 JD có kỹ năng này), nhưng 64 kỹ năng mới và các luật ngữ cảnh mới chưa được người độc lập kiểm tra.
 (2) Độ phủ coi mọi kỹ năng trong một JD như nhau, chưa phân biệt \emph{bắt buộc} và \emph{ưu tiên}.
 (3) Trích xuất theo từ điển không xử lý phủ định (``không yêu cầu X'') và bỏ sót kỹ năng ngoài 233 mục, nhất là năng lực mô tả bằng lời (§\ref{sec:errors}). (4) Số giờ học là độ dài khóa nhập môn, và phần lớn kỹ năng dùng chung số của nhóm (§\ref{sec:hours}).
 \paragraph{Hợp lệ nội tại (internal).}
@@ -227,7 +237,7 @@ Thiếu nhiều nhất & REST API 51,5\% (424 JD) · Docker 47,1\% · PostgreSQL
 What-if + Docker & 11,7\% $\to$ 15,7\% (+4,0 điểm) \\
 Kế hoạch 24 giờ (Tối ưu) & REST API 9 giờ, Docker 9, Amazon Web Services 6 (24 giờ); độ phủ 11,7\% $\to$ \textbf{23,1\%} \\
 Kiểm tra held-out & chọn trên 586 JD, đo trên 238 JD: cả ba phương án chọn cùng một tập, $+11{,}0$ điểm \\
-Gợi ý theo đồ thị & REST API (đi cùng Git, Java trong 1.172 tin), Docker, PostgreSQL, MySQL \\
+Gợi ý theo đồ thị & REST API (đi cùng Git trong 1.172 tin, cùng cả Git và Java trong 409 tin), Docker, PostgreSQL, MySQL \\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -245,4 +255,4 @@ Kế hoạch và gợi ý theo đồ thị trả lời hai câu hỏi khác nhau
 
 %================================================================ Kết luận
 \section*{Kết luận}\addcontentsline{toc}{section}{Kết luận}
-Chúng tôi xây được một công cụ chọn kỹ năng nên học từ \Ncorpus{} JD, trong đó mỗi con số dẫn về JD gốc và mỗi kế hoạch được kiểm tra trên JD chưa dùng khi chọn. Trích xuất kỹ năng đạt F1 \ChkPropFone{} trên nhãn người và không thua hai mô hình học máy. Các hiệu ứng còn lại đều nhỏ hơn dự kiến: khi thay giờ học tự ước lượng bằng thời lượng khóa học thật, lợi thế của kế hoạch tối ưu chỉ còn khoảng 0,5--1 điểm phần trăm từ 24 giờ trở lên, ổn định qua \SpN{} lần chia nhưng chỉ ở 80 giờ mới thường qua được hiệu chỉnh đa so sánh, vì nó cần giờ học \emph{khác nhau} giữa các kỹ năng; một lần chia đơn lẻ có thể cho kết luận khác hẳn; PageRank không hơn baseline đếm; gom cụm cho thấy kỹ năng phản ánh bộ công nghệ hơn là nghề. Bốn việc ưu tiên tiếp theo, theo thứ tự tác động: (1) thêm một người gán thứ hai độc lập trên cùng trang Có/Không để đo độ đồng thuận, và lấy mẫu cả JD \code{unknown} để tính macro-F1 gán nghề; (2) thu nhãn hồ sơ--nghề độc lập cho so khớp nghề; (3) có số giờ học riêng cho nhiều kỹ năng hơn và đối chiếu với thời gian học thật, vì đây là biến quyết định giá trị của bộ tối ưu; (4) loại nguồn có văn bản bị cắt (§\ref{sec:errors}) và nhờ người độc lập kiểm tra từ điển mới.
+Chúng tôi xây được một công cụ chọn kỹ năng nên học từ \Ncorpus{} JD, trong đó mỗi con số dẫn về JD gốc và mỗi kế hoạch được kiểm tra trên JD chưa dùng khi chọn. Trích xuất kỹ năng đạt F1 \BbPropFone{} trên \BbJD{} JD giữ lại do người gán độc lập (\ChkPropFone{} ở lần 4) và không thua hai mô hình học máy. Các hiệu ứng còn lại đều nhỏ hơn dự kiến: khi thay giờ học tự ước lượng bằng thời lượng khóa học thật, lợi thế của kế hoạch tối ưu chỉ còn khoảng 0,5--1 điểm phần trăm từ 24 giờ trở lên, ổn định qua \SpN{} lần chia nhưng chỉ ở 80 giờ mới thường qua được hiệu chỉnh đa so sánh, vì nó cần giờ học \emph{khác nhau} giữa các kỹ năng; một lần chia đơn lẻ có thể cho kết luận khác hẳn; PageRank không hơn baseline đếm; gom cụm cho thấy kỹ năng phản ánh bộ công nghệ hơn là nghề. Bốn việc ưu tiên tiếp theo, theo thứ tự tác động: (1) cho hai người gán chung một tập JD để đo độ đồng thuận, và lấy mẫu ngẫu nhiên cả JD \code{unknown} để macro-F1 gán nghề đại diện cho kho; (2) thu nhãn hồ sơ--nghề độc lập cho so khớp nghề; (3) có số giờ học riêng cho nhiều kỹ năng hơn và đối chiếu với thời gian học thật, vì đây là biến quyết định giá trị của bộ tối ưu; (4) loại nguồn có văn bản bị cắt (§\ref{sec:errors}) và nhờ người độc lập kiểm tra từ điển mới.

@@ -3,13 +3,13 @@
 % Số liệu (gen/), hình (fig/) được sinh lại bằng: python reports/final/analysis.py && python reports/final/tables.py && python reports/final/figures.py
 \documentclass[12pt,a4paper]{article}
 %==================== THÔNG TIN NHÓM — ĐIỀN Ở ĐÂY ====================
-\newcommand{\nhom}{[số nhóm]}
-\newcommand{\gvhd}{[Tên giảng viên]}
+\newcommand{\nhom}{14}
+\newcommand{\gvhd}{TS. Đàm Quang Tuấn}
 \newcommand{\thanhvien}{%
-{[Họ và tên]} & {[MSSV]} \\
-{[Họ và tên]} & {[MSSV]} \\
-{[Họ và tên]} & {[MSSV]} \\
-{[Họ và tên]} & {[MSSV]} \\
+Nguyễn Duy Hưng & 20235741 \\
+Nguyễn Minh Lộc & 20235765 \\
+Nguyễn Khánh Long & 20236042 \\
+Trần Minh Hiển & 20235706 \\
 }
 %=====================================================================
 \input{preamble.tex}
@@ -46,7 +46,7 @@
 \begin{center}{\sffamily\Large\bfseries\color{navy} Tóm tắt}\end{center}
 \begin{keybox}{}
 \normalsize
-Chúng tôi xây dựng và đánh giá một hệ thống hỗ trợ quyết định học tập từ \Ncorpus{} tin tuyển dụng (JD) IT tại Việt Nam, thu từ 7 nguồn. Hệ thống trích xuất kỹ năng có bằng chứng, lập hồ sơ nhu cầu của 17 nghề và với mỗi người dùng tính độ phủ kỹ năng, khoảng trống, và tập kỹ năng nên học trong một ngân sách giờ. Chúng tôi chứng minh rằng với độ phủ trung bình theo JD, bài toán chọn kỹ năng quy về knapsack 0/1 và giải đúng tối ưu bằng quy hoạch động. Đánh giá held-out chia theo cụm trùng lặp, kiểm tra thêm bằng MinHash, và suy diễn bằng bootstrap gom theo nghề cùng kiểm định hoán vị có hiệu chỉnh Holm. Kết quả: (i) với số giờ học lấy từ thời lượng khóa học thật, kế hoạch tối ưu hơn chọn theo tần suất từ 24 giờ trở lên, ổn định qua 20 lần chia tập nhưng nhỏ (trung bình $+\PlanMeanForty$ điểm \% ở 40 giờ, $+\PlanMeanEighty$ ở 80 giờ); chỉ ở 80 giờ mới thường có ý nghĩa sau hiệu chỉnh Holm (\PlanSigEighty/20 lần chia), và ở lần chia chính thì không ($p_{\text{Holm}}=0{,}154$); (ii) so khớp nghề có cấu trúc tăng Recall@1 thêm trung bình \SpOrigMean{} điểm qua 20 lần chia (dương ở mọi lần) trên nhãn thay thế; (iii) Personalized PageRank \emph{không} vượt baseline đếm mạnh nhất. Thị trường: lương quảng cáo lệch phải mạnh ($\gamma_1=2{,}18$), CI/CD và Docker tăng tỷ trọng 2,2--3,3 lần trong 2022--2026. Trên nhãn người của 34 JD test (một người gán, có câu kiểm tra cài sẵn và câu hỏi lại), trích xuất kỹ năng đạt F1 \ChkPropFone{}, hơn so khớp từ khóa và không thua hai mô hình học máy; nghề do quy tắc gán đúng ở \ChkRoleOk/\ChkRoleN{} JD được kiểm tra.
+Chúng tôi xây dựng và đánh giá một hệ thống hỗ trợ quyết định học tập từ \Ncorpus{} tin tuyển dụng (JD) IT tại Việt Nam, thu từ 7 nguồn. Hệ thống trích xuất kỹ năng có bằng chứng, lập hồ sơ nhu cầu của 17 nghề và với mỗi người dùng tính độ phủ kỹ năng, khoảng trống, và tập kỹ năng nên học trong một ngân sách giờ. Chúng tôi chứng minh rằng với độ phủ trung bình theo JD, bài toán chọn kỹ năng quy về knapsack 0/1 và giải đúng tối ưu bằng quy hoạch động. Đánh giá held-out chia theo cụm trùng lặp, kiểm tra thêm bằng MinHash, và suy diễn bằng bootstrap gom theo nghề cùng kiểm định hoán vị có hiệu chỉnh Holm. Kết quả: (i) với số giờ học lấy từ thời lượng khóa học thật, kế hoạch tối ưu hơn chọn theo tần suất từ 24 giờ trở lên, ổn định qua 20 lần chia tập nhưng nhỏ (trung bình $+\PlanMeanForty$ điểm \% ở 40 giờ, $+\PlanMeanEighty$ ở 80 giờ); chỉ ở 80 giờ mới thường có ý nghĩa sau hiệu chỉnh Holm (\PlanSigEighty/20 lần chia), và ở lần chia chính thì không ($p_{\text{Holm}}=0{,}154$); (ii) so khớp nghề có cấu trúc tăng Recall@1 thêm trung bình \SpOrigMean{} điểm qua 20 lần chia (dương ở mọi lần) trên nhãn thay thế; (iii) Personalized PageRank \emph{không} vượt baseline đếm mạnh nhất. Thị trường: lương quảng cáo lệch phải mạnh ($\gamma_1=2{,}18$), CI/CD và Docker tăng tỷ trọng 2,2--3,3 lần trong 2022--2026. Trên \BbJD{} JD giữ lại do một thành viên gán độc lập, trích xuất kỹ năng đạt F1 \BbPropFone{} (CI \BbPropCi), hơn so khớp từ khóa và không thua hai mô hình học máy; trên 34 JD gán có câu kiểm tra, F1 là \ChkPropFone{}. Nghề do quy tắc gán đúng ở \BbRoleOk/\BbRoleN{} JD đã có nghề; tính cả JD bị để \code{unknown}, macro-F1 là \BbRoleMacro.
 \par\smallskip
 \textbf{Từ khóa:} skill gap, trích xuất kỹ năng, knapsack, Personalized PageRank, đánh giá held-out, thị trường lao động IT.
 \end{keybox}
@@ -55,7 +55,7 @@ Chúng tôi xây dựng và đánh giá một hệ thống hỗ trợ quyết đ
 \begin{tabular}{@{}ccccc@{}}
 \toprule
 \thead{JD} & \thead{Nguồn} & \thead{Kỹ năng chuẩn} & \thead{Nghề đủ mẫu} & \thead{Unit test} \\ \midrule
-\Ncorpus & 7 & 233 & 16 & 215/215 \\ \bottomrule
+\Ncorpus & 7 & 233 & 16 & 216/216 \\ \bottomrule
 \end{tabular}
 \end{center}
 \vspace{-2pt}
@@ -89,10 +89,11 @@ Mọi bảng thực nghiệm và hình được sinh từ mã nguồn; các con 
 \code{python -m src.skillgap.labeling evaluate-llm} & độ khớp trích xuất với nhãn LLM \\
 \code{python -m src.skillgap.review evaluate} & điểm theo lần duyệt nhãn người thứ 3 \\
 \code{python -m src.skillgap.check evaluate} & nhãn người lần 4: chất lượng người gán, P/R/F1, độ đúng gán nghề \\
+\code{python -m src.skillgap.b200} & 200 JD gán độc lập: P/R/F1, gán nghề kể cả \code{unknown} \\
 \code{python reports/final/ml\_skill\_ner/compare.py} & từ điển so với mô hình học máy (Bảng~\ref{tab:ml}) \\
 \code{python reports/final/tables.py} & bảng và macro số (gen/*.tex) \\
 \code{python reports/final/figures.py} & hình vector (fig/*.pdf) \\
-\code{python -m pytest -q} & 215 test \\
+\code{python -m pytest -q} & 216 test \\
 \code{uvicorn src.skillgap.api:app} & ứng dụng web \\
 \bottomrule
 \end{tabularx}
