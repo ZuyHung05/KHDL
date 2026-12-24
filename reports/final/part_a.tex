@@ -96,8 +96,9 @@ Lấy trung bình \emph{theo JD} thay vì gộp mọi kỹ năng giúp mỗi tin
 \subsection{So khớp nghề}
 Baseline dùng trực tiếp~\eqref{eq:cov}. Phương án có cấu trúc gán trọng số TF-IDF theo nghề, $w_r(s)=\hat p_r(s)\,\big(\ln\frac{1+N_r}{1+n_s}+1\big)$, trong đó $\hat p_r(s)$ là tỷ lệ JD của nghề $r$ nhắc $s$, $N_r$ là số nghề, $n_s$ là số nghề có $s$:
 \begin{equation}\label{eq:struct}
-\mathrm{score}_r(S)=0{,}6\,C_{w}(S,J_r)+0{,}4\,\cos\!\big(\mathbf w_r\odot\mathbf 1_S,\ \mathbf w_r\big).
+\mathrm{score}_r(S)=0{,}6\,C_{w}(S,J_r)+0{,}4\,\cos\!\big(\mathbf w_r\odot\mathbf 1_S,\ \mathbf w_r\big),
 \end{equation}
+trong đó $C_w$ là độ phủ~\eqref{eq:cov} có trọng số: $C_w(S,J_r)=\frac{1}{|J_r|}\sum_{j\in J_r}\frac{\sum_{s\in S\cap R_j}w_r(s)}{\sum_{s\in R_j}w_r(s)}$. Hai trọng số 0,6 và 0,4 được đặt trước khi chạy thí nghiệm, không tinh chỉnh trên dữ liệu và chưa được kiểm tra độ nhạy; chúng chỉ nói rằng độ phủ theo JD được coi trọng hơn độ giống với hồ sơ nghề. Trong mã nguồn (\code{src/mining/role\_matching.py}), kỹ năng của người dùng không có trong hồ sơ nghề được gán trọng số 0,5 khi tính độ dài vector người dùng.
 
 \subsection{Chọn kỹ năng theo ngân sách}
 Với chi phí học $c(s)\in\mathbb N$ giờ và ngân sách $B$:
@@ -130,7 +131,7 @@ Chuẩn hóa kỹ năng người dùng (alias, báo lại tên không nhận ra)
 \subsection*{Giao thức chống rò rỉ}
 Rò rỉ là rủi ro lớn nhất của đánh giá held-out trên dữ liệu web~\cite{kaufman2012}: cùng một tin được đăng lại ở nhiều trang sẽ nằm ở cả train và test. Chúng tôi áp dụng ba lớp:
 \begin{enumerate}
-\item \textbf{Chia theo cụm trùng}, không theo dòng: mọi bản ghi cùng \code{duplicate\_cluster\_id} rơi vào cùng một phía (70/30, seed 4930).
+\item \textbf{Chia theo cụm trùng}, không theo dòng: mọi bản ghi cùng \code{duplicate\_cluster\_id} rơi vào cùng một phía (seed 4930). Kế hoạch học và gợi ý kỹ năng chia 70/30; so khớp nghề giữ lại 20\% cụm làm truy vấn để phần train còn đủ JD cho hồ sơ của mọi nghề.
 \item \textbf{Kiểm tra gần trùng}: MinHash 64 hoán vị trên 5-gram từ, LSH 16 dải $\times$ 4 hàng, gộp cặp có Jaccard ước lượng $\ge0{,}8$~\cite{broder1997}. Mọi thí nghiệm được \emph{chạy lại} với cụm gần trùng làm khóa chia (§\ref{sec:robust}).
 \item \textbf{Mọi thống kê} (hồ sơ nghề, đồ thị, tần suất) chỉ tính trên phần train.
 \end{enumerate}

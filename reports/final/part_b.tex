@@ -104,7 +104,7 @@ Gợi ý kỹ năng & \Nq{} truy vấn giấu 1 kỹ năng & 3 baseline đếm &
 \end{tabularx}
 \end{table}
 
-\paragraph{c) Vì sao gom theo nghề?} Các hồ sơ cùng nghề dùng chung một tập JD test, nên sai số của chúng tương quan. Bootstrap theo hồ sơ coi \NprofH{} quan sát là độc lập và cho khoảng tin cậy quá hẹp. Chúng tôi lấy \emph{trung bình theo nghề} rồi bootstrap trên 16 nghề, và bổ sung kiểm định hoán vị dấu chính xác ($2^{16}$ hoán vị) trên 16 chênh lệch đó. Năm ngân sách là năm phép thử nên $p$ được hiệu chỉnh Holm. Mọi bootstrap dùng $B=10.000$ lần lặp~\cite{efron1993}.
+\paragraph{c) Vì sao gom theo nghề?} Các hồ sơ cùng nghề dùng chung một tập JD test, nên sai số của chúng tương quan. Bootstrap theo hồ sơ coi \NprofH{} quan sát là độc lập và cho khoảng tin cậy quá hẹp. Chúng tôi lấy \emph{trung bình theo nghề} rồi bootstrap trên 16 nghề, và bổ sung kiểm định hoán vị dấu chính xác ($2^{16}$ hoán vị) trên 16 chênh lệch đó. Năm ngân sách là năm phép thử nên $p$ được hiệu chỉnh Holm. Bootstrap cho so khớp nghề và kế hoạch học dùng $B=10.000$ lần lặp~\cite{efron1993}; bootstrap cho trích xuất kỹ năng (Bảng~\ref{tab:check}, \ref{tab:b200}, \ref{tab:ml}) dùng $B=2.000$.
 
 %================================================================ 11
 \section{Các công thức đánh giá}\label{sec:metrics}
